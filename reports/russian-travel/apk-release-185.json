@@ -1,0 +1,57 @@
+{
+  "release": "milo-requested-85",
+  "version_name": "1.0.185",
+  "version_code": 185,
+  "release_url": "https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-85",
+  "workflow_run": "https://github.com/milpardi40-netizen/App/actions/runs/46161689123",
+  "commit": "37c523bb4517a5638534210a767b6dd87fb3c32f",
+  "status": "success",
+  "mission_course": true,
+  "automatic_update_registration": false,
+  "upgrade_verification": "7 replacement paths on disposable Android API30 emulator; private-data marker preserved. Not a complete physical-device UI/progress/TTS test.",
+  "signer_sha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+  "assets": [
+    {
+      "name": "MiloLang.3.apk",
+      "package": "com.devicecontrol.companion",
+      "bytes": 43764264,
+      "sha256": "f1c2dffad88f5aaa2872b31b3d04979e16c2e921010a05425df3f32d7064beca",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-85/MiloLang.3.apk"
+    },
+    {
+      "name": "login.MiloLang.3.apk",
+      "package": "com.devicecontrol.milolang2",
+      "bytes": 43764264,
+      "sha256": "77ae6dec3e91f7aae88d921f2bf4b26a8529830d7dba3c211329d5c42b71b0da",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-85/login.MiloLang.3.apk"
+    },
+    {
+      "name": "MiloLang.apk",
+      "package": "com.devicecontrol.milofive",
+      "bytes": 43764720,
+      "sha256": "94a8b5461d7c55f66fb3cd1bd341515cd9379b775681fa69db13c7dd2f751b62",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-85/MiloLang.apk"
+    },
+    {
+      "name": "login.MiloLang.apk",
+      "package": "com.devicecontrol.milomultilang",
+      "bytes": 43764664,
+      "sha256": "70c0d4d7f1435ced61bfb4e30531a0941c9bbefec0640a9189fd6d013569b984",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-85/login.MiloLang.apk"
+    },
+    {
+      "name": "english.apk",
+      "package": "com.devicecontrol.miloenglish",
+      "bytes": 43764692,
+      "sha256": "237cf114e767e38a33f67ec4874c23a16a1a5c704a560fd0ff6b41b5e3d36439",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-85/english.apk"
+    },
+    {
+      "name": "AdminApp.apk",
+      "package": "com.devicecontrol.miloadmin",
+      "bytes": 43587574,
+      "sha256": "f5ceaedd728d752545d6568936c216f6a1b076e1bb0b90abd2caa32f362656f5",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-85/AdminApp.apk"
+    }
+  ]
+}
