@@ -1,0 +1,110 @@
+{
+  "versionCode": 186,
+  "versionName": "1.0.186",
+  "tag": "milo-requested-86",
+  "sourceCommit": "479ad8af5fc7783affa1518db7e0805f9ceed3e4",
+  "runId": 46173652288,
+  "runUrl": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288",
+  "releaseUrl": "https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-86",
+  "result": "success",
+  "assets": [
+    {
+      "name": "AdminApp.apk",
+      "size": 52666642,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/AdminApp.apk",
+      "serverDigest": "sha256:88284bc49f91c13b1e25d38792f8c557db24efe41129fb4f9d81faf7f495a16f",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/AdminApp.apk.sha256"
+    },
+    {
+      "name": "MiloLang.3.apk",
+      "size": 52843100,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/MiloLang.3.apk",
+      "serverDigest": "sha256:f2d663a8fa29eadfc795b04270128461e6f6c712a437cecc132fc93d646af541",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/MiloLang.3.apk.sha256"
+    },
+    {
+      "name": "MiloLang.apk",
+      "size": 52843128,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/MiloLang.apk",
+      "serverDigest": "sha256:2f2f106b4f7afeee6f3ba07c9bbf8972069383f5f411e20ebd2f575f86535489",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/MiloLang.apk.sha256"
+    },
+    {
+      "name": "english.apk",
+      "size": 52843240,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/english.apk",
+      "serverDigest": "sha256:a3fb9b4397aa83d20f204f3fc95316b98b118f09774516d4d9b30e964d2a558e",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/english.apk.sha256"
+    },
+    {
+      "name": "login.MiloLang.3.apk",
+      "size": 52843100,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/login.MiloLang.3.apk",
+      "serverDigest": "sha256:d2150cccac01b33ee7d8078c71f3cc9d0957c1ec625a44676fb3dcd366b78765",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/login.MiloLang.3.apk.sha256"
+    },
+    {
+      "name": "login.MiloLang.apk",
+      "size": 52843068,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/login.MiloLang.apk",
+      "serverDigest": "sha256:8c90b5cad195271d56365e2e6367f13dde21966aa4dc74cf9fe4582f24338d8f",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-86/login.MiloLang.apk.sha256"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "release-number",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141067413868"
+    },
+    {
+      "name": "learner-login-two",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141067444043"
+    },
+    {
+      "name": "learner-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141067444047"
+    },
+    {
+      "name": "learner-login",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141067444058"
+    },
+    {
+      "name": "admin-web",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141067444061"
+    },
+    {
+      "name": "learner-five-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141067444073"
+    },
+    {
+      "name": "learner-english-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141067444083"
+    },
+    {
+      "name": "admin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141067444091"
+    },
+    {
+      "name": "verify-upgrades",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141071232133"
+    },
+    {
+      "name": "publish",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46173652288/job/141072056112"
+    }
+  ],
+  "upgradePathsVerified": 8,
+  "autoUpdateRegistered": false,
+  "localBinaryRedownloadVerified": false,
+  "physicalDeviceAudioVerified": false
+}
