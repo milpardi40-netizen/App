@@ -55,6 +55,12 @@ const handlerHashes = {
     handlers.speakForTarget = handlers.speakForTarget.replace(/^([ \t]*)\/\/ Recognition starts only on playback completion\/error, never on an estimated duration\.$/m,
       (_, indent) => `${indent}if (targetKey) {\n${indent}  narratorFallbackRef.current = setTimeout(armMic, Math.min(7500, Math.max(2400, text.length * 130)));\n${indent}}`);
     assert.equal(digest(handlers), expectedHash, file + ': narration, skip, forward/back navigation and restart handlers unchanged');
+    if (file === 'components/EnglishLessonRoute.tsx') {
+      assert.ok(source.includes('<CourseLessonHeader title={lesson.title}'));
+      const chrome = fs.readFileSync('components/CourseLessonChrome.tsx','utf8');
+      assert.equal((chrome.match(/style=\{s.headerTitle\}/g)||[]).length,1);
+      titles++;
+    }
     assert.equal(titles, 1, file + ': lesson title retained in header');
     assert.equal(stageTitles, 0, file + ': no duplicate intro title');
     assert.equal(stepperHeadings, 0, file + ': no duplicate stage heading');

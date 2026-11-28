@@ -35,6 +35,11 @@ const mocks={
 // Pin the actual release72 source, not assumptions about what its device lifecycle should do.
 // Remove ONLY the isolated skip addition; everything else must match byte for byte.
 let release72 = fs.readFileSync('components/SpeakCheck.tsx', 'utf8')
+ // Opt-out affects travel-only activity logging, never the recognizer lifecycle.
+ .replace('  recordActivity?: boolean;\n', '')
+ .replace('blindExam = false, recordActivity = true', 'blindExam = false')
+ .replace('recordActivity && isLanguageId(id)', 'isLanguageId(id)')
+ .replace('locale, clearListenTimers, recordActivity]', 'locale, clearListenTimers]')
  .replace('ChevronLeft, Mic2, RefreshCw, Square, Volume2', 'Mic2, RefreshCw, Square, Volume2')
  .replace('  onSkip?: () => void;\n', '')
  .replace('title, onResult, onSkip, autoStart', 'title, onResult, autoStart')
@@ -100,6 +105,11 @@ const beforeNext=starts().length;
 await act(async()=>{tree.update(React.createElement(Check,{...props,text:'Next word',autoStart:true}));});await waitAuto();assert.equal(starts().length,beforeNext+1);
 await act(async()=>{globalThis.__speechEvents.start();globalThis.__speechEvents.result({isFinal:true,results:[{transcript:'Next word'}]});globalThis.__speechEvents.end();});
 assert.equal(results,1);assert.equal(globalThis.__activityWrites,1,'real heard speech still records activity');
+await act(async()=>{tree.unmount();});
+const activityBefore = globalThis.__activityWrites;
+await act(async()=>{tree=create(React.createElement(Check,{...props,text:'Спасибо',locale:'ru-RU',recordActivity:false,autoStart:true}));});await waitAuto();
+await act(async()=>{globalThis.__speechEvents.start();globalThis.__speechEvents.result({isFinal:true,results:[{transcript:'Спасибо'}]});globalThis.__speechEvents.end();});
+assert.equal(globalThis.__activityWrites,activityBefore,'travel speech opt-out must not write general Russian activity');
 await act(async()=>{tree.unmount();});
 console.log('Release72 source parity passed (all non-skip code). Seven-language narration → automatic microphone, unchanged native options, non-blocking TTS stop, delayed permission, next-word handoff, real results and isolated styled skip passed. Physical-phone testing is still required.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

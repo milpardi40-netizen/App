@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import type { TravelPhrase } from '@/lib/russianTravel/content';
 
-export type TravelSpeak = (text: string, slow?: boolean) => void;
+export type TravelSpeak = (text: string, slow?: boolean, onDone?: () => void, onError?: () => void) => void;
 export function Button({ title, onPress, disabled = false, selected = false, secondary = false }: { title: string; onPress: () => void; disabled?: boolean; selected?: boolean; secondary?: boolean }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={title} accessibilityState={{ disabled, selected }} disabled={disabled} onPress={onPress}
     style={({ pressed }) => [s.button, secondary && s.secondary, selected && s.selected, (disabled || pressed) && s.dim]}>

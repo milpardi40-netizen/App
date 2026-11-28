@@ -1,5 +1,8 @@
+import { experienceCanFinish, experienceFor, newExperienceSession, validateExperienceSession, type ExperienceSession } from './experience';
+import { newEnglishTravelSession, usesEnglishTravelTemplate, validateEnglishTravelSession, type EnglishTravelSession } from './englishTemplate';
 import { TRAVEL_LESSONS, TRAVEL_REVISION } from './content';
 import { builderParts, travelMissionFor } from './missions';
+import { newPilotSession, pilotCanFinish, travelPilotFor, validatePilotSession, type PilotSession } from './pilot';
 
 // Never use course progress, placement, streak, telemetry or personal-sync keys.
 export const TRAVEL_STORAGE_KEY = 'milo:russian-travel:v1';
@@ -11,7 +14,7 @@ export type MissionSession = {
   transferAnswer: number | null; recalled: boolean; mistakes: number[]; attempts: number;
   completedAt?: number;
 };
-export type TravelSession = { mission?: MissionSession; difficult?: number[]; stage: number; answers: [number | null, number | null]; recalled: boolean; completedAt?: number; dueAt?: number; reviews: number };
+export type TravelSession = { experience?: ExperienceSession; englishTemplate?: EnglishTravelSession; pilot?: PilotSession; mission?: MissionSession; difficult?: number[]; stage: number; answers: [number | null, number | null]; recalled: boolean; completedAt?: number; dueAt?: number; reviews: number };
 export type TravelProgress = { schema: 1; revision: number; lessons: Record<string, TravelSession> };
 export const emptyTravelProgress = (): TravelProgress => ({ schema: 1, revision: TRAVEL_REVISION, lessons: {} });
 export const newTravelSession = (): TravelSession => ({ stage: 0, answers: [null, null], recalled: false, reviews: 0 });
@@ -33,9 +36,12 @@ export function parseTravelProgress(raw: string | null): TravelProgress {
       (s.dueAt !== undefined && (!natural(s.dueAt) || s.dueAt === 0))) throw new Error('Invalid travel session');
     if ((s.completedAt !== undefined) !== (s.dueAt !== undefined) ||
       (s.completedAt !== undefined && (s.reviews < 1 || s.dueAt! <= s.completedAt))) throw new Error('Invalid review schedule');
+    if (s.experience !== undefined) validateExperienceSession(id, s.experience);
+    if (s.englishTemplate !== undefined) validateEnglishTravelSession(id, s.englishTemplate);
+    if (s.pilot !== undefined) validatePilotSession(id, s.pilot);
     if (s.mission !== undefined) validateMissionSession(id, s.mission);
     if (s.difficult !== undefined && (!Array.isArray(s.difficult) || new Set(s.difficult).size !== s.difficult.length || !s.difficult.every(i => natural(i) && i < lesson.phrases.length))) throw new Error('Invalid difficult-item queue');
-    clean.lessons[id] = { ...(s.mission ? { mission: s.mission } : {}), ...(s.difficult ? { difficult: [...s.difficult] } : {}), stage: s.stage, answers: [...s.answers], recalled: s.recalled, reviews: s.reviews,
+    clean.lessons[id] = { ...(s.experience ? { experience: s.experience } : {}), ...(s.englishTemplate ? { englishTemplate: s.englishTemplate } : {}), ...(s.pilot ? { pilot: s.pilot } : {}), ...(s.mission ? { mission: s.mission } : {}), ...(s.difficult ? { difficult: [...s.difficult] } : {}), stage: s.stage, answers: [...s.answers], recalled: s.recalled, reviews: s.reviews,
       ...(s.completedAt !== undefined ? { completedAt: s.completedAt, dueAt: s.dueAt } : {}) };
   }
   return clean;
@@ -141,4 +147,48 @@ export function finishTravelMission(progress: TravelProgress, id: string, now: n
   const reviews = Math.min(previous.reviews + 1, 100000);
   const delayDays = mission.attempts > 0 || mission.builderHint ? 1 : [1, 3, 7, 14, 30][Math.min(reviews - 1, 4)];
   return { ...progress, lessons: { ...progress.lessons, [id]: { ...previous, reviews, difficult, completedAt: now, dueAt: now + delayDays * 86400000, mission: { ...mission, completedAt: now } } } };
+}
+
+/** Two-lesson paginated pilot. Old mission/legacy history is deliberately retained. */
+export function restartTravelPilot(progress: TravelProgress, id: string): TravelProgress {
+  if (!travelPilotFor(id)) throw new Error('Unknown pilot lesson');
+  const previous = progress.lessons[id] ?? newTravelSession();
+  return { ...progress, lessons: { ...progress.lessons, [id]: { ...previous, pilot: newPilotSession() } } };
+}
+export function finishTravelPilot(progress: TravelProgress, id: string, now: number): TravelProgress {
+  const previous = progress.lessons[id];
+  const pilot = previous?.pilot;
+  if (!pilot || pilot.completedAt || !pilotCanFinish(id, pilot) || !natural(now) || !now) throw new Error('Pilot assessment incomplete or already recorded');
+  const reviews = Math.min(previous.reviews + 1, 100000);
+  return { ...progress, lessons: { ...progress.lessons, [id]: { ...previous, reviews, completedAt: now, dueAt: now + 86400000, pilot: { ...pilot, completedAt: now } } } };
+}
+
+/** English UI adaptation keeps travel history separate from English and main RU. */
+export function restartEnglishTravel(progress: TravelProgress, id: string): TravelProgress {
+  if (!usesEnglishTravelTemplate(id)) throw new Error('Unknown English-template travel lesson');
+  const old = progress.lessons[id] ?? newTravelSession();
+  return { ...progress, lessons: { ...progress.lessons, [id]: { ...old, englishTemplate: newEnglishTravelSession() } } };
+}
+export function finishEnglishTravel(progress: TravelProgress, id: string, now: number): TravelProgress {
+  const old = progress.lessons[id];
+  const session = old?.englishTemplate;
+  if (!session || session.stage !== 9 || session.completedAt || !natural(now) || !now) throw new Error('Travel lesson not ready or already recorded');
+  validateEnglishTravelSession(id, session);
+  return { ...progress, lessons: { ...progress.lessons, [id]: { ...old, reviews: Math.min(old.reviews + 1, 100000), completedAt: now, dueAt: now + 86400000, englishTemplate: { ...session, completedAt: now } } } };
+}
+
+/** Three-lesson interactive preview. Additive; older progress is never overwritten. */
+export function restartTravelExperience(progress: TravelProgress, id: string): TravelProgress {
+  if (!experienceFor(id)) throw Error('Unknown travel experience');
+  const old = progress.lessons[id] ?? newTravelSession();
+  return {...progress,lessons:{...progress.lessons,[id]:{...old,experience:{...newExperienceSession(),difficult:old.experience?.difficult??[]}}}};
+}
+export function finishTravelExperience(progress: TravelProgress, id: string, now: number): TravelProgress {
+  const old = progress.lessons[id];
+  const session = old?.experience;
+  if (!old || !session || session.completedAt || session.phase!==2 || !experienceCanFinish(id,session) || !natural(now)||now===0) throw Error('Travel experience incomplete');
+  validateExperienceSession(id, session);
+  const reviews = Math.min(old.reviews+1,100000);
+  const days=[1,3,7,14,30][Math.min(reviews-1,4)];
+  return {...progress,lessons:{...progress.lessons,[id]:{...old,reviews,completedAt:now,dueAt:now+days*86400000,experience:{...session,phase:3,completedAt:now}}}};
 }

@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "lessons": 63,
+  "chapters": 10,
+  "flow": "illustrated scene → guided participation → traveller response in scene → companion card",
+  "checks": [
+    "illustration loads in real browser",
+    "local sans-serif typography, no Times New Roman",
+    "interactive metro landmark",
+    "correct response appears inside scene bubble",
+    "all canonical vocabulary present",
+    "tap-to-reveal dialogue translations",
+    "real bottom-sheet help",
+    "wrong answers gate progress and retry",
+    "token building",
+    "text fallback clearly labelled",
+    "task and feedback resume after refresh",
+    "choice-only final response never creates speech score",
+    "each lesson completion once",
+    "1→2→3 route navigation",
+    "restart preserves prior completion/schedule",
+    "320/390/1280px document widths",
+    "English home unaffected",
+    "no uncaught page errors",
+    "unrelated localStorage sentinel preserved"
+  ],
+  "screenshots": ".cache/travel-experience",
+  "audibleTTSVerified": false,
+  "speechRecognitionVerified": false,
+  "physicalDeviceVerified": false
+}

@@ -131,13 +131,13 @@ const esbuild = require('esbuild');
     'navigation occurs after durable progress and session saves',
   );
   check(!screen.includes('saveLessonSession(lesson.id,freshSession())'), 'completion does not erase the saved session');
-  check(!screen.includes('speakingTestComplete') && screen.includes('disabled={saving || !!sessionError}'), 'the English speaking test is optional and Continue remains available');
+  check(!screen.includes('speakingTestComplete') && screen.includes('<CourseLessonFooter disabled={saving || !!sessionError || resetting}'), 'the English speaking test is optional and Continue remains available');
   const home = fs.readFileSync('app/lang/index.tsx', 'utf8');
   const library = fs.readFileSync('app/lang/library.tsx', 'utf8');
   check(home.includes('LessonRestartActions') && home.includes('lessonId={currentLesson.id}') && home.includes('item.levelId === currentLevel.id'), 'home restart selects the current lesson or the first lesson of the current level');
   check(library.includes('firstLessonId={lessons[0]?.id}') && library.includes('lessonId={levelStartLesson?.id}'), 'level restart opens its first lesson with the one-shot reset');
   check(home.includes("params: { id: currentLesson.id }") && screen.includes('withStudyStorageLock(loadStudy)'), 'normal entry still resumes without resetting');
-  check(screen.includes('جمله قبلی') && screen.includes('stage === 1') && !screen.includes('گوش‌دادن از ابتدا'), 'previous sentence is beside next, and old replay control is removed');
+  check(screen.includes("stage === 1 ? 'جملهٔ قبلی'") && screen.includes('stage === 1') && !screen.includes('گوش‌دادن از ابتدا'), 'previous sentence is beside next, and old replay control is removed');
   check((screen.match(/<EnglishSpeechRateControls (?:showNormal=\{false\} )?onPlay=\{rate => speak\(current\.en, rate\)\}/g) || []).length === 2, 'sentence and shadowing stages replay the selected English sentence');
   check(screen.includes('onPress={() => onPlay(ENGLISH_SLOW_SPEECH_RATE)}') && screen.includes('onPress={() => onPlay(ENGLISH_NORMAL_SPEECH_RATE)}'), 'both labelled buttons pass an explicit rate');
   check(screen.includes("fromStart === '1'") && screen.includes('resetLessonSession(lesson.id)') && !screen.includes('preserveExistingSession'), 'one-shot restart durably replaces the current attempt instead of replaying a stale session');

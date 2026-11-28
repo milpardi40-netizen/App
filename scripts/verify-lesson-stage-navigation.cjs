@@ -28,8 +28,15 @@ function evaluate(code, env) {
 (async () => {
   for (const file of files) {
     const { source, functions, mainResult } = parse(file);
-    assert.ok(source.includes('{stage >= 2 && <Pressable accessibilityRole="button" accessibilityLabel="مرحلهٔ قبل"'), file + ': footer back control from listening through dialogue');
-    assert.ok(source.includes('onPress={goToPreviousStage}'), file);
+    if (file === 'components/EnglishLessonRoute.tsx') {
+      assert.ok(source.includes("previousLabel={stage >= 2 ? 'مرحلهٔ قبل'"));
+      assert.ok(source.includes('onPrevious={stage === 1 ? goToPreviousSentence : goToPreviousStage}'));
+      const chrome = fs.readFileSync('components/CourseLessonChrome.tsx','utf8');
+      assert.ok(chrome.includes('onPress={onPrevious}') && chrome.includes('s.previousButton'));
+    } else {
+      assert.ok(source.includes('{stage >= 2 && <Pressable accessibilityRole="button" accessibilityLabel="مرحلهٔ قبل"'), file + ': footer back control from listening through dialogue');
+      assert.ok(source.includes('onPress={goToPreviousStage}'), file);
+    }
     // Execute actual source callbacks, including the existing chunk-boundary logic.
     for (const count of [1, 2, 12, 13, 17, 25]) for (const index of [...new Set([0, Math.min(9, count - 1), count - 1])]) {
       const state = { stage: 1, index, chunk: null };

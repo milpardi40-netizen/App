@@ -1,58 +1,27 @@
-// Optional browser smoke: install playwright-core + @sparticuz/chromium under .cache/travel-browser first.
-const path=require('node:path');
+// Entry/reference regression; interactive three-lesson flow is exercised separately.
+const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
-const deps=process.env.TRAVEL_BROWSER_DEPS || path.resolve(__dirname,'../.cache/travel-browser/node_modules');
-const base=process.env.TRAVEL_PREVIEW_URL || 'http://localhost:8092';
-const fs=require('node:fs');const assert=require('node:assert/strict');
+const deps=process.env.TRAVEL_BROWSER_DEPS||path.resolve(__dirname,'../.cache/travel-browser/node_modules');
+const base=process.env.TRAVEL_PREVIEW_URL||'http://localhost:8096';
 (async()=>{
  const {chromium}=require(path.join(deps,'playwright-core'));
  const {default:helper}=await import(pathToFileURL(path.join(deps,'@sparticuz/chromium/build/index.js')).href);
- let browser;
- try {
- browser=await chromium.launch({executablePath:await helper.executablePath(),args:helper.args,headless:true});
- const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
- const click=async name=>page.getByRole('button',{name,exact:true}).click();
- const stage=async text=>page.getByText(text,{exact:true}).first().waitFor();
- await page.goto(`${base}/learn/ru/travel?id=rt-courtesy`,{waitUntil:'networkidle'});
- await stage('ادب و شروع صحبت');
- await page.evaluate(()=>localStorage.setItem('ru:untouched-sentinel','keep'));
- await click('ادامه');await stage('آماده‌سازی · گام 2 از ۸');
- await page.screenshot({path:'.cache/travel-browser-lesson.png'});
- await click('ادامه');await stage('شنیدن و فهمیدن · گام 3 از ۸');
- await assert.rejects(page.getByRole('button',{name:'ادامه',exact:true}).click({timeout:250}));
- await click('صدا در دسترس نیست؛ تمرین متنی');await click('ببخشید.');
- await click('ادامه');await stage('یادگیری هدایت‌شده · گام 4 از ۸');
- await click('ادامه');await stage('جمله‌سازی · گام 5 از ۸');
- const api=require('./helpers/load-russian-travel.cjs')();
- const lesson=api.TRAVEL_LESSONS.find(l=>l.id==='rt-courtesy');
- const parts=api.builderParts(lesson.phrases[lesson.answer].ru).parts;
- for(let i=0;i<parts.length;i++)await click(`قطعه ${i+1}: ${parts[i]}`);
- await click('بررسی ساختهٔ من');await click('ادامه');await stage('نقش‌آفرینی · گام 6 از ۸');
- await page.screenshot({path:'.cache/travel-browser-roleplay.png'});
- await click('Здравствуйте!');await click('نوبت دوم گفت‌وگو');await click('Спасибо!');
- await click('ادامه');await stage('موقعیت تازه · گام 7 از ۸');await click('До свидания!');
- await click('ادامه');await stage('مرور و جمع‌بندی · گام 8 از ۸');
- await click('نمایش پاسخ مرور');await click('پاسخم را با نمونه مقایسه کردم');
- await click('ثبت پایان مأموریت');await page.getByText('مأموریت ذخیره شد.',{exact:false}).waitFor();
- const data=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])));
- assert.equal(data['ru:untouched-sentinel'],'keep');
- const travel=JSON.parse(data['milo:russian-travel:v1']);assert.equal(travel.lessons['rt-courtesy'].reviews,1);
- assert.equal(travel.lessons['rt-courtesy'].mission.listeningMode,'text');
- await page.reload({waitUntil:'networkidle'});await stage('مرور و جمع‌بندی · گام 8 از ۸');
- await click('فهرست سفر');await click('عبارت فوری: درخواست پزشک');
- await stage('Мне нужен врач.');await page.screenshot({path:'.cache/travel-browser-reference.png'});
- const search=page.getByRole('textbox',{name:'جست‌وجوی فارسی یا روسی در سفر'});
- await click('همهٔ موضوع‌ها');await search.fill('тринадцать');await stage('тринадцать');
- await page.setViewportSize({width:1280,height:900});await page.screenshot({path:'.cache/travel-browser-desktop.png'});
- const width=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(width.scroll<=width.client+1);
- await page.setViewportSize({width:390,height:844});
- await page.goto(`${base}/learn/ru/travel`,{waitUntil:'networkidle'});
- await page.getByText('آمادهٔ ارتباط شو',{exact:true}).waitFor();
- await page.screenshot({path:'.cache/travel-browser-mission-home.png',fullPage:true});
- await page.goto(`${base}/learn/ru`,{waitUntil:'networkidle'});
- await page.getByRole('button',{name:'روسی در سفر؛ آموزش و مرجع مستقل',exact:true}).waitFor({timeout:60000}).catch(async e=>{console.log('HOME DEBUG',page.url(),(await page.locator('body').innerText()).slice(0,3000),errors);throw e;});
- await click('روسی در سفر؛ آموزش و مرجع مستقل');await page.getByRole('button',{name:'مرجع آزاد سفر',exact:true}).waitFor();
- assert.equal(errors.length,0,errors.join('\n'));
- const report={date:'2026-11-26',browser:'Headless Chromium',viewports:['390x844','1280x900'],result:'PASS',checks:['direct route hydration','real button flow through all eight mission stages','wrong/unanswered assessment blocked','listening fallback explicitly labelled text','token builder and two role turns','transfer situation gates continuation','active recall and completion persisted','refresh resumes stage','separate localStorage key and unrelated sentinel preserved','quick doctor reference unlocked','Cyrillic search','preview desktop/mobile-frame screenshot and no horizontal document overflow','Russian home entry navigates to travel','no uncaught page errors'],audio:'No audible-device TTS assertion; headless browser only',nativeDeviceVerified:false};
- fs.writeFileSync('reports/russian-travel/browser-smoke-tests.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));} finally { await browser?.close(); }
-})().catch(e=>{console.error(e);process.exit(1);});
+ const browser=await chromium.launch({executablePath:await helper.executablePath(),args:helper.args,headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const click=name=>page.getByRole('button',{name,exact:true}).click();
+  const see=text=>page.getByText(text,{exact:true}).and(page.locator(':visible')).first().waitFor();
+  await page.goto(`${base}/learn/ru/travel`,{waitUntil:'networkidle'});await see('سفر از یک گفت‌وگو شروع می‌شود.');
+  await page.evaluate(()=>localStorage.setItem('ru:untouched-sentinel','keep'));
+  await click('همراه سفر؛ عبارت‌های فوری');await click('عبارت فوری: درخواست پزشک');await see('Мне нужен врач.');
+  const search=page.getByRole('textbox',{name:'جست‌وجوی فارسی یا روسی در سفر'});
+  await click('همهٔ موضوع‌ها');await search.fill('тринадцать');await see('тринадцать');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('milo:russian-travel:v1')),null,'reference creates no learner progress');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('ru:untouched-sentinel')),'keep');
+  await page.goto(`${base}/learn/ru/travel?id=rt-border`,{waitUntil:'networkidle'});await see('ورود و کنترل مدارک');await click('حالا با هم تمرین کنیم');await see('این بار، تو همراهی کن.');
+  await page.goto(`${base}/learn/ru`,{waitUntil:'networkidle'});await click('روسی در سفر؛ آموزش و مرجع مستقل');await see('سفر از یک گفت‌وگو شروع می‌شود.');
+  await page.setViewportSize({width:1280,height:900});const width=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(width.scroll<=width.client+1);assert.deepEqual(errors,[]);
+  const report={browser:'Headless Chromium',result:'PASS',checks:['travel main entry','unlocked doctor reference','Cyrillic search','reference does not create progress','unrelated storage preserved','lesson 4 uses new scene-led flow','original Russian home entry navigates to travel','no document overflow','no uncaught page errors'],audibleTTSVerified:false,nativeDeviceVerified:false};
+  fs.writeFileSync('reports/russian-travel/browser-smoke-tests.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

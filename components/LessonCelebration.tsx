@@ -25,6 +25,7 @@ export interface CelebrationStats {
 
 interface Props {
   visible: boolean;
+  continueLabel?: string;
   lessonTitle: string;
   stats: CelebrationStats;
   hasNextLesson: boolean;
@@ -40,7 +41,7 @@ interface Props {
 }
 
 /** Shown once a lesson is saved as complete; the next lesson opens only when the learner taps. */
-export default function LessonCelebration({ visible, lessonTitle, stats, hasNextLesson, onContinue, onRestart, dueReviews = 0, onReview, levelFinished, newAchievements = [] }: Props) {
+export default function LessonCelebration({ visible, lessonTitle, stats, hasNextLesson, onContinue, onRestart, dueReviews = 0, onReview, levelFinished, newAchievements = [], continueLabel }: Props) {
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const restarting = useRef(false);
@@ -111,7 +112,7 @@ export default function LessonCelebration({ visible, lessonTitle, stats, hasNext
           {restartError ? <Text accessibilityRole="alert" style={styles.restartError}>{restartError}</Text> : null}
           {onRestart ? <Pressable accessibilityRole="button" accessibilityLabel="شروع از ابتدای این درس" accessibilityState={{ disabled: restartPending }} disabled={restartPending} onPress={() => void restart()} style={styles.restartButton}><RefreshCw size={16} color={Palette.primaryDark} /><Text style={styles.reviewText}>شروع از ابتدای این درس</Text></Pressable> : null}
           <Pressable accessibilityRole="button" disabled={restartPending} onPress={onContinue} style={styles.button}>
-            <Text style={styles.buttonText}>{hasNextLesson ? 'درس بعدی' : 'بازگشت به سطح‌ها'}</Text>
+            <Text style={styles.buttonText}>{continueLabel ?? (hasNextLesson ? 'درس بعدی' : 'بازگشت به سطح‌ها')}</Text>
             <ArrowLeft size={18} color="#FFFFFF" />
           </Pressable>
           </View>

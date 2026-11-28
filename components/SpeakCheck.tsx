@@ -21,6 +21,7 @@ function feedbackFor(score: number, nearCount = 0) {
 }
 
 type Props = {
+  recordActivity?: boolean;
   text: string;
   locale: string;
   accent?: string;
@@ -50,7 +51,7 @@ let micOwner: symbol | null = null;
  * each expected word is shown green (heard) or red (missed) together with a percentage.
  * Works on Android/iOS through the native recogniser and on web through the browser's Web Speech API.
  */
-export default function SpeakCheck({ text, locale, accent = '#2563EB', compact = false, roomMode = false, title, onResult, onSkip, autoStart = false, singleAttempt = false, level, levelId, adaptiveTiming = false, blindExam = false }: Props) {
+export default function SpeakCheck({ text, locale, accent = '#2563EB', compact = false, roomMode = false, title, onResult, onSkip, autoStart = false, singleAttempt = false, level, levelId, adaptiveTiming = false, blindExam = false, recordActivity = true }: Props) {
   const skipped = useRef(false);
   const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const owner = useRef(Symbol('practice'));
@@ -189,9 +190,9 @@ export default function SpeakCheck({ text, locale, accent = '#2563EB', compact =
       return;
     }
     const id = locale.split('-')[0];
-    if (isLanguageId(id)) void addPracticeActivity(id, localDay(), { spoken: 1, scoreSum: scored.score }).catch(() => undefined);
+    if (recordActivity && isLanguageId(id)) void addPracticeActivity(id, localDay(), { spoken: 1, scoreSum: scored.score }).catch(() => undefined);
     onResultRef.current?.(scored);
-  }, [autoStart, singleAttempt, locale, clearListenTimers]);
+  }, [autoStart, singleAttempt, locale, clearListenTimers, recordActivity]);
 
   useSpeechRecognitionEvent('start', () => {
     if (micOwner !== owner.current) return;

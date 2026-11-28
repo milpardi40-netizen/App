@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "lessons": 63,
+  "chapters": 10,
+  "checks": 3280,
+  "scope": "canonical content, strict state parser, additive compatibility with legacy/mission/English-template previews, completion-once, speech/choice distinction and activity isolation"
+}

@@ -10,8 +10,11 @@ import { travelPageLabel } from '@/lib/russianTravel/pageLinks';
 import { narrationRate } from '@/lib/narration';
 import { TRAVEL_LESSONS, TRAVEL_SECTIONS, travelSearch, type TravelLesson } from '@/lib/russianTravel/content';
 import { createTravelStore, emptyTravelProgress, type TravelProgress } from '@/lib/russianTravel/state';
-import { MISSION_GROUPS, missionLessonOrder } from '@/lib/russianTravel/missions';
+import { missionLessonOrder } from '@/lib/russianTravel/missions';
 import MissionLesson from './MissionLesson';
+import TravelExperienceLesson from './TravelExperienceLesson';
+import TravelExperienceHome from './TravelExperienceHome';
+import { experienceFor } from '@/lib/russianTravel/experience';
 import { Button, Phrase, Track, s } from './TravelUI';
 
 const store = createTravelStore(AsyncStorage);
@@ -24,6 +27,7 @@ function TravelWorkspace() {
   const params = useLocalSearchParams<{ id?: string }>();
   const id = typeof params.id === 'string' ? params.id : undefined;
   const lesson = TRAVEL_LESSONS.find(item => item.id === id);
+  const experience = id ? experienceFor(id) : undefined;
   const [progress, setProgress] = useState<TravelProgress>(emptyTravelProgress);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
@@ -31,12 +35,12 @@ function TravelWorkspace() {
   const [mode, setMode] = useState<'path' | 'reference' | 'review'>('path');
   const [query, setQuery] = useState('');
   const [showTopics, setShowTopics] = useState(false);
-  const [expanded, setExpanded] = useState<string>('ready');
   const [section, setSection] = useState<number>();
   const [speechError, setSpeechError] = useState('');
   const [playing, setPlaying] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
-  const activeStage = lesson ? progress.lessons[lesson.id]?.mission?.stage ?? 0 : undefined;
+  const experiencePosition = id ? progress.lessons[id]?.experience : undefined;
+  const activeStage = experience ? `${experiencePosition?.phase ?? 0}:${experiencePosition?.task ?? 0}` : lesson ? progress.lessons[lesson.id]?.mission?.stage ?? 0 : undefined;
   useEffect(() => { scrollRef.current?.scrollTo({ y: 0, animated: false }); }, [id, activeStage]);
   const mounted = useRef(true);
   const writing = useRef(false);
@@ -57,25 +61,30 @@ function TravelWorkspace() {
     catch { if (mounted.current) setError('ذخیره انجام نشد؛ پیشرفت قبلی دست‌نخورده است. دوباره همان دکمه را بزنید.'); return false; }
     finally { writing.current = false; if (mounted.current) setBusy(false); }
   };
-  const speak = (text: string, slow = false) => {
-    setSpeechError(''); setPlaying(true); const run = ++speechRun.current;
-    const error = () => { if (mounted.current && speechRun.current === run) { setPlaying(false); setSpeechError('صدای روسی پخش نشد. موتور گفتار روسی دستگاه یا مرورگر را بررسی کنید؛ متن و تمرین‌ها در دسترس‌اند.'); } };
-    void playRussianSpeech(text, narrationRate('ru-RU', slow ? 'slow' : 'listen'), error, () => { if (mounted.current && speechRun.current === run) setPlaying(false); }).catch(error);
+  const speak = (text: string, slow = false, onDone?: () => void, onFailure?: () => void) => {
+    setSpeechError(''); setPlaying(true); const run = ++speechRun.current; let settled = false;
+    const error = () => { if (!settled && mounted.current && speechRun.current === run) { settled = true; setPlaying(false); setSpeechError('صدای روسی پخش نشد. موتور گفتار روسی دستگاه یا مرورگر را بررسی کنید؛ متن و تمرین‌ها در دسترس‌اند.'); if (onFailure) onFailure(); else onDone?.(); } };
+    void playRussianSpeech(text, narrationRate('ru-RU', slow ? 'slow' : 'listen'), error, () => { if (!settled && mounted.current && speechRun.current === run) { settled = true; setPlaying(false); onDone?.(); } }).catch(error);
   };
   const open = (item: TravelLesson) => { stop(); router.push({ pathname: '/learn/ru/travel', params: { id: item.id } } as never); };
-  const completed = TRAVEL_LESSONS.filter(l => progress.lessons[l.id]?.completedAt).length;
   const due = TRAVEL_LESSONS.filter(l => (progress.lessons[l.id]?.dueAt ?? Infinity) <= Date.now());
-  const unfinished = ordered.find(l => progress.lessons[l.id]?.mission && !progress.lessons[l.id]?.mission?.completedAt);
-  const next = unfinished ?? ordered.find(l => !l.supplemental && !progress.lessons[l.id]?.completedAt) ?? ordered.find(l => !progress.lessons[l.id]?.completedAt);
-  const difficult = ordered.filter(l => (progress.lessons[l.id]?.difficult?.length ?? 0) + (progress.lessons[l.id]?.mission?.mistakes.length ?? 0) > 0);
+  const difficult = ordered.filter(l => (progress.lessons[l.id]?.difficult?.length ?? 0) + (progress.lessons[l.id]?.mission?.mistakes.length ?? 0) + (progress.lessons[l.id]?.experience?.difficult.length ?? 0) > 0);
   const results = travelSearch(query, section).filter(l => mode !== 'review' || [...due, ...difficult].some(d => d.id === l.id));
+  if (experience) return <TravelExperienceLesson key={experience.id} lesson={experience} progress={progress} commit={commit} ready={ready} disabled={!ready || busy} error={error} speechError={speechError} playing={playing} active={focused} reload={() => void load()} speak={speak} stop={stop} onBack={() => router.replace('/learn/ru/travel' as never)} onNext={() => {
+    stop();
+    const next = ordered[ordered.findIndex(l=>l.id===experience.id)+1];
+    if(next) router.replace({pathname:'/learn/ru/travel',params:{id:next.id}} as never);
+    else router.replace('/learn/ru/travel' as never);
+  }} />;
+  if (!id && mode === 'path') return <TravelExperienceHome progress={progress} ready={ready} error={error} reload={() => void load()} open={open} reference={() => { stop(); setMode('reference'); }} review={() => { stop(); setMode('review'); }} />;
   return <ScrollView ref={scrollRef} style={s.root} contentContainerStyle={s.container} keyboardShouldPersistTaps="handled">
-    <View style={[s.header, !!lesson && { padding: 16, gap: 8 }]}><Text style={[s.eyebrow, { color: '#a7ded8' }]}>آموزش مستقل · همراه موضوعی کتاب</Text>
+    {!experience && <View style={[s.header, !!lesson && { padding: 16, gap: 8 }]}><Text style={[s.eyebrow, { color: '#a7ded8' }]}>آموزش مستقل · همراه موضوعی کتاب</Text>
       <Text style={[s.title, !!lesson && { fontSize: 24, lineHeight: 34 }]}>روسی در سفر</Text>
-      {!lesson && <Text style={[s.body, { color: '#e0eef4' }]}>یک سفر، هشت فصل و ۶۳ مأموریت؛ از آماده‌شدن برای ارتباط تا حل مسئله در سفر.</Text>}
+      {!lesson && <Text style={[s.body, { color: '#e0eef4' }]}>عبارت‌های لازم را پیدا کن یا درس‌های سفر را مرور کن.</Text>}
       <Button title={id ? 'فهرست سفر' : 'انتخاب بخش آموزشی'} secondary onPress={() => { stop(); if (id) router.replace('/learn/ru/travel' as never); else router.replace('/languages' as never); }} />
-    </View>
-    {!lesson ? <View style={s.notice}><Text style={s.small}>این بخش تألیفی است، نه نسخهٔ دیجیتال کتاب. اسکن، صوت و واژه‌نامهٔ کامل کتاب بازنشر نشده‌اند. پیشرفت اینجا جدا از دورهٔ روسی است. صوت، گفتار مصنوعی دستگاه و وابسته به نصب صدای روسی است؛ ارزیابی تلفظ انجام نمی‌شود.</Text></View> : <Text style={s.small}>صوت مصنوعی دستگاه · بدون ارزیابی تلفظ · پیشرفت مستقل</Text>}
+    </View>}
+    {experience && <Button title="فهرست سفر" secondary onPress={() => { stop(); router.replace('/learn/ru/travel' as never); }} />}
+    {!lesson ? <View style={s.notice}><Text style={s.small}>این بخش تألیفی است، نه نسخهٔ دیجیتال کتاب. اسکن، صوت و واژه‌نامهٔ کامل کتاب بازنشر نشده‌اند. پیشرفت اینجا جدا از دورهٔ روسی است. صوت، گفتار مصنوعی دستگاه و وابسته به نصب صدای روسی است؛ تشخیص گفتار دستگاه، تأیید تخصصی تلفظ نیست.</Text></View> : <Text style={s.small}>صوت مصنوعی دستگاه · تشخیص گفتار دستگاه · پیشرفت مستقل</Text>}
     {playing && <Button title="توقف صدا" secondary onPress={stop} />}
     {!!speechError && <Text accessibilityLiveRegion="polite" style={s.error}>{speechError}</Text>}
     {!!error && <Text accessibilityRole="alert" style={s.error}>{error}</Text>}
@@ -87,15 +96,6 @@ function TravelWorkspace() {
         if (following) router.replace({ pathname: '/learn/ru/travel', params: { id: following.id } } as never);
         else router.replace('/learn/ru/travel' as never);
       }} /> : <>
-      {mode === 'path' && <View style={s.card}>
-        <Text style={s.eyebrow}>یادگیری موقعیتی · مستقل از روسی عمومی</Text>
-        <Text style={s.heading}>سفر را از همین‌جا ادامه بده</Text>
-        <Text style={s.body}>{ready ? `${completed} از ${TRAVEL_LESSONS.length} مأموریت تمرین شده · ${due.length} مرورِ موعدرسیده` : 'مرجع باز است؛ برای ثبت پیشرفت، خواندن حافظه باید موفق شود.'}</Text>
-        <Track value={completed / TRAVEL_LESSONS.length} />
-        <Text style={s.small}>موقعیت ← آمادگی ← درک ← یادگیری ← ساختن ← نقش‌آفرینی ← کاربرد تازه ← مرور. همهٔ درس‌ها بازند؛ ترتیب پیشنهادی از آسان به دشوار است، نه تعیین سطح CEFR.</Text>
-        {next && <Button title={`ادامهٔ پیشنهادی: ${next.title}`} onPress={() => open(next)} />}
-        <Button title={`مرور امروز · ${due.length} درس موعدرسیده / ${difficult.length} درس دارای مورد دشوار`} secondary onPress={() => setMode('review')} />
-      </View>}
       <View style={s.row}>{(['path', 'reference', 'review'] as const).map((value, i) => <Button key={value} secondary selected={mode === value} title={['مسیر یادگیری', 'مرجع آزاد سفر', 'مرور موعدرسیده'][i]} onPress={() => { stop(); setMode(value); }} />)}</View>
       {mode === 'reference' && <Text style={s.badge}>الان در سفرم · عبارت‌ها بدون پیش‌نیاز و بدون ثبت پیشرفت باز هستند.</Text>}
       <View style={s.row}>{['rt-safety', 'rt-doctor', 'rt-repair', 'rt-directions'].map(quickId => {
@@ -109,28 +109,11 @@ function TravelWorkspace() {
       {section !== undefined && <Text style={s.small}>موضوع انتخاب‌شده: {TRAVEL_SECTIONS[section]}</Text>}
       {showTopics && <View style={s.row}>{TRAVEL_SECTIONS.map((title, index) => <Button key={title} title={title} secondary selected={section === index} onPress={() => { setSection(index); setShowTopics(false); }} />)}</View>}
       {results.length === 0 && <Text style={s.body}>{mode === 'review' ? 'مرور موعدرسیده‌ای با این جست‌وجو نیست؛ هر درس را می‌توانی از فهرست دوباره تمرین کنی.' : 'چیزی پیدا نشد؛ واژهٔ کوتاه‌تر یا موضوع دیگری انتخاب کن.'}</Text>}
-      {mode === 'path' && !query.trim() && section === undefined ? MISSION_GROUPS.map((group, index) => {
-        const done = group.lessonIds.filter(id => progress.lessons[id]?.completedAt).length;
-        return <View key={group.id} style={s.card}>
-          <Text style={s.eyebrow}>فصل {index + 1} · {done} از {group.lessonIds.length} مأموریت</Text>
-          <Text style={s.heading}>{group.title}</Text><Text style={s.body}>{group.goal}</Text>
-          <Track value={done / group.lessonIds.length} />
-          <Button title={`${expanded === group.id ? 'بستن' : 'دیدن'} مأموریت‌ها: ${group.title}`} secondary onPress={() => setExpanded(expanded === group.id ? '' : group.id)} />
-          {expanded === group.id && group.lessonIds.map((id, i) => {
-            const item = ordered.find(l => l.id === id)!;
-            const saved = progress.lessons[id];
-            return <View key={id} style={s.phrase}><Text style={s.heading}>{i + 1}. {item.title}</Text>
-              <Text style={s.small}>{item.situation}</Text>
-              <Text style={s.small}>{saved?.completedAt ? 'تمرین شده ✓' : saved?.mission ? `در حال یادگیری · گام ${saved.mission.stage + 1} از ۸` : 'آمادهٔ شروع'}{item.supplemental ? ' · مکمل آزاد' : ''}</Text>
-              <Button title={`بازکردن درس: ${item.title}`} secondary onPress={() => open(item)} />
-            </View>;
-          })}
-        </View>;
-      }) : results.map(item => <View key={item.id} style={s.card}>
+      {results.map(item => <View key={item.id} style={s.card}>
         <Text style={s.eyebrow}>{TRAVEL_SECTIONS[item.section]} · چاپی {travelPageLabel(item.sourcePages)}</Text>
         <Text style={s.heading}>{item.title}{ready && progress.lessons[item.id]?.completedAt ? ' ✓' : ''}</Text>
         <Text style={s.body}>{item.situation}</Text>
-        {mode === 'review' && <Text style={s.small}>موارد دشوار: {[...new Set([...(progress.lessons[item.id]?.difficult ?? []), ...(progress.lessons[item.id]?.mission?.mistakes ?? [])])].map(i => item.phrases[i].fa).join('، ') || 'مرور زمان‌بندی‌شدهٔ درس'}</Text>}
+        {mode === 'review' && <Text style={s.small}>موارد دشوار: {experienceFor(item.id) && progress.lessons[item.id]?.experience?.difficult.length ? progress.lessons[item.id].experience!.difficult.map(i => i === 3 ? 'پاسخ در موقعیت' : `تمرین ${i + 1}`).join('، ') : [...new Set([...(progress.lessons[item.id]?.difficult ?? []), ...(progress.lessons[item.id]?.mission?.mistakes ?? [])])].map(i => item.phrases[i].fa).join('، ') || 'مرور زمان‌بندی‌شدهٔ درس'}</Text>}
         {item.supplemental && <Text style={s.small}>مکمل آزاد؛ شرط دسترسی به عبارت‌های ضروری نیست.</Text>}
         {mode === 'reference' && <><Text style={s.small}>{item.note}</Text>{item.phrases.map(p => <Phrase key={p.ru} phrase={p} speak={speak} />)}</>}
         <Button title={`بازکردن درس: ${item.title}`} secondary onPress={() => open(item)} />

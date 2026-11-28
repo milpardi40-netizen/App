@@ -1,27 +1,17 @@
 {
-  "date": "2026-11-26",
   "browser": "Headless Chromium",
-  "viewports": [
-    "390x844",
-    "1280x900"
-  ],
   "result": "PASS",
   "checks": [
-    "direct route hydration",
-    "real button flow through all eight mission stages",
-    "wrong/unanswered assessment blocked",
-    "listening fallback explicitly labelled text",
-    "token builder and two role turns",
-    "transfer situation gates continuation",
-    "active recall and completion persisted",
-    "refresh resumes stage",
-    "separate localStorage key and unrelated sentinel preserved",
-    "quick doctor reference unlocked",
+    "travel main entry",
+    "unlocked doctor reference",
     "Cyrillic search",
-    "preview desktop/mobile-frame screenshot and no horizontal document overflow",
-    "Russian home entry navigates to travel",
+    "reference does not create progress",
+    "unrelated storage preserved",
+    "lesson 4 uses new scene-led flow",
+    "original Russian home entry navigates to travel",
+    "no document overflow",
     "no uncaught page errors"
   ],
-  "audio": "No audible-device TTS assertion; headless browser only",
+  "audibleTTSVerified": false,
   "nativeDeviceVerified": false
 }

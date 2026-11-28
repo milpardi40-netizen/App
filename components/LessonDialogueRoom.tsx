@@ -17,6 +17,8 @@ import { loadRuns, saveRun, uniqueMissedWords, type DialogueRun } from '@/lib/di
 export type DialogueLine = { text: string; fa: string };
 
 type Props = {
+  recordActivity?: boolean;
+  persistHistory?: boolean;
   language: string;
   lessonId: string;
   /** Keep runs from different authored content versions out of the same trend. */
@@ -109,7 +111,7 @@ function OperatorPresence({ speaking, accent }: { speaking: boolean; accent: str
   );
 }
 
-export default function LessonDialogueRoom({ language, lessonId, contentRevision, lessonTitle, levelId, situation, lines: legacyLines = [], pairs, scene, locale, onSpeak, onSpeakOperator, onSpeakSlow, accent = Palette.primary }: Props) {
+export default function LessonDialogueRoom({ language, lessonId, contentRevision, lessonTitle, levelId, situation, lines: legacyLines = [], pairs, scene, locale, onSpeak, onSpeakOperator, onSpeakSlow, accent = Palette.primary, recordActivity = true, persistHistory = true }: Props) {
   const router = useRouter();
   const revision = pairs ? `${LESSON_DIALOGUE_REVISION}:${contentRevision ?? "original"}` : contentRevision;
   const historyKey = revision ? `${lessonId}:${revision}` : lessonId;
@@ -221,7 +223,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
     else setHintKind(kind);
   };
 
-  useEffect(() => { void loadRuns(historyKey).then(setPastRuns); }, [historyKey]);
+  useEffect(() => { if (persistHistory) void loadRuns(historyKey).then(setPastRuns); }, [historyKey, persistHistory]);
   useEffect(() => () => { void stopCourseSpeech(); }, []);
 
   const start = useCallback((who: Speaker, examMode: boolean) => {
@@ -301,7 +303,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
 
   // Persist this run once the final card shows, so the next visit has a trend.
   useEffect(() => {
-    if (phase !== 'done' || score === null || savedRef.current) return;
+    if (!persistHistory || phase !== 'done' || score === null || savedRef.current) return;
     savedRef.current = true;
     void saveRun(historyKey, {
       score,
@@ -312,7 +314,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
       missed: uniqueMissedWords(missedWords),
       at: Date.now(),
     }).catch(() => { savedRef.current = false; });
-  }, [phase, score, historyKey, userIndexes, results, missedWords, mode, helpedTurns]);
+  }, [phase, score, historyKey, userIndexes, results, missedWords, mode, helpedTurns, persistHistory]);
 
   const restart = useCallback(() => {
     void stopCourseSpeech();
@@ -326,9 +328,9 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
     setReviewIndex(null);
     setSamplePlaying(false);
     setHelpedTurns(new Set());
-    void loadRuns(historyKey).then(setPastRuns).catch(() => undefined);
+    if (persistHistory) void loadRuns(historyKey).then(setPastRuns).catch(() => undefined);
     setPhase('choose');
-  }, [historyKey]);
+  }, [historyKey, persistHistory]);
 
   const replayOperator = useCallback((text: string) => {
     void stopCourseSpeech();
@@ -480,7 +482,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
                       <Pressable accessibilityRole="button" accessibilityLabel={onSpeakSlow ? 'آهسته‌تر بگو' : 'شنیدن نمونه'} disabled={samplePlaying} onPress={() => requestHelp('audio')} style={styles.helpAction}><Volume2 size={16} color={accent} /><Text style={styles.segmentText}>{onSpeakSlow ? 'آهسته‌تر بگو' : 'شنیدن نمونه'}</Text></Pressable>
                     </View> : null}
                   </View> : null}
-                  {samplePlaying ? <Text accessibilityLiveRegion="polite" style={styles.turnText}>نمونه را گوش بده؛ میکروفن موقتاً بسته است.</Text> : <SpeakCheck
+                  {samplePlaying ? <Text accessibilityLiveRegion="polite" style={styles.turnText}>نمونه را گوش بده؛ میکروفن موقتاً بسته است.</Text> : <SpeakCheck recordActivity={recordActivity}
                     key={`${turn}-${lines[turn]?.text ?? ''}`}
                     text={lines[turn]?.text ?? ''}
                     locale={locale}
@@ -543,7 +545,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
               <Text style={styles.bubbleForeign}>{lines[reviewIndexes[reviewIndex]].text}</Text>
               <Text style={styles.bubbleFa}>{lines[reviewIndexes[reviewIndex]].fa}</Text>
               <Pressable accessibilityRole="button" accessibilityLabel="شنیدن نمونهٔ جمله" onPress={() => replayOperator(lines[reviewIndexes[reviewIndex]].text)} style={styles.historyToggle}><Volume2 size={18} color={accent} /><Text style={styles.restartText}>شنیدن نمونه</Text></Pressable>
-              <SpeakCheck key={`review-${reviewIndex}`} text={lines[reviewIndexes[reviewIndex]].text} locale={locale} accent={accent} roomMode />
+              <SpeakCheck recordActivity={recordActivity} key={`review-${reviewIndex}`} text={lines[reviewIndexes[reviewIndex]].text} locale={locale} accent={accent} roomMode />
               <Pressable accessibilityRole="button" onPress={() => setReviewIndex(reviewIndex + 1 < reviewIndexes.length ? reviewIndex + 1 : null)} style={styles.restartButton}><Text style={styles.restartText}>{reviewIndex + 1 < reviewIndexes.length ? 'جملهٔ بعدی' : 'پایان تمرین اشتباه‌ها'}</Text><ChevronLeft size={16} color={accent} /></Pressable>
             </View>
           ) : null}

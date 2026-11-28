@@ -1,7 +1,9 @@
 {
   "date": "2026-11-26",
   "lessonWalks": 63,
-  "checks": 2368,
+  "experienceWalks": 63,
+  "unchangedMissionWalks": 0,
+  "checks": 3000,
   "platformBoundaries": [
     "platform-neutral React renderer; native UI/storage/TTS simulated"
   ],
