@@ -24,7 +24,7 @@
     "validate:logic": "node scripts/verify-app-logic.mjs",
     "validate:admin": "node scripts/verify-education-admin.mjs",
     "validate:russian": "node scripts/verify-russian-course.cjs",
-    "validate:russian-travel": "python3 scripts/verify-russian-travel-review.py && node scripts/map-russian-travel-coverage.cjs && node scripts/verify-russian-travel.cjs && node scripts/verify-russian-travel-missions.cjs && node scripts/verify-russian-travel-english-template.cjs && node scripts/verify-russian-travel-experience.cjs && node scripts/verify-russian-travel-auto-mic.cjs && node scripts/verify-russian-travel-ui.cjs",
+    "validate:russian-travel": "python3 scripts/verify-russian-travel-review.py && node scripts/map-russian-travel-coverage.cjs && node scripts/verify-russian-travel.cjs && node scripts/verify-russian-travel-missions.cjs && node scripts/verify-russian-travel-english-template.cjs && node scripts/verify-russian-travel-experience.cjs && node scripts/verify-russian-travel-auto-mic.cjs && node scripts/verify-russian-travel-typography.cjs && node scripts/verify-russian-travel-linear.cjs && node scripts/verify-russian-travel-ui.cjs",
     "audit:russian-travel-source": "python3 scripts/audit-russian-travel-source.py",
     "validate:recycling": "node scripts/verify-russian-recycling.cjs",
     "validate:english-supplement": "node scripts/verify-english-supplement.cjs",

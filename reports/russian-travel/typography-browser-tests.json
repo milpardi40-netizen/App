@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "checks": 16,
+  "travelPersian": {
+    "family": "Beiruti-Regular",
+    "weight": "400",
+    "size": "13.5px"
+  },
+  "travelRussian": {
+    "family": "Inter",
+    "weight": "400",
+    "size": "20.7px",
+    "align": "center"
+  },
+  "views": [
+    "linear home",
+    "linear sentence",
+    "next item",
+    "search/input"
+  ],
+  "otherCourseDefaultPreserved": true,
+  "physicalDeviceVerified": false
+}

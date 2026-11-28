@@ -1,3 +1,4 @@
+// Legacy English-template preview compatibility; the active travel route is linear.
 const assert=require('node:assert/strict'),fs=require('node:fs'),{createHash}=require('node:crypto');
 const a=require('./helpers/load-russian-travel.cjs')();
 let checks=0;const check=(v,m)=>{assert.ok(v,m);checks++;};

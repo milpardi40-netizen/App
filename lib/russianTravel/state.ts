@@ -1,3 +1,4 @@
+import { linearTravelFor, newLinearTravelSession, validateLinearTravelSession, type LinearTravelSession, type LinearOutcome } from './linear';
 import { experienceCanFinish, experienceFor, newExperienceSession, validateExperienceSession, type ExperienceSession } from './experience';
 import { newEnglishTravelSession, usesEnglishTravelTemplate, validateEnglishTravelSession, type EnglishTravelSession } from './englishTemplate';
 import { TRAVEL_LESSONS, TRAVEL_REVISION } from './content';
@@ -14,7 +15,7 @@ export type MissionSession = {
   transferAnswer: number | null; recalled: boolean; mistakes: number[]; attempts: number;
   completedAt?: number;
 };
-export type TravelSession = { experience?: ExperienceSession; englishTemplate?: EnglishTravelSession; pilot?: PilotSession; mission?: MissionSession; difficult?: number[]; stage: number; answers: [number | null, number | null]; recalled: boolean; completedAt?: number; dueAt?: number; reviews: number };
+export type TravelSession = { linear?: LinearTravelSession; experience?: ExperienceSession; englishTemplate?: EnglishTravelSession; pilot?: PilotSession; mission?: MissionSession; difficult?: number[]; stage: number; answers: [number | null, number | null]; recalled: boolean; completedAt?: number; dueAt?: number; reviews: number };
 export type TravelProgress = { schema: 1; revision: number; lessons: Record<string, TravelSession> };
 export const emptyTravelProgress = (): TravelProgress => ({ schema: 1, revision: TRAVEL_REVISION, lessons: {} });
 export const newTravelSession = (): TravelSession => ({ stage: 0, answers: [null, null], recalled: false, reviews: 0 });
@@ -36,12 +37,13 @@ export function parseTravelProgress(raw: string | null): TravelProgress {
       (s.dueAt !== undefined && (!natural(s.dueAt) || s.dueAt === 0))) throw new Error('Invalid travel session');
     if ((s.completedAt !== undefined) !== (s.dueAt !== undefined) ||
       (s.completedAt !== undefined && (s.reviews < 1 || s.dueAt! <= s.completedAt))) throw new Error('Invalid review schedule');
+    if (s.linear !== undefined) validateLinearTravelSession(id, s.linear);
     if (s.experience !== undefined) validateExperienceSession(id, s.experience);
     if (s.englishTemplate !== undefined) validateEnglishTravelSession(id, s.englishTemplate);
     if (s.pilot !== undefined) validatePilotSession(id, s.pilot);
     if (s.mission !== undefined) validateMissionSession(id, s.mission);
     if (s.difficult !== undefined && (!Array.isArray(s.difficult) || new Set(s.difficult).size !== s.difficult.length || !s.difficult.every(i => natural(i) && i < lesson.phrases.length))) throw new Error('Invalid difficult-item queue');
-    clean.lessons[id] = { ...(s.experience ? { experience: s.experience } : {}), ...(s.englishTemplate ? { englishTemplate: s.englishTemplate } : {}), ...(s.pilot ? { pilot: s.pilot } : {}), ...(s.mission ? { mission: s.mission } : {}), ...(s.difficult ? { difficult: [...s.difficult] } : {}), stage: s.stage, answers: [...s.answers], recalled: s.recalled, reviews: s.reviews,
+    clean.lessons[id] = { ...(s.linear ? { linear: s.linear } : {}), ...(s.experience ? { experience: s.experience } : {}), ...(s.englishTemplate ? { englishTemplate: s.englishTemplate } : {}), ...(s.pilot ? { pilot: s.pilot } : {}), ...(s.mission ? { mission: s.mission } : {}), ...(s.difficult ? { difficult: [...s.difficult] } : {}), stage: s.stage, answers: [...s.answers], recalled: s.recalled, reviews: s.reviews,
       ...(s.completedAt !== undefined ? { completedAt: s.completedAt, dueAt: s.dueAt } : {}) };
   }
   return clean;
@@ -191,4 +193,37 @@ export function finishTravelExperience(progress: TravelProgress, id: string, now
   const reviews = Math.min(old.reviews+1,100000);
   const days=[1,3,7,14,30][Math.min(reviews-1,4)];
   return {...progress,lessons:{...progress.lessons,[id]:{...old,reviews,completedAt:now,dueAt:now+days*86400000,experience:{...session,phase:3,completedAt:now}}}};
+}
+
+/** Linear learning is additive: earlier previews and completed reviews are retained. */
+export function recordLinearTravel(progress:TravelProgress,id:string,cursor:number,outcome:LinearOutcome):TravelProgress {
+ const lesson=linearTravelFor(id);const old=progress.lessons[id]??newTravelSession();const session=old.linear??newLinearTravelSession();
+ if(!lesson||session.completedAt||cursor!==session.cursor)throw Error('Stale linear result');
+ const item=lesson.items[cursor];const previous=session.outcomes[item.id];
+ const kept=previous&&['spoken','correct'].includes(previous.status)?previous:outcome;
+ const linear={...session,outcomes:{...session.outcomes,[item.id]:kept}};
+ validateLinearTravelSession(id,linear);
+ return {...progress,lessons:{...progress.lessons,[id]:{...old,linear}}};
+}
+export function advanceLinearTravel(progress:TravelProgress,id:string,fallback:LinearOutcome,now:number):TravelProgress {
+ const lesson=linearTravelFor(id);const previous=progress.lessons[id]??newTravelSession();const before=previous.linear??newLinearTravelSession();
+ if(!lesson||before.completedAt)throw Error('Already completed or unknown linear lesson');
+ const withOutcome=before.outcomes[lesson.items[before.cursor].id]?progress:recordLinearTravel(progress,id,before.cursor,fallback);
+ const old=withOutcome.lessons[id];const session=old.linear!;
+ if(session.cursor<lesson.items.length-1){
+  const linear={...session,cursor:session.cursor+1,furthest:Math.max(session.furthest,session.cursor+1)};validateLinearTravelSession(id,linear);
+  return {...withOutcome,lessons:{...withOutcome.lessons,[id]:{...old,linear}}};
+ }
+ if(!Number.isSafeInteger(now)||now<=0||lesson.items.some(i=>!session.outcomes[i.id]))throw Error('Incomplete linear lesson');
+ const reviews=Math.min(old.reviews+1,100000);const days=[1,3,7,14,30][Math.min(reviews-1,4)];
+ return {...withOutcome,lessons:{...withOutcome.lessons,[id]:{...old,reviews,completedAt:now,dueAt:now+days*86400000,linear:{...session,completedAt:now}}}};
+}
+export function previousLinearTravel(progress:TravelProgress,id:string):TravelProgress {
+ const old=progress.lessons[id];if(!old?.linear||old.linear.completedAt||old.linear.cursor===0)throw Error('No previous linear item');
+ return {...progress,lessons:{...progress.lessons,[id]:{...old,linear:{...old.linear,cursor:old.linear.cursor-1}}}};
+}
+export function restartLinearTravel(progress:TravelProgress,id:string):TravelProgress {
+ if(!linearTravelFor(id))throw Error('Unknown linear lesson');
+ const old=progress.lessons[id]??newTravelSession();
+ return {...progress,lessons:{...progress.lessons,[id]:{...old,linear:newLinearTravelSession()}}};
 }

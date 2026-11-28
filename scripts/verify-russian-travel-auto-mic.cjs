@@ -26,8 +26,9 @@ const m={exports:{}};new Function('module','exports','require',built.outputFiles
   const count=calls.length;await render({text:'Пожалуйста!',enabled:false});assert.equal(calls.length,count,'disabled sequence text changes do not autoplay');checks++;
   await act(async()=>value.replay(false,true));assert.equal(calls.at(-1).text,'Пожалуйста!');await act(async()=>calls.at(-1).done());assert.equal(value.micReady,false,'manual audio in choice mode never opens mic');checks+=2;
   await render({text:'Пожалуйста!',enabled:true});const pending=calls.at(-1);const before=stops;await act(async()=>view.unmount());view=null;assert.ok(stops>before);await act(async()=>pending.done());checks++;
-  const source=fs.readFileSync('features/russianTravel/TravelExperienceLesson.tsx','utf8');assert.ok(source.includes("useState<'choice'|'speech'>('speech')"));assert.ok(source.includes('autoStart={handoff.micReady}'));assert.ok(source.includes('!sheet&&!sequence'));checks+=3;
-  const screen=fs.readFileSync('features/russianTravel/TravelScreen.tsx','utf8');assert.ok(screen.includes('if (onFailure) onFailure(); else onDone?.();'),'TTS failure is distinct from success');checks++;
+  const source=fs.readFileSync('features/russianTravel/LinearTravelLesson.tsx','utf8');assert.ok(source.includes('useState(true)'));assert.ok(source.includes('autoStart={handoff.micReady}'));assert.ok(source.includes('recordActivity={false}'));checks+=3;
+  const screen=fs.readFileSync('features/russianTravel/TravelScreen.tsx','utf8');assert.ok(screen.includes('onFailure?.();'),'TTS failure is distinct from success');checks++;
+
   const report={result:'PASS',checks,scope:'real automatic TTS→mic handoff hook, cancellation on text/mode/phase/focus changes, errors never treated as playback success, manual fallback never arms microphone',physicalDeviceVerified:false};fs.writeFileSync('reports/russian-travel/auto-mic-tests.json',JSON.stringify(report,null,2)+'\n');console.log(`PASS: ${checks} automatic travel microphone lifecycle checks.`);
  }finally{if(view)await act(async()=>view.unmount());}
 })().catch(e=>{console.error(e);process.exitCode=1;});

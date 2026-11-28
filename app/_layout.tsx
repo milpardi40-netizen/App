@@ -17,6 +17,7 @@ import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { Inter_800ExtraBold } from '@expo-google-fonts/inter/800ExtraBold';
+import { Beiruti_400Regular } from '@expo-google-fonts/beiruti/400Regular';
 import { Beiruti_500Medium } from '@expo-google-fonts/beiruti/500Medium';
 import { Beiruti_700Bold } from '@expo-google-fonts/beiruti/700Bold';
 import { Beiruti_900Black } from '@expo-google-fonts/beiruti/900Black';
@@ -136,6 +137,7 @@ export default function RootLayout() {
     // The regular cut renders hairline-thin (near-invisible) on some Android renderers, so the
     // base family maps to the medium face; only explicit '-Medium/-Bold/-Black' pick heavier cuts.
     Beiruti: Beiruti_500Medium,
+    'Beiruti-Regular': Beiruti_400Regular,
     'Beiruti-Medium': Beiruti_500Medium,
     'Beiruti-Bold': Beiruti_700Bold,
     'Beiruti-Black': Beiruti_900Black,

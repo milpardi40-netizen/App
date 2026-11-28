@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "checks": 2702,
+  "fullLinearLessonWalks": 63,
+  "nativeBoundaries": "mocked disk, router, TTS, recognition",
+  "actualRouteRendered": true,
+  "oneItemAtATime": true,
+  "automaticMicAndAdvance": true,
+  "writeFailureAndReload": true
+}

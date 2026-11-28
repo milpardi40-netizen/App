@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "checks": 3014,
+  "lessons": 63,
+  "items": 538,
+  "canonicalSourceReferences": 572,
+  "allCanonicalContentInMainPath": true,
+  "firstAlphabetNoteReplacedAsRequested": true,
+  "legacySessionsPreserved": true,
+  "deferredIsNotSpeechPass": true
+}

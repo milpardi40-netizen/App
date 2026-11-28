@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "checks": 1152,
+  "fullLessonWalks": 63,
+  "mainPathItems": 538,
+  "viewports": [
+    320,
+    390,
+    1280
+  ],
+  "noHorizontalOverflow": true,
+  "all63Persisted": true,
+  "pageErrors": [],
+  "physicalDeviceAudioVerified": false
+}

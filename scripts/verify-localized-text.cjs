@@ -24,15 +24,18 @@ let state;
 let mockDisplay = { fontPreset: 'app', scale: 1 };
 const textScaleCtx = { id: 'scale' };
 const displayCtx = { id: 'display' };
+const appearanceCtx = { id: 'appearance' };
+let mockAppearance = null;
 const fakeReact = {
   ...React,
   useState: initial => [state === undefined ? (state = initial) : state, next => { state = next; }],
-  useContext: ctx => (ctx === displayCtx ? mockDisplay : 1),
+  useContext: ctx => (ctx === appearanceCtx ? mockAppearance : ctx === displayCtx ? mockDisplay : 1),
 };
 const native = { Platform: { OS: 'web' }, Text: 'NativeText', TextInput: 'NativeTextInput', StyleSheet: { flatten: value => Object.assign({}, ...[].concat(value).filter(Boolean)) } };
 const { textScript, LocalizedText, LocalizedTextInput } = loadTsx('components/LocalizedText.tsx', name => {
   if (name === 'react') return fakeReact;
   if (name === 'react-native') return native;
+  if (name === '@/components/LocalizedTextAppearance') return { LocalizedTextAppearanceContext: appearanceCtx };
   if (name === '@/lib/theme') return { Typography: themeFor('web') };
   // The screen-level scale context lives in the scroll shell; the component only reads it.
   if (name === '@/components/FitScrollView') return { TextScaleContext: textScaleCtx, DisplayTypographyContext: displayCtx };

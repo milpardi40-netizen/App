@@ -1,3 +1,4 @@
+// Legacy scene data/state regression only; this is not the active teaching route.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const a=require('./helpers/load-russian-travel.cjs')();let checks=0;
 assert.deepEqual(a.TRAVEL_EXPERIENCES.map(l=>l.id),a.missionLessonOrder().map(l=>l.id));checks++;
@@ -34,4 +35,4 @@ assert.ok(source.includes('recordActivity={false}')&&source.includes('autoStart=
 assert.ok(!/recordStudyDay|recordEvidence\(|completeSentenceLesson|addPracticeActivity|persistHistory/.test(source));checks++;
 assert.throws(()=>a.validateExperienceSession('invalid-id',a.newExperienceSession()));checks++;
 const report={result:'PASS',lessons:a.TRAVEL_EXPERIENCES.length,chapters:[...new Set(a.TRAVEL_EXPERIENCES.map(l=>l.section))].filter(n=>n>=1&&n<=10).length,checks,scope:'canonical content, strict state parser, additive compatibility with legacy/mission/English-template previews, completion-once, speech/choice distinction and activity isolation'};
-fs.writeFileSync('reports/russian-travel/experience-tests.json',JSON.stringify(report,null,2)+'\n');console.log(`PASS: ${checks} interactive travel experience checks.`);
+fs.writeFileSync('reports/russian-travel/experience-tests.json',JSON.stringify(report,null,2)+'\n');console.log(`PASS: ${checks} legacy scene content/state compatibility checks (inactive UI).`);

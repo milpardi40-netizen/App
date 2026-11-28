@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "checks": 27,
+  "scope": "real text/input components and subtree provider; default course typography unchanged; regular mixed-script spans; smaller travel text with 12px minimum and preserved user scale",
+  "persianFont": "Beiruti-Regular",
+  "cyrillicFont": "Inter",
+  "fontWeight": 400,
+  "exampleSentenceSize": 20.7
+}

@@ -25,6 +25,6 @@ assert.ok(screen.includes('const ordered = learningHomeEntries(['));
 assert.ok(screen.includes('key={language.entryId}') && screen.includes('open(language.home)'));
 assert.ok(screen.includes('LANGUAGE_SCOPE.includes(language.id)'));
 const travel=fs.readFileSync('features/russianTravel/TravelScreen.tsx','utf8');
-assert.ok(travel.includes("else router.replace('/languages' as never)"),'independent travel home returns to sections, not the main course');
+assert.ok(/exit=\{\(\)=>\{stop\(\);\s*router\.replace\('\/languages' as never\)/.test(travel),'independent travel home returns to sections, not the main course');
 assert.ok(!/AsyncStorage|completeLesson|completeSentenceLesson|setItem\(/.test(screen),'entry separation does not write course progress');
 console.log('PASS: English/Russian builds show three unique independent entry routes with or without login; six-language and English-only entries and existing course IDs are unchanged.');
