@@ -1,10 +1,10 @@
 {
   "result": "PASS",
-  "checks": 3482,
-  "fullPreviewPageWalks": 40,
-  "previewItems": 872,
-  "completeBook": false,
-  "pendingPages": 189,
+  "checks": 20944,
+  "fullPreviewPageWalks": 229,
+  "previewItems": 5269,
+  "completeBook": true,
+  "pendingPages": 0,
   "viewports": [
     320,
     390,

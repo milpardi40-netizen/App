@@ -1,8 +1,8 @@
 {
   "result": "PASS",
-  "checks": 42991,
+  "checks": 44371,
   "fullPreviewPageWalks": 229,
-  "previewItems": 5269,
+  "previewItems": 5614,
   "completeBook": true,
   "automaticSampleAndMicOnSpeakableWordsSentencesAndLetterNames": true,
   "sourceFramesAndPhonemeTablesNotScored": true,

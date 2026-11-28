@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "checks": 21696,
+  "checks": 23774,
   "sourceLedgerRows": 2019,
   "sourceSplitItems": 4271,
   "allChapterSourceRowsRetainedInOrder": true,
@@ -9,6 +9,8 @@
   "bodyPages": 229,
   "linguisticPages": 213,
   "historicalCompanionPages": 16,
+  "historicalSourceReadingItems": 345,
+  "historicalEditorialNotes": 109,
   "historicalCompanionIsVerbatim": false,
   "originalFacsimilePages": 236,
   "missingPagesNotInvented": [

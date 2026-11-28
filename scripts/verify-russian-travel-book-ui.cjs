@@ -13,7 +13,7 @@ const legacy=require('./helpers/load-russian-travel.cjs')();
  for(const [k,v] of sentinels)s.disk.set(k,v);
  const saved=id=>JSON.parse(s.disk.get(b.BOOK_STORAGE_KEY)).progress.lessons[id];
  try{
-  await h.mount({edition:'book'});ok(h.text().includes('نسخهٔ کتاب‌محور · از الفبا تا پایان کتاب'));eq(s.reads,[b.BOOK_STORAGE_KEY]);
+  await h.mount();ok(h.text().includes('نسخهٔ کتاب‌محور · از الفبا تا پایان کتاب'));eq(s.reads,[b.BOOK_STORAGE_KEY]);
   const entries=h.view.root.findAllByType('Pressable').filter(n=>n.props.accessibilityLabel?.startsWith('بازکردن صفحهٔ '));eq(entries.length,229);
   ok(h.text().some(t=>t.includes('ده فصل')));await h.unmount();
   for(const lesson of b.BOOK_LESSONS){

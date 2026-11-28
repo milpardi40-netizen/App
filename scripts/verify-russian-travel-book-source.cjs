@@ -33,7 +33,17 @@ ok(find(166,'c7-160').some(i=>i.ru==='Шекспир родился в 1564 го
 ok(find(168,'c7-172').some(i=>i.ru==='Меня зовут Борис Палкин.'));
 eq(find(184,'c8-175')[0].ru,'Держите вора!');
 for(const i of b.BOOK_LESSONS.flatMap(l=>l.items))if(/…|\.\.\./.test(i.ru)&&i.kind!=='usage')eq(i.listenOnly,true);
+const historical=require('../reports/russian-travel/historical-materialization.json');
+const historicalText=fs.readFileSync(historical.sourcePath,'utf8');
+eq(crypto.createHash('sha256').update(historicalText).digest('hex'),historical.sourceSha256);
+let historicalPage;const expectedHistorical=[];
+for(const line of historicalText.split(/\r?\n/)){if(!line||line.startsWith('#'))continue;if(line.startsWith('§')){historicalPage=Number(line.slice(1));continue;}expectedHistorical.push([historicalPage,'متن تاریخی کتاب: «'+line+'»']);}
+const historicalItems=b.BOOK_LESSONS.filter(l=>l.printedPage>=225).flatMap(l=>l.items.filter(i=>i.book.anchor.startsWith('historical-source-')));
+eq(historicalItems.map(i=>[i.book.printedPage,i.fa]),expectedHistorical);eq(historicalItems.length,345);
+eq(new Set(historicalItems.map(i=>i.book.printedPage)).size,16);
+for(const text of ['مهر ۷۱: ۱۰۰ روبل','ژوئن: مثبت ۱۶ تا مثبت ۱۷ درجه','تلفن: ۴۸۸۸۰۰۰؛ فکس: ۹۰۶۰۱۰۵','۱۰ـ ماشین‌های محاسبه'])ok(historicalItems.some(i=>i.fa===`متن تاریخی کتاب: «${text}»`));
+for(const i of historicalItems){eq(i.ru,'');eq(i.kind,'usage');ok(i.annotation.includes('نقل تاریخی'));ok(i.annotation.includes('برای سفر امروز از این اطلاعات استفاده نکنید'));}
 for(const l of b.BOOK_LESSONS.filter(l=>l.printedPage>=225))for(const i of l.items){eq(i.kind,'usage');ok(i.annotation.includes('نه راهنمای تأییدشدهٔ امروز'));}
 for(const key of ['c7-114','c7-115']){const i=b.BOOK_LESSONS.flatMap(l=>l.items).find(i=>i.book.anchor===key);eq(i.listenOnly,true);ok(i.annotation.includes('دارو و دوز از متن کتاب انتخاب نشود'));}
-const report={result:'PASS',checks,sourceLedgerRows:sourceRows,sourceSplitItems:sourceItems,allChapterSourceRowsRetainedInOrder:true,proposedMissionSentencesNotImported:true,manualEditorialDecisions:Object.keys(edits).filter(k=>k.startsWith('c')).length,bodyPages:229,linguisticPages:213,historicalCompanionPages:16,historicalCompanionIsVerbatim:false,originalFacsimilePages:236,missingPagesNotInvented:b.BOOK_SOURCE.missingPrintedPages,physicalDeviceAudioVerified:false};
+const report={result:'PASS',checks,sourceLedgerRows:sourceRows,sourceSplitItems:sourceItems,allChapterSourceRowsRetainedInOrder:true,proposedMissionSentencesNotImported:true,manualEditorialDecisions:Object.keys(edits).filter(k=>k.startsWith('c')).length,bodyPages:229,linguisticPages:213,historicalCompanionPages:16,historicalSourceReadingItems:historicalItems.length,historicalEditorialNotes:109,historicalCompanionIsVerbatim:false,originalFacsimilePages:236,missingPagesNotInvented:b.BOOK_SOURCE.missingPrintedPages,physicalDeviceAudioVerified:false};
 fs.writeFileSync('reports/russian-travel/book-source-tests.json',JSON.stringify(report,null,2)+'\n');console.log(report);

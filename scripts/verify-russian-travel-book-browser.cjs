@@ -15,7 +15,7 @@ const deps=path.resolve('.cache/travel-browser/node_modules'),base=process.env.T
   const see=t=>p.getByText(t,{exact:true}).and(p.locator(':visible')).first();
   const tap=t=>p.getByRole('button',{name:t,exact:true}).click();
   const width=async()=>{const d=await p.evaluate(()=>({c:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.c+1,JSON.stringify(d));checks++;};
-  await p.goto(base+'/learn/ru/travel?edition=book',{waitUntil:'networkidle'});await see('نسخهٔ کتاب‌محور · از الفبا تا پایان کتاب').waitFor();
+  await p.goto(base+'/learn/ru/travel',{waitUntil:'networkidle'});await see('نسخهٔ کتاب‌محور · از الفبا تا پایان کتاب').waitFor();
   assert.equal(await p.getByRole('button',{name:/^بازکردن صفحهٔ /}).count(),229);checks++;
   await width();await p.screenshot({path:'.cache/travel-book/home-mobile.png'});
   await tap(`بازکردن صفحهٔ ۱۱: ${b.BOOK_LESSONS[0].title}`);
@@ -31,6 +31,7 @@ const deps=path.resolve('.cache/travel-browser/node_modules'),base=process.env.T
    }
    await see('همهٔ محتوای این درس مرور شد.').waitFor();walks++;
    if(lesson.number===1){await p.reload({waitUntil:'networkidle'});await see('همهٔ محتوای این درس مرور شد.').waitFor();checks++;}
+   console.log('Traversed',lesson.printedPage,'items',taught);
    await tap(lesson.number<b.BOOK_LESSONS.length?'درس بعدی':'بازگشت به فهرست درس‌ها');
   }
   await see('نسخهٔ کتاب‌محور · از الفبا تا پایان کتاب').waitFor();
