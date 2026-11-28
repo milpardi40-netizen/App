@@ -61,7 +61,7 @@ jobs:
         include:
           - flavor: english-russian
             display_name: MiloLang EN-RU
-            apk_name: 2update.apk
+            apk_name: MiloLang.3.apk
             language_scope: en,ru
             expected_package: com.devicecontrol.companion
             english_only: 'false'
@@ -217,15 +217,15 @@ jobs:
           RELEASE_TAG: milo-requested-${{ needs.reserve.outputs.sequence }}
           VERSION_CODE: ${{ needs.reserve.outputs.version_code }}
         run: |
-          test -s out/2update.apk
+          test -s out/MiloLang.3.apk
           test -s out/english.apk
           test "$(find out -maxdepth 1 -type f -name '*.apk' | wc -l)" -eq 2
           cat > release-notes.md <<NOTES
           Only the two requested learner APKs. Android versionCode: $VERSION_CODE.
 
-          - 2update.apk: English + Russian, no login.
+          - MiloLang.3.apk: English + Russian, no login.
           - english.apk: English only, no login.
           NOTES
-          gh release create "$RELEASE_TAG" out/2update.apk out/english.apk \
+          gh release create "$RELEASE_TAG" out/MiloLang.3.apk out/english.apk \
             --title "Requested English-Russian and English APKs" \
             --notes-file release-notes.md

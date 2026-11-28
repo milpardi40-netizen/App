@@ -1,11 +1,11 @@
 /** Catalogue of the distributed Android apps (package ids match app.config.js). */
 export interface AppTarget { package: string; title: string; apk: string; hint: string }
 export const APP_TARGETS: readonly AppTarget[] = Object.freeze([
-  { package: 'com.devicecontrol.milofive', title: 'MiloMultiLanguage.5 — بدون ورود', apk: '5update.apk', hint: 'پنج زبان، بدون صفحهٔ ورود' },
-  { package: 'com.devicecontrol.milomultilang', title: 'MiloMultiLanguage.5 — با ورود', apk: 'login.5update.apk', hint: 'پنج زبان، با ورود' },
+  { package: 'com.devicecontrol.milofive', title: 'MiloLang — بدون ورود', apk: 'MiloLang.apk', hint: 'شش زبان، بدون صفحهٔ ورود' },
+  { package: 'com.devicecontrol.milomultilang', title: 'MiloLang — با ورود', apk: 'login.MiloLang.apk', hint: 'شش زبان، با ورود' },
   { package: 'com.devicecontrol.miloenglish', title: 'MiloLang — فقط انگلیسی', apk: 'english.apk', hint: 'فقط انگلیسی، بدون ورود' },
-  { package: 'com.devicecontrol.companion', title: 'MiloMultiLanguage — انگلیسی/روسی', apk: '2update.apk', hint: 'انگلیسی و روسی، بدون ورود' },
-  { package: 'com.devicecontrol.milolang2', title: 'MiloLang 2 — انگلیسی/روسی', apk: 'login.2update.apk', hint: 'انگلیسی و روسی، با ورود' },
+  { package: 'com.devicecontrol.companion', title: 'MiloLang 3 — بدون ورود', apk: 'MiloLang.3.apk', hint: 'انگلیسی، روسی اصلی و روسی در سفر، بدون ورود' },
+  { package: 'com.devicecontrol.milolang2', title: 'MiloLang 3 — با ورود', apk: 'login.MiloLang.3.apk', hint: 'انگلیسی، روسی اصلی و روسی در سفر، با ورود' },
   { package: 'com.devicecontrol.miloadmin', title: 'Admin App', apk: 'AdminApp.apk', hint: 'پنل مدیریت' },
 ]);
 export const findAppTarget = (pkg: string | null | undefined) => APP_TARGETS.find(t => t.package === pkg) || null;

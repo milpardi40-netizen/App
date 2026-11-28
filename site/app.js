@@ -35,17 +35,18 @@
         (rel) =>
           !rel.draft &&
           Array.isArray(rel.assets) &&
-          rel.assets.some((asset) => asset.name === '5update.apk'),
+          rel.assets.some((asset) => ['MiloLang.apk', '5update.apk'].includes(asset.name)),
       );
       if (!latest) return;
 
       const findAsset = (name) => latest.assets.find((asset) => asset.name === name);
-      const fiveApk = findAsset('5update.apk');
-      const twoApk = findAsset('2update.apk');
+      const fiveApk = findAsset('MiloLang.apk') || findAsset('5update.apk');
+      const twoApk = findAsset('MiloLang.3.apk') || findAsset('2update.apk');
       const enApk = findAsset('english.apk');
       const versionLabel = versionLabelFromRelease(latest);
 
       if (fiveApk) {
+        document.querySelectorAll('[data-apk-name="primary"]').forEach(el => { el.textContent = fiveApk.name; });
         const metaText = [
           versionLabel ? `نسخهٔ ${toPersianDigits(versionLabel)}` : '',
           formatMegabytes(fiveApk.size),
@@ -64,6 +65,7 @@
       }
 
       if (twoApk) {
+        document.querySelectorAll('[data-apk-name="three"]').forEach(el => { el.textContent = twoApk.name; });
         document.querySelectorAll('[data-apk-two]').forEach((el) => {
           el.setAttribute('href', twoApk.browser_download_url);
         });

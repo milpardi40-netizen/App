@@ -11,6 +11,7 @@ import { ensureOpenLearnerRegistered } from '@/lib/openLearnerAccount';
 import { supabase } from '@/lib/supabase';
 import { isLearnerRegistered } from '@/lib/registrationStatus';
 import { LANGUAGES, findLanguage } from '@/lib/languages/catalog';
+import { learningHomeEntries } from '@/lib/learningHomeEntries';
 import { FEATURES, LANGUAGE_SCOPE, RUSSIAN_ONLY_BUILD } from '@/lib/features';
 import { prefetchLater } from '@/lib/afterPaint';
 import { readResumeSnapshot, resumeDestination } from '@/lib/appResume';
@@ -97,7 +98,7 @@ export default function LanguagesHome() {
         if (active) setResumeBanner(null);
         return;
       }
-      setResumeBanner({ languageName: matched.name, href: target });
+      setResumeBanner({ languageName: target.startsWith('/learn/ru/travel') ? 'روسی در سفر' : matched.id === 'ru' ? 'روسی اصلی' : matched.name, href: target });
     }).catch(() => {
       if (active) setResumeBanner(null);
     });
@@ -196,21 +197,21 @@ export default function LanguagesHome() {
     && (!RUSSIAN_ONLY_BUILD || language.id === 'ru'));
 
   const pinned = ['fr', 'en'];
-  const ordered = [
+  const ordered = learningHomeEntries([
     ...pinned.map(id => languages.find(language => language.id === id)).filter((language): language is (typeof languages)[number] => !!language),
     ...languages.filter(language => !pinned.includes(language.id)),
-  ];
+  ]);
   const wrap = ordered.length > 2;
 
-  const renderCard = (language: (typeof languages)[number], solo: boolean) => {
+  const renderCard = (language: (typeof ordered)[number], solo: boolean) => {
     const displayName = language.nativeName || language.name;
     const artwork = languageArtwork[language.id] ?? languageArtwork.en;
     const countLabel = language.lessonsCount > 0 ? `${toPersianDigits(language.lessonsCount)} درس` : 'به‌زودی';
     return (
       <Pressable
-        key={language.id}
+        key={language.entryId}
         accessibilityRole="button"
-        accessibilityLabel={`ورود به زبان ${language.name}`}
+        accessibilityLabel={language.id === 'ru' ? `ورود به ${language.name}` : `ورود به زبان ${language.name}`}
         accessibilityHint="برای بازکردن دورهٔ این زبان انتخاب کنید"
         onPress={() => open(language.home)}
         style={({ pressed }) => [

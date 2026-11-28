@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-26",
+  "browser": "Headless Chromium",
+  "viewports": [
+    "390x844",
+    "1280x900"
+  ],
+  "result": "PASS",
+  "checks": [
+    "direct route hydration",
+    "real button flow through all five stages",
+    "wrong/unanswered assessment blocked",
+    "correct choices unlock",
+    "active recall and completion persisted",
+    "refresh resumes stage",
+    "separate localStorage key and unrelated sentinel preserved",
+    "quick doctor reference unlocked",
+    "Cyrillic search",
+    "preview desktop/mobile-frame screenshot and no horizontal document overflow",
+    "Russian home entry navigates to travel",
+    "no uncaught page errors"
+  ],
+  "audio": "No audible-device TTS assertion; headless browser only",
+  "nativeDeviceVerified": false
+}

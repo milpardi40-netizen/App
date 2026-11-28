@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-26",
+  "lessonWalks": 63,
+  "checks": 1541,
+  "platformBoundaries": [
+    "platform-neutral React renderer; native UI/storage/TTS simulated"
+  ],
+  "realScreen": true,
+  "realTravelState": true,
+  "deviceTTSVerified": false,
+  "nativeLayoutVerified": false,
+  "scope": "React integration with simulated native views, AsyncStorage, route/focus and TTS. Not a physical-device or screenshot test."
+}

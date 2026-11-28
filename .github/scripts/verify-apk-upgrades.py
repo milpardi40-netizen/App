@@ -10,14 +10,33 @@ import sys
 import zipfile
 
 PACKAGES = {
-    '5update.apk': 'com.devicecontrol.milofive',
-    'login.5update.apk': 'com.devicecontrol.milomultilang',
-    '2update.apk': 'com.devicecontrol.companion',
-    'login.2update.apk': 'com.devicecontrol.milolang2',
+    'MiloLang.apk': 'com.devicecontrol.milofive',
+    'login.MiloLang.apk': 'com.devicecontrol.milomultilang',
+    'MiloLang.3.apk': 'com.devicecontrol.companion',
+    'login.MiloLang.3.apk': 'com.devicecontrol.milolang2',
     'english.apk': 'com.devicecontrol.miloenglish',
     'AdminApp.apk': 'com.devicecontrol.miloadmin',
 }
+# New release asset names, same installed packages. Keep old published names as
+# read-only aliases so the first renamed release still proves signer continuity.
+LEGACY_ASSETS = {
+    'MiloLang.apk': '5update.apk',
+    'login.MiloLang.apk': 'login.5update.apk',
+    'MiloLang.3.apk': '2update.apk',
+    'login.MiloLang.3.apk': 'login.2update.apk',
+}
 PLAN = Path('upgrade-plan.json')
+
+
+def published_baselines(history, name, count):
+    matches = []
+    for sequence, assets in sorted(history, key=lambda item: -item[0]):
+        asset = assets.get(name) or assets.get(LEGACY_ASSETS.get(name))
+        if asset:
+            matches.append((sequence, asset))
+        if len(matches) == count:
+            break
+    return matches
 
 
 def output(*args, timeout=180):
@@ -77,15 +96,17 @@ def prepare():
         require(abis == expected_abis, f'{file}: expected ABIs {expected_abis}, got {abis}')
         output(Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0/zipalign', '-c', '-P', '16', '4', file)
         # Check both upgrade paths for the affected five-language apps; the latest matching build for the others.
-        count = 2 if name.endswith('5update.apk') else 1
-        older = [(n, assets[name]) for n, assets in sorted(history, key=lambda h: -h[0]) if name in assets][:count]
+        count = 2 if pkg in {'com.devicecontrol.milofive', 'com.devicecontrol.milomultilang'} else 1
+        older = published_baselines(history, name, count)
         require(older, f'{name}: no published baseline to establish signer continuity')
         for n, asset in older:
             tag = f'milo-requested-{n}'
             directory = Path('baselines', tag)
             directory.mkdir(parents=True, exist_ok=True)
-            output('gh', 'release', 'download', tag, '--repo', repo, '--pattern', name, '--dir', directory)
-            old = directory / name
+            baseline_name = asset['name']
+            require(baseline_name in {name, LEGACY_ASSETS.get(name)}, 'Unexpected baseline asset name')
+            output('gh', 'release', 'download', tag, '--repo', repo, '--pattern', baseline_name, '--dir', directory)
+            old = directory / baseline_name
             require(old.stat().st_size == asset['size'] and 'sha256:' + digest(old) == asset['digest'],
                     f'{old}: not the bytes in the published release')
             old_sdk, _, old_certs = inspect(old, pkg, 100 + n)

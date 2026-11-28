@@ -1,0 +1,17 @@
+{
+  "baseline_commit": "cbcd21fadb36f8f3a676e10540023ed45db9d4d0",
+  "method": "git archive HEAD into ignored cache, same installed dependencies; no branch switch",
+  "baseline_and_current_result": "232 passed, 16 failed (8 same content assertions on each of ios/web)",
+  "new_failures": 0,
+  "preexisting_failure_labels_per_platform": [
+    "Foundation has ten lessons with fifty complete, vocabulary-linked examples apiece",
+    "the three original Foundation lesson IDs remain first, with seven stable additions after them",
+    "Survival contains 1303 distinct sentence-linked vocabulary entries",
+    "original Survival lesson IDs remain first and unchanged",
+    "477 words carry the essential504 flag after the requested removals — got 476",
+    "only the 27 approved words are absent from sentence-course coverage",
+    "per-lesson 504 lists add up to 477",
+    "returning learners who had moved beyond Foundation are routed through its new lessons first"
+  ],
+  "unrelated_English_content_left_unchanged": true
+}

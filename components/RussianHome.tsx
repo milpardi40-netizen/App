@@ -113,6 +113,13 @@ export default function RussianHome() {
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.page}>
+          <Pressable accessibilityRole="button" accessibilityLabel="روسی در سفر؛ آموزش و مرجع مستقل" style={styles.quickCard} onPress={() => router.push('/learn/ru/travel' as never)}>
+            <Compass size={24} color={HomeColors.accent} />
+            <View style={styles.brandCopy}>
+              <Text style={styles.headerTitle}>روسی در سفر</Text>
+              <Text style={styles.welcomeDescription}>آموزش و مرجع آزاد؛ پیشرفت جدا از دوره</Text>
+            </View>
+          </Pressable>
           <View style={styles.header}>
             <View style={styles.brandLockup}>
               <View style={styles.brandMark}>
