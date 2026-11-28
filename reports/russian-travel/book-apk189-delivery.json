@@ -1,0 +1,99 @@
+{
+  "versionName": "1.0.189",
+  "versionCode": 189,
+  "tag": "milo-requested-89",
+  "releaseUrl": "https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-89",
+  "buildRun": 46201470290,
+  "buildCommit": "7f545a6b9abe185dc821f8884ee85df83baf74dd",
+  "allTenJobs": "success",
+  "assets": [
+    {
+      "name": "AdminApp.apk",
+      "bytes": 44897450,
+      "sha256": "b19f70f6ce61c253644f85fe2a6f8709feca8e1a70138dec8e5609470b9f920f",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-89/AdminApp.apk"
+    },
+    {
+      "name": "english.apk",
+      "bytes": 45074036,
+      "sha256": "f49240e040394f5821fefb005d09fb3e2613fae3c2c2c084e5376d5c819b9611",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-89/english.apk"
+    },
+    {
+      "name": "login.MiloLang.3.apk",
+      "bytes": 49974082,
+      "sha256": "5edc188d6c7f0e43dca7a2e6899ff2ef448bc82eb3389e3ad468609699d9436a",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-89/login.MiloLang.3.apk"
+    },
+    {
+      "name": "login.MiloLang.apk",
+      "bytes": 45074436,
+      "sha256": "538f7f4e886cc3cfd83e0ed2f6a29cdd22c61fa837dc989901001037c18bbe86",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-89/login.MiloLang.apk"
+    },
+    {
+      "name": "MiloLang.3.apk",
+      "bytes": 49974094,
+      "sha256": "12463b1bfce9ad4c6da8a33fabc5fcbef202ac26a021728eafdcd9103ec4d080",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-89/MiloLang.3.apk"
+    },
+    {
+      "name": "MiloLang.apk",
+      "bytes": 45074484,
+      "sha256": "38fc1926cc01dbc67891f15cb76c316bc7e69b46646c27cf5497fc549e44022e",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-89/MiloLang.apk"
+    }
+  ],
+  "allSixUnder50MillionBytes": true,
+  "phoneABIs": [
+    "arm64-v8a",
+    "armeabi-v7a"
+  ],
+  "minSdk": 24,
+  "upgradeCheck": {
+    "emulatorApi": 30,
+    "paths": 8,
+    "baselineVersions": [
+      187,
+      188
+    ],
+    "exactReleaseApksInstalled": true,
+    "privateDataMarkerPreserved": true,
+    "signerUnchanged": true,
+    "signerSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "limitation": "Install/replace with a private-data marker, not a physical-device audio or full native UI verification."
+  },
+  "book": {
+    "pages": 229,
+    "linguisticPages": 213,
+    "historicalPages": 16,
+    "sourceRows": 3227,
+    "displayItems": 5614,
+    "historicalSourceReadings": 345,
+    "historicalEditorialNotes": 109,
+    "sourceImages": 236,
+    "missingPrintedPages": [
+      9,
+      10,
+      224
+    ],
+    "verbatimDiplomaticEdition": false,
+    "currentTravelAdvice": false,
+    "physicalDeviceAudioVerified": false
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "bookModel": 63890,
+    "sourceRows": 23774,
+    "bookUI": 44371,
+    "bookBrowser": 21979,
+    "sourceReader": 2663,
+    "sourceBrowser": 725,
+    "legacyTravelUI": 3114,
+    "englishSupplement": 1872,
+    "sixLanguageExportRussianFacsimiles": 0
+  },
+  "inAppReleaseRecordsRegistered": false,
+  "apkBytesDownloadedIntoSandbox": false,
+  "publicationRightsIndependentlyEstablished": false
+}
