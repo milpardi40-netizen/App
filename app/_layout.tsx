@@ -15,6 +15,7 @@ import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 // every weight at load time, so Metro bundled all 27 font files (7.0 MB) even
 // though only these 7 are used. Subpath imports keep only these (1.5 MB).
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { Inter_800ExtraBold } from '@expo-google-fonts/inter/800ExtraBold';
 import { Beiruti_400Regular } from '@expo-google-fonts/beiruti/400Regular';
@@ -147,6 +148,7 @@ export default function RootLayout() {
     // font and fallback-metric differences between phones.
     Inter: Inter_400Regular,
     'Inter-SemiBold': Inter_600SemiBold,
+    'Inter-Bold': Inter_700Bold,
     'Inter-ExtraBold': Inter_800ExtraBold,
     // Legacy aliases resolve to Beiruti, preventing an old screen from
     // silently falling back to an OEM font.

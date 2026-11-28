@@ -2,28 +2,60 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import type { TravelSpeak } from './TravelUI';
 
-/** Only a successful, current TTS completion may arm recognition. No duration guess. */
-export function useTravelAutoMic({text,enabled,speak,stop}:{text:string;enabled:boolean;speak:TravelSpeak;stop:()=>void}) {
+type Options = {
+ text:string; enabled:boolean; speak:TravelSpeak; stop:()=>void;
+ /** Separate playback from recording: study mode still reads every item aloud. */
+ autoMic?:boolean;
+ /** A new teaching item must get its own sample, even when its text is identical. */
+ itemKey?:string;
+};
+
+/** Automatic sample → actual completion → microphone. Never infer completion from duration. */
+export function useTravelAutoMic({text,enabled,speak,stop,autoMic=true,itemKey=text}:Options) {
  const [foreground,setForeground]=useState(AppState.currentState==null||AppState.currentState==='active');
- useEffect(()=>{const subscription=AppState.addEventListener('change',state=>setForeground(state==='active'));return()=>subscription.remove();},[]);
- const allowed=enabled&&foreground;
- const [micReady,setMicReady]=useState(false);
- const [failed,setFailed]=useState(false);
+ const [readyFor,setReadyFor]=useState<string|null>(null);
+ const [failedFor,setFailedFor]=useState<string|null>(null);
  const generation=useRef(0);
- const latest=useRef({text,enabled,speak,stop,foreground});latest.current={text,enabled:allowed,speak,stop,foreground};
- const cancel=useCallback(()=>{generation.current++;setMicReady(false);latest.current.stop();},[]);
- const replay=useCallback((slow=false,manual=false)=>{
-  cancel();setFailed(false);
-  const n=generation.current;
-  const value=latest.current;
-  if(!value.foreground||(!value.enabled&&!manual)||!value.text)return;
-  value.speak(value.text,slow,()=>{if(n===generation.current&&latest.current.enabled)setMicReady(true);},()=>{if(n===generation.current){setMicReady(false);setFailed(true);}});
+ const identity=`${itemKey}\u0000${text}`;
+ const allowed=enabled&&foreground;
+ const latest=useRef({identity,allowed,autoMic,speak,stop,text,foreground});
+ latest.current={identity,allowed,autoMic,speak,stop,text,foreground};
+ const cancel=useCallback(()=>{
+  generation.current++;setReadyFor(null);latest.current.stop();
+ },[]);
+ useEffect(()=>{
+  const subscription=AppState.addEventListener('change',state=>{
+   const active=state==='active';
+   // Invalidate before React renders so a simultaneous late completion cannot open the mic.
+   if(!active){latest.current.allowed=false;latest.current.foreground=false;cancel();}
+   setForeground(active);
+  });
+  return()=>subscription.remove();
  },[cancel]);
- useEffect(()=>{if(!foreground)cancel();},[foreground,cancel]);
+ const replay=useCallback((slow=false,manual=false)=>{
+  cancel();setFailedFor(null);
+  const run=generation.current;
+  const value=latest.current;
+  if(!value.foreground||(!value.allowed&&!manual)||!value.text)return;
+  let settled=false;
+  const current=()=>run===generation.current&&value.identity===latest.current.identity;
+  value.speak(value.text,slow,()=>{
+   if(settled||!current())return;settled=true;
+   if(latest.current.allowed&&latest.current.autoMic)setReadyFor(value.identity);
+  },()=>{
+   if(settled||!current())return;settled=true;
+   setReadyFor(null);setFailedFor(value.identity);
+  });
+ },[cancel]);
  useEffect(()=>{
   if(!allowed)return;
   replay();
   return cancel;
- },[allowed,text,cancel,replay]);
- return {micReady,failed,replay,cancel,foreground};
+ },[allowed,identity,autoMic,cancel,replay]);
+ // Keyed readiness prevents the previous item's mic appearing during the next item's first paint.
+ return {
+  micReady:allowed&&autoMic&&readyFor===identity,
+  failed:failedFor===identity,
+  replay,cancel,foreground,
+ };
 }

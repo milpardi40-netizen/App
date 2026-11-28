@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "checks": 2702,
+  "checks": 3114,
   "fullLinearLessonWalks": 63,
   "nativeBoundaries": "mocked disk, router, TTS, recognition",
   "actualRouteRendered": true,

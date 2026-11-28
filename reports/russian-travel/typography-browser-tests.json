@@ -2,12 +2,12 @@
   "result": "PASS",
   "checks": 16,
   "travelPersian": {
-    "family": "Beiruti-Regular",
+    "family": "Beiruti-Bold",
     "weight": "400",
     "size": "13.5px"
   },
   "travelRussian": {
-    "family": "Inter",
+    "family": "Inter-Bold",
     "weight": "400",
     "size": "20.7px",
     "align": "center"
@@ -19,5 +19,7 @@
     "search/input"
   ],
   "otherCourseDefaultPreserved": true,
+  "fontOutlineWeight": 700,
+  "unchangedSentenceSize": 20.7,
   "physicalDeviceVerified": false
 }

@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "checks": 18,
+  "realComponents": [
+    "useTravelAutoMic",
+    "SpeakCheck"
+  ],
+  "automaticSentenceAndWordReading": true,
+  "automaticNativeMicWithoutTap": true,
+  "permissionDenialHandled": true,
+  "latePermissionAndBackgroundCancelled": true,
+  "otherCourseActivityUntouched": true,
+  "boundaries": "simulated Android TTS, permissions and recognizer; not a physical device audio test"
+}

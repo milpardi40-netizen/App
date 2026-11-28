@@ -11,7 +11,7 @@ globalThis.__travelTest={disk:new Map([['ru:legacy','preserved']]),writes:[],rea
 const state=globalThis.__travelTest;
 const mocks={
  './LocalizedText':`export const LocalizedText='Text',LocalizedTextInput='TextInput',PERSIAN_TRANSLATION_COLOR='#475569';`,
- 'lucide-react-native':`export const Volume2='Icon',Check='Icon',BookOpen='Icon',ChevronLeft='Icon',Mic='Icon',Play='Icon',ArrowLeft='Icon',ArrowRight='Icon',Home='Icon',Sparkles='Icon',Headphones='Icon',Mic2='Icon',RotateCcw='Icon',Eye='Icon',EyeOff='Icon',X='Icon',CheckCircle2='Icon',ClipboardCheck='Icon',TrainFront='Icon',MapPin='Icon',MessageCircle='Icon',Square='Icon';`,
+ 'lucide-react-native':`export const Search='Icon',Volume2='Icon',Check='Icon',BookOpen='Icon',ChevronLeft='Icon',Mic='Icon',Play='Icon',ArrowLeft='Icon',ArrowRight='Icon',Home='Icon',Sparkles='Icon',Headphones='Icon',Mic2='Icon',RotateCcw='Icon',Eye='Icon',EyeOff='Icon',X='Icon',CheckCircle2='Icon',ClipboardCheck='Icon',TrainFront='Icon',MapPin='Icon',MessageCircle='Icon',Square='Icon';`,
  '@/components/EnglishSupplementTask':`export const EnglishSupplementTask='Assessment';export const EnglishPalette={primary:'#5146e5',ink:'#211a68',success:'#07886a',danger:'#b4233b',border:'#e3e7f3',muted:'#7c8aa5'};`,
  'react-native':`export const ActivityIndicator='ActivityIndicator',Pressable='Pressable',ScrollView='ScrollView',Modal='Modal',View='View',Image='Image',TextInput='TextInput';export const AppState={currentState:'active',addEventListener:(_,fn)=>{globalThis.__travelTest.appListener=fn;return {remove(){}}}};export const AccessibilityInfo={isReduceMotionEnabled:async()=>true,addEventListener:()=>({remove(){}})};export const Animated={View:'AnimatedView',Value:class{setValue(){}interpolate(){return 0;}},timing:()=>({start(){},stop(){}})};export const StyleSheet={create:x=>x,hairlineWidth:1,absoluteFillObject:{position:'absolute'}};export const Platform={OS:'web',select:x=>x.web??x.default};export const useWindowDimensions=()=>({width:390,height:844});`,
  'expo-router':`export const Redirect='Redirect';const router={push:p=>globalThis.__travelTest.routes.push(['push',p]),replace:p=>globalThis.__travelTest.routes.push(['replace',p]),canGoBack:()=>false};export const useRouter=()=>router,useLocalSearchParams=()=>globalThis.__travelTest.params;`,
@@ -60,7 +60,7 @@ Object.assign(mocks,{
    state.writeFail=false;
    for(let i=0;i<lesson.items.length;i++){
     const item=lesson.items[i];assert.ok(text().includes(item.fa),`${lesson.id}/${i} meaning is on main path`);checks++;
-    if(item.ru){assert.ok(text().includes(item.ru));checks++;}
+    if(item.ru){assert.ok(text().includes(item.ru));assert.equal(state.speech.filter(s=>s.text).at(-1).text,item.ru,'every sentence and word autoplays, including study mode');checks+=2;}
     if(item.kind==='check'){
      await tap(item.options[(item.correct+1)%item.options.length].ru);assert.equal(saved(lesson.id).linear.outcomes[item.id].status,'deferred');checks++;
      await tap(item.options[item.correct].ru);assert.equal(saved(lesson.id).linear.outcomes[item.id].status,'correct');checks++;

@@ -10,11 +10,12 @@ import {narrationRate} from '@/lib/narration';
 import {createTravelStore,emptyTravelProgress,type TravelProgress} from '@/lib/russianTravel/state';
 import {LINEAR_TRAVEL_LESSONS,linearTravelFor,type LinearTravelLesson} from '@/lib/russianTravel/linear';
 import {TravelTypography} from './TravelTypography';
+import {TravelCanvas} from './TravelCanvas';
 import LinearLesson,{LinearAction} from './LinearTravelLesson';
 import LinearHome from './LinearTravelHome';
 import {ls} from './LinearTravelStyles';
 const store=createTravelStore(AsyncStorage);
-export default function TravelScreen(){return isLanguageEnabled('ru')?<TravelTypography><TravelWorkspace/></TravelTypography>:<Redirect href={'/languages' as never}/>;}
+export default function TravelScreen(){return isLanguageEnabled('ru')?<TravelTypography><TravelCanvas><TravelWorkspace/></TravelCanvas></TravelTypography>:<Redirect href={'/languages' as never}/>;}
 function TravelWorkspace(){
  const router=useRouter();const params=useLocalSearchParams<{id?:string}>();const id=typeof params.id==='string'?params.id:undefined;
  const lesson=id?linearTravelFor(id):undefined;

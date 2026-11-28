@@ -13,13 +13,14 @@ const deps=path.resolve('.cache/travel-browser/node_modules'),base=process.env.T
   const width=async()=>{const d=await p.evaluate(()=>({c:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.c+1,JSON.stringify(d));checks++;};
   await p.goto(base+'/learn/ru/travel',{waitUntil:'networkidle'});await see('جمله‌به‌جمله، برای سفر آماده شو.').waitFor();
   assert.equal(await p.getByRole('button',{name:/^بازکردن درس /}).count(),63);checks++;
+  const backdrop=p.getByTestId('travel-backdrop');assert.equal(await backdrop.count(),1);const decor=await backdrop.evaluate(e=>({pointer:getComputedStyle(e).pointerEvents,height:e.getBoundingClientRect().height}));assert.equal(decor.pointer,'none');assert.ok(decor.height>=700);checks+=3;
   await p.evaluate(()=>{localStorage.setItem('ru:linear-sentinel','keep');localStorage.setItem('en:linear-sentinel','keep');});
   await p.screenshot({path:'.cache/travel-linear/home-mobile.png'});await width();
   for(const lesson of a.LINEAR_TRAVEL_LESSONS){
    if(lesson.number===1)await tap(`بازکردن درس ۱: ${lesson.title}`);
    await tap('ادامه بدون میکروفن');
    for(let i=0;i<lesson.items.length;i++){
-    const item=lesson.items[i];await see(item.fa).waitFor();assert.equal(await p.getByTestId('linear-travel-item').count(),1);checks++;
+    const item=lesson.items[i];await see(item.fa).waitFor();assert.equal(await p.getByTestId('linear-travel-item').count(),1);assert.equal(await p.getByTestId('travel-focus-panel').count(),1);checks+=2;
     if(item.ru){assert.equal(await p.getByTestId('linear-russian').textContent(),item.ru);checks++;}
     if(i===0){await width();if([1,2,3,12,33,63].includes(lesson.number))await p.screenshot({path:`.cache/travel-linear/lesson-${lesson.number}.png`});}
     if(item.kind==='usage'&&lesson.number===1)await p.screenshot({path:'.cache/travel-linear/usage.png'});
