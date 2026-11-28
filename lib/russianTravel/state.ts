@@ -1,8 +1,17 @@
 import { TRAVEL_LESSONS, TRAVEL_REVISION } from './content';
+import { builderParts, travelMissionFor } from './missions';
 
 // Never use course progress, placement, streak, telemetry or personal-sync keys.
 export const TRAVEL_STORAGE_KEY = 'milo:russian-travel:v1';
-export type TravelSession = { stage: number; answers: [number | null, number | null]; recalled: boolean; completedAt?: number; dueAt?: number; reviews: number };
+export type MissionSession = {
+  version: 1; stage: number; furthest: number;
+  listeningAnswer: number | null; listeningMode: 'audio' | 'text';
+  built: number[]; builderAccepted: boolean; builderHint: boolean;
+  roleTurn: 0 | 1; roleAnswers: [number | null, number | null];
+  transferAnswer: number | null; recalled: boolean; mistakes: number[]; attempts: number;
+  completedAt?: number;
+};
+export type TravelSession = { mission?: MissionSession; difficult?: number[]; stage: number; answers: [number | null, number | null]; recalled: boolean; completedAt?: number; dueAt?: number; reviews: number };
 export type TravelProgress = { schema: 1; revision: number; lessons: Record<string, TravelSession> };
 export const emptyTravelProgress = (): TravelProgress => ({ schema: 1, revision: TRAVEL_REVISION, lessons: {} });
 export const newTravelSession = (): TravelSession => ({ stage: 0, answers: [null, null], recalled: false, reviews: 0 });
@@ -24,7 +33,9 @@ export function parseTravelProgress(raw: string | null): TravelProgress {
       (s.dueAt !== undefined && (!natural(s.dueAt) || s.dueAt === 0))) throw new Error('Invalid travel session');
     if ((s.completedAt !== undefined) !== (s.dueAt !== undefined) ||
       (s.completedAt !== undefined && (s.reviews < 1 || s.dueAt! <= s.completedAt))) throw new Error('Invalid review schedule');
-    clean.lessons[id] = { stage: s.stage, answers: [...s.answers], recalled: s.recalled, reviews: s.reviews,
+    if (s.mission !== undefined) validateMissionSession(id, s.mission);
+    if (s.difficult !== undefined && (!Array.isArray(s.difficult) || new Set(s.difficult).size !== s.difficult.length || !s.difficult.every(i => natural(i) && i < lesson.phrases.length))) throw new Error('Invalid difficult-item queue');
+    clean.lessons[id] = { ...(s.mission ? { mission: s.mission } : {}), ...(s.difficult ? { difficult: [...s.difficult] } : {}), stage: s.stage, answers: [...s.answers], recalled: s.recalled, reviews: s.reviews,
       ...(s.completedAt !== undefined ? { completedAt: s.completedAt, dueAt: s.dueAt } : {}) };
   }
   return clean;
@@ -57,12 +68,77 @@ export function createTravelStore(storage: TravelStorage) {
   return {
     async read() { await queue; return parseTravelProgress(await storage.getItem(TRAVEL_STORAGE_KEY)); },
     save(progress: TravelProgress): Promise<void> {
-      const serialized = JSON.stringify(progress);
-      // Validate before writing, including restoration of untrusted/corrupt state.
-      parseTravelProgress(serialized);
+      const serialized = JSON.stringify(parseTravelProgress(JSON.stringify(progress)));
       const write = queue.catch(() => undefined).then(() => storage.setItem(TRAVEL_STORAGE_KEY, serialized));
       queue = write.catch(() => undefined);
       return write;
     },
   };
+}
+
+/** Additive upgrade: v184 fields, IDs, completion dates and schedules stay intact. */
+export function newMissionSession(legacy?: TravelSession): MissionSession {
+  const stage = legacy?.completedAt ? 0 : Math.min(legacy?.stage ?? 0, 2);
+  return { version: 1, stage, furthest: stage, listeningAnswer: null, listeningMode: 'audio', built: [], builderAccepted: false, builderHint: false, roleTurn: 0, roleAnswers: [null, null], transferAnswer: null, recalled: false, mistakes: [], attempts: 0 };
+}
+export function validateMissionSession(id: string, m: MissionSession): void {
+  const lesson = lessonById.get(id);
+  if (!lesson || !m || m.version !== 1) throw new Error('Unsupported mission');
+  const validChoice = (v: unknown) => v === null || (natural(v) && v < lesson.phrases.length);
+  const parts = builderParts(lesson.phrases[lesson.answer].ru).parts;
+  if (!natural(m.stage) || m.stage > 7 || !natural(m.furthest) || m.furthest > 7 || m.stage > m.furthest ||
+    !validChoice(m.listeningAnswer) || !['audio', 'text'].includes(m.listeningMode) ||
+    !Array.isArray(m.built) || new Set(m.built).size !== m.built.length || !m.built.every(i => natural(i) && i < parts.length) ||
+    typeof m.builderAccepted !== 'boolean' || typeof m.builderHint !== 'boolean' ||
+    ![0, 1].includes(m.roleTurn) || !Array.isArray(m.roleAnswers) || m.roleAnswers.length !== 2 || !m.roleAnswers.every(validChoice) ||
+    !validChoice(m.transferAnswer) || typeof m.recalled !== 'boolean' || !natural(m.attempts) || m.attempts > 100000 ||
+    !Array.isArray(m.mistakes) || new Set(m.mistakes).size !== m.mistakes.length || !m.mistakes.every(i => natural(i) && i < lesson.phrases.length) ||
+    (m.completedAt !== undefined && (!natural(m.completedAt) || m.completedAt === 0))) throw new Error('Invalid mission session');
+  if (m.builderAccepted && !missionBuiltCorrect(id, m)) throw new Error('Invalid builder acceptance');
+  if (m.completedAt && !missionCanFinish(id, { ...m, stage: 7 })) throw new Error('Unassessed mission completion');
+}
+export function missionBuiltCorrect(id: string, m: MissionSession): boolean {
+  const lesson = lessonById.get(id);
+  if (!lesson) return false;
+  const { parts, joiner } = builderParts(lesson.phrases[lesson.answer].ru);
+  return m.built.length === parts.length && m.built.map(i => parts[i]).join(joiner) === lesson.phrases[lesson.answer].ru;
+}
+export function missionCanAdvance(id: string, m: MissionSession): boolean {
+  const lesson = lessonById.get(id);
+  if (!lesson) return false;
+  const scene = travelMissionFor(id);
+  if (m.stage === 2) return m.listeningAnswer === lesson.answer;
+  if (m.stage === 4) return m.builderAccepted && missionBuiltCorrect(id, m);
+  if (m.stage === 5) return m.roleAnswers.every((n, i) => n === scene.replies[i]);
+  if (m.stage === 6) return m.transferAnswer === scene.transfer.reply;
+  return true;
+}
+export function missionCanFinish(id: string, m: MissionSession): boolean {
+  const lesson = lessonById.get(id);
+  if (!lesson) return false;
+  const scene = travelMissionFor(id);
+  return m.stage === 7 && m.recalled && m.listeningAnswer === lesson.answer && m.builderAccepted && missionBuiltCorrect(id, m) && m.roleAnswers.every((n, i) => n === scene.replies[i]) && m.transferAnswer === scene.transfer.reply;
+}
+export function missionMistake(m: MissionSession, phrase: number): MissionSession {
+  return { ...m, attempts: Math.min(100000, m.attempts + 1), mistakes: [...new Set([...m.mistakes, phrase])] };
+}
+export function restartTravelMission(progress: TravelProgress, id: string): TravelProgress {
+  if (!lessonById.has(id)) throw new Error('Unknown mission');
+  const previous = progress.lessons[id] ?? newTravelSession();
+  const mission = newMissionSession();
+  // Unfinished mistakes remain in the review queue even when a learner restarts.
+  const difficult = [...new Set([...(previous.difficult ?? []), ...(previous.mission?.mistakes ?? [])])];
+  return { ...progress, lessons: { ...progress.lessons, [id]: { ...previous, mission, difficult } } };
+}
+export function finishTravelMission(progress: TravelProgress, id: string, now: number): TravelProgress {
+  const previous = progress.lessons[id];
+  const mission = previous?.mission;
+  if (!mission || !missionCanFinish(id, mission) || !natural(now) || !now || mission.completedAt) throw new Error('Mission assessment incomplete or already recorded');
+  const lesson = lessonById.get(id)!;
+  const scene = travelMissionFor(id);
+  const tested = new Set([lesson.answer, ...scene.replies, scene.transfer.reply]);
+  const difficult = [...new Set([...(previous.difficult ?? []).filter(i => !tested.has(i)), ...mission.mistakes])];
+  const reviews = Math.min(previous.reviews + 1, 100000);
+  const delayDays = mission.attempts > 0 || mission.builderHint ? 1 : [1, 3, 7, 14, 30][Math.min(reviews - 1, 4)];
+  return { ...progress, lessons: { ...progress.lessons, [id]: { ...previous, reviews, difficult, completedAt: now, dueAt: now + delayDays * 86400000, mission: { ...mission, completedAt: now } } } };
 }

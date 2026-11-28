@@ -8,9 +8,11 @@
   "result": "PASS",
   "checks": [
     "direct route hydration",
-    "real button flow through all five stages",
+    "real button flow through all eight mission stages",
     "wrong/unanswered assessment blocked",
-    "correct choices unlock",
+    "listening fallback explicitly labelled text",
+    "token builder and two role turns",
+    "transfer situation gates continuation",
     "active recall and completion persisted",
     "refresh resumes stage",
     "separate localStorage key and unrelated sentinel preserved",
