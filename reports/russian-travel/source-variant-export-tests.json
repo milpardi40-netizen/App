@@ -2,5 +2,6 @@
   "result": "PASS",
   "scope": "en,fr,tr,es,de,ar",
   "actualWebExportFacsimileFiles": 0,
-  "apkSizeMeasured": false
+  "apkSizeMeasured": false,
+  "sourceCommit": "7f545a6b9abe185dc821f8884ee85df83baf74dd"
 }

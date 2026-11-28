@@ -17,7 +17,7 @@ import SourceBookReader from './SourceBookReader';
 const store=createBookStore(AsyncStorage);
 const course={...bookLinearCourse,lessonCount:BOOK_LESSONS.length};
 const route=(id?:string,sourcePdf?:number)=>({pathname:'/learn/ru/travel' as const,params:{edition:'book',...(id?{id}:{}),...(sourcePdf?{sourcePdf:String(sourcePdf)}:{})}});
-/** Explicit opt-in preview. Legacy routes and all old progress remain untouched. */
+/** Source-book workspace; legacy links and their separate progress remain available. */
 export default function BookTravelWorkspace(){
  const router=useRouter();const params=useLocalSearchParams<{id?:string;sourcePdf?:string}>();const id=typeof params.id==='string'?params.id:undefined;
  const lesson=id?bookLessonFor(id):undefined;

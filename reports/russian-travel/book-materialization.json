@@ -1,5 +1,5 @@
 {
-  "method": "source-first; explicit editorial mappings; proposed examples excluded unless individually approved",
+  "method": "source-first; explicit editorial mappings; proposed audit examples excluded",
   "inputs": [
     {
       "path": "reports/russian-travel/chapter-03-units.tsv",

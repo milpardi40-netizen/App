@@ -47,7 +47,8 @@ def main():
                 if 'items' in edit:
                     items=edit['items']
                 else:
-                    text=clean(raw['proposed_ru']) if edit.get('useProposed') else edit.get('ru',src)
+                    if edit.get('useProposed'):raise ValueError('Proposed audit examples are not source content')
+                    text=edit.get('ru',src)
                     parts=[p.strip() for p in text.split('/')]
                     fas=edit.get('meanings') or ([edit.get('fa',meaning)] if len(parts)==1 else [p.strip() for p in meaning.split('/')])
                     if len(parts)!=len(fas):raise ValueError(f'{len(parts)} Russian / {len(fas)} Persian parts')
@@ -71,12 +72,13 @@ def main():
                 pages.setdefault(page,[]).append(row)
                 audit.append({'id':key,'page':page,'source':src,'decision':'corrected' if edit.get('correction') else 'source-split' if row.get('variants') else 'retained','items':len(normalized),'editorialOverride':bool(edit)})
             except ValueError as e:issues.append({'id':key,'page':page,'source':src,'meaning':meaning,'reason':str(e)})
+    (ROOT/'.cache/book-review').mkdir(parents=True,exist_ok=True)
     (ROOT/'.cache/book-review/materialization-issues.json').write_text(json.dumps(issues,ensure_ascii=False,indent=2)+'\n')
     if issues:
         print(json.dumps(issues,ensure_ascii=False,indent=2));raise SystemExit(f'{len(issues)} unresolved units; no teaching output written')
     titles=edits.get('_titles',{})
     out=[{'printedPage':page,'title':titles.get(str(page),('واژه‌نامهٔ روسی–فارسی' if page>=197 else clean(next((r['fa'] for r in rows if r['fa']),''))[:65])),'rows':rows} for page,rows in sorted(pages.items())]
     (BASE/'remainingChapters.ts').write_text("// Materialized source-first content; regenerate with scripts/build-russian-travel-book.py.\nimport type {BookPage} from './types';\nexport const BOOK_REMAINING_CHAPTERS:readonly BookPage[]="+json.dumps(out,ensure_ascii=False,indent=1)+';\n')
-    (ROOT/'reports/russian-travel/book-materialization.json').write_text(json.dumps({'method':'source-first; explicit editorial mappings; proposed examples excluded unless individually approved','inputs':inputs,'pages':len(out),'rows':len(audit),'items':sum(x.get('items',1) for x in audit),'unresolved':issues,'units':audit},ensure_ascii=False,indent=2)+'\n')
+    (ROOT/'reports/russian-travel/book-materialization.json').write_text(json.dumps({'method':'source-first; explicit editorial mappings; proposed audit examples excluded','inputs':inputs,'pages':len(out),'rows':len(audit),'items':sum(x.get('items',1) for x in audit),'unresolved':issues,'units':audit},ensure_ascii=False,indent=2)+'\n')
     print(f'Materialized {len(out)} source pages, {len(audit)} rows')
 if __name__=='__main__':main()
