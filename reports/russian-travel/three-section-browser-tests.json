@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-26",
+  "scope": "en,ru web export, actual Chromium mobile viewport 390x844",
+  "entries": [
+    "English",
+    "Main Russian",
+    "Travel Russian"
+  ],
+  "routes": [
+    "/lang",
+    "/learn/ru",
+    "/learn/ru/travel"
+  ],
+  "threeDistinctCards": true,
+  "travelReturnsToSectionPicker": true,
+  "uncaughtPageErrors": [],
+  "physicalAndroidVerified": false
+}

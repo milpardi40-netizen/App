@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the exact proposed assets against published APKs, then exercise real replacements on a disposable AVD."""
+"""Check the exact proposed assets against official baseline APKs, then exercise real replacements on a disposable AVD."""
 import hashlib
 import json
 import os
@@ -74,6 +74,60 @@ def inspect(file, pkg, code):
     return sdk, abis, certs
 
 
+def trusted_artifact_run(info, repo):
+    return (info.get('conclusion') == 'success'
+            and info.get('path') == '.github/workflows/apk-requested.yml'
+            and (info.get('head_repository') or {}).get('full_name') == repo
+            and info.get('event') in {'push', 'workflow_dispatch'})
+
+
+def artifact_baselines(repo, name, count):
+    """Retention may remove a login release; use retained successful-build evidence.
+
+    Never accept arbitrary URLs, failed runs, forks or another workflow. Verify
+    GitHub's ZIP digest AND the APK's original checksum, then subject the actual
+    binary to the same package/signer/SDK/adb-replacement checks as a release.
+    """
+    raw = output('gh', 'api', '--paginate', f'repos/{repo}/actions/artifacts?per_page=100',
+                 '--jq', '.artifacts[] | select(.expired == false) | @json')
+    current_run = int(os.environ['GITHUB_RUN_ID'])
+    aliases = {name, LEGACY_ASSETS.get(name)}
+    candidates = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    found = []
+    seen_runs = set()
+    for artifact in sorted(candidates, key=lambda a: a['id'], reverse=True):
+        run_id = artifact.get('workflow_run', {}).get('id', current_run)
+        if artifact['name'] not in aliases or run_id >= current_run or run_id in seen_runs:
+            continue
+        info = json.loads(output('gh', 'api', f'repos/{repo}/actions/runs/{run_id}'))
+        if not trusted_artifact_run(info, repo):
+            continue
+        seen_runs.add(run_id)
+        directory = Path('baselines', f'artifact-{artifact["id"]}')
+        directory.mkdir(parents=True, exist_ok=True)
+        archive = directory / 'download.zip'
+        with archive.open('wb') as stream:
+            proc = subprocess.run(['gh', 'api', f'repos/{repo}/actions/artifacts/{artifact["id"]}/zip'],
+                                  stdout=stream, stderr=subprocess.PIPE, timeout=180)
+        require(proc.returncode == 0, 'Baseline artifact download failed')
+        require('sha256:' + digest(archive) == artifact.get('digest'), 'Baseline ZIP digest mismatch')
+        baseline_name = artifact['name']
+        with zipfile.ZipFile(archive) as zipped:
+            # Read only the two expected filenames; no arbitrary archive extraction.
+            apk = directory / baseline_name
+            apk.write_bytes(zipped.read(baseline_name))
+            expected_sha = zipped.read(baseline_name + '.sha256').decode().split()[0]
+        require(digest(apk) == expected_sha, 'Baseline APK checksum mismatch')
+        tools = Path(os.environ['ANDROID_HOME']) / 'build-tools/36.0.0'
+        badging = output(tools / 'aapt', 'dump', 'badging', apk)
+        match = re.search(r"^package: .*?versionCode='(\d+)'", badging, re.M)
+        require(match, 'Baseline version code missing')
+        found.append((apk, int(match[1]), f'successful CI artifact {artifact["id"]} (release pruned)'))
+        if len(found) == count:
+            break
+    return found
+
+
 def prepare():
     repo, run = os.environ['GITHUB_REPOSITORY'], int(os.environ['RELEASE_SEQUENCE'])
     code = 100 + run
@@ -98,7 +152,7 @@ def prepare():
         # Check both upgrade paths for the affected five-language apps; the latest matching build for the others.
         count = 2 if pkg in {'com.devicecontrol.milofive', 'com.devicecontrol.milomultilang'} else 1
         older = published_baselines(history, name, count)
-        require(older, f'{name}: no published baseline to establish signer continuity')
+        baselines = []
         for n, asset in older:
             tag = f'milo-requested-{n}'
             directory = Path('baselines', tag)
@@ -109,11 +163,17 @@ def prepare():
             old = directory / baseline_name
             require(old.stat().st_size == asset['size'] and 'sha256:' + digest(old) == asset['digest'],
                     f'{old}: not the bytes in the published release')
-            old_sdk, _, old_certs = inspect(old, pkg, 100 + n)
-            require(certs == old_certs, f'{file}: signer changed since {tag}; NOT an in-place update')
-            require(sdk <= old_sdk, f'{file}: minSdk increased since {tag}')
-            plan.append(dict(name=name, pkg=pkg, old=str(old), old_code=100 + n, new=str(file), code=code,
-                             sdk=sdk, abis=abis, certs=certs))
+            baselines.append((old, 100 + n, f'published release {tag}'))
+        if not baselines and name.startswith('login.'):
+            baselines = artifact_baselines(repo, name, count)
+        require(baselines, f'{name}: no official baseline to establish signer continuity')
+        for old, old_code, provenance in baselines:
+            require(0 < old_code < code, f'{file}: baseline is not an older version')
+            old_sdk, _, old_certs = inspect(old, pkg, old_code)
+            require(certs == old_certs, f'{file}: signer changed since {provenance}; NOT an in-place update')
+            require(sdk <= old_sdk, f'{file}: minSdk increased since {provenance}')
+            plan.append(dict(name=name, pkg=pkg, old=str(old), old_code=old_code, new=str(file), code=code,
+                             sdk=sdk, abis=abis, certs=certs, baseline_source=provenance))
     PLAN.write_text(json.dumps(plan))
 
 
@@ -140,10 +200,10 @@ def smoke_test():
         output(*adb, 'install', '--no-streaming', '-r', p['new'])
         require(re.search(rf"\bversionCode={p['code']}\b", output(*shell, 'dumpsys', 'package', pkg)), f'{pkg}: wrong installed version')
         require(output(*shell, 'cat', marker) == value, f'{pkg}: app-private data did not survive replacement')
-        rows.append(f"| `{p['name']}` | {p['old_code']} → {p['code']} | {p['sdk']} | {', '.join(p['abis'])} | `{' / '.join(p['certs'])}` |")
+        rows.append(f"| `{p['name']}` | {p['old_code']} → {p['code']} | {p['sdk']} | {', '.join(p['abis'])} | `{' / '.join(p['certs'])}` | {p['baseline_source']} |")
         output(*adb, 'uninstall', pkg)  # only AFTER the assertion: reset this disposable fixture
     report = f"### Android upgrade checks\n\nAndroid API {api} emulator: installed the official baseline, replaced it with the exact release APK and read back a marker in private app data. No uninstall or downgrade during replacement.\n\n"
-    report += '| APK | In-place upgrade | minSdk | APK ABIs | Signer certificate SHA-256 |\n|---|---|---|---|---|\n' + '\n'.join(rows) + '\n'
+    report += '| APK | In-place upgrade | minSdk | APK ABIs | Signer certificate SHA-256 | Baseline source |\n|---|---|---|---|---|---|\n' + '\n'.join(rows) + '\n'
     Path('upgrade-checks.md').write_text(report)
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
         summary.write(report)
