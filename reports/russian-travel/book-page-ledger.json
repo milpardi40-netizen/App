@@ -1,0 +1,2074 @@
+{
+  "sourceSha256": "63460b959f43041a689ec26d53f1c2fac61133cfd60fd09c1725621657eb9d4f",
+  "completeBook": true,
+  "defaultRouteReplaced": true,
+  "scope": "Source-first adaptation plus a labelled historical companion; original images linked throughout",
+  "missingPrintedPages": [
+    9,
+    10,
+    224
+  ],
+  "pages": [
+    {
+      "printedPage": 11,
+      "pdfPage": 8,
+      "section": "alphabet",
+      "status": "adapted",
+      "lessonId": "rtb-p11-v1",
+      "rows": 35,
+      "items": 35
+    },
+    {
+      "printedPage": 12,
+      "pdfPage": 9,
+      "section": "alphabet",
+      "status": "adapted",
+      "lessonId": "rtb-p12-v1",
+      "rows": 38,
+      "items": 38
+    },
+    {
+      "printedPage": 13,
+      "pdfPage": 10,
+      "section": "basic-phrases",
+      "status": "adapted",
+      "lessonId": "rtb-p13-v1",
+      "rows": 12,
+      "items": 15
+    },
+    {
+      "printedPage": 14,
+      "pdfPage": 11,
+      "section": "basic-phrases",
+      "status": "adapted",
+      "lessonId": "rtb-p14-v1",
+      "rows": 18,
+      "items": 21
+    },
+    {
+      "printedPage": 15,
+      "pdfPage": 12,
+      "section": "pronunciation",
+      "status": "adapted",
+      "lessonId": "rtb-p15-v1",
+      "rows": 36,
+      "items": 36
+    },
+    {
+      "printedPage": 16,
+      "pdfPage": 13,
+      "section": "pronunciation",
+      "status": "adapted",
+      "lessonId": "rtb-p16-v1",
+      "rows": 18,
+      "items": 18
+    },
+    {
+      "printedPage": 17,
+      "pdfPage": 14,
+      "section": "pronunciation",
+      "status": "adapted",
+      "lessonId": "rtb-p17-v1",
+      "rows": 23,
+      "items": 23
+    },
+    {
+      "printedPage": 18,
+      "pdfPage": 15,
+      "section": "pronunciation",
+      "status": "adapted",
+      "lessonId": "rtb-p18-v1",
+      "rows": 13,
+      "items": 13
+    },
+    {
+      "printedPage": 19,
+      "pdfPage": 16,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p19-v1",
+      "rows": 10,
+      "items": 10
+    },
+    {
+      "printedPage": 20,
+      "pdfPage": 17,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p20-v1",
+      "rows": 23,
+      "items": 29
+    },
+    {
+      "printedPage": 21,
+      "pdfPage": 18,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p21-v1",
+      "rows": 18,
+      "items": 22
+    },
+    {
+      "printedPage": 22,
+      "pdfPage": 19,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p22-v1",
+      "rows": 20,
+      "items": 24
+    },
+    {
+      "printedPage": 23,
+      "pdfPage": 20,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p23-v1",
+      "rows": 20,
+      "items": 27
+    },
+    {
+      "printedPage": 24,
+      "pdfPage": 21,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p24-v1",
+      "rows": 23,
+      "items": 34
+    },
+    {
+      "printedPage": 25,
+      "pdfPage": 22,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p25-v1",
+      "rows": 18,
+      "items": 32
+    },
+    {
+      "printedPage": 26,
+      "pdfPage": 23,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p26-v1",
+      "rows": 23,
+      "items": 32
+    },
+    {
+      "printedPage": 27,
+      "pdfPage": 24,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p27-v1",
+      "rows": 30,
+      "items": 32
+    },
+    {
+      "printedPage": 28,
+      "pdfPage": 25,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p28-v1",
+      "rows": 16,
+      "items": 16
+    },
+    {
+      "printedPage": 29,
+      "pdfPage": 26,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p29-v1",
+      "rows": 20,
+      "items": 20
+    },
+    {
+      "printedPage": 30,
+      "pdfPage": 27,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p30-v1",
+      "rows": 13,
+      "items": 13
+    },
+    {
+      "printedPage": 31,
+      "pdfPage": 28,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p31-v1",
+      "rows": 10,
+      "items": 10
+    },
+    {
+      "printedPage": 32,
+      "pdfPage": 29,
+      "section": "chapter-01",
+      "status": "adapted",
+      "lessonId": "rtb-p32-v1",
+      "rows": 17,
+      "items": 17
+    },
+    {
+      "printedPage": 33,
+      "pdfPage": 30,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p33-v1",
+      "rows": 10,
+      "items": 11
+    },
+    {
+      "printedPage": 34,
+      "pdfPage": 31,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p34-v1",
+      "rows": 13,
+      "items": 16
+    },
+    {
+      "printedPage": 35,
+      "pdfPage": 32,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p35-v1",
+      "rows": 12,
+      "items": 14
+    },
+    {
+      "printedPage": 36,
+      "pdfPage": 33,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p36-v1",
+      "rows": 14,
+      "items": 19
+    },
+    {
+      "printedPage": 37,
+      "pdfPage": 34,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p37-v1",
+      "rows": 17,
+      "items": 18
+    },
+    {
+      "printedPage": 38,
+      "pdfPage": 35,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p38-v1",
+      "rows": 15,
+      "items": 17
+    },
+    {
+      "printedPage": 39,
+      "pdfPage": 36,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p39-v1",
+      "rows": 12,
+      "items": 17
+    },
+    {
+      "printedPage": 40,
+      "pdfPage": 37,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p40-v1",
+      "rows": 19,
+      "items": 20
+    },
+    {
+      "printedPage": 41,
+      "pdfPage": 38,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p41-v1",
+      "rows": 20,
+      "items": 24
+    },
+    {
+      "printedPage": 42,
+      "pdfPage": 39,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p42-v1",
+      "rows": 20,
+      "items": 21
+    },
+    {
+      "printedPage": 43,
+      "pdfPage": 40,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p43-v1",
+      "rows": 20,
+      "items": 29
+    },
+    {
+      "printedPage": 44,
+      "pdfPage": 41,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p44-v1",
+      "rows": 19,
+      "items": 19
+    },
+    {
+      "printedPage": 45,
+      "pdfPage": 42,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p45-v1",
+      "rows": 19,
+      "items": 21
+    },
+    {
+      "printedPage": 46,
+      "pdfPage": 43,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p46-v1",
+      "rows": 19,
+      "items": 24
+    },
+    {
+      "printedPage": 47,
+      "pdfPage": 44,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p47-v1",
+      "rows": 19,
+      "items": 24
+    },
+    {
+      "printedPage": 48,
+      "pdfPage": 45,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p48-v1",
+      "rows": 16,
+      "items": 24
+    },
+    {
+      "printedPage": 49,
+      "pdfPage": 46,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p49-v1",
+      "rows": 16,
+      "items": 17
+    },
+    {
+      "printedPage": 50,
+      "pdfPage": 47,
+      "section": "chapter-02",
+      "status": "adapted",
+      "lessonId": "rtb-p50-v1",
+      "rows": 20,
+      "items": 20
+    },
+    {
+      "printedPage": 51,
+      "pdfPage": 48,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p51-v1",
+      "rows": 7,
+      "items": 12
+    },
+    {
+      "printedPage": 52,
+      "pdfPage": 49,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p52-v1",
+      "rows": 15,
+      "items": 17
+    },
+    {
+      "printedPage": 53,
+      "pdfPage": 50,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p53-v1",
+      "rows": 23,
+      "items": 24
+    },
+    {
+      "printedPage": 54,
+      "pdfPage": 51,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p54-v1",
+      "rows": 22,
+      "items": 27
+    },
+    {
+      "printedPage": 55,
+      "pdfPage": 52,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p55-v1",
+      "rows": 23,
+      "items": 24
+    },
+    {
+      "printedPage": 56,
+      "pdfPage": 53,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p56-v1",
+      "rows": 25,
+      "items": 25
+    },
+    {
+      "printedPage": 57,
+      "pdfPage": 54,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p57-v1",
+      "rows": 22,
+      "items": 25
+    },
+    {
+      "printedPage": 58,
+      "pdfPage": 55,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p58-v1",
+      "rows": 24,
+      "items": 25
+    },
+    {
+      "printedPage": 59,
+      "pdfPage": 56,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p59-v1",
+      "rows": 17,
+      "items": 19
+    },
+    {
+      "printedPage": 60,
+      "pdfPage": 57,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p60-v1",
+      "rows": 21,
+      "items": 24
+    },
+    {
+      "printedPage": 61,
+      "pdfPage": 58,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p61-v1",
+      "rows": 19,
+      "items": 22
+    },
+    {
+      "printedPage": 62,
+      "pdfPage": 59,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p62-v1",
+      "rows": 20,
+      "items": 21
+    },
+    {
+      "printedPage": 63,
+      "pdfPage": 60,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p63-v1",
+      "rows": 19,
+      "items": 25
+    },
+    {
+      "printedPage": 64,
+      "pdfPage": 61,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p64-v1",
+      "rows": 14,
+      "items": 14
+    },
+    {
+      "printedPage": 65,
+      "pdfPage": 62,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p65-v1",
+      "rows": 15,
+      "items": 18
+    },
+    {
+      "printedPage": 66,
+      "pdfPage": 63,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p66-v1",
+      "rows": 21,
+      "items": 21
+    },
+    {
+      "printedPage": 67,
+      "pdfPage": 64,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p67-v1",
+      "rows": 22,
+      "items": 22
+    },
+    {
+      "printedPage": 68,
+      "pdfPage": 65,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p68-v1",
+      "rows": 9,
+      "items": 9
+    },
+    {
+      "printedPage": 69,
+      "pdfPage": 66,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p69-v1",
+      "rows": 18,
+      "items": 18
+    },
+    {
+      "printedPage": 70,
+      "pdfPage": 67,
+      "section": "chapter-03",
+      "status": "adapted",
+      "lessonId": "rtb-p70-v1",
+      "rows": 9,
+      "items": 15
+    },
+    {
+      "printedPage": 71,
+      "pdfPage": 68,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p71-v1",
+      "rows": 3,
+      "items": 3
+    },
+    {
+      "printedPage": 72,
+      "pdfPage": 69,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p72-v1",
+      "rows": 15,
+      "items": 19
+    },
+    {
+      "printedPage": 73,
+      "pdfPage": 70,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p73-v1",
+      "rows": 13,
+      "items": 20
+    },
+    {
+      "printedPage": 74,
+      "pdfPage": 71,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p74-v1",
+      "rows": 14,
+      "items": 23
+    },
+    {
+      "printedPage": 75,
+      "pdfPage": 72,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p75-v1",
+      "rows": 12,
+      "items": 15
+    },
+    {
+      "printedPage": 76,
+      "pdfPage": 73,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p76-v1",
+      "rows": 12,
+      "items": 19
+    },
+    {
+      "printedPage": 77,
+      "pdfPage": 74,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p77-v1",
+      "rows": 12,
+      "items": 17
+    },
+    {
+      "printedPage": 78,
+      "pdfPage": 75,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p78-v1",
+      "rows": 14,
+      "items": 15
+    },
+    {
+      "printedPage": 79,
+      "pdfPage": 76,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p79-v1",
+      "rows": 12,
+      "items": 17
+    },
+    {
+      "printedPage": 80,
+      "pdfPage": 77,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p80-v1",
+      "rows": 13,
+      "items": 19
+    },
+    {
+      "printedPage": 81,
+      "pdfPage": 78,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p81-v1",
+      "rows": 15,
+      "items": 20
+    },
+    {
+      "printedPage": 82,
+      "pdfPage": 79,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p82-v1",
+      "rows": 14,
+      "items": 16
+    },
+    {
+      "printedPage": 83,
+      "pdfPage": 80,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p83-v1",
+      "rows": 14,
+      "items": 19
+    },
+    {
+      "printedPage": 84,
+      "pdfPage": 81,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p84-v1",
+      "rows": 15,
+      "items": 16
+    },
+    {
+      "printedPage": 85,
+      "pdfPage": 82,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p85-v1",
+      "rows": 12,
+      "items": 20
+    },
+    {
+      "printedPage": 86,
+      "pdfPage": 83,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p86-v1",
+      "rows": 15,
+      "items": 24
+    },
+    {
+      "printedPage": 87,
+      "pdfPage": 84,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p87-v1",
+      "rows": 15,
+      "items": 22
+    },
+    {
+      "printedPage": 88,
+      "pdfPage": 85,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p88-v1",
+      "rows": 15,
+      "items": 22
+    },
+    {
+      "printedPage": 89,
+      "pdfPage": 86,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p89-v1",
+      "rows": 12,
+      "items": 20
+    },
+    {
+      "printedPage": 90,
+      "pdfPage": 87,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p90-v1",
+      "rows": 15,
+      "items": 26
+    },
+    {
+      "printedPage": 91,
+      "pdfPage": 88,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p91-v1",
+      "rows": 11,
+      "items": 29
+    },
+    {
+      "printedPage": 92,
+      "pdfPage": 89,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p92-v1",
+      "rows": 11,
+      "items": 26
+    },
+    {
+      "printedPage": 93,
+      "pdfPage": 90,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p93-v1",
+      "rows": 13,
+      "items": 20
+    },
+    {
+      "printedPage": 94,
+      "pdfPage": 91,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p94-v1",
+      "rows": 14,
+      "items": 19
+    },
+    {
+      "printedPage": 95,
+      "pdfPage": 92,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p95-v1",
+      "rows": 10,
+      "items": 18
+    },
+    {
+      "printedPage": 96,
+      "pdfPage": 93,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p96-v1",
+      "rows": 11,
+      "items": 20
+    },
+    {
+      "printedPage": 97,
+      "pdfPage": 94,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p97-v1",
+      "rows": 17,
+      "items": 22
+    },
+    {
+      "printedPage": 98,
+      "pdfPage": 95,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p98-v1",
+      "rows": 10,
+      "items": 20
+    },
+    {
+      "printedPage": 99,
+      "pdfPage": 96,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p99-v1",
+      "rows": 16,
+      "items": 32
+    },
+    {
+      "printedPage": 100,
+      "pdfPage": 97,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p100-v1",
+      "rows": 12,
+      "items": 20
+    },
+    {
+      "printedPage": 101,
+      "pdfPage": 98,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p101-v1",
+      "rows": 12,
+      "items": 16
+    },
+    {
+      "printedPage": 102,
+      "pdfPage": 99,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p102-v1",
+      "rows": 15,
+      "items": 16
+    },
+    {
+      "printedPage": 103,
+      "pdfPage": 100,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p103-v1",
+      "rows": 14,
+      "items": 17
+    },
+    {
+      "printedPage": 104,
+      "pdfPage": 101,
+      "section": "chapter-04",
+      "status": "adapted",
+      "lessonId": "rtb-p104-v1",
+      "rows": 11,
+      "items": 22
+    },
+    {
+      "printedPage": 105,
+      "pdfPage": 102,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p105-v1",
+      "rows": 7,
+      "items": 9
+    },
+    {
+      "printedPage": 106,
+      "pdfPage": 103,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p106-v1",
+      "rows": 17,
+      "items": 24
+    },
+    {
+      "printedPage": 107,
+      "pdfPage": 104,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p107-v1",
+      "rows": 15,
+      "items": 22
+    },
+    {
+      "printedPage": 108,
+      "pdfPage": 105,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p108-v1",
+      "rows": 14,
+      "items": 23
+    },
+    {
+      "printedPage": 109,
+      "pdfPage": 106,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p109-v1",
+      "rows": 14,
+      "items": 29
+    },
+    {
+      "printedPage": 110,
+      "pdfPage": 107,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p110-v1",
+      "rows": 12,
+      "items": 16
+    },
+    {
+      "printedPage": 111,
+      "pdfPage": 108,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p111-v1",
+      "rows": 11,
+      "items": 13
+    },
+    {
+      "printedPage": 112,
+      "pdfPage": 109,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p112-v1",
+      "rows": 10,
+      "items": 21
+    },
+    {
+      "printedPage": 113,
+      "pdfPage": 110,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p113-v1",
+      "rows": 15,
+      "items": 23
+    },
+    {
+      "printedPage": 114,
+      "pdfPage": 111,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p114-v1",
+      "rows": 13,
+      "items": 27
+    },
+    {
+      "printedPage": 115,
+      "pdfPage": 112,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p115-v1",
+      "rows": 12,
+      "items": 25
+    },
+    {
+      "printedPage": 116,
+      "pdfPage": 113,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p116-v1",
+      "rows": 11,
+      "items": 20
+    },
+    {
+      "printedPage": 117,
+      "pdfPage": 114,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p117-v1",
+      "rows": 11,
+      "items": 21
+    },
+    {
+      "printedPage": 118,
+      "pdfPage": 115,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p118-v1",
+      "rows": 11,
+      "items": 24
+    },
+    {
+      "printedPage": 119,
+      "pdfPage": 116,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p119-v1",
+      "rows": 11,
+      "items": 24
+    },
+    {
+      "printedPage": 120,
+      "pdfPage": 117,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p120-v1",
+      "rows": 12,
+      "items": 21
+    },
+    {
+      "printedPage": 121,
+      "pdfPage": 118,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p121-v1",
+      "rows": 12,
+      "items": 21
+    },
+    {
+      "printedPage": 122,
+      "pdfPage": 119,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p122-v1",
+      "rows": 14,
+      "items": 22
+    },
+    {
+      "printedPage": 123,
+      "pdfPage": 120,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p123-v1",
+      "rows": 12,
+      "items": 23
+    },
+    {
+      "printedPage": 124,
+      "pdfPage": 121,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p124-v1",
+      "rows": 10,
+      "items": 27
+    },
+    {
+      "printedPage": 125,
+      "pdfPage": 122,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p125-v1",
+      "rows": 9,
+      "items": 15
+    },
+    {
+      "printedPage": 126,
+      "pdfPage": 123,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p126-v1",
+      "rows": 9,
+      "items": 20
+    },
+    {
+      "printedPage": 127,
+      "pdfPage": 124,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p127-v1",
+      "rows": 9,
+      "items": 22
+    },
+    {
+      "printedPage": 128,
+      "pdfPage": 125,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p128-v1",
+      "rows": 12,
+      "items": 23
+    },
+    {
+      "printedPage": 129,
+      "pdfPage": 126,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p129-v1",
+      "rows": 12,
+      "items": 24
+    },
+    {
+      "printedPage": 130,
+      "pdfPage": 127,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p130-v1",
+      "rows": 10,
+      "items": 27
+    },
+    {
+      "printedPage": 131,
+      "pdfPage": 128,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p131-v1",
+      "rows": 11,
+      "items": 26
+    },
+    {
+      "printedPage": 132,
+      "pdfPage": 129,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p132-v1",
+      "rows": 11,
+      "items": 18
+    },
+    {
+      "printedPage": 133,
+      "pdfPage": 130,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p133-v1",
+      "rows": 12,
+      "items": 19
+    },
+    {
+      "printedPage": 134,
+      "pdfPage": 131,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p134-v1",
+      "rows": 12,
+      "items": 19
+    },
+    {
+      "printedPage": 135,
+      "pdfPage": 132,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p135-v1",
+      "rows": 12,
+      "items": 26
+    },
+    {
+      "printedPage": 136,
+      "pdfPage": 133,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p136-v1",
+      "rows": 11,
+      "items": 16
+    },
+    {
+      "printedPage": 137,
+      "pdfPage": 134,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p137-v1",
+      "rows": 6,
+      "items": 13
+    },
+    {
+      "printedPage": 138,
+      "pdfPage": 135,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p138-v1",
+      "rows": 8,
+      "items": 25
+    },
+    {
+      "printedPage": 139,
+      "pdfPage": 136,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p139-v1",
+      "rows": 7,
+      "items": 19
+    },
+    {
+      "printedPage": 140,
+      "pdfPage": 137,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p140-v1",
+      "rows": 4,
+      "items": 12
+    },
+    {
+      "printedPage": 141,
+      "pdfPage": 138,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p141-v1",
+      "rows": 5,
+      "items": 16
+    },
+    {
+      "printedPage": 142,
+      "pdfPage": 139,
+      "section": "chapter-05",
+      "status": "adapted",
+      "lessonId": "rtb-p142-v1",
+      "rows": 5,
+      "items": 19
+    },
+    {
+      "printedPage": 143,
+      "pdfPage": 140,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p143-v1",
+      "rows": 8,
+      "items": 16
+    },
+    {
+      "printedPage": 144,
+      "pdfPage": 141,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p144-v1",
+      "rows": 13,
+      "items": 16
+    },
+    {
+      "printedPage": 145,
+      "pdfPage": 142,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p145-v1",
+      "rows": 14,
+      "items": 17
+    },
+    {
+      "printedPage": 146,
+      "pdfPage": 143,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p146-v1",
+      "rows": 14,
+      "items": 20
+    },
+    {
+      "printedPage": 147,
+      "pdfPage": 144,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p147-v1",
+      "rows": 11,
+      "items": 19
+    },
+    {
+      "printedPage": 148,
+      "pdfPage": 145,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p148-v1",
+      "rows": 11,
+      "items": 16
+    },
+    {
+      "printedPage": 149,
+      "pdfPage": 146,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p149-v1",
+      "rows": 11,
+      "items": 15
+    },
+    {
+      "printedPage": 150,
+      "pdfPage": 147,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p150-v1",
+      "rows": 16,
+      "items": 18
+    },
+    {
+      "printedPage": 151,
+      "pdfPage": 148,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p151-v1",
+      "rows": 35,
+      "items": 43
+    },
+    {
+      "printedPage": 152,
+      "pdfPage": 149,
+      "section": "chapter-06",
+      "status": "adapted",
+      "lessonId": "rtb-p152-v1",
+      "rows": 12,
+      "items": 14
+    },
+    {
+      "printedPage": 153,
+      "pdfPage": 150,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p153-v1",
+      "rows": 5,
+      "items": 6
+    },
+    {
+      "printedPage": 154,
+      "pdfPage": 151,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p154-v1",
+      "rows": 14,
+      "items": 18
+    },
+    {
+      "printedPage": 155,
+      "pdfPage": 152,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p155-v1",
+      "rows": 13,
+      "items": 27
+    },
+    {
+      "printedPage": 156,
+      "pdfPage": 153,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p156-v1",
+      "rows": 13,
+      "items": 23
+    },
+    {
+      "printedPage": 157,
+      "pdfPage": 154,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p157-v1",
+      "rows": 16,
+      "items": 23
+    },
+    {
+      "printedPage": 158,
+      "pdfPage": 155,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p158-v1",
+      "rows": 15,
+      "items": 20
+    },
+    {
+      "printedPage": 159,
+      "pdfPage": 156,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p159-v1",
+      "rows": 14,
+      "items": 22
+    },
+    {
+      "printedPage": 160,
+      "pdfPage": 157,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p160-v1",
+      "rows": 11,
+      "items": 17
+    },
+    {
+      "printedPage": 161,
+      "pdfPage": 158,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p161-v1",
+      "rows": 12,
+      "items": 17
+    },
+    {
+      "printedPage": 162,
+      "pdfPage": 159,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p162-v1",
+      "rows": 11,
+      "items": 20
+    },
+    {
+      "printedPage": 163,
+      "pdfPage": 160,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p163-v1",
+      "rows": 13,
+      "items": 21
+    },
+    {
+      "printedPage": 164,
+      "pdfPage": 161,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p164-v1",
+      "rows": 12,
+      "items": 19
+    },
+    {
+      "printedPage": 165,
+      "pdfPage": 162,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p165-v1",
+      "rows": 6,
+      "items": 11
+    },
+    {
+      "printedPage": 166,
+      "pdfPage": 163,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p166-v1",
+      "rows": 6,
+      "items": 10
+    },
+    {
+      "printedPage": 167,
+      "pdfPage": 164,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p167-v1",
+      "rows": 6,
+      "items": 13
+    },
+    {
+      "printedPage": 168,
+      "pdfPage": 165,
+      "section": "chapter-07",
+      "status": "adapted",
+      "lessonId": "rtb-p168-v1",
+      "rows": 7,
+      "items": 13
+    },
+    {
+      "printedPage": 169,
+      "pdfPage": 166,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p169-v1",
+      "rows": 6,
+      "items": 14
+    },
+    {
+      "printedPage": 170,
+      "pdfPage": 167,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p170-v1",
+      "rows": 9,
+      "items": 25
+    },
+    {
+      "printedPage": 171,
+      "pdfPage": 168,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p171-v1",
+      "rows": 10,
+      "items": 28
+    },
+    {
+      "printedPage": 172,
+      "pdfPage": 169,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p172-v1",
+      "rows": 8,
+      "items": 27
+    },
+    {
+      "printedPage": 173,
+      "pdfPage": 170,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p173-v1",
+      "rows": 10,
+      "items": 28
+    },
+    {
+      "printedPage": 174,
+      "pdfPage": 171,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p174-v1",
+      "rows": 11,
+      "items": 23
+    },
+    {
+      "printedPage": 175,
+      "pdfPage": 172,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p175-v1",
+      "rows": 14,
+      "items": 24
+    },
+    {
+      "printedPage": 176,
+      "pdfPage": 173,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p176-v1",
+      "rows": 9,
+      "items": 25
+    },
+    {
+      "printedPage": 177,
+      "pdfPage": 174,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p177-v1",
+      "rows": 10,
+      "items": 23
+    },
+    {
+      "printedPage": 178,
+      "pdfPage": 175,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p178-v1",
+      "rows": 12,
+      "items": 24
+    },
+    {
+      "printedPage": 179,
+      "pdfPage": 176,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p179-v1",
+      "rows": 11,
+      "items": 25
+    },
+    {
+      "printedPage": 180,
+      "pdfPage": 177,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p180-v1",
+      "rows": 14,
+      "items": 30
+    },
+    {
+      "printedPage": 181,
+      "pdfPage": 178,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p181-v1",
+      "rows": 13,
+      "items": 25
+    },
+    {
+      "printedPage": 182,
+      "pdfPage": 179,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p182-v1",
+      "rows": 14,
+      "items": 24
+    },
+    {
+      "printedPage": 183,
+      "pdfPage": 180,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p183-v1",
+      "rows": 13,
+      "items": 28
+    },
+    {
+      "printedPage": 184,
+      "pdfPage": 181,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p184-v1",
+      "rows": 16,
+      "items": 27
+    },
+    {
+      "printedPage": 185,
+      "pdfPage": 182,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p185-v1",
+      "rows": 7,
+      "items": 20
+    },
+    {
+      "printedPage": 186,
+      "pdfPage": 183,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p186-v1",
+      "rows": 5,
+      "items": 13
+    },
+    {
+      "printedPage": 187,
+      "pdfPage": 184,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p187-v1",
+      "rows": 8,
+      "items": 31
+    },
+    {
+      "printedPage": 188,
+      "pdfPage": 185,
+      "section": "chapter-08",
+      "status": "adapted",
+      "lessonId": "rtb-p188-v1",
+      "rows": 8,
+      "items": 29
+    },
+    {
+      "printedPage": 189,
+      "pdfPage": 186,
+      "section": "chapter-09",
+      "status": "adapted",
+      "lessonId": "rtb-p189-v1",
+      "rows": 3,
+      "items": 7
+    },
+    {
+      "printedPage": 190,
+      "pdfPage": 187,
+      "section": "chapter-09",
+      "status": "adapted",
+      "lessonId": "rtb-p190-v1",
+      "rows": 10,
+      "items": 27
+    },
+    {
+      "printedPage": 191,
+      "pdfPage": 188,
+      "section": "chapter-09",
+      "status": "adapted",
+      "lessonId": "rtb-p191-v1",
+      "rows": 6,
+      "items": 21
+    },
+    {
+      "printedPage": 192,
+      "pdfPage": 189,
+      "section": "chapter-09",
+      "status": "adapted",
+      "lessonId": "rtb-p192-v1",
+      "rows": 10,
+      "items": 29
+    },
+    {
+      "printedPage": 193,
+      "pdfPage": 190,
+      "section": "chapter-09",
+      "status": "adapted",
+      "lessonId": "rtb-p193-v1",
+      "rows": 7,
+      "items": 40
+    },
+    {
+      "printedPage": 194,
+      "pdfPage": 191,
+      "section": "chapter-09",
+      "status": "adapted",
+      "lessonId": "rtb-p194-v1",
+      "rows": 8,
+      "items": 20
+    },
+    {
+      "printedPage": 195,
+      "pdfPage": 192,
+      "section": "chapter-09",
+      "status": "adapted",
+      "lessonId": "rtb-p195-v1",
+      "rows": 8,
+      "items": 33
+    },
+    {
+      "printedPage": 196,
+      "pdfPage": 193,
+      "section": "chapter-09",
+      "status": "adapted",
+      "lessonId": "rtb-p196-v1",
+      "rows": 6,
+      "items": 18
+    },
+    {
+      "printedPage": 197,
+      "pdfPage": 194,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p197-v1",
+      "rows": 6,
+      "items": 23
+    },
+    {
+      "printedPage": 198,
+      "pdfPage": 195,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p198-v1",
+      "rows": 10,
+      "items": 44
+    },
+    {
+      "printedPage": 199,
+      "pdfPage": 196,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p199-v1",
+      "rows": 9,
+      "items": 51
+    },
+    {
+      "printedPage": 200,
+      "pdfPage": 197,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p200-v1",
+      "rows": 9,
+      "items": 47
+    },
+    {
+      "printedPage": 201,
+      "pdfPage": 198,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p201-v1",
+      "rows": 8,
+      "items": 47
+    },
+    {
+      "printedPage": 202,
+      "pdfPage": 199,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p202-v1",
+      "rows": 9,
+      "items": 47
+    },
+    {
+      "printedPage": 203,
+      "pdfPage": 200,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p203-v1",
+      "rows": 8,
+      "items": 44
+    },
+    {
+      "printedPage": 204,
+      "pdfPage": 201,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p204-v1",
+      "rows": 9,
+      "items": 51
+    },
+    {
+      "printedPage": 205,
+      "pdfPage": 202,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p205-v1",
+      "rows": 10,
+      "items": 48
+    },
+    {
+      "printedPage": 206,
+      "pdfPage": 203,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p206-v1",
+      "rows": 9,
+      "items": 50
+    },
+    {
+      "printedPage": 207,
+      "pdfPage": 204,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p207-v1",
+      "rows": 8,
+      "items": 41
+    },
+    {
+      "printedPage": 208,
+      "pdfPage": 205,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p208-v1",
+      "rows": 8,
+      "items": 52
+    },
+    {
+      "printedPage": 209,
+      "pdfPage": 206,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p209-v1",
+      "rows": 8,
+      "items": 50
+    },
+    {
+      "printedPage": 210,
+      "pdfPage": 207,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p210-v1",
+      "rows": 8,
+      "items": 47
+    },
+    {
+      "printedPage": 211,
+      "pdfPage": 208,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p211-v1",
+      "rows": 8,
+      "items": 51
+    },
+    {
+      "printedPage": 212,
+      "pdfPage": 209,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p212-v1",
+      "rows": 8,
+      "items": 49
+    },
+    {
+      "printedPage": 213,
+      "pdfPage": 210,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p213-v1",
+      "rows": 8,
+      "items": 49
+    },
+    {
+      "printedPage": 214,
+      "pdfPage": 211,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p214-v1",
+      "rows": 8,
+      "items": 48
+    },
+    {
+      "printedPage": 215,
+      "pdfPage": 212,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p215-v1",
+      "rows": 8,
+      "items": 47
+    },
+    {
+      "printedPage": 216,
+      "pdfPage": 213,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p216-v1",
+      "rows": 8,
+      "items": 43
+    },
+    {
+      "printedPage": 217,
+      "pdfPage": 214,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p217-v1",
+      "rows": 8,
+      "items": 53
+    },
+    {
+      "printedPage": 218,
+      "pdfPage": 215,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p218-v1",
+      "rows": 8,
+      "items": 48
+    },
+    {
+      "printedPage": 219,
+      "pdfPage": 216,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p219-v1",
+      "rows": 7,
+      "items": 45
+    },
+    {
+      "printedPage": 220,
+      "pdfPage": 217,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p220-v1",
+      "rows": 9,
+      "items": 48
+    },
+    {
+      "printedPage": 221,
+      "pdfPage": 218,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p221-v1",
+      "rows": 7,
+      "items": 45
+    },
+    {
+      "printedPage": 222,
+      "pdfPage": 219,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p222-v1",
+      "rows": 7,
+      "items": 42
+    },
+    {
+      "printedPage": 223,
+      "pdfPage": 220,
+      "section": "chapter-10",
+      "status": "adapted",
+      "lessonId": "rtb-p223-v1",
+      "rows": 8,
+      "items": 46
+    },
+    {
+      "printedPage": 225,
+      "pdfPage": 221,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p225-v1",
+      "rows": 7,
+      "items": 7
+    },
+    {
+      "printedPage": 226,
+      "pdfPage": 222,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p226-v1",
+      "rows": 10,
+      "items": 10
+    },
+    {
+      "printedPage": 227,
+      "pdfPage": 223,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p227-v1",
+      "rows": 4,
+      "items": 4
+    },
+    {
+      "printedPage": 228,
+      "pdfPage": 224,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p228-v1",
+      "rows": 7,
+      "items": 7
+    },
+    {
+      "printedPage": 229,
+      "pdfPage": 225,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p229-v1",
+      "rows": 6,
+      "items": 6
+    },
+    {
+      "printedPage": 230,
+      "pdfPage": 226,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p230-v1",
+      "rows": 8,
+      "items": 8
+    },
+    {
+      "printedPage": 231,
+      "pdfPage": 227,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p231-v1",
+      "rows": 9,
+      "items": 9
+    },
+    {
+      "printedPage": 232,
+      "pdfPage": 228,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p232-v1",
+      "rows": 8,
+      "items": 8
+    },
+    {
+      "printedPage": 233,
+      "pdfPage": 229,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p233-v1",
+      "rows": 7,
+      "items": 7
+    },
+    {
+      "printedPage": 234,
+      "pdfPage": 230,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p234-v1",
+      "rows": 9,
+      "items": 9
+    },
+    {
+      "printedPage": 235,
+      "pdfPage": 231,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p235-v1",
+      "rows": 5,
+      "items": 5
+    },
+    {
+      "printedPage": 236,
+      "pdfPage": 232,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p236-v1",
+      "rows": 4,
+      "items": 4
+    },
+    {
+      "printedPage": 237,
+      "pdfPage": 233,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p237-v1",
+      "rows": 6,
+      "items": 6
+    },
+    {
+      "printedPage": 238,
+      "pdfPage": 234,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p238-v1",
+      "rows": 9,
+      "items": 9
+    },
+    {
+      "printedPage": 239,
+      "pdfPage": 235,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p239-v1",
+      "rows": 6,
+      "items": 6
+    },
+    {
+      "printedPage": 240,
+      "pdfPage": 236,
+      "section": "travel-guide",
+      "status": "adapted",
+      "lessonId": "rtb-p240-v1",
+      "rows": 4,
+      "items": 4
+    }
+  ]
+}

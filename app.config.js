@@ -136,7 +136,7 @@ module.exports = () => {
   // Learner apps always resume on the page they left; admin only drops stale task intents.
   const config = {
     ...built,
-    plugins: [...(built.plugins || []), ['./plugins/withStaleDeepLinkGuard', { ignoreChatLinks: built.extra?.appRole !== 'admin' }]],
+    plugins: [...(built.plugins || []), './plugins/withTravelBundleCompression', ['./plugins/withStaleDeepLinkGuard', { ignoreChatLinks: built.extra?.appRole !== 'admin' }]],
   };
   // app.json already contains the project id; environment values only override it.
   // Android's native WebSocket service does not require an EAS or FCM project id.

@@ -11,7 +11,7 @@ const deps=path.resolve('.cache/travel-browser/node_modules'),base=process.env.T
   const see=t=>p.getByText(t,{exact:true}).and(p.locator(':visible')).first();
   const tap=t=>p.getByRole('button',{name:t,exact:true}).click();
   const width=async()=>{const d=await p.evaluate(()=>({c:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));assert.ok(d.s<=d.c+1,JSON.stringify(d));checks++;};
-  await p.goto(base+'/learn/ru/travel',{waitUntil:'networkidle'});await see('جمله‌به‌جمله، برای سفر آماده شو.').waitFor();
+  await p.goto(base+'/learn/ru/travel?edition=legacy',{waitUntil:'networkidle'});await see('جمله‌به‌جمله، برای سفر آماده شو.').waitFor();
   assert.equal(await p.getByRole('button',{name:/^بازکردن درس /}).count(),63);checks++;
   const backdrop=p.getByTestId('travel-backdrop');assert.equal(await backdrop.count(),1);const decor=await backdrop.evaluate(e=>({pointer:getComputedStyle(e).pointerEvents,height:e.getBoundingClientRect().height}));assert.equal(decor.pointer,'none');assert.ok(decor.height>=700);checks+=3;
   await p.evaluate(()=>{localStorage.setItem('ru:linear-sentinel','keep');localStorage.setItem('en:linear-sentinel','keep');});

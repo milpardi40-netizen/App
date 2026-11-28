@@ -11,7 +11,7 @@ globalThis.__travelTest={disk:new Map([['ru:legacy','preserved']]),writes:[],rea
 const state=globalThis.__travelTest;
 const mocks={
  './LocalizedText':`export const LocalizedText='Text',LocalizedTextInput='TextInput',PERSIAN_TRANSLATION_COLOR='#475569';`,
- 'lucide-react-native':`export const Search='Icon',Volume2='Icon',Check='Icon',BookOpen='Icon',ChevronLeft='Icon',Mic='Icon',Play='Icon',ArrowLeft='Icon',ArrowRight='Icon',Home='Icon',Sparkles='Icon',Headphones='Icon',Mic2='Icon',RotateCcw='Icon',Eye='Icon',EyeOff='Icon',X='Icon',CheckCircle2='Icon',ClipboardCheck='Icon',TrainFront='Icon',MapPin='Icon',MessageCircle='Icon',Square='Icon';`,
+ 'lucide-react-native':`export const Search='Icon',Volume2='Icon',Check='Icon',BookOpen='Icon',ChevronLeft='Icon',Mic='Icon',Play='Icon',ArrowLeft='Icon',ArrowRight='Icon',Home='Icon',Sparkles='Icon',Headphones='Icon',Mic2='Icon',RotateCcw='Icon',Eye='Icon',EyeOff='Icon',X='Icon',CheckCircle2='Icon',ClipboardCheck='Icon',TrainFront='Icon',MapPin='Icon',MessageCircle='Icon',Square='Icon',Minus='Icon',Plus='Icon';`,
  '@/components/EnglishSupplementTask':`export const EnglishSupplementTask='Assessment';export const EnglishPalette={primary:'#5146e5',ink:'#211a68',success:'#07886a',danger:'#b4233b',border:'#e3e7f3',muted:'#7c8aa5'};`,
  'react-native':`export const ActivityIndicator='ActivityIndicator',Pressable='Pressable',ScrollView='ScrollView',Modal='Modal',View='View',Image='Image',TextInput='TextInput';export const AppState={currentState:'active',addEventListener:(_,fn)=>{globalThis.__travelTest.appListener=fn;return {remove(){}}}};export const AccessibilityInfo={isReduceMotionEnabled:async()=>true,addEventListener:()=>({remove(){}})};export const Animated={View:'AnimatedView',Value:class{setValue(){}interpolate(){return 0;}},timing:()=>({start(){},stop(){}})};export const StyleSheet={create:x=>x,hairlineWidth:1,absoluteFillObject:{position:'absolute'}};export const Platform={OS:'web',select:x=>x.web??x.default};export const useWindowDimensions=()=>({width:390,height:844});`,
  'expo-router':`export const Redirect='Redirect';const router={push:p=>globalThis.__travelTest.routes.push(['push',p]),replace:p=>globalThis.__travelTest.routes.push(['replace',p]),canGoBack:()=>false};export const useRouter=()=>router,useLocalSearchParams=()=>globalThis.__travelTest.params;`,
@@ -33,7 +33,7 @@ Object.assign(mocks,{
  '@/components/LessonCelebration':`import React from 'react';export default function Done(p){return p.visible?React.createElement('Celebration',p,React.createElement('Pressable',{accessibilityLabel:'ادامه پس از پایان',onPress:p.onContinue}),React.createElement('Pressable',{accessibilityLabel:'شروع دوباره',onPress:p.onRestart})):null;}`,
 });
 (async()=>{
- const built=await esbuild.build({entryPoints:['features/russianTravel/TravelScreen.tsx'],bundle:true,platform:'node',format:'cjs',write:false,jsx:'automatic',loader:{'.jpg':'dataurl','.png':'dataurl'},external:['react','react/jsx-runtime'],plugins:[{name:'travel-boundaries',setup(b){
+ const built=await esbuild.build({entryPoints:['features/russianTravel/TravelScreen.tsx'],bundle:true,platform:'node',format:'cjs',write:false,jsx:'automatic',loader:{'.jpg':'dataurl','.png':'dataurl','.webp':'dataurl'},external:['react','react/jsx-runtime'],plugins:[{name:'travel-boundaries',setup(b){
   b.onResolve({filter:/.*/},a=>mocks[a.path]?{path:a.path,namespace:'mock'}:undefined);
   b.onLoad({filter:/.*/,namespace:'mock'},a=>({contents:mocks[a.path],loader:'js'}));
  }}]});
@@ -46,7 +46,7 @@ Object.assign(mocks,{
  const button=label=>{const b=buttons().find(n=>n.props.accessibilityLabel===label || (!n.props.accessibilityLabel && ['button','radio'].includes(n.props.accessibilityRole) && n.findAllByType('Text').some(t=>t.children.join('')===label)));assert.ok(b,`missing ${label}`);return b;};
  const tap=async label=>{const b=button(label);assert.ok(!b.props.disabled,`disabled ${label}`);await act(async()=>b.props.onPress());};
  const saved=id=>JSON.parse(state.disk.get(key)).lessons[id];
- const mount=async id=>{state.params=id?{id}:{};await act(async()=>{view=create(React.createElement(Screen));});};
+ const mount=async id=>{state.params=id?{id,edition:"legacy"}:{edition:"legacy"};await act(async()=>{view=create(React.createElement(Screen));});};
  const unmount=async()=>{if(view){await act(async()=>view.unmount());view=null;}};
  try{
   for(const lesson of linearLessons){

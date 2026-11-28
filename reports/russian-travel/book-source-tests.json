@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "checks": 21696,
+  "sourceLedgerRows": 2019,
+  "sourceSplitItems": 4271,
+  "allChapterSourceRowsRetainedInOrder": true,
+  "proposedMissionSentencesNotImported": true,
+  "manualEditorialDecisions": 465,
+  "bodyPages": 229,
+  "linguisticPages": 213,
+  "historicalCompanionPages": 16,
+  "historicalCompanionIsVerbatim": false,
+  "originalFacsimilePages": 236,
+  "missingPagesNotInvented": [
+    9,
+    10,
+    224
+  ],
+  "physicalDeviceAudioVerified": false
+}

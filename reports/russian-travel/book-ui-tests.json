@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "checks": 42991,
+  "fullPreviewPageWalks": 229,
+  "previewItems": 5269,
+  "completeBook": true,
+  "automaticSampleAndMicOnSpeakableWordsSentencesAndLetterNames": true,
+  "sourceFramesAndPhonemeTablesNotScored": true,
+  "studyModeStillAutoplays": true,
+  "oldTravelAndLanguageKeysPreserved": true,
+  "readWriteFailuresGuarded": true,
+  "boundaries": "Native view/router/storage/TTS simulation; not physical-device audio verification."
+}

@@ -244,11 +244,13 @@ jobs:
       - &prebuild
         name: Generate the native Android project
         run: |
+          node scripts/prepare-russian-travel-source.cjs
           rm -rf android
           npx expo prebuild --platform android --no-install --non-interactive
           # Both phone ABIs in one APK; JNI libraries are compressed for extraction at install.
           echo "architectures: $(grep reactNativeArchitectures android/gradle.properties)"
           grep -n abiFilters android/app/build.gradle || true
+          grep -n enableBundleCompression android/app/build.gradle || true
           echo "applicationId: $(grep -m1 applicationId android/app/build.gradle)"
       - &validate
         name: Verify the Firebase-free chat alert path
@@ -257,6 +259,7 @@ jobs:
           npm run validate:apk-filenames
           npm run validate:learning-home
           npm run validate:russian-travel
+          npm run validate:russian-travel-book
           npm run validate:background-notifications
           npm run validate:narration
           npm run validate:assessment

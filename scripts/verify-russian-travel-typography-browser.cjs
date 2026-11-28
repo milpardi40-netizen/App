@@ -8,7 +8,7 @@ const deps=path.resolve('.cache/travel-browser/node_modules'),base=process.env.T
   const see=t=>p.getByText(t,{exact:true}).and(p.locator(':visible')).first();
   const tap=t=>p.getByRole('button',{name:t,exact:true}).click();
   const bold=async()=>{const faces=await p.locator('[dir="rtl"],[dir="ltr"]').evaluateAll(nodes=>nodes.filter(e=>e.childElementCount===0&&e.getClientRects().length&&e.textContent.trim()).map(e=>getComputedStyle(e).fontFamily).filter(f=>/Beiruti|Inter/.test(f)));assert.ok(faces.length>0);assert.ok(faces.every(f=>/Bold/.test(f)),JSON.stringify(faces));checks++;};
-  await p.goto(base+'/learn/ru/travel',{waitUntil:'networkidle'});await see('جمله‌به‌جمله، برای سفر آماده شو.').waitFor();await bold();
+  await p.goto(base+'/learn/ru/travel?edition=legacy',{waitUntil:'networkidle'});await see('جمله‌به‌جمله، برای سفر آماده شو.').waitFor();await bold();
   assert.equal(await p.evaluate(()=>document.fonts.check('400 16px "Beiruti-Bold"','فارسی')),true);checks++;
   await tap('بازکردن درس ۱: مترو کجاست؟');await tap('ادامه بدون میکروفن');await bold();
   const font=await see('مترو کجاست؟').evaluate(e=>{const s=getComputedStyle(e);return {family:s.fontFamily,weight:s.fontWeight,size:s.fontSize};});assert.match(font.family,/Beiruti-Bold/);assert.equal(font.weight,'400');assert.ok(parseFloat(font.size)<20);checks+=3;

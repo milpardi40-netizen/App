@@ -3,7 +3,10 @@ import { missionLessonOrder } from './missions';
 import { travelPilotFor } from './pilot';
 
 export type LinearItemKind = 'word'|'phrase'|'sentence'|'usage'|'check';
-export type LinearTravelItem = { id:string;kind:LinearItemKind;ru:string;fa:string;sourceRefs:string[];parts:TravelPhrase[];options?:TravelPhrase[];correct?:number };
+export type LinearTravelItem = { id:string;kind:LinearItemKind;ru:string;fa:string;sourceRefs:string[];parts:TravelPhrase[];options?:TravelPhrase[];correct?:number;
+ /** Optional source-book presentation; absent in the shipped authored course. */
+ speechText?:string;listenOnly?:boolean;annotation?:string;sourceLabel?:string;originalText?:string;
+};
 export type LinearTravelLesson = {id:string;number:number;title:string;section:number;chapter:string;situation:string;items:LinearTravelItem[]};
 export const LINEAR_KIND_LABEL:Record<LinearItemKind,string>={word:'واژه',phrase:'عبارت',sentence:'جمله',usage:'نکتهٔ کاربردی',check:'یادآوری'};
 const normalized=(s:string)=>s.toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
@@ -35,7 +38,11 @@ export type LinearOutcome={status:'viewed'|'spoken'|'deferred'|'correct';score?:
 export type LinearTravelSession={version:1;cursor:number;furthest:number;outcomes:Record<string,LinearOutcome>;completedAt?:number};
 export const newLinearTravelSession=():LinearTravelSession=>({version:1,cursor:0,furthest:0,outcomes:{}});
 export function validateLinearTravelSession(id:string,s:LinearTravelSession):void {
- const lesson=linearTravelFor(id);const natural=(v:unknown):v is number=>Number.isSafeInteger(v)&&(v as number)>=0;
+ validateLinearSessionForLesson(linearTravelFor(id),s);
+}
+/** An explicit lesson is required: a book session must never validate against legacy IDs. */
+export function validateLinearSessionForLesson(lesson:LinearTravelLesson|undefined,s:LinearTravelSession):void {
+ const natural=(v:unknown):v is number=>Number.isSafeInteger(v)&&(v as number)>=0;
  if(!lesson||!s||s.version!==1||!natural(s.cursor)||!natural(s.furthest)||s.cursor>s.furthest||s.furthest>=lesson.items.length||!s.outcomes||typeof s.outcomes!=='object'||Array.isArray(s.outcomes))throw Error('Invalid linear travel session');
  for(const [key,value] of Object.entries(s.outcomes)){
   const index=lesson.items.findIndex(i=>i.id===key);const item=lesson.items[index];

@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "checks": 3482,
+  "fullPreviewPageWalks": 40,
+  "previewItems": 872,
+  "completeBook": false,
+  "pendingPages": 189,
+  "viewports": [
+    320,
+    390,
+    1280
+  ],
+  "noHorizontalOverflow": true,
+  "oldTravelHistoryPreserved": true,
+  "unchangedCyrillicFont": {
+    "fontFamily": "Inter-Bold",
+    "fontSize": "20.7px"
+  },
+  "pageErrors": [],
+  "physicalDeviceAudioVerified": false
+}

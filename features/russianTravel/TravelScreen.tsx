@@ -14,8 +14,14 @@ import {TravelCanvas} from './TravelCanvas';
 import LinearLesson,{LinearAction} from './LinearTravelLesson';
 import LinearHome from './LinearTravelHome';
 import {ls} from './LinearTravelStyles';
+import BookTravelWorkspace from './BookTravelWorkspace';
 const store=createTravelStore(AsyncStorage);
-export default function TravelScreen(){return isLanguageEnabled('ru')?<TravelTypography><TravelCanvas><TravelWorkspace/></TravelCanvas></TravelTypography>:<Redirect href={'/languages' as never}/>;}
+export default function TravelScreen(){
+ const {edition,id}=useLocalSearchParams<{edition?:string;id?:string}>();
+ const legacyLink=typeof id==='string'&&id.startsWith('rt-');
+ if(edition!=='legacy'&&!legacyLink&&isLanguageEnabled('ru'))return <TravelTypography><TravelCanvas><BookTravelWorkspace/></TravelCanvas></TravelTypography>;
+ return isLanguageEnabled('ru')?<TravelTypography><TravelCanvas><TravelWorkspace/></TravelCanvas></TravelTypography>:<Redirect href={'/languages' as never}/>;
+}
 function TravelWorkspace(){
  const router=useRouter();const params=useLocalSearchParams<{id?:string}>();const id=typeof params.id==='string'?params.id:undefined;
  const lesson=id?linearTravelFor(id):undefined;
@@ -43,9 +49,9 @@ function TravelWorkspace(){
   const failure=()=>{if(!settled&&mounted.current&&speechRun.current===run){settled=true;setPlaying(false);setSpeechError('صدای روسی پخش نشد. موتور گفتار روسی دستگاه یا مرورگر را بررسی کنید؛ متن و تمرین‌ها در دسترس‌اند.');onFailure?.();}};
   void playRussianSpeech(text,narrationRate('ru-RU', slow ? 'slow' : 'listen'),failure,()=>{if(!settled&&mounted.current&&speechRun.current===run){settled=true;setPlaying(false);onDone?.();}}).catch(failure);
  };
- const home=()=>{stop();router.replace('/learn/ru/travel' as never);};
+ const home=()=>{stop();router.replace({pathname:'/learn/ru/travel',params:{edition:'legacy'}} as never);};
  const open=(l:LinearTravelLesson)=>{stop();router.push({pathname:'/learn/ru/travel',params:{id:l.id}} as never);};
  if(lesson)return <LinearLesson key={lesson.id} lesson={lesson} progress={progress} commit={commit} ready={ready} disabled={!ready||busy} error={error} speechError={speechError} playing={playing} active={focused} reload={()=>void load()} speak={speak} stop={stop} onBack={home} onNext={()=>{const next=LINEAR_TRAVEL_LESSONS[lesson.number];if(next){stop();router.replace({pathname:'/learn/ru/travel',params:{id:next.id}} as never);}else home();}}/>;
  if(id)return <View style={[ls.root,ls.page]}><Text style={ls.note}>شناسهٔ درس معتبر نیست. از فهرست سفر انتخاب کنید.</Text><LinearAction label="فهرست درس‌های سفر" onPress={home}/></View>;
- return <LinearHome progress={progress} ready={ready} error={error} reload={()=>void load()} open={open} exit={()=>{stop();router.replace('/languages' as never);}}/>;
+ return <LinearHome onBook={()=>{stop();router.push({pathname:'/learn/ru/travel',params:{edition:'book'}} as never);}} progress={progress} ready={ready} error={error} reload={()=>void load()} open={open} exit={()=>{stop();router.replace('/languages' as never);}}/>;
 }
