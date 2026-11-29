@@ -1,3 +1,46 @@
+# Milo APKs — build #96 (versionCode 196 / 1.0.196)
+
+Release page: https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-96
+
+این بیلد از شاخۀ `arena/2deba9fd-app` در کامیت `496cae6f2d72bb6413cbab305cfd1da741d4a5d7` ساخته شده است (workflow_dispatch با `learner_login=true`). محتوایش همان «مرور کامل سطح» (مرور پایان هر سطح برای همۀ دوره‌ها) به‌علاوۀ اصلاح موک CI برای آیکون جدید است. هشت آزمون ارتقای نصب درجا (۱۹۴←۱۹۶ و ۱۹۲←۱۹۶) روی شبیه‌ساز Android API 30 با حفظ marker دادهٔ خصوصی پاس شد؛ امضای هر شش APK همان گواهی `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c` است.
+
+| فایل | زبان‌ها | ورود | حجم | لینک مستقیم |
+|---|---|---|---|---|
+| `MiloLang.3.apk` | en, ru | ندارد | ۴۱٫۰ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-96/MiloLang.3.apk |
+| `login.MiloLang.3.apk` | en, ru | دارد | ۴۱٫۰ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-96/login.MiloLang.3.apk |
+| `MiloLang.apk` | en, fr, tr, es, de, ar | ندارد | ۲۵٫۹ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-96/MiloLang.apk |
+| `login.MiloLang.apk` | en, fr, tr, es, de, ar | دارد | ۲۵٫۹ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-96/login.MiloLang.apk |
+| `english.apk` | en | ندارد | ۲۱٫۴ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-96/english.apk |
+| `AdminApp.apk` | en, tr (پنل مدیریت) | — | ۱۹٫۵ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-96/AdminApp.apk |
+| `AdminApp-web.zip` | پنل مدیریت وب | — | ۲٫۵ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-96/AdminApp-web.zip |
+
+## SHA-256
+
+مقادیر زیر digest متادیتای خودِ assetهای ریلیز هستند؛ در این محیط assetها (`release-assets.githubusercontent.com`) بسته‌اند، پس فایل‌ها دانلود و محلی هاش نشدند (مثل build #25). فایل‌های `<name>.sha256` کنار هر asset هم روی همین ریلیز هستند و در CI هنگام ساخت حساب شده‌اند.
+
+```
+AdminApp.apk        688a07da9a97f5cb8f735f13e8336818649986c819cd7e9b132f17ea93c4177a
+AdminApp-web.zip    262767f8b45ad211000832f40d6a7787148dbd03213aea402f6f2291e3a6e20c
+english.apk         c35d2fdf795f37fc0d78d94ad935236514b8a4bd3f4666cb6cf28d7eaeaf401d
+login.MiloLang.3.apk 11266fbc0f08394fd417e57e5d1dfa6adb8fe5e507f380047ff47f1aaa3fa4f2
+login.MiloLang.apk  322975e508362cf901604ca9419ae84b75203e076c51c6e75563389b399cb778
+MiloLang.3.apk      81231c700e92fb1ea1de0f0f40fd7e477223a3c618095fc8d90183f359d107ab
+MiloLang.apk        4b2422bfd772f1efc2f21969c57da3a693df17fd1de5c6cf9b07e8beed9712cb
+```
+
+## یادداشت
+
+- `versionCode` در CI برابر `100 + شمارهٔ ریلیز` است، پس این بیلد **۱۹۶** است؛ در پنل مدیریت (Admin App → به‌روزرسانی اپ‌ها) همان عدد را وارد کنید. شمارهٔ ۹۵ مصرف‌نشد (نخستین dispatch این بیلد، run 46263770918، در مرحلهٔ «Verify the Firebase-free chat alert path» به‌خاطر موک lucide که هنوز `BookOpenCheck` را export نمی‌کرد شکست خورد؛ اصلاح شد و بیلد دوباره با run 46264376794 گرفته شد؛ ریلیزِ خودش publish نشد).
+- **رکوردهای به‌روزرسانی درون‌اپ خودکار نوشته نشد** («In-app release records: not registered automatically» در متن ریلیز): `SUPABASE_SERVICE_ROLE_KEY` در این اجرا در دسترس نبود (خواندن secrets برای این توکن ۴۰۳ است و فهرست اجرا برای ۱۹۴ هم همین را نشان می‌داد). نسخه‌ها روی گوشی‌ها خودکار پیشنهاد نمی‌شوند؛ برای فعال‌شدن، URL هر asset و `version_code: 196` را از پنل مدیریت منتشر کنید.
+- هر شش APK دو ABI دارند (`arm64-v8a` و `armeabi-v7a`) و `minSdk` 24 است.
+- Payload همهٔ بیلدها در خود CI گذشت (`verify-scoped-apk` برای applicationId، scope زبان‌ها، zip alignment و امضا)؛ `verify-upgrades` ارتقای درجا و حفظ marker داده را روی شبیه‌ساز API 30 تأیید کرد. تست روی سخت‌افزار واقعی (صدا/میکروفن) انجام نشده است.
+- `verify-russian-redesign.cjs` روی پایهٔ دست‌نخورده هم قرمز است (انتظار قدیمیِ ۸ جمله برای ru-pre-01 در برابر ۱۲ جملهٔ واقعی)؛ این بیلد را متأثر نمی‌کند و تضعیفش نکرده‌ام.
+- پیش‌نمایش زندهٔ وب در همان نشست سرو می‌شود؛ این ریلیز Android است و APKها در همین صفحه هستند.
+
+بیلد قبلی: `milo-requested-94` (versionCode ۱۹۴) — https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-94
+
+---
+
 # Milo APKs — build #25 (versionCode 125 / 1.0.125)
 
 Release page: https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-25
