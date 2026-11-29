@@ -244,20 +244,43 @@ jobs:
       - &prebuild
         name: Generate the native Android project
         run: |
+          node scripts/prepare-russian-travel-source.cjs
           rm -rf android
           npx expo prebuild --platform android --no-install --non-interactive
           # Both phone ABIs in one APK; JNI libraries are compressed for extraction at install.
           echo "architectures: $(grep reactNativeArchitectures android/gradle.properties)"
           grep -n abiFilters android/app/build.gradle || true
+          grep -n enableBundleCompression android/app/build.gradle || true
           echo "applicationId: $(grep -m1 applicationId android/app/build.gradle)"
       - &validate
         name: Verify the Firebase-free chat alert path
+        # Regression tests exercise all authoring stores, not this APK's scope.
+        env:
+          MILO_ADMIN_APP: 'false'
+          EXPO_PUBLIC_MILO_ADMIN_APP: 'false'
+          EXPO_PUBLIC_ENABLE_EDUCATION_ADMIN: 'false'
+          EXPO_PUBLIC_RUSSIAN_ONLY: 'false'
+          EXPO_PUBLIC_LANGUAGE_SCOPE: 'en,ru,tr,de,fr,es,ar'
         run: |
+          node scripts/verify-build-scope.cjs
           npm run validate:apk-download
+          npm run validate:apk-filenames
+          npm run validate:learning-home
+          npm run validate:russian-travel
+          npm run validate:russian-travel-book
           npm run validate:background-notifications
           npm run validate:narration
           npm run validate:assessment
           npm run validate:progress
+          npm run validate:learner-controls
+          npm run validate:level-resume
+          npm run validate:study-reminder
+          npm run validate:app-guide
+          npm run validate:prea1-balance
+          npm run validate:lesson-assessment
+          npm run validate:operator-speech
+          npm run validate:dialogue-room
+          npm run validate:conversation-home
       - &build
         name: Build the release APK
         shell: bash
@@ -299,6 +322,7 @@ jobs:
           print(f'{apk}: expected_package={expected_pkg} scope={expected_scope} foreign_scopes={others}')
           print(f'{apk}: standalone OK ({len(bundle)} bytes of JS)')
           PY
+          python3 scripts/verify-scoped-apk.py "$APK_NAME"
           ls -lh "$APK_NAME"
           sha256sum "$APK_NAME" | tee "$APK_NAME.sha256"
       - &upload
@@ -331,7 +355,7 @@ jobs:
       EXPO_PUBLIC_LANGUAGE_SCOPE: ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar' }}
       EXPECTED_PACKAGE: 'com.devicecontrol.milomultilang'
       EXPECTED_SCOPE: ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar' }}
-      APK_NAME: 'login.5update.apk'
+      APK_NAME: 'login.MiloLang.apk'
     steps:
       - *checkout
       - *node
@@ -364,7 +388,7 @@ jobs:
       EXPO_PUBLIC_LANGUAGE_SCOPE: 'en,ru'
       EXPECTED_PACKAGE: 'com.devicecontrol.milolang2'
       EXPECTED_SCOPE: 'en,ru'
-      APK_NAME: 'login.2update.apk'
+      APK_NAME: 'login.MiloLang.3.apk'
     steps:
       - *checkout
       - *node
@@ -396,7 +420,7 @@ jobs:
       MILO_APP_DISPLAY_NAME: "MiloLang ${{ inputs.language_scope_nologin || 'en,ru' }}"
       EXPECTED_PACKAGE: 'com.devicecontrol.companion'
       EXPECTED_SCOPE: ${{ inputs.language_scope_nologin || 'en,ru' }}
-      APK_NAME: '2update.apk'
+      APK_NAME: 'MiloLang.3.apk'
     steps:
       - *checkout
       - *node
@@ -428,7 +452,7 @@ jobs:
       EXPO_PUBLIC_LANGUAGE_SCOPE: ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar' }}
       EXPECTED_PACKAGE: 'com.devicecontrol.milofive'
       EXPECTED_SCOPE: ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar' }}
-      APK_NAME: '5update.apk'
+      APK_NAME: 'MiloLang.apk'
     steps:
       - *checkout
       - *node
@@ -594,16 +618,16 @@ jobs:
 
             - `AdminApp.apk` — manager app, package `com.devicecontrol.miloadmin`, languages en, tr
             - `AdminApp-web.zip` — the same management panel as a static website (unzip and serve the folder)
-            - `login.5update.apk` — MiloMultiLanguage WITH login, package `com.devicecontrol.milomultilang`, languages ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar' }}
-            - `2update.apk` — MiloMultiLanguage WITHOUT login, package `com.devicecontrol.companion`, languages en, ru
-            - `login.2update.apk` — two-language MiloLang WITH login, package `com.devicecontrol.milolang2`, languages en, ru
-            - `5update.apk` — six-language MiloMultiLanguage WITHOUT login, package `com.devicecontrol.milofive`, languages ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar' }}
+            - `login.MiloLang.apk` — MiloMultiLanguage WITH login, package `com.devicecontrol.milomultilang`, languages ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar' }}
+            - `MiloLang.3.apk` — three-section MiloLang (English, main Russian, travel Russian) WITHOUT login, package `com.devicecontrol.companion`, languages en, ru
+            - `login.MiloLang.3.apk` — three-section MiloLang (English, main Russian, travel Russian) WITH login, package `com.devicecontrol.milolang2`, languages en, ru
+            - `MiloLang.apk` — six-language MiloMultiLanguage WITHOUT login, package `com.devicecontrol.milofive`, languages ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar' }}
             - `english.apk` — English-only MiloLang WITHOUT login, package `com.devicecontrol.miloenglish`, language en
           files: |
             out/AdminApp.apk/AdminApp.apk
-            out/2update.apk/2update.apk
+            out/MiloLang.3.apk/MiloLang.3.apk
             out/AdminApp.apk/AdminApp.apk.sha256
-            out/2update.apk/2update.apk.sha256
+            out/MiloLang.3.apk/MiloLang.3.apk.sha256
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -614,8 +638,8 @@ jobs:
         with:
           tag_name: milo-requested-${{ env.RELEASE_SEQUENCE }}
           files: |
-            out/5update.apk/5update.apk
-            out/5update.apk/5update.apk.sha256
+            out/MiloLang.apk/MiloLang.apk
+            out/MiloLang.apk/MiloLang.apk.sha256
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -638,8 +662,8 @@ jobs:
         with:
           tag_name: milo-requested-${{ env.RELEASE_SEQUENCE }}
           files: |
-            out/login.5update.apk/login.5update.apk
-            out/login.5update.apk/login.5update.apk.sha256
+            out/login.MiloLang.apk/login.MiloLang.apk
+            out/login.MiloLang.apk/login.MiloLang.apk.sha256
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -650,8 +674,8 @@ jobs:
         with:
           tag_name: milo-requested-${{ env.RELEASE_SEQUENCE }}
           files: |
-            out/login.2update.apk/login.2update.apk
-            out/login.2update.apk/login.2update.apk.sha256
+            out/login.MiloLang.3.apk/login.MiloLang.3.apk
+            out/login.MiloLang.3.apk/login.MiloLang.3.apk.sha256
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -698,11 +722,11 @@ jobs:
               '{package_name:$pkg, platform:"android", version_name:$vn, version_code:$vc, download_url:$url, file_size:$size, sha256:$sha, release_notes:$notes, mandatory:false, published:true}')
             rows="$rows$row,"
           done <<'LIST'
-          com.devicecontrol.milofive|5update.apk
-          com.devicecontrol.milomultilang|login.5update.apk
+          com.devicecontrol.milofive|MiloLang.apk
+          com.devicecontrol.milomultilang|login.MiloLang.apk
           com.devicecontrol.miloenglish|english.apk
-          com.devicecontrol.companion|2update.apk
-          com.devicecontrol.milolang2|login.2update.apk
+          com.devicecontrol.companion|MiloLang.3.apk
+          com.devicecontrol.milolang2|login.MiloLang.3.apk
           com.devicecontrol.miloadmin|AdminApp.apk
           LIST
           body="[${rows%,}]"
@@ -726,7 +750,7 @@ jobs:
         run: |
           python3 - <<'PY' > breakdown.md
           import zipfile, collections, os
-          apk = 'out/5update.apk/5update.apk'
+          apk = 'out/MiloLang.apk/MiloLang.apk'
           groups = collections.Counter(); raw = collections.Counter(); files = []
           with zipfile.ZipFile(apk) as z:
               for i in z.infolist():
@@ -741,7 +765,7 @@ jobs:
                   groups[g] += i.compress_size; raw[g] += i.file_size
                   files.append((i.compress_size, n))
           total = os.path.getsize(apk)
-          print(f'### APK size breakdown — 5update.apk ({total/1048576:.1f} MB)\n')
+          print(f'### APK size breakdown — MiloLang.apk ({total/1048576:.1f} MB)\n')
           print('| part | compressed in APK | uncompressed |\n|---|---:|---:|')
           for g, c in groups.most_common():
               print(f'| {g} | {c/1048576:.1f} MB | {raw[g]/1048576:.1f} MB |')

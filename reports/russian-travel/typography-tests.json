@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "checks": 28,
+  "scope": "real text/input components and subtree provider; default course typography unchanged; bundled bold 700 mixed-script faces with native weight 400 (no synthetic doubling); smaller travel text with 12px minimum and preserved user scale",
+  "persianFont": "Beiruti-Bold",
+  "cyrillicFont": "Inter-Bold",
+  "fontOutlineWeight": 700,
+  "nativeFontWeight": 400,
+  "exampleSentenceSize": 20.7
+}

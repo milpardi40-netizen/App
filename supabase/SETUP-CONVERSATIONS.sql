@@ -1,6 +1,6 @@
 -- ============================================================
 -- Companion English: private real-person conversations
--- Run once in Supabase SQL Editor after SETUP-ALL-IN-ONE.sql.
+-- Run once in Supabase SQL Editor. No device-control schema is required.
 -- Requires Authentication > Providers > Anonymous Sign-Ins = ON.
 -- ============================================================
 

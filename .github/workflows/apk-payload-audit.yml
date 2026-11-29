@@ -1,0 +1,32 @@
+name: Read-only published APK audit
+on:
+  push:
+    paths:
+      - '.github/workflows/apk-payload-audit.yml'
+      - 'scripts/audit-apk-payload.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact existing release (no build)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .cache/apk191-audit
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/milo-requested-91" > .cache/apk191-release.json
+          gh release download milo-requested-91 --pattern '*.apk' --dir .cache/apk191-audit
+      - name: Measure archive contents and verify checksums
+        run: |
+          AAPT=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)
+          test -x "$AAPT"
+          python3 scripts/audit-apk-payload.py --release .cache/apk191-release.json --apk-dir .cache/apk191-audit --output .cache/apk191-payload-audit.json --aapt "$AAPT" --notice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk191-payload-audit
+          path: .cache/apk191-payload-audit.json
+          retention-days: 14

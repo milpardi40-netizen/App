@@ -1,0 +1,194 @@
+{
+  "version": "1.0.192",
+  "releaseTag": "milo-requested-92",
+  "sourceCommit": "aa7513c1f9211f63fd4d7618bbc8965da5c72433",
+  "runId": 46250462102,
+  "runConclusion": "success",
+  "jobs": [
+    {
+      "name": "release-number",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141307295764"
+    },
+    {
+      "name": "admin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141307323282"
+    },
+    {
+      "name": "learner-english-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141307323340"
+    },
+    {
+      "name": "learner-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141307323345"
+    },
+    {
+      "name": "learner-login-two",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141307323354"
+    },
+    {
+      "name": "learner-five-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141307323385"
+    },
+    {
+      "name": "admin-web",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141307323405"
+    },
+    {
+      "name": "learner-login",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141307323463"
+    },
+    {
+      "name": "verify-upgrades",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141311497563"
+    },
+    {
+      "name": "publish",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46250462102/job/141312374619"
+    }
+  ],
+  "apkEvidence": "Published release asset sizes and SHA256 digests from GitHub API; per-APK native payload gates passed on the build runners. APKs were not downloaded or remeasured locally.",
+  "nativePayloadAssertions": [
+    "only active main curricula and travel payload",
+    "no admin routes in learner bundles",
+    "no legacy device runtime or permissions route",
+    "only active language artwork",
+    "all five original audited splash hashes present exactly once",
+    "eight used fonts, no removed weights",
+    "bundle DEFLATE compression",
+    "no location permissions",
+    "exactly 236 offline book pages only in Russian variants"
+  ],
+  "upgradeChecks": {
+    "count": 8,
+    "androidApi": 30,
+    "minSdk": 24,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "sameSignerSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "privateDataMarkerSurvives": true,
+    "boundaries": "Emulator APK replacement and private-data marker; not a real-device audio test or an interactive app launch test."
+  },
+  "adminReadinessParity": {
+    "baseline": "4e9bfbe",
+    "byteIdentical": true,
+    "bytes": 34269,
+    "sha256": "de3c9d4920a89cc42b3946cdabafc76b5e15284ccbe52a880e8c635505a446ad",
+    "languages": [
+      "en",
+      "ru",
+      "tr",
+      "de",
+      "fr",
+      "es"
+    ]
+  },
+  "automaticInAppRegistration": false,
+  "apks": [
+    {
+      "name": "AdminApp.apk",
+      "bytes": 20436087,
+      "sha256": "4bc281244cf28217f8b85a2fe42c7077cd49d668295d03271ecf34a6149d506c",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-92/AdminApp.apk",
+      "previous191Bytes": 44897622,
+      "savedBytes": 24461535,
+      "savedPercent": 54.48,
+      "courseScope": [],
+      "nativePayloadGate": "PASS",
+      "sourceBookPages": 0
+    },
+    {
+      "name": "english.apk",
+      "bytes": 22401969,
+      "sha256": "b2bfd7c5e69fd6a40855ff015becde22fff328a2c8dbcea9157a1dd2f6ea564c",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-92/english.apk",
+      "previous191Bytes": 45075016,
+      "savedBytes": 22673047,
+      "savedPercent": 50.3,
+      "courseScope": [
+        "en"
+      ],
+      "nativePayloadGate": "PASS",
+      "sourceBookPages": 0
+    },
+    {
+      "name": "login.MiloLang.3.apk",
+      "bytes": 43012039,
+      "sha256": "17d3de6b087287694c24e1dab618fc07039032fdcecdb4616956cd792149a1c7",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-92/login.MiloLang.3.apk",
+      "previous191Bytes": 49973814,
+      "savedBytes": 6961775,
+      "savedPercent": 13.93,
+      "courseScope": [
+        "en",
+        "ru"
+      ],
+      "nativePayloadGate": "PASS",
+      "sourceBookPages": 236
+    },
+    {
+      "name": "login.MiloLang.apk",
+      "bytes": 27209689,
+      "sha256": "cbd3b9545b05dde6660d5faa8067f3fe1f58021516ade000e196557b9f90c492",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-92/login.MiloLang.apk",
+      "previous191Bytes": 45074632,
+      "savedBytes": 17864943,
+      "savedPercent": 39.63,
+      "courseScope": [
+        "en",
+        "de",
+        "fr",
+        "tr",
+        "es",
+        "ar"
+      ],
+      "nativePayloadGate": "PASS",
+      "sourceBookPages": 0
+    },
+    {
+      "name": "MiloLang.3.apk",
+      "bytes": 43012031,
+      "sha256": "b812f9b90a5f097c59dba3479e238c4439d61986457060c21985780b70288a97",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-92/MiloLang.3.apk",
+      "previous191Bytes": 49973826,
+      "savedBytes": 6961795,
+      "savedPercent": 13.93,
+      "courseScope": [
+        "en",
+        "ru"
+      ],
+      "nativePayloadGate": "PASS",
+      "sourceBookPages": 236
+    },
+    {
+      "name": "MiloLang.apk",
+      "bytes": 27209837,
+      "sha256": "fc9396b1aae4eb8bbbacd2a40e401b68e81469b126f0d44466ef6512a151a6c6",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-92/MiloLang.apk",
+      "previous191Bytes": 45074680,
+      "savedBytes": 17864843,
+      "savedPercent": 39.63,
+      "courseScope": [
+        "en",
+        "fr",
+        "tr",
+        "es",
+        "de",
+        "ar"
+      ],
+      "nativePayloadGate": "PASS",
+      "sourceBookPages": 0
+    }
+  ]
+}

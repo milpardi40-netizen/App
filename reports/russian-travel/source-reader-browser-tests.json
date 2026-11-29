@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "checks": 725,
+  "sourceImagesLoaded": 236,
+  "printedOrderAndLabels": true,
+  "viewports": [
+    320,
+    390,
+    1280
+  ],
+  "noPageOverflowWithZoom": true,
+  "noTeachingProgressGranted": true,
+  "missingPageNotInvented": true,
+  "guideHistoricalWarning": true,
+  "completeTeachingCourse": true,
+  "physicalDeviceVerified": false
+}

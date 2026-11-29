@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "template": "actual English shared chrome, styles, continue card, ten-stage flow and widgets",
+  "lessons": 2,
+  "renderedSentenceCardParity": {
+    "english": {
+      "radius": "26px",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(227, 231, 243)",
+      "width": 367,
+      "textSize": "29.8px",
+      "textFont": "\"Times New Roman\", Times, serif"
+    },
+    "travel": {
+      "radius": "26px",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(227, 231, 243)",
+      "width": 367,
+      "textSize": "29.8px",
+      "textFont": "\"Times New Roman\", Times, serif"
+    }
+  },
+  "checks": [
+    "English home and lesson still open",
+    "travel home uses shared continue card",
+    "both lessons traverse all English stages",
+    "sentence position survives refresh",
+    "real English sentence builder",
+    "real English assessment component with travel-only persistence",
+    "real dialogue-room UI",
+    "real completion modal and 1→2 navigation",
+    "travel state isolated",
+    "no uncaught page errors",
+    "320/390/1280px document width"
+  ],
+  "audibleTTSVerified": false,
+  "speechRecognitionVerified": false,
+  "physicalDeviceVerified": false
+}

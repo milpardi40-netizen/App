@@ -1,6 +1,7 @@
 // Load public connection defaults into the actual Expo child process.
 if(process.argv[2]==='start')process.env.NODE_ENV ||= 'development';
 await import('./load-public-connection.mjs');
+await import('./prepare-russian-travel-source.cjs');
 if (process.argv[2] === 'start' || (process.argv[2] === 'export' && process.argv.includes('web'))) {
   await import('./prepare-web-narrator.mjs');
 }

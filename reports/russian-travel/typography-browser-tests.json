@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "checks": 16,
+  "travelPersian": {
+    "family": "Beiruti-Bold",
+    "weight": "400",
+    "size": "13.5px"
+  },
+  "travelRussian": {
+    "family": "Inter-Bold",
+    "weight": "400",
+    "size": "20.7px",
+    "align": "center"
+  },
+  "views": [
+    "linear home",
+    "linear sentence",
+    "next item",
+    "search/input"
+  ],
+  "otherCourseDefaultPreserved": true,
+  "fontOutlineWeight": 700,
+  "unchangedSentenceSize": 20.7,
+  "physicalDeviceVerified": false
+}

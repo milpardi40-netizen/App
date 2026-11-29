@@ -3,7 +3,7 @@ import * as Application from 'expo-application';
 import { FEATURES } from './features';
 import { ensureChatIdentity } from './conversations';
 import { getLocalProfile, markLocalProfileRegistered } from './localProfile';
-import { isSupabaseConfigured } from './pairing';
+import { isSupabaseConfigured } from './supabaseConfig';
 import { supabase } from './supabase';
 
 /**

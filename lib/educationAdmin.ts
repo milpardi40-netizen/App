@@ -1,7 +1,7 @@
 import { FEATURES } from './features';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
-import { isSupabaseConfigured } from './pairing';
+import { isSupabaseConfigured } from './supabaseConfig';
 import { SUPABASE_PUBLIC_ANON_KEY, SUPABASE_PUBLIC_URL } from './supabaseConfig';
 import { createChatServiceAuthStorage } from './chatServiceAuthStorage';
 import { SENTENCE_LESSONS } from './courseContent';

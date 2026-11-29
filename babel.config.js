@@ -1,7 +1,7 @@
 module.exports = function (api) {
-  api.cache(true);
+  api.cache.using(() => require('./scripts/build-scope.cjs').policy().signature);
   return {
     presets: ['babel-preset-expo'],
-    plugins: ['react-native-reanimated/plugin'],
+    plugins: ['./plugins/babel-build-scope.cjs', 'react-native-reanimated/plugin'],
   };
 };

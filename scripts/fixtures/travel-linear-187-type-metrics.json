@@ -1,0 +1,69 @@
+{
+  "small": {
+    "fontSize": 13,
+    "lineHeight": 23
+  },
+  "label": {
+    "fontSize": 15,
+    "lineHeight": 26
+  },
+  "heading": {
+    "fontSize": 22,
+    "lineHeight": 34
+  },
+  "chapter": {
+    "fontSize": 12,
+    "lineHeight": 22
+  },
+  "kind": {
+    "fontSize": 12,
+    "lineHeight": 22
+  },
+  "foreign": {
+    "fontSize": 23,
+    "lineHeight": 37
+  },
+  "meaning": {
+    "fontSize": 18,
+    "lineHeight": 31
+  },
+  "note": {
+    "fontSize": 17,
+    "lineHeight": 33
+  },
+  "partRu": {
+    "fontSize": 17,
+    "lineHeight": 29
+  },
+  "partFa": {
+    "fontSize": 15,
+    "lineHeight": 27
+  },
+  "success": {
+    "fontSize": 14,
+    "lineHeight": 25
+  },
+  "warning": {
+    "fontSize": 14,
+    "lineHeight": 25
+  },
+  "error": {
+    "fontSize": 14,
+    "lineHeight": 25
+  },
+  "primaryText": {
+    "fontSize": 17,
+    "lineHeight": 28
+  },
+  "optionText": {
+    "fontSize": 17,
+    "lineHeight": 29
+  },
+  "number": {
+    "fontSize": 14,
+    "lineHeight": 26
+  },
+  "search": {
+    "fontSize": 16
+  }
+}

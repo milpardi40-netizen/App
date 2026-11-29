@@ -1,0 +1,124 @@
+{
+  "versionCode": 188,
+  "versionName": "1.0.188",
+  "tag": "milo-requested-88",
+  "sourceCommit": "3fa8dfff4024fc544efe746155e62e9e188159c4",
+  "runId": 46191802935,
+  "runUrl": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935",
+  "releaseUrl": "https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-88",
+  "result": "success",
+  "assets": [
+    {
+      "name": "MiloLang.3.apk",
+      "size": 44054800,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/MiloLang.3.apk",
+      "serverDigest": "sha256:0b41e3d6ba2bba916bf1eb82c3ba529c648a8d9e0c72739ca88ea5726462ccd6",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/MiloLang.3.apk.sha256"
+    },
+    {
+      "name": "login.MiloLang.3.apk",
+      "size": 44054800,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/login.MiloLang.3.apk",
+      "serverDigest": "sha256:8b25543b54681dca613f49530f4e864905cd9b1afd7114597fa08dbb34bf787c",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/login.MiloLang.3.apk.sha256"
+    },
+    {
+      "name": "MiloLang.apk",
+      "size": 44054524,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/MiloLang.apk",
+      "serverDigest": "sha256:05cc4d9484c70892d2d8064f06f5cc8f91ea936f66b8108b56cd253655dbcd43",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/MiloLang.apk.sha256"
+    },
+    {
+      "name": "login.MiloLang.apk",
+      "size": 44054468,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/login.MiloLang.apk",
+      "serverDigest": "sha256:58fd6570ce1b1a07e0609fbeb4d3fc7da0bef2f17364c729033c2c34b231a9ad",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/login.MiloLang.apk.sha256"
+    },
+    {
+      "name": "english.apk",
+      "size": 44054756,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/english.apk",
+      "serverDigest": "sha256:a377ea0dc633bb3fe82480cccf84322e69c2d56a835cf05fbe96bd68fea805a9",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/english.apk.sha256"
+    },
+    {
+      "name": "AdminApp.apk",
+      "size": 43877934,
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/AdminApp.apk",
+      "serverDigest": "sha256:9699612504b3c7e0f5c76acde54df189aa9287e22c42e37beb6474bfa7fc6974",
+      "checksumAsset": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-88/AdminApp.apk.sha256"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "release-number",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141124069313"
+    },
+    {
+      "name": "learner-english-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141124091187"
+    },
+    {
+      "name": "learner-five-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141124091221"
+    },
+    {
+      "name": "learner-login-two",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141124091224"
+    },
+    {
+      "name": "admin-web",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141124091233"
+    },
+    {
+      "name": "learner-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141124091250"
+    },
+    {
+      "name": "learner-login",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141124091256"
+    },
+    {
+      "name": "admin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141124091266"
+    },
+    {
+      "name": "verify-upgrades",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141127929788"
+    },
+    {
+      "name": "publish",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46191802935/job/141128668745"
+    }
+  ],
+  "upgradeChecks": {
+    "count": 8,
+    "six187to188": true,
+    "twoSixLanguage186to188": true,
+    "api": 30,
+    "privateDataMarkerPreserved": true,
+    "source": "official release notes and successful verify-upgrades job"
+  },
+  "inAppReleaseRecordsRegistered": false,
+  "binaryRedownloadedLocally": false,
+  "physicalDeviceAudioVerified": false,
+  "changes": [
+    "Travel-only gradient backdrop and refined linear lesson surfaces",
+    "Same Beiruti and Inter families and sizes, actual bundled Bold faces",
+    "Automatic reading for every sentence and word, including study mode",
+    "Microphone starts after successful playback, with per-item readiness and late callback protection",
+    "All 63 lessons, independent progress and unrelated course defaults retained"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "result": "PASS",
+  "checks": 69,
+  "scope": "Russian Travel only; same Beiruti/Inter families with bundled 700 faces; exact APK187 font sizes and line heights; unchanged linear order",
+  "unchangedTypeMetrics": 17,
+  "minimumTextContrast": 4.85,
+  "contrasts": [
+    {
+      "foreground": "#24334F",
+      "background": "#EDF3FA",
+      "ratio": 11.32
+    },
+    {
+      "foreground": "#53637B",
+      "background": "#EDF3FA",
+      "ratio": 5.47
+    },
+    {
+      "foreground": "#087278",
+      "background": "#EDF3FA",
+      "ratio": 5.1
+    },
+    {
+      "foreground": "#3E4D99",
+      "background": "#EAE8FD",
+      "ratio": 6.4
+    },
+    {
+      "foreground": "#293E70",
+      "background": "#FFFFFF",
+      "ratio": 10.41
+    },
+    {
+      "foreground": "#08725D",
+      "background": "#E2F4EC",
+      "ratio": 5.14
+    },
+    {
+      "foreground": "#925314",
+      "background": "#FFF2D9",
+      "ratio": 5.46
+    },
+    {
+      "foreground": "#A12D41",
+      "background": "#FFF0F2",
+      "ratio": 6.4
+    },
+    {
+      "foreground": "#8E5711",
+      "background": "#FFF0D5",
+      "ratio": 5.3
+    },
+    {
+      "foreground": "#925314",
+      "background": "#EDF3FA",
+      "ratio": 5.42
+    },
+    {
+      "foreground": "#5D4831",
+      "background": "#EDF3FA",
+      "ratio": 7.72
+    },
+    {
+      "foreground": "#24334F",
+      "background": "#E5EDFF",
+      "ratio": 10.77
+    },
+    {
+      "foreground": "#53637B",
+      "background": "#E5EDFF",
+      "ratio": 5.2
+    },
+    {
+      "foreground": "#087278",
+      "background": "#E5EDFF",
+      "ratio": 4.85
+    },
+    {
+      "foreground": "#24334F",
+      "background": "#EBF5F6",
+      "ratio": 11.39
+    },
+    {
+      "foreground": "#53637B",
+      "background": "#EBF5F6",
+      "ratio": 5.5
+    },
+    {
+      "foreground": "#087278",
+      "background": "#EBF5F6",
+      "ratio": 5.13
+    },
+    {
+      "foreground": "#24334F",
+      "background": "#FBF3E4",
+      "ratio": 11.46
+    },
+    {
+      "foreground": "#53637B",
+      "background": "#FBF3E4",
+      "ratio": 5.54
+    },
+    {
+      "foreground": "#087278",
+      "background": "#FBF3E4",
+      "ratio": 5.16
+    },
+    {
+      "foreground": "#FFFFFF",
+      "background": "#25346C",
+      "ratio": 11.76
+    },
+    {
+      "foreground": "#E2EDFF",
+      "background": "#25346C",
+      "ratio": 9.96
+    },
+    {
+      "foreground": "#FFFFFF",
+      "background": "#1C4A70",
+      "ratio": 9.28
+    },
+    {
+      "foreground": "#E2EDFF",
+      "background": "#1C4A70",
+      "ratio": 7.86
+    },
+    {
+      "foreground": "#FFFFFF",
+      "background": "#165F6B",
+      "ratio": 7.28
+    },
+    {
+      "foreground": "#E2EDFF",
+      "background": "#165F6B",
+      "ratio": 6.17
+    }
+  ]
+}

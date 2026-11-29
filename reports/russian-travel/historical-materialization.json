@@ -1,0 +1,18 @@
+{
+  "sourceSha256": "7e2bb373aece9244cea9fbf92e9af9422465a5aab6b8daf55fe59dbe129e4e5b",
+  "sourcePath": "lib/russianTravel/book/historicalSource.fa.txt",
+  "pages": 16,
+  "sourceReadingItems": 345,
+  "editorialCommentaryItems": 109,
+  "method": "All sixteen local source images visually consulted; source-fa statements, tables, lists and contacts retained in order, spelling/spacing normalized, cross-page sentence joins disclosed. Editorial warnings separate. Not a diplomatic transcription or current travel advice.",
+  "crossPageSentenceJoins": [
+    227,
+    228,
+    230,
+    231,
+    232,
+    233,
+    237
+  ],
+  "physicalDeviceVerified": false
+}

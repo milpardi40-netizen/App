@@ -1,0 +1,83 @@
+{
+  "versionName": "1.0.191",
+  "versionCode": 191,
+  "tag": "milo-requested-91",
+  "releaseUrl": "https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-91",
+  "buildRun": 46242401562,
+  "buildCommit": "c35c494b3f71925763b19bba3e06b3f20a4b4153",
+  "allTenJobs": "success",
+  "includesOperatorReplayFix": true,
+  "fixCommit": "2872588e1127e2d93004e5a494d1730a5ec1a152",
+  "assets": [
+    {
+      "name": "AdminApp.apk",
+      "bytes": 44897622,
+      "sha256": "d4e03eb65ac61d969629ff343f8bac0b3d005fc72591ca23e5a38fede82e1c3c",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-91/AdminApp.apk"
+    },
+    {
+      "name": "english.apk",
+      "bytes": 45075016,
+      "sha256": "acf7034d6e3870b1988b0e31b3a05c29aa8a02cae35d0c9a36a572ab6a4a57b0",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-91/english.apk"
+    },
+    {
+      "name": "login.MiloLang.3.apk",
+      "bytes": 49973814,
+      "sha256": "6d2b2266bb6728f3f53ff67498811161cd18339b25aebee6247908219199bef6",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-91/login.MiloLang.3.apk"
+    },
+    {
+      "name": "login.MiloLang.apk",
+      "bytes": 45074632,
+      "sha256": "5daef1153fdfe0b426aaa95ff4b4cac1da272de57f7f930d2197cb568398c483",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-91/login.MiloLang.apk"
+    },
+    {
+      "name": "MiloLang.3.apk",
+      "bytes": 49973826,
+      "sha256": "0543b96d8368db40c0459f0ab5a120c70395bca37d6ede0c2f1b651b5f9a1e8e",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-91/MiloLang.3.apk"
+    },
+    {
+      "name": "MiloLang.apk",
+      "bytes": 45074680,
+      "sha256": "6ef9eb620cd038d19f8c5aa30912d05f8c78255de3c0088dbde07dbaff44ab41",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-91/MiloLang.apk"
+    }
+  ],
+  "allSixUnder50MillionBytes": true,
+  "phoneABIs": [
+    "arm64-v8a",
+    "armeabi-v7a"
+  ],
+  "minSdk": 24,
+  "upgradeChecks": {
+    "emulatorApi": 30,
+    "paths": 8,
+    "baselineVersions": [
+      188,
+      189
+    ],
+    "releaseApksInstalledOverOfficialBaseline": true,
+    "privateDataMarkerPreserved": true,
+    "signerUnchanged": true,
+    "signerSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
+  },
+  "validation": {
+    "operatorReplayLifecycleChecks": 46,
+    "realHookAndSpeakCheckBoundaryChecks": 35,
+    "sevenLanguageDefaultPermissionPathUnchanged": true,
+    "originalRelease72ProjectedSourceHashUnchanged": true,
+    "ciPreflightSuite": "PASS",
+    "physicalDeviceAudioVerified": false
+  },
+  "inAppReleaseRecordsRegistered": false,
+  "apkBytesDownloadedIntoSandbox": false,
+  "failedAttempt": {
+    "run": 46241789477,
+    "stage": "validation before APK assembly",
+    "cause": "Protected shared-source parity check did not yet project out the new isolated travel-only opt-in.",
+    "resolution": "Keep the original baseline SHA256, explicitly reverse only the travel opt-in in the source projection, and dynamically trap unintended permission reads in the seven-language default path."
+  }
+}

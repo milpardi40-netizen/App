@@ -1,0 +1,12 @@
+{
+  "scope": "Baseline diagnosis only, NOT a passing English engine test",
+  "test": "node scripts/verify-english-engine.cjs",
+  "result": "FAIL_PREEXISTING_PROTECTED_RUSSIAN_HASH",
+  "baseCommit": "a47e8abb4e564c0a2e5ca28acef9da34c8c895bc",
+  "assertion": "ru: every non-target assembled lesson stays byte-identical",
+  "expected": "da93a1d5a375d73dd30aca1ab72d6263440f2ec91f0dc68ef519d81d9d92e14b",
+  "actual": "4ea06fc6f78b0cd2a681ded53ae1e59b344831c0ffcedef7aca4648b3fe6e24c",
+  "inventoryInputsCheckedAgainstHEAD": 187,
+  "modifiedInventoryInputsOrFixtures": [],
+  "notes": "All compiled course-inventory inputs and the failing test/fixture are byte-identical to HEAD. No unrelated baseline fixtures or Russian main-course content changed to make this test pass."
+}

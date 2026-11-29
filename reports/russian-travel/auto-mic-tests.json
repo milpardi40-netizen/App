@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "checks": 46,
+  "scope": "real automatic TTS→mic handoff hook, cancellation on text/mode/phase/focus changes, errors never treated as playback success, manual fallback never arms microphone",
+  "successfulSampleRetainedAcrossPermissionAndFocus": true,
+  "noAutomaticReplayAfterCompletion": true,
+  "physicalDeviceVerified": false
+}

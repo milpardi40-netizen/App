@@ -1,5 +1,6 @@
 import React, { forwardRef, useContext, useState } from 'react';
 import { Platform, StyleSheet, Text as NativeText, TextInput as NativeTextInput, type TextProps, type TextInputProps, type TextStyle } from 'react-native';
+import { LocalizedTextAppearanceContext, type LocalizedTextAppearance } from '@/components/LocalizedTextAppearance';
 import { Typography } from '@/lib/theme';
 import { DisplayTypographyContext, TextScaleContext, type DisplayFontPreset, type DisplayTypographyState } from '@/components/FitScrollView';
 
@@ -250,6 +251,16 @@ function readDisplayPrefs(raw: unknown): DisplayTypographyState {
   return { fontPreset, scale };
 }
 
+/** Scoped overrides never change the default policy used by the other courses. */
+function scopedAppearance(value: LocalizedTextAppearance | null, content: string, style: TextProps['style']) {
+  if (!value) return undefined;
+  const flat = StyleSheet.flatten(style);
+  const size = flat?.fontSize ?? 14;
+  const scale = typeof size === 'number' && size > 0 ? Math.max(value.minimumSize, size * value.sizeScale) / size : 1;
+  const foreign = textScript(content) === 'left-to-right' || (textScript(content) !== 'persian' && hasForeignDigit(content));
+  return { scale, face: { fontFamily: foreign ? value.foreignFont : value.persianFont, fontWeight: value.fontWeight, ...(flat?.textAlign ? { textAlign: flat.textAlign } : {}) } as TextStyle };
+}
+
 /** Preserve the outer Text, all accessibility/interaction props and layout. */
 export type LocalizedTextProps = TextProps & {
   /** Keep the style's own colour (accent text such as the lesson translation). */
@@ -259,14 +270,19 @@ export type LocalizedTextProps = TextProps & {
 };
 export const LocalizedText = forwardRef<NativeText, LocalizedTextProps>(function LocalizedText({ style, children, keepColor, noFontBump, ...props }, ref) {
   const content = childrenText(children);
+  const appearance = useContext(LocalizedTextAppearanceContext);
+  const scoped = scopedAppearance(appearance, content, style);
   const rawScale = useContext(TextScaleContext);
   const textScale = typeof rawScale === 'number' && Number.isFinite(rawScale) && rawScale > 0 ? rawScale : 1;
   const displayPrefs = readDisplayPrefs(useContext(DisplayTypographyContext));
   const faces = fontsForPreset(displayPrefs.fontPreset);
   const script = scriptStyle(content, displayPrefs.fontPreset);
-  const combinedScale = Math.round(textScale * displayPrefs.scale * 1000) / 1000;
-  return <NativeText ref={ref} {...props} style={[style, script, presentationStyle(style, script, keepColor, combinedScale, noFontBump, displayPrefs.fontPreset, faces.persian)]}>
-    {textScript(content) === 'persian' && clusters(content).some(isForeignCluster) ? styleMixedChildren(children, faces.latin) : children}
+  const combinedScale = Math.round(textScale * displayPrefs.scale * (scoped?.scale ?? 1) * 1000) / 1000;
+  // The web shell forces dir=auto text to start-align. Explicit script direction
+  // lets this opt-in subtree honor its centered lesson typography without changing the shell.
+  const scopedDirection = scoped && isWeb ? { dir: textScript(content) === 'persian' ? 'rtl' : 'ltr' } : {};
+  return <NativeText ref={ref} {...props} {...scopedDirection} style={[style, script, presentationStyle(style, script, keepColor, combinedScale, noFontBump || !!scoped, displayPrefs.fontPreset, faces.persian), ...(scoped ? [scoped.face] : [])]}>
+    {textScript(content) === 'persian' && clusters(content).some(isForeignCluster) ? styleMixedChildren(children, appearance ? { fontFamily: appearance.foreignFont, fontWeight: appearance.fontWeight } : faces.latin) : children}
   </NativeText>;
 });
 
@@ -280,9 +296,11 @@ export const LocalizedTextInput = forwardRef<NativeTextInput, TextInputProps>(fu
   const displayPrefs = readDisplayPrefs(useContext(DisplayTypographyContext));
   const faces = fontsForPreset(displayPrefs.fontPreset);
   const content = value ?? uncontrolled;
+  const appearance = useContext(LocalizedTextAppearanceContext);
+  const scoped = scopedAppearance(appearance, content || placeholder || '', style);
   const script = scriptStyle(content || placeholder || '', displayPrefs.fontPreset);
-  const combinedScale = Math.round(textScale * displayPrefs.scale * 1000) / 1000;
+  const combinedScale = Math.round(textScale * displayPrefs.scale * (scoped?.scale ?? 1) * 1000) / 1000;
   return <NativeTextInput ref={ref} {...props} value={value} defaultValue={defaultValue} placeholder={placeholder}
     onChangeText={text => { if (value === undefined) setUncontrolled(text); onChangeText?.(text); }}
-    style={[style, script, presentationStyle(style, script, false, combinedScale, false, displayPrefs.fontPreset, faces.persian)]} />;
+    style={[style, script, presentationStyle(style, script, false, combinedScale, !!scoped, displayPrefs.fontPreset, faces.persian), ...(scoped ? [scoped.face] : [])]} />;
 });

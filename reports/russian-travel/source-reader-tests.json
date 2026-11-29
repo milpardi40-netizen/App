@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "checks": 2663,
+  "facsimilePages": 236,
+  "facsimileBytes": 19125774,
+  "fullTeachingCourseComplete": true,
+  "teachingPreviewPages": 229,
+  "pendingTeachingPages": 0,
+  "readOnlyNoProgressWrites": true,
+  "nonRussianAndAdminAssetsExcluded": true,
+  "guideHistoricalWarning": true,
+  "physicalDeviceAudioVerified": false
+}

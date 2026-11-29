@@ -132,11 +132,15 @@ const build = () => {
 };
 
 module.exports = () => {
+  // Recompute from authoring sources, never ship the complete curricula to the manager.
+  if (process.env.MILO_ADMIN_APP === 'true' || process.env.EXPO_PUBLIC_MILO_ADMIN_APP === 'true') {
+    require('node:child_process').execFileSync(process.execPath, [path.join(__dirname, 'scripts/generate-admin-readiness.cjs')], { cwd: __dirname, stdio: 'pipe' });
+  }
   const built = withGoogleServices(build(), variant());
   // Learner apps always resume on the page they left; admin only drops stale task intents.
   const config = {
     ...built,
-    plugins: [...(built.plugins || []), ['./plugins/withStaleDeepLinkGuard', { ignoreChatLinks: built.extra?.appRole !== 'admin' }]],
+    plugins: [...(built.plugins || []), './plugins/withTravelBundleCompression', ['./plugins/withStaleDeepLinkGuard', { ignoreChatLinks: built.extra?.appRole !== 'admin' }]],
   };
   // app.json already contains the project id; environment values only override it.
   // Android's native WebSocket service does not require an EAS or FCM project id.

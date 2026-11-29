@@ -1,3 +1,5 @@
+import { CourseContinueCard } from '@/components/CourseContinueCard';
+import { LessonRestartActions } from '@/components/LessonRestartActions';
 import { useCourseHome } from '@/hooks/useCourseHome';
 import { progressLabel } from '@/lib/levelProgress';
 import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
@@ -25,15 +27,13 @@ import {
   Podcast,
   RefreshCw,
   RotateCcw,
-  SlidersHorizontal,
   Sparkles,
   Volume2,
 } from 'lucide-react-native';
 import { AppBottomNav } from '@/components/AppBottomNav';
 import { ProfileIcon } from '@/components/ProfileIcon';
-import QuickSettingsModal from '@/components/QuickSettingsModal';
 import { PageNavigation } from '@/components/PageNavigation';
-import { COURSE_LEVELS, SENTENCE_LESSONS } from '@/lib/courseContent';
+import { COURSE_LEVELS, ENGLISH_LEARNER_LESSONS as SENTENCE_LESSONS } from '@/lib/courseContent';
 import LevelReadinessLine from '@/components/LevelReadinessLine';
 import PlacementCard from '@/components/PlacementCard';
 import { auditLessonsFromEnglish, courseReadiness } from '@/lib/content/courseAudit';
@@ -55,7 +55,6 @@ export default function LearningHome() {
   const { width } = useWindowDimensions();
   const compact = width < 640;
   const [showRoadmap, setShowRoadmap] = useState(false);
-  const [quickSettingsOpen, setQuickSettingsOpen] = useState(false);
   const { snapshot, progress, hasStartedCourse, plan, streak, error, retry } = useCourseHome('en');
   const measuredMinutes = Math.floor((snapshot?.study?.days[studyDay()] ?? 0) / 6000) / 10;
   const timeError = !!error;
@@ -83,12 +82,6 @@ export default function LearningHome() {
   const openLevel = (levelId: number) => router.push({ pathname: '/lang/library', params: { level: String(levelId) } } as never);
   const openCurrentLesson = () => router.push({ pathname: '/course/lesson', params: { id: currentLesson.id } } as never);
 
-  const restartFromBeginnerLevel = () => {
-    Alert.alert('شروع مجدد از سطح ابتدایی', 'می‌خواهید دوباره از اولین درسِ سطح ابتدایی شروع کنید؟ محتوای درس‌ها دست‌نخورده می‌ماند.', [
-      { text: 'انصراف', style: 'cancel' },
-      { text: 'شروع مجدد', style: 'destructive', onPress: () => { void setCurrentLesson(SENTENCE_LESSONS[0].id).then(() => router.push({ pathname: '/course/lesson', params: { id: SENTENCE_LESSONS[0].id, fromStart: '1' } } as never)).catch(() => undefined); } },
-    ]);
-  };
 
   return (
     <View style={styles.root}>
@@ -219,82 +212,14 @@ export default function LearningHome() {
           <EnglishPodcastEntry />
 
           <PlacementCard courseId={'en'} href={'/learn/en/placement'} hasProgress={hasStartedCourse} />
-          <View style={styles.lessonCard}>
-            <LinearGradient colors={['#5146E5', '#20C49A', '#5146E5']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 0 }} style={styles.lessonCardAccent} />
-            <View style={styles.lessonMetaRow}>
-              <View style={styles.levelTag}>
+          <CourseContinueCard tag={<View style={styles.levelTag}>
                 <View style={[styles.levelTagDot, { backgroundColor: currentLevel.color }]} />
                 <Text style={[styles.levelTagName, { color: currentLevel.color }]}>{currentLevel.title}</Text>
                 <Text style={styles.levelTagDivider}>·</Text>
                 <Text style={[styles.levelTagText, { color: currentLevel.color, writingDirection: currentLevel.id === 0 ? 'rtl' : 'ltr' }]}>{currentLevel.cefr}</Text>
-              </View>
-              <Text style={styles.lessonOrder}>{toPersianDigits(currentLesson.order)} از {toPersianDigits(SENTENCE_LESSONS.length)}</Text>
-            </View>
-
-            <View style={styles.lessonHeading}>
-              <Text style={styles.lessonEyebrow}>ادامهٔ یادگیری</Text>
-              <Text style={styles.lessonTitle}>{currentLesson.title}</Text>
-              <Text style={styles.lessonSubtitle}>{currentLesson.subtitle}</Text>
-            </View>
-
-            {currentSentence ? (
-              <View style={styles.sentenceCard}>
-                <View style={styles.sentenceTopRow}>
-                  <View style={styles.sentenceIcon}><BookOpen size={15} color={HomeColors.accent} /></View>
-                  <Text style={styles.sentenceLabel}>جملهٔ منتخب این درس</Text>
-                  <Text style={styles.sentenceNumber}>{toPersianDigits(1)} / {toPersianDigits(currentLesson.sentences.length)}</Text>
-                </View>
-                <Text style={styles.sentenceEnglish}>{currentSentence.en}</Text>
-                <Text style={styles.sentencePersian}>{currentSentence.fa}</Text>
-                {!!currentSentence.vocabulary.length && (
-                  <View style={styles.wordChipRow}>
-                    {currentSentence.vocabulary.map(item => (
-                      <View key={`${currentSentence.id}-${item.word}`} style={styles.wordChip}>
-                        <Text style={styles.wordChipEn}>{item.word}</Text>
-                        <Text style={styles.wordChipDivider}>·</Text>
-                        <Text style={styles.wordChipFa}>{item.meaning}</Text>
-                      </View>
-                    ))}
-                  </View>
-                )}
-              </View>
-            ) : null}
-
-            <View style={styles.levelProgressBlock}>
-              <View style={styles.levelProgressMeta}>
-                <Text style={styles.levelProgressLabel}>پیشرفت در {currentLevel.title}</Text>
-                <Text style={styles.levelProgressValue}>{progressLabel(levelCounts[currentLevel.id])}</Text>
-              </View>
-              <EnglishProgressTrack value={levelProgress} color={currentLevel.color} height={7} />
-            </View>
-
-            <View style={styles.lessonFooter}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش انگلیسی' : 'شروع اولین درس انگلیسی'}
-                style={({ pressed }) => [styles.continueButton, pressed && styles.buttonPressed]}
-                onPress={openCurrentLesson}
-              >
-                <LinearGradient colors={['#635BFF', '#4338CA']} start={{ x: .96, y: 0 }} end={{ x: .04, y: 1 }} style={styles.continueButtonGradient}>
-                  <Play size={16} color="#F5E7BC" fill="#F5E7BC" />
-                  <Text style={styles.continueButtonText}>{hasStartedCourse ? 'ادامهٔ آموزش' : 'شروع اولین درس'}</Text>
-                  <ArrowLeft size={17} color="#FFFFFF" />
-                </LinearGradient>
-              </Pressable>
-              <View style={styles.lessonCountPill}>
-                <Text style={styles.lessonCountValue}>{toPersianDigits(currentLesson.sentences.length)}</Text>
-                <Text style={styles.lessonCountLabel}>{lessonUnit(currentLesson.id)}</Text>
-              </View>
-            </View>
-            <Pressable accessibilityRole="button" accessibilityLabel="شروع از ابتدای درس انگلیسی" style={styles.startFromBeginningButton} onPress={() => router.push({ pathname: '/course/lesson', params: { id: currentLesson.id, fromStart: '1' } } as never)}>
-              <Volume2 size={17} color={HomeColors.accent} />
-              <Text style={styles.startFromBeginningText}>شروع از ابتدا</Text>
-            </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="شروع مجدد آموزش انگلیسی از سطح ابتدایی" style={styles.startFromBeginningButton} onPress={restartFromBeginnerLevel}>
-              <RotateCcw size={17} color={HomeColors.accent} />
-              <Text style={styles.startFromBeginningText}>شروع مجدد از سطح ابتدایی</Text>
-            </Pressable>
-          </View>
+              </View>} order={currentLesson.order} total={SENTENCE_LESSONS.length} title={currentLesson.title} subtitle={currentLesson.subtitle} sentence={currentSentence ? {...currentSentence, text: currentSentence.en} : undefined} sentenceCount={currentLesson.sentences.length} unitLabel={lessonUnit(currentLesson.id)} progressTitle={currentLevel.title} progressLabel={progressLabel(levelCounts[currentLevel.id])} progress={levelProgress} accent={currentLevel.color} started={hasStartedCourse} accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش انگلیسی' : 'شروع اولین درس انگلیسی'} onOpen={openCurrentLesson}>
+            <LessonRestartActions lessonPath="/course/lesson" firstLessonId={SENTENCE_LESSONS.find(item => item.levelId === currentLevel.id)?.id} lessonId={currentLesson.id} />
+          </CourseContinueCard>
 
           {plan.length ? <View style={{ marginBottom: 12 }}>
             <DailyPlanCard
@@ -415,19 +340,12 @@ export default function LearningHome() {
               </View>
               <ChevronLeft size={17} color={HomeColors.muted} />
             </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="تنظیمات فونت، صدا و نسخه" style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]} onPress={() => setQuickSettingsOpen(true)}>
-              <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><SlidersHorizontal size={18} color={HomeColors.accent} /></View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>تنظیمات قلم و صدا</Text>
-                <Text style={styles.quickDesc}>فونت نمایش، گوینده، قفل و نسخهٔ برنامه</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="پروفایل و حساب کاربری" style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]} onPress={() => router.push('/profile' as never)}>
+
+            <Pressable accessibilityRole="button" accessibilityLabel="پروفایل و تنظیمات" style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]} onPress={() => router.push('/profile' as never)}>
               <View style={[styles.quickIcon, { backgroundColor: 'transparent' }]}><ProfileIcon size={34} /></View>
               <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>پروفایل من</Text>
-                <Text style={styles.quickDesc}>حساب، سطح و پیشرفت</Text>
+                <Text style={styles.quickTitle}>پروفایل و تنظیمات</Text>
+                <Text style={styles.quickDesc}>حساب، پیشرفت و تنظیمات برنامه</Text>
               </View>
               <ChevronLeft size={17} color={HomeColors.muted} />
             </Pressable>
@@ -439,7 +357,6 @@ export default function LearningHome() {
           </View>
         </View>
       </ScrollView>
-      <QuickSettingsModal visible={quickSettingsOpen} onClose={() => setQuickSettingsOpen(false)} />
       <AppBottomNav />
     </View>
   );

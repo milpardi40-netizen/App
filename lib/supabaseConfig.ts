@@ -15,3 +15,10 @@ export const SUPABASE_PUBLIC_URL = (
 export const SUPABASE_PUBLIC_ANON_KEY = (
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || saved.EXPO_PUBLIC_SUPABASE_ANON_KEY || ''
 ).trim();
+
+/** Public configuration guard shared by accounts, chat and update checks. */
+export function isSupabaseConfigured(): boolean {
+  if (!SUPABASE_PUBLIC_URL.startsWith('https://')) return false;
+  if (['placeholder', 'your-project', 'example.com'].some(value => SUPABASE_PUBLIC_URL.includes(value))) return false;
+  return !!SUPABASE_PUBLIC_ANON_KEY && !['your-anon-key', 'placeholder-anon-key'].some(value => SUPABASE_PUBLIC_ANON_KEY.includes(value));
+}
