@@ -15,6 +15,10 @@ MARKERS={
  'fr': ['fr-a1-greetings','fr-a1-greetings-s1'],
  'es': ['es-a1-greetings','es-a1-greetings-s1'],
  'ar': ['ar-a1','ar-prea1'],
+ 'webOnlyEngine': ['espeak-ng.wasm','piper_phonemize.wasm'],
+ 'oldSceneResources': ['travel-city-scene','travelhotel','travel_city_scene'],
+ 'routerAdmin': ['./admin/_layout.tsx','./admin/index.tsx'],
+ 'routerPermissions': ['./permissions.tsx'],
  'travelBook': ['historical-source-225-1','rtb-p','source-book'],
  'travelLegacy': ['rt-alphabet:linear:','rt-alphabet'],
  'management': ['education_enrollments','AdminProvider','app_releases'],
@@ -84,10 +88,20 @@ def audit(apk,asset,hashes,aapt):
  duplicates.sort(key=lambda g:g['possibleRedundantCompressedBytes'],reverse=True)
  permissions=subprocess.check_output([str(aapt),'dump','permissions',str(apk)],text=True)
  badging=subprocess.check_output([str(aapt),'dump','badging',str(apk)],text=True)
+ resource_dump=subprocess.check_output([str(aapt),'dump','--values','resources',str(apk)],text=True)
+ resource_refs=[];current=''
+ for line in resource_dump.splitlines():
+  resource=re.search(r'(?<!spec )resource 0x[0-9a-f]+ ([^:]+:[^:]+):',line)
+  if resource:current=resource.group(1)
+  paths=re.findall(r'(res/[^\s"\)]+)',line)
+  for resource_path in paths:
+   resource_refs.append({'resource':current,'path':resource_path})
  scan=[x for x in matched if any(p.startswith('assets/russian-travel-source/') for p in x['sourcePaths'])]
  scenes=[x for x in matched if any(re.match(r'assets/travel-.*-scene\.png$',p) for p in x['sourcePaths'])]
  return {'name':apk.name,'size':len(raw),'sha256':sha,'releaseAssetMatches':True,'packageBadging':badging.splitlines()[0],
   'permissions':re.findall(r"uses-permission(?:-sdk-\d+)?: name='([^']+)'",permissions),
+  'resourceReferences':[r for r in resource_refs if any(k in r['resource'].lower() for k in ['travel','hero','language','icon','inter','beiruti','vazirmatn'])],
+  'resourceReferenceCount':len(resource_refs),
   'composition':dict(totals),'bundle':bundle_info,'fonts':fonts,
   'sourceScanImages':{'count':len(scan),'compressed':sum(i['compressed'] for i in scan),'raw':sum(i['raw'] for i in scan)},
   'oldSceneImages':{'count':len(scenes),'compressed':sum(i['compressed'] for i in scenes)},
@@ -112,6 +126,8 @@ def main():
  for row in report['apks']:print(row['name'],row['size'],row['composition'], 'source scans',row['sourceScanImages'])
  if a.notice:
   encoded=base64.b64encode(zlib.compress(json.dumps(report,separators=(',',':'),ensure_ascii=False).encode(),9)).decode()
-  assert len(encoded)<60000,len(encoded)
-  print('::notice title=APK_PAYLOAD_AUDIT::'+encoded)
+  # GitHub check annotations truncate messages at 4096 characters.
+  chunks=[encoded[i:i+3000] for i in range(0,len(encoded),3000)]
+  for index,chunk in enumerate(chunks):
+   print(f'::notice title=APK_PAYLOAD_AUDIT_{index+1}_OF_{len(chunks)}::'+chunk)
 if __name__=='__main__':main()
