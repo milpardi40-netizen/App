@@ -1,3 +1,4 @@
+import { isCourseIncluded as isLanguageEnabled } from './distributionScope';
 import {
   COURSE_LEVELS,
   ENGLISH_LEARNER_LESSONS as SENTENCE_LESSONS,
@@ -100,9 +101,9 @@ export function levelMeta(levelId: number, language: SharedLanguage = 'en') {
     : language === 'tr'
       ? TURKISH_LEVELS
       : (language === 'de' || language === 'fr' || language === 'es')
-        ? NEW_COURSES[language].levels
+        ? (NEW_COURSES[language]?.levels ?? [])
         : COURSE_LEVELS;
-  return list.find(level => level.id === id) ?? list[0];
+  return list.find(level => level.id === id) ?? list[0] ?? {id, title: CEFR_LEVELS[id], cefr: CEFR_LEVELS[id], description: '', modules: [], color: '#635BFF', status: 'available' as const};
 }
 
 // ---------------------------------------------------------------------------
@@ -234,6 +235,7 @@ export function sharedCompletedLevel(
 }
 
 export async function myCompletedLevels(language: SharedLanguage = 'en'): Promise<CourseLevelId[]> {
+  if (!isLanguageEnabled(language)) return [];
   try {
     if (language === 'ru') {
       const progress = await russianProgress.getCourseProgress();
@@ -323,15 +325,15 @@ export function findSharedLesson(lessonId?: string | null): SharedLesson | null 
     if (tr) return fromTextLesson(tr, 'tr');
   }
   if (lessonId.startsWith('de-')) {
-    const de = NEW_COURSES.de.lessons.find(item => item.id === lessonId);
+    const de = NEW_COURSES.de?.lessons.find(item => item.id === lessonId);
     if (de) return fromTextLesson(de, 'de');
   }
   if (lessonId.startsWith('fr-')) {
-    const fr = NEW_COURSES.fr.lessons.find(item => item.id === lessonId);
+    const fr = NEW_COURSES.fr?.lessons.find(item => item.id === lessonId);
     if (fr) return fromTextLesson(fr, 'fr');
   }
   if (lessonId.startsWith('es-')) {
-    const es = NEW_COURSES.es.lessons.find(item => item.id === lessonId);
+    const es = NEW_COURSES.es?.lessons.find(item => item.id === lessonId);
     if (es) return fromTextLesson(es, 'es');
   }
   if (lessonId.startsWith('ru-')) {
@@ -345,7 +347,7 @@ export function findSharedLesson(lessonId?: string | null): SharedLesson | null 
   const tr = findTurkishLesson(lessonId);
   if (tr) return fromTextLesson(tr, 'tr');
   for (const id of ['de', 'fr', 'es'] as const) {
-    const match = NEW_COURSES[id].lessons.find(item => item.id === lessonId);
+    const match = NEW_COURSES[id]?.lessons.find(item => item.id === lessonId);
     if (match) return fromTextLesson(match, id);
   }
   return null;
@@ -353,6 +355,7 @@ export function findSharedLesson(lessonId?: string | null): SharedLesson | null 
 
 /** Only the lessons of one level and language, in course order. */
 export function lessonsOfLevel(levelId: number, language: SharedLanguage = 'en'): SharedLesson[] {
+  if (!isLanguageEnabled(language)) return [];
   const id = clampLevel(levelId);
   const profile = levelProfileFor(id);
   const minSentences = Math.min(profile.turnCount, 3);

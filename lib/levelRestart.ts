@@ -1,8 +1,11 @@
+import { isCourseIncluded as isLanguageEnabled, IS_MANAGER_DISTRIBUTION as MANAGEMENT_BUILD } from './distributionScope';
 import { lessonRestartTarget } from './lessonRestart';
 import { resetLessonsChunks } from './lessonChunks';
 
 /** Reset attempts in exactly one band. Keep completion history, review schedules and other bands. */
 export async function prepareLevelRestart(pathname: string, firstId: string) {
+  const requested = pathname === '/course/lesson' ? 'en' : pathname.split('/')[2];
+  if (MANAGEMENT_BUILD || !isLanguageEnabled(requested)) throw new Error('Course is not included in this distribution');
   if (pathname === '/course/lesson') {
     const [{ ENGLISH_LEARNER_LESSONS: SENTENCE_LESSONS }, { resetLessonSessions }, { setCurrentLesson }] = await Promise.all([
       import('./courseContent'), import('./englishStudyState'), import('./courseProgress'),

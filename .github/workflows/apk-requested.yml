@@ -254,7 +254,15 @@ jobs:
           echo "applicationId: $(grep -m1 applicationId android/app/build.gradle)"
       - &validate
         name: Verify the Firebase-free chat alert path
+        # Regression tests exercise all authoring stores, not this APK's scope.
+        env:
+          MILO_ADMIN_APP: 'false'
+          EXPO_PUBLIC_MILO_ADMIN_APP: 'false'
+          EXPO_PUBLIC_ENABLE_EDUCATION_ADMIN: 'false'
+          EXPO_PUBLIC_RUSSIAN_ONLY: 'false'
+          EXPO_PUBLIC_LANGUAGE_SCOPE: 'en,ru,tr,de,fr,es,ar'
         run: |
+          node scripts/verify-build-scope.cjs
           npm run validate:apk-download
           npm run validate:apk-filenames
           npm run validate:learning-home
@@ -313,6 +321,7 @@ jobs:
           print(f'{apk}: expected_package={expected_pkg} scope={expected_scope} foreign_scopes={others}')
           print(f'{apk}: standalone OK ({len(bundle)} bytes of JS)')
           PY
+          python3 scripts/verify-scoped-apk.py "$APK_NAME"
           ls -lh "$APK_NAME"
           sha256sum "$APK_NAME" | tee "$APK_NAME.sha256"
       - &upload

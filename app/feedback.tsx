@@ -13,7 +13,7 @@ import { NEW_COURSES } from '@/lib/languages/newCourses';
 import { readResumeSnapshot, type ResumeLanguage } from '@/lib/appResume';
 import { ensureSupportConversation, listMessages, sendTextMessage, currentChatUserId, type DirectMessage } from '@/lib/conversations';
 import { readableSupabaseError } from '@/lib/errors';
-import { isSupabaseConfigured } from '@/lib/pairing';
+import { isSupabaseConfigured } from '@/lib/supabaseConfig';
 import { installedVersion } from '@/lib/appUpdates';
 import { toPersianDigits as fa } from '@/lib/format';
 import { Radius, Spacing, Typography } from '@/lib/theme';

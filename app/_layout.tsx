@@ -1,7 +1,7 @@
 import { startUpdateUsageReporting } from '@/lib/updateReporting';
 import { useForegroundKeepAwake } from '@/hooks/useForegroundKeepAwake';
 import { useEffect, useState } from 'react';
-import { Stack, usePathname } from 'expo-router';
+import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SplashScreen } from 'expo-router';
@@ -17,11 +17,9 @@ import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
-import { Inter_800ExtraBold } from '@expo-google-fonts/inter/800ExtraBold';
 import { Beiruti_400Regular } from '@expo-google-fonts/beiruti/400Regular';
 import { Beiruti_500Medium } from '@expo-google-fonts/beiruti/500Medium';
 import { Beiruti_700Bold } from '@expo-google-fonts/beiruti/700Bold';
-import { Beiruti_900Black } from '@expo-google-fonts/beiruti/900Black';
 import { Vazirmatn_500Medium } from '@expo-google-fonts/vazirmatn/500Medium';
 import { Vazirmatn_700Bold } from '@expo-google-fonts/vazirmatn/700Bold';
 import { DisplayTypographyProvider } from '@/lib/displayTypography';
@@ -41,10 +39,7 @@ import * as Notifications from 'expo-notifications';
 import { AppResumeGuard } from '@/components/AppResumeGuard';
 import { AdminRouteGuard } from '@/components/AdminRouteGuard';
 import { RegistrationGate } from '@/components/RegistrationGate';
-import { getPairingState, isOnboardingComplete } from '@/lib/storage';
-import { isSupabaseConfigured } from '@/lib/pairing';
 import { DesignTokens, RtlDirection } from '@/lib/theme';
-import { useRealAgent } from '@/lib/useRealAgent';
 import { RUSSIAN_ONLY_BUILD } from '@/lib/features';
 import { warmSpeech } from '@/lib/responsiveSpeech';
 import { DesignVariantStyles } from '@/components/DesignVariantStyles';
@@ -80,40 +75,7 @@ let startupChimePlayed = false;
 const IS_ADMIN_APP = Constants.expoConfig?.extra?.appRole === 'admin'
   || process.env.EXPO_PUBLIC_MILO_ADMIN_APP === 'true';
 
-function RuntimeGate() {
-  const pathname = usePathname();
-  // The multi-language learning app never mounts the legacy device runtime.
-  if (!pathname.startsWith('/permissions')) return null;
-  return <CompanionRuntime />;
-}
-
-function CompanionRuntime() {
-  const pathname = usePathname();
-  const [deviceId, setDeviceId] = useState<string | null>(null);
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    Promise.all([getPairingState(), isOnboardingComplete()])
-      .then(([pairing, complete]) => {
-        setDeviceId(pairing?.deviceId ?? null);
-        setEnabled(!!pairing && complete && isSupabaseConfigured());
-      })
-      .catch(() => {
-        setDeviceId(null);
-        setEnabled(false);
-      });
-  }, [pathname]);
-
-  // Runs invisibly while the user studies: heartbeat, device status and
-  // supported commands continue without exposing a complicated control UI.
-  useRealAgent(deviceId, enabled);
-  return null;
-}
-
-/**
- * Phone-2 companion only. There is no role chooser and no controller route in
- * this APK; it always boots into the companion connection screen.
- */
+/** Shared learning/management shell. No device-control runtime. */
 export default function RootLayout() {
   useFrameworkReady();
   useEffect(() => startUpdateUsageReporting(), []);
@@ -141,7 +103,6 @@ export default function RootLayout() {
     'Beiruti-Regular': Beiruti_400Regular,
     'Beiruti-Medium': Beiruti_500Medium,
     'Beiruti-Bold': Beiruti_700Bold,
-    'Beiruti-Black': Beiruti_900Black,
     Vazirmatn: Vazirmatn_500Medium,
     'Vazirmatn-Bold': Vazirmatn_700Bold,
     // Latin teaching content uses bundled faces too, eliminating Android OEM
@@ -149,7 +110,6 @@ export default function RootLayout() {
     Inter: Inter_400Regular,
     'Inter-SemiBold': Inter_600SemiBold,
     'Inter-Bold': Inter_700Bold,
-    'Inter-ExtraBold': Inter_800ExtraBold,
     // Legacy aliases resolve to Beiruti, preventing an old screen from
     // silently falling back to an OEM font.
     Lalezar: Beiruti_500Medium,
@@ -228,7 +188,6 @@ export default function RootLayout() {
           <DesignVariantStyles />
           <AppLockGate>
             <RegistrationGate>
-              {!IS_ADMIN_APP && <RuntimeGate />}
               <Stack screenOptions={{ headerShown: false }} />
               <AppResumeGuard />
               {IS_ADMIN_APP && <AdminRouteGuard />}

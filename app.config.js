@@ -132,6 +132,10 @@ const build = () => {
 };
 
 module.exports = () => {
+  // Recompute from authoring sources, never ship the complete curricula to the manager.
+  if (process.env.MILO_ADMIN_APP === 'true' || process.env.EXPO_PUBLIC_MILO_ADMIN_APP === 'true') {
+    require('node:child_process').execFileSync(process.execPath, [path.join(__dirname, 'scripts/generate-admin-readiness.cjs')], { cwd: __dirname, stdio: 'pipe' });
+  }
   const built = withGoogleServices(build(), variant());
   // Learner apps always resume on the page they left; admin only drops stale task intents.
   const config = {

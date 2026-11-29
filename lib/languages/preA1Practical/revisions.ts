@@ -1,4 +1,4 @@
-import { RUSSIAN_PRE_A1_LIGHT_VERBS_ID, RUSSIAN_PRE_A1_LIGHT_SENTENCE_REVISION } from '../russianPreA1Phase2';
+import { RUSSIAN_PRE_A1_LIGHT_VERBS_ID, RUSSIAN_PRE_A1_LIGHT_SENTENCE_REVISION } from '../russianRevisionMetadata';
 import {arabicA1SentenceRevision} from '../../arabic/a1Scope';
 import {turkishA1SentenceRevision} from '../turkishA1Scope';
 import {spanishA1SentenceRevision} from '../spanishA1Scope';

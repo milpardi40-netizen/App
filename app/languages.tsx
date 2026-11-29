@@ -1,3 +1,4 @@
+import { languageArtwork } from '@/lib/languageArtwork';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, ImageBackground, Linking, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -12,7 +13,7 @@ import { supabase } from '@/lib/supabase';
 import { isLearnerRegistered } from '@/lib/registrationStatus';
 import { LANGUAGES, findLanguage } from '@/lib/languages/catalog';
 import { learningHomeEntries } from '@/lib/learningHomeEntries';
-import { FEATURES, LANGUAGE_SCOPE, RUSSIAN_ONLY_BUILD } from '@/lib/features';
+import { FEATURES, LANGUAGE_SCOPE, RUSSIAN_ONLY_BUILD, isLanguageEnabled } from '@/lib/features';
 import { prefetchLater } from '@/lib/afterPaint';
 import { readResumeSnapshot, resumeDestination } from '@/lib/appResume';
 import { getDueReviewCards } from '@/lib/courseProgress';
@@ -35,15 +36,7 @@ const palette = {
 
 let welcomeVoicePlayed = false;
 
-const languageArtwork: Record<string, number> = {
-  en: require('../assets/images/language-en-watercolor.jpg'),
-  ru: require('../assets/images/language-ru-watercolor.jpg'),
-  tr: require('../assets/images/language-tr-watercolor.jpg'),
-  de: require('../assets/images/language-de-watercolor.jpg'),
-  fr: require('../assets/images/language-fr-watercolor.jpg'),
-  es: require('../assets/images/language-es-watercolor.jpg'),
-  ar: require('../assets/images/language-ar-watercolor.jpg'),
-};
+
 
 type ResumeBannerState = {
   languageName: string;
@@ -68,10 +61,10 @@ export default function LanguagesHome() {
   useEffect(() => { void ensureOpenLearnerRegistered(); }, []);
   useFocusEffect(useCallback(() => {
     const stops = [
-      prefetchLater([() => import('@/components/routes/NewCourseHomeScreen')], 900),
-      prefetchLater([() => import('@/components/RussianHome')], 2600),
-      prefetchLater([() => import('@/components/TurkishHome')], 4200),
-      prefetchLater([() => import('@/components/arabic/ArabicHomeScreen')], 5600),
+      prefetchLater(['de', 'fr', 'es'].some(isLanguageEnabled) ? [() => import('@/components/routes/NewCourseHomeScreen')] : [], 900),
+      prefetchLater(isLanguageEnabled('ru') ? [() => import('@/components/RussianHome')] : [], 2600),
+      prefetchLater(isLanguageEnabled('tr') ? [() => import('@/components/TurkishHome')] : [], 4200),
+      prefetchLater(isLanguageEnabled('ar') ? [() => import('@/components/arabic/ArabicHomeScreen')] : [], 5600),
     ];
     return () => stops.forEach(stop => stop());
   }, []));

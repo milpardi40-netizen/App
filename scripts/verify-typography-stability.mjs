@@ -21,8 +21,9 @@ const theme = read('lib/theme.ts');
 const pkg = JSON.parse(read('package.json'));
 check(pkg.dependencies['@expo-google-fonts/inter'], 'bundled Inter dependency is declared');
 check(pkg.dependencies['@expo-google-fonts/beiruti'], 'bundled open-source Beiruti dependency is declared');
-check(/Inter_400Regular[\s\S]*Inter_600SemiBold[\s\S]*Inter_800ExtraBold/.test(layout), 'regular, semibold and extrabold Inter faces are bundled');
-check(/Beiruti:[\s\S]*Beiruti_500Medium[\s\S]*'Beiruti-Bold': Beiruti_700Bold[\s\S]*'Beiruti-Black': Beiruti_900Black/.test(layout), 'Beiruti medium through black faces are bundled locally');
+check(/Inter_400Regular/.test(layout) && /Inter_600SemiBold/.test(layout) && /Inter_700Bold/.test(layout), 'used Inter regular, semibold and bold faces remain bundled');
+check(/Beiruti_500Medium/.test(layout) && /Beiruti_700Bold/.test(layout), 'used Persian medium and bold outlines remain bundled');
+check(!/Inter_800ExtraBold|Beiruti_900Black/.test(layout), 'unreferenced font weights cannot return to the bundle');
 check(/fontFamily:\s*'Beiruti'/.test(theme) && /numberFontFamily:\s*'Beiruti'/.test(theme), 'Persian copy and Persian digits use Beiruti');
 check(/I18nManager\.allowRTL\(false\)/.test(entry) && /I18nManager\.forceRTL\(false\)/.test(entry)
   && !/I18nManager\.(?:allowRTL|forceRTL)\(true\)/.test(entry + layout),

@@ -67,3 +67,6 @@ content-packs/core-audio-index.json
 
 # Web-only speech engine, copied from the pinned npm dependency at export time
 /public/narration/engine/
+
+# Isolated per-distribution build inputs; never authoring sources or release artifacts
+.milo-build/

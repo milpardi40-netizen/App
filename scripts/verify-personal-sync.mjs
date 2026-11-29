@@ -189,7 +189,7 @@ const modules = {
   'react-native': { StyleSheet: { create: styles => styles }, Platform: { OS: 'web' } },
   'expo-router': { Redirect: redirect, useRouter: forbidden },
   '@/lib/features': { FEATURES: featureFlags },
-  '@/lib/pairing': { isSupabaseConfigured: () => false },
+  '@/lib/supabaseConfig': { isSupabaseConfigured: () => false },
   '@/lib/theme': { Typography: {} },
 };
 const mockExports = {};

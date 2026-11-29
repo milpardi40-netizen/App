@@ -1,5 +1,5 @@
-import { russianPreA1ContextChecksRevisionFor } from './languages/russianPreA1Phase3';
-import { RUSSIAN_PRE_A1_LIGHT_VERBS_ID, RUSSIAN_PRE_A1_LIGHT_CHECKS_REVISION } from './languages/russianPreA1Phase2';
+import { russianPreA1ContextChecksRevisionFor } from './languages/russianRevisionMetadata';
+import { RUSSIAN_PRE_A1_LIGHT_VERBS_ID, RUSSIAN_PRE_A1_LIGHT_CHECKS_REVISION } from './languages/russianRevisionMetadata';
 import {isArabicA1Core, ARABIC_A1_ASSESSMENT_REVISION} from './arabic/a1Scope';
 import {isTurkishA1Core, TURKISH_A1_ASSESSMENT_REVISION} from './languages/turkishA1Scope';
 import {isSpanishA1Core, SPANISH_A1_ASSESSMENT_REVISION} from './languages/spanishA1Scope';

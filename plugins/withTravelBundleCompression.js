@@ -9,8 +9,6 @@ function patch(contents){
   return contents.replace(/react\s*\{/, '$&\n    enableBundleCompression = true');
 }
 module.exports=function withTravelBundleCompression(config){
-  const scope=(process.env.EXPO_PUBLIC_LANGUAGE_SCOPE||'').split(',').map(s=>s.trim());
-  if(!scope.includes('ru')||process.env.EXPO_PUBLIC_MILO_ADMIN_APP==='true'||process.env.MILO_ADMIN_APP==='true')return config;
   return withAppBuildGradle(config,cfg=>{
     cfg.modResults.contents=patch(cfg.modResults.contents);
     console.log('[withTravelBundleCompression] React Native bundle compression enabled');

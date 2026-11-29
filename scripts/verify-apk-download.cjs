@@ -28,7 +28,7 @@ function fixture({ http = 200, size = 20, exists = true, verdict = 'ok', install
     },
     'expo-intent-launcher': { async startActivityAsync(...args) { calls.push(['install', ...args]); return { extra: { 'android.intent.extra.INSTALL_RESULT': installCode } }; } },
     '@react-native-async-storage/async-storage': { async setItem(k, v) { storage.set(k, v); }, async removeItem(k) { storage.delete(k); } },
-    './pairing': {}, './supabase': {},
+    './supabaseConfig': {}, './supabase': {},
     './updateReporting': {reportVerifiedUpdateDownload: b=>reports.push(['download_verified',b]),reportUpdateInstallerRequested: b=>reports.push(['installer_requested',b])},
   };
   const mod = { exports: {} };

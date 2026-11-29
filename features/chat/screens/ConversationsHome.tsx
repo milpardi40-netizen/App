@@ -22,7 +22,7 @@ import {
   type SharedLanguage,
 } from '@/lib/sharedLevel';
 import { readableSupabaseError } from '@/lib/errors';
-import { isSupabaseConfigured } from '@/lib/pairing';
+import { isSupabaseConfigured } from '@/lib/supabaseConfig';
 import { SupabaseSetupNotice } from '@/components/SupabaseSetupNotice';
 import { ChatAlertSettingsCard } from '@/components/ChatAlertSettingsCard';
 import { isLanguageEnabled, MANAGEMENT_BUILD, RUSSIAN_ONLY_BUILD } from '@/lib/features';

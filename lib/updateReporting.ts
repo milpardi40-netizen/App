@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Application from 'expo-application';
 import * as Crypto from 'expo-crypto';
 import { AppState, Platform } from 'react-native';
-import { isSupabaseConfigured } from './pairing';
+import { isSupabaseConfigured } from './supabaseConfig';
 import { supabase } from './supabase';
 import { MANAGEMENT_BUILD } from './features';
 import { adminClient } from './educationAdmin';

@@ -341,7 +341,7 @@ type CourseLesson = { id: string; title: string; levelId: number; sentences: Cou
 let cachedEnglishLessons: CourseLesson[] | null = null;
 
 function courseLessons(language: WordLabLanguageId): readonly CourseLesson[] {
-  if (language === 'de') return NEW_COURSES.de.lessons as unknown as readonly CourseLesson[];
+  if (language === 'de') return (NEW_COURSES.de?.lessons ?? []) as unknown as readonly CourseLesson[];
   if (language === 'ru') return RUSSIAN_LESSONS as unknown as readonly CourseLesson[];
   if (!cachedEnglishLessons) {
     cachedEnglishLessons = SENTENCE_LESSONS.map(lesson => ({

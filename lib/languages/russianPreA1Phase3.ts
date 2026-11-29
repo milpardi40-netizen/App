@@ -1,11 +1,7 @@
 /** Pre-A1-only support: small everyday choices and ungraded transfer, not a new course band. */
-export const RUSSIAN_PRE_A1_CONTEXT_CHECK_IDS = [
-  'ru-pre-03-family-home','ru-pre-08-animals-colors','ru-pre-10-days-places','ru-pre-11-adjectives',
-] as const;
-export const RUSSIAN_PRE_A1_CONTEXT_CHECKS_REVISION = 'ru-pre-a1-self-contained-contexts-v1';
-export function russianPreA1ContextChecksRevisionFor(id:string):string|undefined {
-  return (RUSSIAN_PRE_A1_CONTEXT_CHECK_IDS as readonly string[]).includes(id) ? RUSSIAN_PRE_A1_CONTEXT_CHECKS_REVISION : undefined;
-}
+import { RUSSIAN_PRE_A1_CONTEXT_CHECK_IDS, RUSSIAN_PRE_A1_CONTEXT_CHECKS_REVISION, russianPreA1ContextChecksRevisionFor } from './russianRevisionMetadata';
+export { RUSSIAN_PRE_A1_CONTEXT_CHECK_IDS, RUSSIAN_PRE_A1_CONTEXT_CHECKS_REVISION, russianPreA1ContextChecksRevisionFor };
+
 export interface RussianPreA1EverydayRow { id:string;labelFa:string;text:string;fa:string;pronunciationFa:string;noteFa:string }
 export interface RussianPreA1EverydayPanel {titleFa:string;noteFa:string;rows:readonly RussianPreA1EverydayRow[]}
 export const RUSSIAN_PRE_A1_EVERYDAY:Readonly<Record<string,RussianPreA1EverydayPanel>> = {

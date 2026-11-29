@@ -11,7 +11,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import * as IntentLauncher from 'expo-intent-launcher';
 import { Platform } from 'react-native';
 import type { AppRelease } from './appReleases';
-import { isSupabaseConfigured } from './pairing';
+import { isSupabaseConfigured } from './supabaseConfig';
 import { supabase } from './supabase';
 
 const LAST_CHECK_KEY = 'milo_update_last_check_v1';

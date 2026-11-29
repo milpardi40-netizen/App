@@ -2,7 +2,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Application from 'expo-application';
 import type { PopupKind } from '@/features/admin/api';
-import { isSupabaseConfigured } from './pairing';
+import { isSupabaseConfigured } from './supabaseConfig';
 import { popupMatchesPath } from './popupPages';
 import { supabase } from './supabase';
 

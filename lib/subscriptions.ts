@@ -4,7 +4,7 @@
  * treated as fully entitled until the manager turns it on in the admin panel.
  */
 import { FEATURES } from './features';
-import { isSupabaseConfigured } from './pairing';
+import { isSupabaseConfigured } from './supabaseConfig';
 import { supabase } from './supabase';
 
 export interface Entitlement { enabled: boolean; tier: 'free' | 'premium'; planCode: string | null; planTitle: string | null; endsAt: string | null; freeLessons: number }

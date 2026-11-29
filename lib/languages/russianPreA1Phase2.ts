@@ -1,10 +1,8 @@
 import type { LearningSentence } from './types';
 
 /** A single lesson is revised: IDs/positions survive, old scores are not comparable. */
-export const RUSSIAN_PRE_A1_LIGHT_VERBS_ID = 'ru-pre-12-verbs';
-export const RUSSIAN_PRE_A1_LIGHT_CHECKS_REVISION = 'ru-pre-a1-light-verbs-checks-v1';
-export const RUSSIAN_PRE_A1_LIGHT_SENTENCE_REVISION = 'ru-pre-a1-light-verbs-sentences-v1';
-export const RUSSIAN_PRE_A1_LIGHT_ROOM_REVISION = 'ru-pre-a1-light-verbs-room-v1';
+import { RUSSIAN_PRE_A1_LIGHT_VERBS_ID, RUSSIAN_PRE_A1_LIGHT_CHECKS_REVISION, RUSSIAN_PRE_A1_LIGHT_SENTENCE_REVISION, RUSSIAN_PRE_A1_LIGHT_ROOM_REVISION } from './russianRevisionMetadata';
+export { RUSSIAN_PRE_A1_LIGHT_VERBS_ID, RUSSIAN_PRE_A1_LIGHT_CHECKS_REVISION, RUSSIAN_PRE_A1_LIGHT_SENTENCE_REVISION, RUSSIAN_PRE_A1_LIGHT_ROOM_REVISION };
 
 /** Eight short targets replace eight packed rows, not eight lessons or new historical IDs. */
 export const RUSSIAN_PRE_A1_LIGHT_VERBS: readonly Omit<LearningSentence, 'id'>[] = [

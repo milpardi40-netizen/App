@@ -145,7 +145,6 @@ export * as langProgress from '@/lib/langProgress';
 export * as courseProgress from '@/lib/courseProgress';
 export * as languages from '@/lib/languages/catalog';
 export * as features from '@/lib/features';
-export * as storage from '@/lib/storage';
 export * as format from '@/lib/format';
 export * as paidAI from '@/lib/paidAI';
 export {supabase as testSupabase} from '${STUBS}/supabase.js';
@@ -454,19 +453,6 @@ export { default as asyncStorage } from '${STUBS}/async-storage.js';
   const replay = await cp.completeSentenceLesson(lessons[0].id,lessons[1].id);
   check('revisiting an earlier English lesson never moves the path backwards', replay.currentLessonId===forward.currentLessonId);
   check('repeated English completion adds neither minutes nor untested learned words', replay.todayMinutes===forward.todayMinutes&&replay.learnedEssential504Words.length===0);
-  section('D. onboarding / pairing storage');
-  const st = app.storage;
-  check('onboarding starts incomplete', (await st.isOnboardingComplete()) === false);
-  await st.setOnboardingComplete();
-  check('onboarding can be completed', (await st.isOnboardingComplete()) === true);
-  check('pairing state is empty by default', (await st.getPairingState()) === null);
-  await st.setPairingState({ deviceId: 'dev-123', code: '654321' });
-  const pairing = await st.getPairingState();
-  check('pairing state round-trips', pairing?.deviceId === 'dev-123' && pairing?.code === '654321', JSON.stringify(pairing));
-  await st.clearPairingState();
-  check('pairing state can be cleared', (await st.getPairingState()) === null);
-  check('clearing pairing also drops the device id', (await st.getDeviceId()) == null);
-
   // ---------------------------------------- E. formatting --------------------
   section('E. Persian formatting helpers');
   const f = app.format;

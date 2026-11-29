@@ -172,7 +172,7 @@ function collect(language: WordLabLanguage): Candidate[] {
       }
     }
   } else if (language === 'de') {
-    for (const lesson of NEW_COURSES.de.lessons) {
+    for (const lesson of NEW_COURSES.de?.lessons ?? []) {
       for (const sentence of lesson.sentences) {
         for (const item of sentence.vocabulary ?? []) {
           if (!usableWord(item.word, item.meaning)) continue;

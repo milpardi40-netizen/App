@@ -1,3 +1,4 @@
+import { isCourseIncluded as isLanguageEnabled, IS_MANAGER_DISTRIBUTION as MANAGEMENT_BUILD } from './distributionScope';
 import {currentEnglishChunkMap} from './englishA1Scope';
 import { courseResumeLesson } from './courseResume';
 import { expandedChoiceChecks } from './lessonAssessment';
@@ -67,6 +68,7 @@ async function sourceFor(id: LanguageId): Promise<Source> {
 }
 
 export async function loadCourseSnapshot(id: LanguageId) {
+  if (MANAGEMENT_BUILD || !isLanguageEnabled(id)) throw new Error('Course is not included in this distribution');
   const source = await sourceFor(id);
   const [progress, positions, chunks] = await Promise.all([
     source.read(), source.positions().catch((): Positions => ({ sessions: {}, unreadable: true })),

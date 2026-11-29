@@ -1,5 +1,5 @@
-import { russianPreA1ContextChecksRevisionFor } from './russianPreA1Phase3';
-import { RUSSIAN_PRE_A1_LIGHT_VERBS_ID } from './russianPreA1Phase2';
+import { russianPreA1ContextChecksRevisionFor } from './russianRevisionMetadata';
+import { RUSSIAN_PRE_A1_LIGHT_VERBS_ID } from './russianRevisionMetadata';
 import { notifyLearningChange, positionTimestamp } from '../learningChanges';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';

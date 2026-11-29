@@ -1,4 +1,4 @@
-import { russianPreA1ContextChecksRevisionFor } from './languages/russianPreA1Phase3';
+import { russianPreA1ContextChecksRevisionFor } from './languages/russianRevisionMetadata';
 import {isArabicA1Core} from './arabic/a1Scope';
 import {isTurkishA1Core} from './languages/turkishA1Scope';
 import {isSpanishA1Core} from './languages/spanishA1Scope';
