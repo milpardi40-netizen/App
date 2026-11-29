@@ -1,3 +1,45 @@
+# Milo APKs — build #99 (versionCode 199 / 1.0.199)
+
+Release page: https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-99
+
+این بیلد از شاخۀ `arena/2deba9fd-app` در کامیت `bcc76b79cda394b5f2b2bb969b791974cb7326f4` ساخته شده است (workflow_dispatch با `learner_login=true`، run 46301045399). محتوایش «سنجش واقعی» را کامل می‌کند: خانۀ انگلیسی — که کارت ورودی نداشت — حالا کارت‌های «گفت‌وگوهای پایان درس» و «سنجش واقعی» را دارد (دومی درست زیر اولی)؛ خانۀ روسی هم کارت «سنجش واقعی» را دقیقاً زیر کارت گفت‌وگوها گرفت. دو صفحۀ فهرست جدید ساخته شد (`/lang/assessments` و `/learn/ru/assessments`): سنجش واقعی هر درس سطح‌به‌سطح و درس‌به‌درس فهرست می‌شود و فقط درس‌های تکمیل‌شده باز می‌شوند. شمارش تعداد تلاش‌ها به ذخیره‌سازی اضافه شد (تلاش‌های بدتر هم شمرده می‌شوند؛ رکوردهای قدیمی بدون شمارنده به‌حساب می‌آیند) و شمارۀ تلاش روی صفحۀ نتیجه و ردیف‌ها نمایش داده می‌شود. بهترین درصد هیچ‌وقت با تلاش بدتر بازنویسی نمی‌شود. هشت آزمون ارتقای نصب درجا (۱۹۶/۱۹۷/۱۹۸ ← ۱۹۹) روی شبیه‌ساز API 30 پاس شد؛ امضای هر شش APK همان گواهی `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c` است.
+
+| فایل | زبان‌ها | ورود | حجم | لینک مستقیم |
+|---|---|---|---|---|
+| `MiloLang.3.apk` | en, ru | ندارد | ۴۱٫۰ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-99/MiloLang.3.apk |
+| `login.MiloLang.3.apk` | en, ru | دارد | ۴۱٫۰ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-99/login.MiloLang.3.apk |
+| `MiloLang.apk` | en, fr, tr, es, de, ar | ندارد | ۲۶٫۰ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-99/MiloLang.apk |
+| `login.MiloLang.apk` | en, fr, tr, es, de, ar | دارد | ۲۶٫۰ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-99/login.MiloLang.apk |
+| `english.apk` | en | ندارد | ۲۱٫۴ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-99/english.apk |
+| `AdminApp.apk` | en, tr (پنل مدیریت) | — | ۱۹٫۵ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-99/AdminApp.apk |
+| `AdminApp-web.zip` | پنل مدیریت وب | — | ۲٫۵ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-99/AdminApp-web.zip |
+
+## SHA-256
+
+مقادیر زیر digest متادیتای خودِ assetهای ریلیز هستند؛ assetها در این محیط بسته‌اند، پس فایل‌ها دانلود و محلی هاش نشدند (مثل بیلدهای ۹۶ تا ۹۸). فایل‌های `<name>.sha256` کنار هر asset هم روی همین ریلیز هستند.
+
+```
+AdminApp.apk          a0030c4338b12e2d738d5bc106852bec68365547cbf77c762a17138f3c705fe2
+AdminApp-web.zip      97d9d23def10dd1a3da5b546d581fab54c0f4eea7071a0302bf9ad623465e0b5
+english.apk           b4cdceac4602eb05b59ad0b666adbcb3264d07ea922193063a877c36c6b47d56
+login.MiloLang.3.apk  00cfc927c9a9aa60f5a563de7a73325e85cfb7b7c9a3da8f19e4ce950d5ffb3d
+login.MiloLang.apk    1b96921ff694057569689dfe52f1f80ad41655a94a94b4128a7281f2d4418f68
+MiloLang.3.apk        62129dedc8a443be3ab92a4d56421abab6fe3874e365d4c7ef829bcc0f6a7eab
+MiloLang.apk          c946a49e9f8822755d7dda213d19bbc88efe5e19ed6aa3574ba2c0f3e59f006d
+```
+
+## یادداشت
+
+- `versionCode` در CI برابر `100 + شمارهٔ ریلیز` است، پس این بیلد **۱۹۹** است.
+- **رکوردهای به‌روزرسانی درون‌اپ خودکار نوشته نشد** («In-app release records: not registered automatically» در متن ریلیز)؛ برای فعال‌شدن، URLِ هر APK و شمارهٔ ۱۹۹ را از پنل مدیریت ثبت کنید.
+- هر شش APK دو ABI دارند (`arm64-v8a` و `armeabi-v7a`) و `minSdk` 24 است.
+- Payload همهٔ بیلدها در خود CI گذشت (`verify-scoped-apk`)؛ `verify-upgrades` ارتقای درجا و حفظ marker داده را روی شبیه‌ساز API 30 تأیید کرد (از مبناهای ۱۹۷ و ۱۹۸). تست روی سخت‌افزار واقعی انجام نشده است.
+- پیش از ریلیز: `tsc --noEmit` پاک؛ خروجی وب استاتیک با مسیرهای جدید `/lang/assessments` و `/learn/ru/assessments` (و مسیرهای تکی سنجش) ساخته و با HTTP 200 سرو شد؛ `verify-real-assessment.cjs` (شامل شمارش تلاش)، `verify-real-assessment-library.cjs` (فهرست/قفل/باز شدن زنده/برچسب تلاش)، `verify-real-assessment-ui.cjs` (بازیابی کامل همهٔ سؤال‌ها تا صفحهٔ نتیجه)، `verify-dialogue-library.cjs` و `validate:russian` همه پاس. خطاهای پیش‌موجود `validate:content`، `validate:logic` و `verify-russian-redesign.cjs` همان‌طور قرمزِ قبل ماندند و تضعیف نشدند.
+
+بیلد قبلی: `milo-requested-98` (versionCode ۱۹۸) — https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-98
+
+---
+
 # Milo APKs — build #98 (versionCode 198 / 1.0.198)
 
 Release page: https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-98
