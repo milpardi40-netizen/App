@@ -37,6 +37,7 @@
     "validate:dialogue-library": "node scripts/verify-dialogue-library.cjs",
     "validate:real-assessment": "node scripts/verify-real-assessment.cjs",
     "validate:real-assessment-ui": "node scripts/verify-real-assessment-ui.cjs",
+    "validate:real-assessment-library": "node scripts/verify-real-assessment-library.cjs",
     "validate:assessment": "node scripts/verify-assessment-layout.mjs",
     "validate:progress": "node scripts/verify-progress-display.mjs",
     "validate:app-lock": "node scripts/verify-app-lock.mjs",

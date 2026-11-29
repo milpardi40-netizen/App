@@ -237,7 +237,7 @@ function distinctVocab(entries: ReadonlyArray<{ word: string; meaning: string }>
 
 // ---------- Persistence (best result per language+lesson) ----------
 
-export interface RealAssessmentResult { percent: number; correct: number; total: number; at: string }
+export interface RealAssessmentResult { percent: number; correct: number; total: number; at: string; attempts: number }
 type RealAssessmentStoreShape = { version: 1; results: Record<string, RealAssessmentResult> };
 
 export function parseRealAssessmentStore(raw: string | null): RealAssessmentStoreShape {
@@ -250,7 +250,9 @@ export function parseRealAssessmentStore(raw: string | null): RealAssessmentStor
       const entry = value as Partial<RealAssessmentResult> | null;
       if (entry && Number.isFinite(entry.percent) && Number.isFinite(entry.correct) && Number.isFinite(entry.total) && typeof entry.at === 'string') {
         const percent = Number(entry.percent); const correct = Number(entry.correct); const total = Number(entry.total);
-        results[key] = { percent: Math.max(0, Math.min(100, Math.round(percent))), correct: Math.round(correct), total: Math.max(1, Math.round(total)), at: entry.at };
+        const rawAttempts = Number((entry as { attempts?: unknown }).attempts);
+        const attempts = Number.isFinite(rawAttempts) ? Math.max(1, Math.round(rawAttempts)) : 1;
+        results[key] = { percent: Math.max(0, Math.min(100, Math.round(percent))), correct: Math.round(correct), total: Math.max(1, Math.round(total)), at: entry.at, attempts };
       }
     }
     return { version: 1, results };
@@ -261,13 +263,20 @@ export function parseRealAssessmentStore(raw: string | null): RealAssessmentStor
 
 const storeKey = (language: RealAssessmentLanguage, lessonId: string) => `${language}:${lessonId}`;
 
-/** Keep the strongest result; a re-take only replaces the record when it is not worse. */
+/**
+ * Keep the strongest result; a re-take only replaces the record when it is not worse.
+ * The attempts counter always grows, even on a worse re-take.
+ */
 export function mergeBestResult(store: RealAssessmentStoreShape, key: string, incoming: RealAssessmentResult): RealAssessmentStoreShape {
   const previous = store.results[key];
+  const previousAttempts = previous?.attempts ?? 0;
+  const rawAttempts = Number(incoming.attempts);
+  const attempts = Math.max(previousAttempts + 1, Number.isFinite(rawAttempts) ? Math.round(rawAttempts) : previousAttempts + 1);
   const better = !previous || incoming.percent > previous.percent
     || (incoming.percent === previous.percent && incoming.at > previous.at);
-  if (!better) return store;
-  return { version: 1, results: { ...store.results, [key]: incoming } };
+  if (better) return { version: 1, results: { ...store.results, [key]: { ...incoming, attempts } } };
+  if (!previous) return { version: 1, results: { ...store.results, [key]: { ...incoming, attempts } } };
+  return { version: 1, results: { ...store.results, [key]: { ...previous, attempts } } };
 }
 
 export type RealAssessmentMap = Record<string, RealAssessmentResult>;
@@ -297,9 +306,10 @@ export async function readRealAssessmentMap(language: RealAssessmentLanguage): P
 }
 
 export async function saveRealAssessmentResult(language: RealAssessmentLanguage, lessonId: string, correct: number, total: number): Promise<RealAssessmentResult> {
-  const incoming: RealAssessmentResult = { percent: total > 0 ? Math.round((correct / total) * 100) : 0, correct, total, at: new Date().toISOString() };
-  const current = await readRealAssessmentStore();
-  const merged = mergeBestResult(current, storeKey(language, lessonId), incoming);
+  const existing = await readRealAssessmentStore();
+  const previousAttempts = existing.results[storeKey(language, lessonId)]?.attempts ?? 0;
+  const incoming: RealAssessmentResult = { percent: total > 0 ? Math.round((correct / total) * 100) : 0, correct, total, at: new Date().toISOString(), attempts: previousAttempts + 1 };
+  const merged = mergeBestResult(existing, storeKey(language, lessonId), incoming);
   const raw = JSON.stringify(merged);
   if (Platform.OS === 'web') {
     if (typeof window === 'undefined') throw new Error('ذخیره‌سازی در دسترس نیست.');

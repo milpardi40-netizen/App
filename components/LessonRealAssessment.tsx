@@ -164,7 +164,7 @@ export default function LessonRealAssessment({ language, lessonId, lessonTitle, 
             <Text style={styles.resultTitle}>{band.title}</Text>
             <Text style={styles.resultText}>{band.text}</Text>
             <Text style={styles.resultScore}>{fa(correctCount)} پاسخ درست از {fa(total)} سؤال</Text>
-            {best ? <Text style={styles.resultBest}>{best.percent === percent ? 'این بهترین نتیجهٔ تو در این درس است' : `بهترین نتیجه‌ات: ${fa(best.percent)}٪`}</Text> : <Text style={styles.resultBest}>در حال ثبت بهترین نتیجه…</Text>}
+            {best ? <Text style={styles.resultBest}>{best.percent === percent ? 'این بهترین نتیجهٔ تو در این درس است' : `بهترین نتیجه‌ات: ${fa(best.percent)}٪`}{' · '}تلاش شمارهٔ {fa(best.attempts)}</Text> : <Text style={styles.resultBest}>در حال ثبت نتیجه…</Text>}
           </View>
           <View style={styles.sectionBreakdown}>
             <Text style={styles.sectionHeading}>ریز نتیجهٔ بخش‌ها</Text>

@@ -20,6 +20,7 @@ import {
   Compass,
   Flame,
   MessageCircle,
+  ClipboardCheck,
   MessagesSquare,
   Play,
   RefreshCw,
@@ -396,6 +397,14 @@ export default function RussianHome() {
                 <View style={styles.quickCopy}>
                   <Text style={styles.quickTitle}>گفت‌وگوهای پایان درس</Text>
                   <Text style={styles.quickDesc}>هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود</Text>
+                </View>
+                <ChevronLeft size={17} color={HomeColors.muted} />
+              </Pressable>
+              <Pressable accessibilityRole="button" accessibilityLabel="باز کردن سنجش واقعی درس‌های روسی" accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود" style={styles.quickCard} onPress={() => router.push('/learn/ru/assessments' as never)}>
+                <View style={[styles.quickIcon, { backgroundColor: '#FEF3C7' }]}><ClipboardCheck size={18} color="#D97706" /></View>
+                <View style={styles.quickCopy}>
+                  <Text style={styles.quickTitle}>سنجش واقعی</Text>
+                  <Text style={styles.quickDesc}>ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش</Text>
                 </View>
                 <ChevronLeft size={17} color={HomeColors.muted} />
               </Pressable>

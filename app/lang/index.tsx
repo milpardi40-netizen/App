@@ -17,6 +17,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronUp,
+  ClipboardCheck,
   Clock3,
   Compass,
   Cloud,
@@ -330,6 +331,34 @@ export default function LearningHome() {
               <View style={styles.quickCopy}>
                 <Text style={styles.quickTitle}>پادکست انگلیسی</Text>
                 <Text style={styles.quickDesc}>هر درس یک اپیزود</Text>
+              </View>
+              <ChevronLeft size={17} color={HomeColors.muted} />
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های انگلیسی"
+              accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند"
+              style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]}
+              onPress={() => router.push('/lang/dialogues' as never)}
+            >
+              <View style={[styles.quickIcon, { backgroundColor: HomeColors.sageSoft }]}><MessagesSquare size={18} color={HomeColors.sage} /></View>
+              <View style={styles.quickCopy}>
+                <Text style={styles.quickTitle}>گفت‌وگوهای پایان درس</Text>
+                <Text style={styles.quickDesc}>هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود</Text>
+              </View>
+              <ChevronLeft size={17} color={HomeColors.muted} />
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="باز کردن سنجش واقعی درس‌های انگلیسی"
+              accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود"
+              style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]}
+              onPress={() => router.push('/lang/assessments' as never)}
+            >
+              <View style={[styles.quickIcon, { backgroundColor: '#FEF3C7' }]}><ClipboardCheck size={18} color="#D97706" /></View>
+              <View style={styles.quickCopy}>
+                <Text style={styles.quickTitle}>سنجش واقعی</Text>
+                <Text style={styles.quickDesc}>ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش</Text>
               </View>
               <ChevronLeft size={17} color={HomeColors.muted} />
             </Pressable>

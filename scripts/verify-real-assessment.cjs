@@ -93,14 +93,17 @@ const mocks = {
 
   const parsed = parseRealAssessmentStore('{"version":1,"results":{"en:l1":{"percent":140,"correct":4,"total":5,"at":"2026-01-01"},"bad":null}}');
   assert.equal(parsed.results['en:l1'].percent, 100, 'stored percent clamps to 100');
+  assert.equal(parsed.results['en:l1'].attempts, 1, 'legacy records without an attempts counter default to one');
   assert.equal(parsed.results.bad, undefined, 'invalid entries are dropped');
   assert.deepEqual(parseRealAssessmentStore('not json'), { version: 1, results: {} }, 'corrupt store falls back to empty');
 
-  const mergedHigh = mergeBestResult({ version: 1, results: {} }, 'en:l1', { percent: 80, correct: 4, total: 5, at: '2026-01-01T00:00:00.000Z' });
-  const mergedLow = mergeBestResult(mergedHigh, 'en:l1', { percent: 60, correct: 3, total: 5, at: '2026-01-02T00:00:00.000Z' });
+  const mergedHigh = mergeBestResult({ version: 1, results: {} }, 'en:l1', { percent: 80, correct: 4, total: 5, at: '2026-01-01T00:00:00.000Z', attempts: 1 });
+  const mergedLow = mergeBestResult(mergedHigh, 'en:l1', { percent: 60, correct: 3, total: 5, at: '2026-01-02T00:00:00.000Z', attempts: 2 });
   assert.equal(mergedLow.results['en:l1'].percent, 80, 'a worse retake never overwrites the best result');
-  const mergedHigher = mergeBestResult(mergedHigh, 'en:l1', { percent: 100, correct: 5, total: 5, at: '2026-01-03T00:00:00.000Z' });
+  assert.equal(mergedLow.results['en:l1'].attempts, 2, 'attempts counter grows even on a worse retake');
+  const mergedHigher = mergeBestResult(mergedLow, 'en:l1', { percent: 100, correct: 5, total: 5, at: '2026-01-03T00:00:00.000Z', attempts: 3 });
   assert.equal(mergedHigher.results['en:l1'].percent, 100, 'a better retake replaces the best result');
+  assert.equal(mergedHigher.results['en:l1'].attempts, 3, 'attempts counter grows on a better retake');
 
   // Persistence round-trip through the real save/read functions (web localStorage mock).
   window.localStorage.clear();
@@ -113,6 +116,7 @@ const mocks = {
   await saveRealAssessmentResult('en', 'lesson-a', 4, 4);
   map = await readRealAssessmentMap('en');
   assert.equal(map['lesson-a'].percent, 100, 'better attempt is stored');
+  assert.equal(map['lesson-a'].attempts, 3, 'attempts counter persisted and incremented across saves');
   assert.equal(lessonMapFromStore(parseRealAssessmentStore(window.localStorage.getItem('lesson_real_assessment_v1')), 'ru')['lesson-a'], undefined, 'languages are namespaced apart');
 
   console.log(`Real assessment: generator, grading and persistence checks passed (${questions.length} questions built from the fixture lesson).`);
