@@ -23,6 +23,7 @@ import {
   Download,
   Flame,
   MessageCircle,
+  MessagesSquare,
   Play,
   Podcast,
   RefreshCw,
