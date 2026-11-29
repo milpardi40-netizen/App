@@ -33,6 +33,8 @@ type Props = {
   onSkip?: () => void;
   /** Opens the microphone by itself once (used right after the app pronounced the word). */
   autoStart?: boolean;
+  /** Travel handoff: don't reopen Android's permission Activity after it just granted access. */
+  reuseGrantedPermission?: boolean;
   /** Conversation mode: report even an empty attempt instead of forcing another recording. */
   singleAttempt?: boolean;
   /** Learner CEFR level used to scale speaking and thinking-pause headroom (when adaptiveTiming is enabled). */
@@ -51,7 +53,7 @@ let micOwner: symbol | null = null;
  * each expected word is shown green (heard) or red (missed) together with a percentage.
  * Works on Android/iOS through the native recogniser and on web through the browser's Web Speech API.
  */
-export default function SpeakCheck({ text, locale, accent = '#2563EB', compact = false, roomMode = false, title, onResult, onSkip, autoStart = false, singleAttempt = false, level, levelId, adaptiveTiming = false, blindExam = false, recordActivity = true }: Props) {
+export default function SpeakCheck({ text, locale, accent = '#2563EB', compact = false, roomMode = false, title, onResult, onSkip, autoStart = false, reuseGrantedPermission = false, singleAttempt = false, level, levelId, adaptiveTiming = false, blindExam = false, recordActivity = true }: Props) {
   const skipped = useRef(false);
   const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const owner = useRef(Symbol('practice'));
@@ -336,7 +338,13 @@ export default function SpeakCheck({ text, locale, accent = '#2563EB', compact =
           : 'سرویس تشخیص گفتار روی دستگاه فعال نیست؛ در تنظیمات گوشی سرویس گفتار گوگل را بررسی کنید.');
         return;
       }
-      const permission = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
+      const existingPermission = reuseGrantedPermission && typeof ExpoSpeechRecognitionModule.getPermissionsAsync === 'function'
+        ? await ExpoSpeechRecognitionModule.getPermissionsAsync()
+        : undefined;
+      if (token !== generation.current) return;
+      const permission = existingPermission?.granted
+        ? existingPermission
+        : await ExpoSpeechRecognitionModule.requestPermissionsAsync();
       if (token !== generation.current) return;
       if (micOwner && micOwner !== owner.current) { setError('ابتدا تمرین گفتاری فعال را پایان دهید.'); return; }
       if (!permission.granted) { setError('برای تمرین گفتاری، اجازهٔ میکروفن لازم است.'); return; }
@@ -355,7 +363,7 @@ export default function SpeakCheck({ text, locale, accent = '#2563EB', compact =
       if (micOwner === owner.current) micOwner = null;
       setError('تشخیص گفتار در دسترس نیست؛ سرویس گفتار گوگل را روی دستگاه بررسی کنید.');
     }
-  }, [locale, text, adaptiveTiming, clearListenTimers]);
+  }, [locale, text, adaptiveTiming, clearListenTimers, reuseGrantedPermission]);
 
   startRef.current = start;
   const stop = useCallback(() => { stoppingByUser.current = true; clearListenTimers(); ExpoSpeechRecognitionModule.stop(); }, [clearListenTimers]);

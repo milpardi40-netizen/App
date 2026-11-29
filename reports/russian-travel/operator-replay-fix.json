@@ -1,0 +1,31 @@
+{
+  "status": "FIXED_IN_SOURCE_NOT_YET_PACKAGED",
+  "affectedArea": "Russian Travel source-book and legacy single-item flow",
+  "reproducedCase": "A completed sample arms SpeakCheck; Android permission Activity backgrounds the lesson; foreground previously replayed the same completed sample instead of resuming the learner turn.",
+  "beforeFix": {
+    "regressionResult": "FAIL",
+    "assertion": "permission return must not replay the completed sample",
+    "expectedSamples": 1,
+    "actualSamples": 2
+  },
+  "fix": [
+    "Retain actual successful TTS completion for the current item across permission/focus and study-mode changes.",
+    "Reset that completion on a different item or explicit replay; an interrupted or failed sample never unlocks the microphone.",
+    "Russian Travel checks an already-granted permission before requesting it again; other courses keep their existing default permission path.",
+    "Background still cancels recording and invalidates stale playback, recognition and permission callbacks."
+  ],
+  "validation": {
+    "typecheck": "PASS",
+    "autoMicLifecycleChecks": 46,
+    "realHookAndSpeakCheckBoundaryChecks": 35,
+    "bookUIAll229PagesAnd5614Items": "PASS (44371 checks)",
+    "legacyTravelUIAll63Lessons": "PASS (3114 checks)",
+    "travelRegressionSuite": "PASS",
+    "operatorSpeechRegression": "PASS",
+    "russianSpeechQueueRegression": "PASS",
+    "realPhoneAudioVerified": false
+  },
+  "contentFontsBackgroundAndHistoryChanged": false,
+  "apkBuiltThisFix": false,
+  "existingApk189ContainsThisFix": false
+}

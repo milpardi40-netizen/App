@@ -17,6 +17,11 @@ export function useTravelAutoMic({text,enabled,speak,stop,autoMic=true,itemKey=t
  const [failedFor,setFailedFor]=useState<string|null>(null);
  const generation=useRef(0);
  const identity=`${itemKey}\u0000${text}`;
+ // Permission Activities (and transient focus changes) can background Android
+ // after TTS finished. Keep that success for this item instead of starting a
+ // narrator → permission → narrator loop. Never carry it into another item.
+ const completed=useRef({identity,success:false});
+ if(completed.current.identity!==identity)completed.current={identity,success:false};
  const allowed=enabled&&foreground;
  const latest=useRef({identity,allowed,autoMic,speak,stop,text,foreground});
  latest.current={identity,allowed,autoMic,speak,stop,text,foreground};
@@ -37,10 +42,12 @@ export function useTravelAutoMic({text,enabled,speak,stop,autoMic=true,itemKey=t
   const run=generation.current;
   const value=latest.current;
   if(!value.foreground||(!value.allowed&&!manual)||!value.text)return;
+  completed.current={identity:value.identity,success:false};
   let settled=false;
   const current=()=>run===generation.current&&value.identity===latest.current.identity;
   value.speak(value.text,slow,()=>{
    if(settled||!current())return;settled=true;
+   completed.current={identity:value.identity,success:true};
    if(latest.current.allowed&&latest.current.autoMic)setReadyFor(value.identity);
   },()=>{
    if(settled||!current())return;settled=true;
@@ -49,7 +56,11 @@ export function useTravelAutoMic({text,enabled,speak,stop,autoMic=true,itemKey=t
  },[cancel]);
  useEffect(()=>{
   if(!allowed)return;
-  replay();
+  if(completed.current.identity===identity&&completed.current.success){
+   // Resume the learner's turn, not the operator's. A pending/failed/stopped
+   // sample never takes this path; only its actual successful callback does.
+   setReadyFor(autoMic?identity:null);
+  }else replay();
   return cancel;
  },[allowed,identity,autoMic,cancel,replay]);
  // Keyed readiness prevents the previous item's mic appearing during the next item's first paint.
