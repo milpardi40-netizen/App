@@ -474,7 +474,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
         dueReviews,
         review: () => router.replace(`${course.home}/review` as never),
         newAchievements: rewards.medals,
-        levelFinished: (!nextLesson || nextLesson.levelId !== lesson.levelId) ? { readiness: bandReadinessForLevel(courseReadiness(course.id as 'de' | 'fr' | 'es', auditLessonsFromLearning(course.lessons as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>)), lesson.levelId)?.readiness, title: course.levels.find(item => item.id === lesson.levelId)?.title ?? '', lessons: course.lessons.filter(item => item.levelId === lesson.levelId).length, onStart: () => router.replace({ pathname: `${course.home}/studio`, params: { level: String(lesson.levelId), mode: 'warmup' } } as never) } : undefined,
+        levelFinished: (!nextLesson || nextLesson.levelId !== lesson.levelId) ? { readiness: bandReadinessForLevel(courseReadiness(course.id as 'de' | 'fr' | 'es', auditLessonsFromLearning(course.lessons as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>)), lesson.levelId)?.readiness, title: course.levels.find(item => item.id === lesson.levelId)?.title ?? '', lessons: course.lessons.filter(item => item.levelId === lesson.levelId).length, onStart: () => router.replace({ pathname: `${course.home}/studio`, params: { level: String(lesson.levelId), mode: 'review' } } as never) } : undefined,
       });
     } catch {
       completing.current = false;

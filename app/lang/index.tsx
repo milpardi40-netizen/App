@@ -277,8 +277,8 @@ export default function LearningHome() {
               <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => router.push('/learn/en/studio' as never)}>
                 <View style={[styles.quickIcon, { backgroundColor: '#FEF3C7' }]}><Flame size={18} color="#D97706" /></View>
                 <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>گرم‌کردن و آزمون سطح</Text>
-                  <Text style={styles.quickDesc}>گرم‌کردن کامل هر سطح، آزمون و تمرین روزانه</Text>
+                  <Text style={styles.quickTitle}>مرور و آزمون سطح</Text>
+                  <Text style={styles.quickDesc}>مرور کامل هر سطح، آزمون و تمرین روزانه</Text>
                 </View>
                 <ChevronLeft size={17} color={HomeColors.muted} />
               </Pressable>
