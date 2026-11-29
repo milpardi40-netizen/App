@@ -1,5 +1,5 @@
 {
-  "status": "FIXED_IN_SOURCE_NOT_YET_PACKAGED",
+  "status": "BUILT_AND_PUBLISHED_APK191",
   "affectedArea": "Russian Travel source-book and legacy single-item flow",
   "reproducedCase": "A completed sample arms SpeakCheck; Android permission Activity backgrounds the lesson; foreground previously replayed the same completed sample instead of resuming the learner turn.",
   "beforeFix": {
@@ -26,6 +26,9 @@
     "realPhoneAudioVerified": false
   },
   "contentFontsBackgroundAndHistoryChanged": false,
-  "apkBuiltThisFix": false,
-  "existingApk189ContainsThisFix": false
+  "apkBuiltThisFix": true,
+  "existingApk189ContainsThisFix": false,
+  "deliveredVersionCode": 191,
+  "deliveryReport": "reports/russian-travel/apk191-operator-fix-delivery.json",
+  "releaseUrl": "https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-91"
 }
