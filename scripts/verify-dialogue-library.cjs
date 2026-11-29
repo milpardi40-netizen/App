@@ -6,11 +6,13 @@ const React = require('react');
 const { act, create } = require('react-test-renderer');
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 globalThis.__completed = ['l1'];
+globalThis.__best = {};
 
 const mocks = {
   'react-native': `export const View='View', Pressable='Pressable', ScrollView='ScrollView', ActivityIndicator='ActivityIndicator'; export const StyleSheet={create:x=>x,absoluteFillObject:{}};`,
   'expo-router': `import React,{useEffect} from 'react'; export const useRouter=()=>({push:arg=>{ globalThis.__pushed.push(arg); }}); export const useFocusEffect=cb=>{ globalThis.__focusReload=cb; useEffect(()=>cb(),[]); };`,
-  'lucide-react-native': `export const ChevronLeft='ChevronLeft', Lock='Lock', MessagesSquare='MessagesSquare';`,
+  'lucide-react-native': `export const ChevronLeft='ChevronLeft', ClipboardCheck='ClipboardCheck', Lock='Lock', MessagesSquare='MessagesSquare';`,
+  '@/lib/realAssessment': `export const readRealAssessmentMap = async () => globalThis.__best ?? {};`,
   '@/components/LocalizedText': `export const LocalizedText='Text';`,
   '@/components/PageNavigation': `export const PageNavigation='PageNavigation';`,
   '@/components/ProgressTrack': `export const ProgressTrack='ProgressTrack';`,
@@ -43,8 +45,10 @@ const mocks = {
     levels,
     lessons,
     readCompleted: async () => globalThis.__completed.slice(),
+    readBest: async () => globalThis.__best,
     BottomNav: 'BottomNav',
     backFallback: '/lang',
+    assessmentPath: '/lang/assessment',
   };
   let tree;
   const button = label => tree.root.findAllByType('Pressable').find(node => node.props.accessibilityLabel === label);
@@ -54,7 +58,6 @@ const mocks = {
 
   await act(async () => { tree = create(React.createElement(Library, props)); });
 
-  // Levels render as separate sections; only levels that own lessons are listed.
   assert.ok(text().includes('Absolute Beginner'), 'first level section renders');
   assert.ok(text().includes('A1'), 'second level section renders');
   assert.ok(!text().includes('سطح بدون درس'), 'levels without lessons are hidden');
@@ -72,7 +75,24 @@ const mocks = {
   assert.equal(lockedL2.props.accessibilityState.disabled, true);
   assert.equal(lockedL3.props.accessibilityState.disabled, true);
 
+  // Every unlocked row carries a «سنجش واقعی» chip that opens the per-lesson assessment.
+  const assessL1 = button('سنجش واقعی «سلام و احوالپرسی»');
+  assert.ok(assessL1, 'assessment chip renders for a completed lesson');
+  assert.equal(button('سنجش واقعی «سلام و احوالپرسی»؛ بهترین نتیجه 90٪'), undefined, 'no best badge before any attempt');
+  globalThis.__pushed = [];
+  await act(async () => { assessL1.props.onPress(); });
+  assert.deepEqual(globalThis.__pushed, [{ pathname: '/lang/assessment', params: { lessonId: 'l1' } }]);
+
+  // Best result badge appears after an attempt and updates the summary line.
+  globalThis.__best = { l1: { percent: 90 } };
+  await act(async () => { await globalThis.__focusReload(); });
+  assert.ok(button('سنجش واقعی «سلام و احوالپرسی»؛ بهترین نتیجه 90٪'), 'best percent badge shows after an attempt');
+  assert.ok(text().includes('سنجش واقعی: 1 از 1 درسِ باز نمره گرفته'), 'assessment summary counts graded lessons');
+  globalThis.__best = {};
+  await act(async () => { await globalThis.__focusReload(); });
+
   // Tapping a completed lesson opens its closing dialogue room with the exact lesson id.
+  globalThis.__pushed = [];
   await act(async () => { openL1.props.onPress(); });
   assert.deepEqual(globalThis.__pushed, [{ pathname: '/dialogue-room/[language]', params: { language: 'en', lessonId: 'l1' } }]);
 
@@ -82,6 +102,8 @@ const mocks = {
   const nowOpenL2 = button('گفت‌وگوی درس 2: معرفی خود');
   assert.ok(nowOpenL2, 'the newly completed lesson unlocks on focus');
   assert.equal(nowOpenL2.props.accessibilityState.disabled, false);
+  const lockedChip = tree.root.findAllByType('Pressable').find(node => node.props.accessibilityLabel === 'سنجش واقعی «آزمودن در فروشگاه»');
+  assert.ok(!lockedChip, 'locked lessons must not render the assessment chip');
   assert.ok(text().includes('2 از 3 گفت‌وگو باز است'), 'summary updates after unlock');
   globalThis.__pushed = [];
   await act(async () => { nowOpenL2.props.onPress(); });
@@ -94,5 +116,6 @@ const mocks = {
   assert.ok(nowOpenL3, 'last lesson unlocks once completed');
   assert.equal(nowOpenL3.props.accessibilityState.disabled, false);
 
-  console.log('Dialogue library: 12 gating, unlock and navigation checks passed.');
+
+  console.log('Dialogue library: gating, unlock, assessment-chip and navigation checks passed.');
 })().catch(error => { console.error(error); process.exit(1); });

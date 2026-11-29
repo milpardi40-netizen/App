@@ -14,6 +14,7 @@ export default function EnglishDialoguesRoute() {
       readCompleted={async () => (await readLocalProgress()).completedLessonIds}
       BottomNav={AppBottomNav}
       backFallback="/lang"
+      assessmentPath="/lang/assessment"
     />
   );
 }

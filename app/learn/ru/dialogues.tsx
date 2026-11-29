@@ -16,6 +16,7 @@ export default function RussianDialoguesRoute() {
       readCompleted={async () => (await russianProgress.getCourseProgress()).completedLessonIds}
       BottomNav={RussianBottomNav}
       backFallback="/learn/ru"
+      assessmentPath="/learn/ru/assessment"
     />
   );
 }

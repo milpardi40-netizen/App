@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useState, type ComponentType } from 'r
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { LocalizedText as Text } from '@/components/LocalizedText';
-import { ChevronLeft, Lock, MessagesSquare } from 'lucide-react-native';
+import { ChevronLeft, ClipboardCheck, Lock, MessagesSquare } from 'lucide-react-native';
 import { PageNavigation } from '@/components/PageNavigation';
 import { ProgressTrack } from '@/components/ProgressTrack';
 import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { toPersianDigits as fa } from '@/lib/format';
+import { readRealAssessmentMap } from '@/lib/realAssessment';
 import { Radius, Spacing, Typography } from '@/lib/theme';
 
 /**
@@ -26,33 +27,48 @@ interface Props {
   lessons: readonly DialogueLibraryLesson[];
   /** Local-first completion read; must resolve to the completed lesson ids. */
   readCompleted: () => Promise<readonly string[]>;
+  /** Optional per-lesson best «سنجش واقعی» percentages; defaults to the local real-assessment store. */
+  readBest?: () => Promise<Record<string, { percent: number }>>;
   BottomNav: ComponentType;
   backFallback: string;
+  /** Route the per-lesson «سنجش واقعی» chip opens, e.g. '/lang/assessment'. */
+  assessmentPath: string;
 }
 
-export default function LessonDialogueLibrary({ language, courseNameFa, levels, lessons, readCompleted, BottomNav, backFallback }: Props) {
+export default function LessonDialogueLibrary({ language, courseNameFa, levels, lessons, readCompleted, readBest, BottomNav, backFallback, assessmentPath }: Props) {
   const router = useRouter();
   const [completed, setCompleted] = useState<readonly string[] | null>(null);
+  const [best, setBest] = useState<Record<string, { percent: number }>>({});
+  const loadBest = useMemo(() => readBest ?? (() => readRealAssessmentMap(language)), [readBest, language]);
 
   const reload = useCallback(() => {
     let alive = true;
-    readCompleted()
-      .then(ids => { if (alive) setCompleted(ids); })
-      .catch(() => { if (alive) setCompleted(previous => previous ?? []); });
+    void Promise.all([
+      readCompleted().catch(() => null),
+      loadBest().catch(() => ({})),
+    ]).then(([ids, bestMap]) => {
+      if (!alive) return;
+      setCompleted(ids ?? []);
+      setBest(bestMap ?? {});
+    });
     return () => { alive = false; };
-  }, [readCompleted]);
+  }, [readCompleted, loadBest]);
 
   // Re-read on every focus: a lesson completed moments ago unlocks its dialogue without any manual refresh.
   useFocusEffect(reload);
 
   const doneSet = useMemo(() => new Set(completed ?? []), [completed]);
   const openCount = useMemo(() => lessons.reduce((count, lesson) => count + (doneSet.has(lesson.id) ? 1 : 0), 0), [lessons, doneSet]);
+  const assessedCount = useMemo(() => lessons.reduce((count, lesson) => count + (best[lesson.id] ? 1 : 0), 0), [lessons, best]);
   const sections = useMemo(() => levels
     .map(level => ({ level, levelLessons: lessons.filter(lesson => lesson.levelId === level.id) }))
     .filter(section => section.levelLessons.length > 0), [levels, lessons]);
 
   const openLesson = (lessonId: string) => {
     router.push({ pathname: '/dialogue-room/[language]', params: { language, lessonId } } as never);
+  };
+  const openAssessment = (lessonId: string) => {
+    router.push({ pathname: assessmentPath, params: { lessonId } } as never);
   };
 
   const total = lessons.length;
@@ -70,6 +86,7 @@ export default function LessonDialogueLibrary({ language, courseNameFa, levels, 
             <Text style={styles.summaryTitle}>گفت‌وگوهای درس‌های {courseNameFa}</Text>
             <Text style={styles.summaryText}>گفت‌وگوی پایان هر درس، جداگانه و مرتب بر اساس سطح و درس. فقط درس‌هایی که به پایان رسانده‌اید باز می‌شوند و هر درس با اتمام خودکار باز می‌شود.</Text>
             <Text style={styles.summaryMeta}>{fa(openCount)} از {fa(total)} گفت‌وگو باز است</Text>
+            <Text style={styles.summaryMeta}>سنجش واقعی: {fa(assessedCount)} از {fa(openCount)} درسِ باز نمره گرفته</Text>
             <ProgressTrack value={percent} height={5} />
           </View>
         </View>
@@ -110,11 +127,22 @@ export default function LessonDialogueLibrary({ language, courseNameFa, levels, 
                         </View>
                         <View style={styles.rowCopy}>
                           <Text style={[styles.rowTitle, !unlocked && styles.rowTitleLocked]} numberOfLines={2}>{lesson.title}</Text>
-                          <Text style={styles.rowHint}>{unlocked ? 'گفت‌وگوی پایان درس آماده است' : 'با تکمیل این درس باز می‌شود'}</Text>
+                          <Text style={styles.rowHint}>{unlocked ? (best[lesson.id] ? `گفت‌وگو و سنجش واقعی آماده‌اند · بهترین سنجش ${fa(best[lesson.id].percent)}٪` : 'گفت‌وگو و سنجش واقعی آماده‌اند') : 'با تکمیل این درس باز می‌شود'}</Text>
                         </View>
-                        {unlocked
-                          ? <View style={styles.openAction}><Text style={styles.openText}>گفت‌وگو</Text><ChevronLeft size={17} color={Palette.primaryDark} /></View>
-                          : <Lock size={17} color="#A5ACB8" />}
+                        {unlocked ? (
+                          <View style={styles.rowActions}>
+                            <Pressable
+                              accessibilityRole="button"
+                              accessibilityLabel={best[lesson.id] ? `سنجش واقعی «${lesson.title}»؛ بهترین نتیجه ${fa(best[lesson.id].percent)}٪` : `سنجش واقعی «${lesson.title}»`}
+                              onPress={() => openAssessment(lesson.id)}
+                              style={({ pressed }) => [styles.assessChip, pressed && styles.assessChipPressed]}
+                            >
+                              <ClipboardCheck size={15} color={Palette.primaryDark} />
+                              <Text style={styles.assessChipText}>{best[lesson.id] ? `${fa(best[lesson.id].percent)}٪` : 'سنجش'}</Text>
+                            </Pressable>
+                            <View style={styles.openAction}><Text style={styles.openText}>گفت‌وگو</Text><ChevronLeft size={17} color={Palette.primaryDark} /></View>
+                          </View>
+                        ) : <Lock size={17} color="#A5ACB8" />}
                       </Pressable>
                     );
                   })}
@@ -162,6 +190,10 @@ const styles = StyleSheet.create({
   rowTitle: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, color: Palette.ink, textAlign: 'right' },
   rowTitleLocked: { color: Palette.text },
   rowHint: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Palette.text, textAlign: 'right', writingDirection: 'rtl' },
+  rowActions: { flexDirection: 'row-reverse', alignItems: 'center', gap: 10 },
+  assessChip: { flexDirection: 'row-reverse', alignItems: 'center', gap: 5, borderRadius: 999, backgroundColor: Palette.primarySoft, borderWidth: 1, borderColor: '#D8D4FF', paddingHorizontal: 10, paddingVertical: 7, minWidth: 64, justifyContent: 'center' },
+  assessChipPressed: { backgroundColor: '#DED9FF' },
+  assessChipText: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Palette.primaryDark },
   openAction: { flexDirection: 'row-reverse', alignItems: 'center', gap: 2 },
   openText: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Palette.primaryDark },
 });
