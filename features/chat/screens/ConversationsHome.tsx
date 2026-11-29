@@ -173,7 +173,7 @@ export default function ConversationsHome() {
             {configured ? <Pressable accessibilityRole="button" accessibilityLabel="پشتیبانی Milo" disabled={openingSupport} onPress={openSupport} style={styles.supportButton}>
               {openingSupport ? <ActivityIndicator size="small" color="#111111" /> : <CircleHelp size={21} color="#111111" />}
             </Pressable> : null}
-            <PageNavigation tone="dark" backFallback={homePath} />
+            <PageNavigation tone="light" backFallback={homePath} />
           </View>
         </View>
       </View>

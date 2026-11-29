@@ -53,6 +53,7 @@ async function verify() {
       const invites=tree.root.findAllByType('Pressable').filter(n=>n.props.accessibilityLabel==='گفت‌وگوی جدید، افزودن مخاطب');
       assert.equal(invites.length,1,language+': one invitation action in the empty state');
       assert.equal(tree.root.findAllByType('TextInput').length,0,'no empty-list search clutter');
+      assert.equal(tree.root.findByType('PageNavigation').props.tone,'light','navigation remains visible on the light header');
       await act(async()=>button(`رفتن به اتاق گفت‌وگوی ${name}`).props.onPress());
       assert.deepEqual(globalThis.__hubRoutes.at(-1),{pathname:'/dialogue-room/[language]',params:{language,lessonId:'stable-id'}});
       await act(async()=>invites[0].props.onPress());
