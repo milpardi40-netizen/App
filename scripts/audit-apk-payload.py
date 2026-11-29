@@ -126,8 +126,9 @@ def main():
  for row in report['apks']:print(row['name'],row['size'],row['composition'], 'source scans',row['sourceScanImages'])
  if a.notice:
   encoded=base64.b64encode(zlib.compress(json.dumps(report,separators=(',',':'),ensure_ascii=False).encode(),9)).decode()
-  # GitHub check annotations truncate messages at 4096 characters.
-  chunks=[encoded[i:i+3000] for i in range(0,len(encoded),3000)]
+  # Check annotations cap messages at 4096 chars and notices at 10 per step.
+  chunks=[encoded[i:i+3900] for i in range(0,len(encoded),3900)]
+  assert len(chunks)<=10, 'Report exceeds check-annotation budget; use uploaded artifact.'
   for index,chunk in enumerate(chunks):
    print(f'::notice title=APK_PAYLOAD_AUDIT_{index+1}_OF_{len(chunks)}::'+chunk)
 if __name__=='__main__':main()
