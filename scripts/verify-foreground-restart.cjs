@@ -14,7 +14,7 @@ const mocks = {
   'react-native': `export const View='View',Pressable='Pressable',ScrollView='ScrollView',Modal='Modal';export const StyleSheet={create:x=>x};export const useWindowDimensions=()=>globalThis.__viewport||({width:360,height:480});export const AppState=globalThis.__appState,Platform={OS:'android'};export const Animated={View:'AnimatedView',Value:class{setValue(){}},parallel:()=>({start(){}}),spring:()=>({}),timing:()=>({})};`,
   'expo-keep-awake': `export const activateKeepAwakeAsync=async()=>{globalThis.__wakeCalls.push('activate')};export const deactivateKeepAwake=async()=>{globalThis.__wakeCalls.push('deactivate')};`,
   'react-native-safe-area-context': `export const useSafeAreaInsets=()=>({top:24,bottom:16,left:0,right:0});`,
-  'lucide-react-native': `export const ArrowLeft='ArrowLeft',CheckCircle2='CheckCircle2',Flame='Flame',RefreshCw='RefreshCw',RotateCcw='RotateCcw',Trophy='Trophy';`,
+  'lucide-react-native': `export const ArrowLeft='ArrowLeft',BookOpenCheck='BookOpenCheck',CheckCircle2='CheckCircle2',Flame='Flame',RefreshCw='RefreshCw',RotateCcw='RotateCcw',Trophy='Trophy';`,
   '@/components/LocalizedText': `export const LocalizedText='Text';`,
   '@/components/EnglishSupplementTask': `export const EnglishPalette=new Proxy({},{get:()=> '#5146E5'});`,
   '@/lib/theme': `export const Typography={fontFamily:'Test'};`,
