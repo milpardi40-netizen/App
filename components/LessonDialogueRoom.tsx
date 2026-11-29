@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Svg, { Circle } from 'react-native-svg';
-import { Bot, ChevronLeft, EyeOff, Headphones, MessageCircle, Mic, RefreshCw, UserRound, Volume2 } from 'lucide-react-native';
+import { Bot, ChevronLeft, EyeOff, Headphones, MessageCircle, Mic, RefreshCw, Settings2, ChevronDown, UserRound, Volume2 } from 'lucide-react-native';
 import SpeakCheck, { type SpeakCheckResult } from '@/components/SpeakCheck';
 import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { stopOperatorSpeech as stopCourseSpeech } from '@/lib/operatorSpeech';
@@ -113,6 +113,10 @@ function OperatorPresence({ speaking, accent }: { speaking: boolean; accent: str
 
 export default function LessonDialogueRoom({ language, lessonId, contentRevision, lessonTitle, levelId, situation, lines: legacyLines = [], pairs, scene, locale, onSpeak, onSpeakOperator, onSpeakSlow, accent = Palette.primary, recordActivity = true, persistHistory = true }: Props) {
   const router = useRouter();
+  // Travel uses this shared engine too: keep its accepted presentation intact.
+  const focused = language !== 'ru-travel';
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const revision = pairs ? `${LESSON_DIALOGUE_REVISION}:${contentRevision ?? "original"}` : contentRevision;
   const historyKey = revision ? `${lessonId}:${revision}` : lessonId;
   const [phase, setPhase] = useState<'choose' | 'run' | 'done'>('choose');
@@ -196,10 +200,10 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
   useEffect(() => {
     setHelpVisible(false);
     setHintKind('none');
-    if (phase !== 'run' || exam || speakerOf(turn) !== 'me') return;
+    if (focused || phase !== 'run' || exam || speakerOf(turn) !== 'me') return;
     const timer = setTimeout(() => setHelpVisible(true), 6500);
     return () => clearTimeout(timer);
-  }, [phase, turn, exam, speakerOf]);
+  }, [focused, phase, turn, exam, speakerOf]);
 
   useEffect(() => {
     if (!samplePlaying || phase !== 'run') return;
@@ -233,6 +237,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
     turnRef.current = 0;
     savedRef.current = false;
     setShowHistory(false);
+    setDetailsOpen(false);
     setReviewIndex(null);
     setSamplePlaying(false);
     setHelpedTurns(new Set());
@@ -325,10 +330,12 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
     setResults({});
     savedRef.current = false;
     setShowHistory(false);
+    setDetailsOpen(false);
     setReviewIndex(null);
     setSamplePlaying(false);
     setHelpedTurns(new Set());
     if (persistHistory) void loadRuns(historyKey).then(setPastRuns).catch(() => undefined);
+    setSettingsOpen(false);
     setPhase('choose');
   }, [historyKey, persistHistory]);
 
@@ -361,78 +368,8 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
     );
   };
 
-  return (
-    <View style={styles.wrap}>
-      <View style={styles.headerCard}>
-        <View style={styles.roomHeading}>
-          <View style={[styles.roomIcon, { backgroundColor: accent + '12' }]}><Headphones size={24} color={accent} /></View>
-          <View style={styles.headingCopy}>
-            <Text style={styles.headerEyebrow}>تمرین مکالمهٔ درس</Text>
-            <Text style={styles.headerTitle}>اتاق گفت‌وگو</Text>
-          </View>
-        </View>
-        <Text style={styles.headerSituation}>{situation}</Text>
-        <View style={styles.roomMeta}>
-          <View style={styles.metaItem}><MessageCircle size={14} color={Palette.primaryDark} /><Text style={styles.metaText}>{fa(lines.length)} نوبت</Text></View>
-          <View style={styles.metaItem}><Mic size={14} color={Palette.primaryDark} /><Text style={styles.metaText}>تمرین نوبتی</Text></View>
-          <View style={styles.metaItem}><Headphones size={14} color={Palette.primaryDark} /><Text style={styles.metaText}>گوش کن و پاسخ بده</Text></View>
-        </View>
-        <Text style={styles.headerNote}>{scene?.length || pairs?.some(pair => pair.section === 'dialogue') ? `ابتدا مکالمهٔ پیوستهٔ درس را با نقش انتخابی اجرا می‌کنی؛ سپس هر ${fa(pairs?.filter(pair => pair.section === 'review').length ?? 0)} جملهٔ آموزشی را جداگانه مرور می‌کنی. مرور جمله‌ها تمرین هدایت‌شده است، نه مکالمهٔ آزاد. اگر شما شروع کنید، اول از حافظه بگو و بعد نمونه را بشنو.` : pairs ? `برای هر یک از ${fa(pairs.length)} جملهٔ درس، یک نوبت اپراتور و یک نوبت شماست؛ همهٔ جمله‌ها را تمرین می‌کنی. در موارد بدون پرسشِ مرتبط، نمونه را بشنو و تکرار کن.` : 'نوبت اپراتور و شما به‌ترتیب است؛ هر نوبت یک‌بار.'}</Text>
-      </View>
-
-      {phase === 'choose' ? (
-        <View style={styles.callCard}>
-          <View style={styles.readyBadge}><View style={styles.readyDot} /><Text style={styles.readyText}>آمادهٔ تمرین با شما</Text></View>
-          <OperatorPresence speaking={false} accent={accent} />
-          <Text style={styles.callTitle}>یک گفت‌وگوی کوتاه، یک قدم جلوتر</Text>
-          <Text style={styles.callSubtitle}>گوش بده، پاسخ بده و در پایان بازخورد بگیر.</Text>
-          <View style={styles.preferences}>
-            <Text style={styles.headerEyebrow}>مسیر تمرین</Text>
-            <View style={styles.segmentRow}>
-              {(['guided', 'cued'] as const).map(path => <Pressable key={path} accessibilityRole="button" accessibilityLabel={path === 'guided' ? 'مسیر با راهنما' : 'مسیر با اشاره'} accessibilityState={{ selected: practicePath === path }} onPress={() => setPracticePath(path)} style={[styles.segment, practicePath === path && styles.segmentSelected]}><Text style={[styles.segmentText, practicePath === path && { color: accent }]}>{path === 'guided' ? 'با راهنما' : 'با اشاره'}</Text></Pressable>)}
-              <View accessible accessibilityLabel="گفت‌وگوی آزاد، غیرفعال؛ نیازمند سرویس هوش مصنوعی" accessibilityState={{ disabled: true }} style={[styles.segment, styles.unavailablePath]}><Text style={styles.segmentText}>آزاد · غیرفعال</Text></View>
-            </View>
-            <Text style={styles.pathDescription}>{practicePath === 'guided' ? 'متن و ترجمه همراه شماست؛ تمرین دقیق جمله‌های درس.' : 'اول معنی جمله را می‌بینی؛ متن کامل فقط با درخواست کمک باز می‌شود.'}</Text>
-            <Text style={styles.serviceNote}>گفت‌وگوی آزادِ واکنش‌پذیر به سرویس هوش مصنوعی نیاز دارد؛ در نسخهٔ بدون هزینه غیرفعال است.</Text>
-            <Text style={styles.headerEyebrow}>چه کسی شروع کند؟</Text>
-            <View style={styles.segmentRow}>
-              {(['operator', 'me'] as const).map(who => <Pressable key={who} accessibilityRole="button" accessibilityLabel={who === 'operator' ? 'اپراتور شروع می‌کند' : 'من شروع می‌کنم'} accessibilityState={{ selected: starter === who }} onPress={() => setStarter(who)} style={[styles.segment, starter === who && styles.segmentSelected]}>
-                {who === 'operator' ? <Bot size={16} color={starter === who ? accent : Palette.muted} /> : <UserRound size={16} color={starter === who ? accent : Palette.muted} />}
-                <Text style={[styles.segmentText, starter === who && { color: accent }]}>{who === 'operator' ? 'اپراتور' : 'من'}</Text>
-              </Pressable>)}
-            </View>
-            <Pressable accessibilityRole="switch" accessibilityLabel="حالت آزمون" accessibilityState={{ checked: exam }} onPress={() => setExam(value => !value)} style={styles.examSetting}>
-              <EyeOff size={18} color={exam ? accent : Palette.muted} />
-              <View style={styles.choiceCopy}><Text style={styles.chooseExamText}>حالت آزمون</Text><Text style={styles.choiceDescription}>پاسخ از حافظه، بدون نمایش متن</Text></View>
-              <View style={[styles.toggleTrack, exam && { backgroundColor: accent }]}><View style={[styles.toggleThumb, { alignSelf: exam ? 'flex-start' : 'flex-end' }]} /></View>
-            </Pressable>
-          </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="شروع گفت‌وگو" disabled={!lines.length} style={({ pressed }) => [styles.startCall, { backgroundColor: accent }, pressed && styles.pressed]} onPress={() => start(starter, exam)}>
-            <Mic size={21} color="#FFFFFF" /><Text keepColor style={styles.startCallText}>شروع گفت‌وگو</Text><ChevronLeft size={20} color="#FFFFFF" />
-          </Pressable>
-          <Text style={styles.chooseHint}>دسترسی میکروفن لازم است؛ پردازش گفتار در سرویس دستگاه یا مرورگر ممکن است اینترنت بخواهد.</Text>
-        </View>
-      ) : null}
-
-      {phase === 'run' ? (
-        <View style={styles.sessionCard} accessibilityLiveRegion="polite">
-          <OperatorPresence speaking={speakerOf(turn) === 'operator'} accent={accent} />
-          <View style={styles.sessionTop}>
-            <View style={styles.metaItem}>{speakerOf(turn) === 'operator' ? <Headphones size={16} color={accent} /> : <Mic size={16} color={accent} />}<Text style={styles.sessionLabel}>{speakerOf(turn) === 'operator' ? 'نوبت اپراتور · گوش بده' : 'نوبت شما · صحبت کن'}</Text></View>
-            <Text style={styles.headerEyebrow}>{fa(Math.min(turn + 1, lines.length))} از {fa(lines.length)}</Text>
-          </View>
-          <View style={styles.sessionTrack}><View style={[styles.sessionFill, { backgroundColor: accent, width: `${lines.length ? Math.min(100, turn / lines.length * 100) : 0}%` }]} /></View>
-          {activeSection ? <Text style={styles.headerEyebrow}>{activeSection === 'dialogue' ? 'بخش اول · مکالمهٔ پیوسته' : 'بخش دوم · مرور همهٔ جمله‌های آموزشی'}</Text> : null}
-          {exam ? <Text style={styles.headerEyebrow}>حالت آزمون · متن جمله‌ها پنهان است</Text> : null}
-        </View>
-      ) : null}
-
-      {phase !== 'choose' ? (
-        <View style={styles.transcript}>
-          {(turn > 0 || phase === 'done') ? <Pressable accessibilityRole="button" accessibilityState={{ expanded: showHistory }} onPress={() => setShowHistory(value => !value)} style={styles.historyToggle}><MessageCircle size={16} color={accent} /><Text style={styles.restartText}>{showHistory ? 'بستن متن گفت‌وگو' : 'مرور جمله‌های گفت‌وگو'}</Text></Pressable> : null}
-          {lines.map((line, index) => {
-            if (phase === 'run' && (index > turn || (index < turn && !showHistory))) return null;
-            if (phase === 'done' && !showHistory) return null;
+  const renderLine = (line: DialogueLine | undefined, index: number) => {
+    if (!line) return null;
             const mine = speakerOf(index) === 'me';
             const result = mine ? results[index] : undefined;
             const active = phase === 'run' && index === turn;
@@ -466,14 +403,110 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
                 </View>
               </View>
             );
+  };
+
+  const startControl = (
+    <Pressable accessibilityRole="button" accessibilityLabel="شروع گفت‌وگو" disabled={!lines.length} style={({ pressed }) => [styles.startCall, { backgroundColor: accent }, pressed && styles.pressed]} onPress={() => { setSettingsOpen(false); start(starter, exam); }}>
+      <Mic size={21} color="#FFFFFF" /><Text keepColor style={styles.startCallText}>شروع گفت‌وگو</Text><ChevronLeft size={20} color="#FFFFFF" />
+    </Pressable>
+  );
+
+  return (
+    <View style={styles.wrap}>
+      {focused ? (phase === 'choose' ? <View style={styles.focusedHeading}>
+        <Text style={styles.headerEyebrow}>تمرین مکالمه</Text>
+        <Text style={styles.headerTitle}>{lessonTitle}</Text>
+      </View> : null) : (
+      <View style={styles.headerCard}>
+        <View style={styles.roomHeading}>
+          <View style={[styles.roomIcon, { backgroundColor: accent + '12' }]}><Headphones size={24} color={accent} /></View>
+          <View style={styles.headingCopy}>
+            <Text style={styles.headerEyebrow}>تمرین مکالمهٔ درس</Text>
+            <Text style={styles.headerTitle}>اتاق گفت‌وگو</Text>
+          </View>
+        </View>
+        <Text style={styles.headerSituation}>{situation}</Text>
+        <View style={styles.roomMeta}>
+          <View style={styles.metaItem}><MessageCircle size={14} color={Palette.primaryDark} /><Text style={styles.metaText}>{fa(lines.length)} نوبت</Text></View>
+          <View style={styles.metaItem}><Mic size={14} color={Palette.primaryDark} /><Text style={styles.metaText}>تمرین نوبتی</Text></View>
+          <View style={styles.metaItem}><Headphones size={14} color={Palette.primaryDark} /><Text style={styles.metaText}>گوش کن و پاسخ بده</Text></View>
+        </View>
+        <Text style={styles.headerNote}>{scene?.length || pairs?.some(pair => pair.section === 'dialogue') ? `ابتدا مکالمهٔ پیوستهٔ درس را با نقش انتخابی اجرا می‌کنی؛ سپس هر ${fa(pairs?.filter(pair => pair.section === 'review').length ?? 0)} جملهٔ آموزشی را جداگانه مرور می‌کنی. مرور جمله‌ها تمرین هدایت‌شده است، نه مکالمهٔ آزاد. اگر شما شروع کنید، اول از حافظه بگو و بعد نمونه را بشنو.` : pairs ? `برای هر یک از ${fa(pairs.length)} جملهٔ درس، یک نوبت اپراتور و یک نوبت شماست؛ همهٔ جمله‌ها را تمرین می‌کنی. در موارد بدون پرسشِ مرتبط، نمونه را بشنو و تکرار کن.` : 'نوبت اپراتور و شما به‌ترتیب است؛ هر نوبت یک‌بار.'}</Text>
+      </View>
+      )}
+
+      {phase === 'choose' ? (
+        <View style={focused ? [styles.callCard, styles.focusedCall] : styles.callCard}>
+          {focused ? <>
+            <View style={[styles.focusedIcon, { backgroundColor: accent + '12' }]}><Headphones size={30} color={accent} /></View>
+            <Text style={styles.focusedPrompt}>گوش بده و نوبت خودت پاسخ بده.</Text>
+            <Text style={styles.focusedMeta}>{fa(lines.length)} نوبت · {exam ? 'حالت آزمون' : practicePath === 'guided' ? 'با راهنما' : 'با اشاره'}</Text>
+            {startControl}
+            <Pressable accessibilityRole="button" accessibilityLabel="تنظیمات تمرین" accessibilityState={{ expanded: settingsOpen }} onPress={() => setSettingsOpen(value => !value)} style={styles.settingsToggle}>
+              <Settings2 size={18} color={Palette.primaryDark} /><Text style={styles.settingsText}>تنظیمات تمرین</Text><ChevronDown size={16} color={Palette.primaryDark} style={settingsOpen ? { transform: [{ rotate: '180deg' }] } : undefined} />
+            </Pressable>
+          </> : <>
+          <View style={styles.readyBadge}><View style={styles.readyDot} /><Text style={styles.readyText}>آمادهٔ تمرین با شما</Text></View>
+          <OperatorPresence speaking={false} accent={accent} />
+          <Text style={styles.callTitle}>یک گفت‌وگوی کوتاه، یک قدم جلوتر</Text>
+          <Text style={styles.callSubtitle}>گوش بده، پاسخ بده و در پایان بازخورد بگیر.</Text>
+          </>}
+          {!focused || settingsOpen ? (
+          <View style={styles.preferences}>
+            <Text style={styles.headerEyebrow}>مسیر تمرین</Text>
+            <View style={styles.segmentRow}>
+              {(['guided', 'cued'] as const).map(path => <Pressable key={path} accessibilityRole="button" accessibilityLabel={path === 'guided' ? 'مسیر با راهنما' : 'مسیر با اشاره'} accessibilityState={{ selected: practicePath === path }} onPress={() => setPracticePath(path)} style={[styles.segment, practicePath === path && styles.segmentSelected]}><Text style={[styles.segmentText, practicePath === path && { color: accent }]}>{path === 'guided' ? 'با راهنما' : 'با اشاره'}</Text></Pressable>)}
+              {!focused ? <View accessible accessibilityLabel="گفت‌وگوی آزاد، غیرفعال؛ نیازمند سرویس هوش مصنوعی" accessibilityState={{ disabled: true }} style={[styles.segment, styles.unavailablePath]}><Text style={styles.segmentText}>آزاد · غیرفعال</Text></View> : null}
+            </View>
+            <Text style={styles.pathDescription}>{practicePath === 'guided' ? 'متن و ترجمه همراه شماست؛ تمرین دقیق جمله‌های درس.' : 'اول معنی جمله را می‌بینی؛ متن کامل فقط با درخواست کمک باز می‌شود.'}</Text>
+            {!focused ? <Text style={styles.serviceNote}>گفت‌وگوی آزادِ واکنش‌پذیر به سرویس هوش مصنوعی نیاز دارد؛ در نسخهٔ بدون هزینه غیرفعال است.</Text> : null}
+            <Text style={styles.headerEyebrow}>چه کسی شروع کند؟</Text>
+            <View style={styles.segmentRow}>
+              {(['operator', 'me'] as const).map(who => <Pressable key={who} accessibilityRole="button" accessibilityLabel={who === 'operator' ? 'اپراتور شروع می‌کند' : 'من شروع می‌کنم'} accessibilityState={{ selected: starter === who }} onPress={() => setStarter(who)} style={[styles.segment, starter === who && styles.segmentSelected]}>
+                {who === 'operator' ? <Bot size={16} color={starter === who ? accent : Palette.muted} /> : <UserRound size={16} color={starter === who ? accent : Palette.muted} />}
+                <Text style={[styles.segmentText, starter === who && { color: accent }]}>{who === 'operator' ? 'اپراتور' : 'من'}</Text>
+              </Pressable>)}
+            </View>
+            <Pressable accessibilityRole="switch" accessibilityLabel="حالت آزمون" accessibilityState={{ checked: exam }} onPress={() => setExam(value => !value)} style={styles.examSetting}>
+              <EyeOff size={18} color={exam ? accent : Palette.muted} />
+              <View style={styles.choiceCopy}><Text style={styles.chooseExamText}>حالت آزمون</Text><Text style={styles.choiceDescription}>پاسخ از حافظه، بدون نمایش متن</Text></View>
+              <View style={[styles.toggleTrack, exam && { backgroundColor: accent }]}><View style={[styles.toggleThumb, { alignSelf: exam ? 'flex-start' : 'flex-end' }]} /></View>
+            </Pressable>
+          </View>
+          ) : null}
+          {!focused ? startControl : null}
+          {!focused || settingsOpen ? <Text style={styles.chooseHint}>دسترسی میکروفن لازم است؛ پردازش گفتار در سرویس دستگاه یا مرورگر ممکن است اینترنت بخواهد.</Text> : null}
+        </View>
+      ) : null}
+
+      {phase === 'run' ? (
+        <View style={styles.sessionCard} accessibilityLiveRegion="polite">
+          {!focused ? <OperatorPresence speaking={speakerOf(turn) === 'operator'} accent={accent} /> : null}
+          <View style={styles.sessionTop}>
+            <View style={styles.metaItem}>{speakerOf(turn) === 'operator' ? <Headphones size={16} color={accent} /> : <Mic size={16} color={accent} />}<Text style={styles.sessionLabel}>{speakerOf(turn) === 'operator' ? 'نوبت اپراتور · گوش بده' : 'نوبت شما · صحبت کن'}</Text></View>
+            <Text style={styles.headerEyebrow}>{fa(Math.min(turn + 1, lines.length))} از {fa(lines.length)}</Text>
+          </View>
+          <View style={styles.sessionTrack}><View style={[styles.sessionFill, { backgroundColor: accent, width: `${lines.length ? Math.min(100, turn / lines.length * 100) : 0}%` }]} /></View>
+          {!focused && activeSection ? <Text style={styles.headerEyebrow}>{activeSection === 'dialogue' ? 'بخش اول · مکالمهٔ پیوسته' : 'بخش دوم · مرور همهٔ جمله‌های آموزشی'}</Text> : null}
+          {exam ? <Text style={styles.headerEyebrow}>حالت آزمون · متن جمله‌ها پنهان است</Text> : null}
+        </View>
+      ) : null}
+
+      {phase !== 'choose' && (!focused || phase === 'run') ? (
+        <View style={styles.transcript}>
+          {!focused && (turn > 0 || phase === 'done') ? <Pressable accessibilityRole="button" accessibilityState={{ expanded: showHistory }} onPress={() => setShowHistory(value => !value)} style={styles.historyToggle}><MessageCircle size={16} color={accent} /><Text style={styles.restartText}>{showHistory ? 'بستن متن گفت‌وگو' : 'مرور جمله‌های گفت‌وگو'}</Text></Pressable> : null}
+          {focused ? (phase === 'run' ? renderLine(lines[turn], turn) : null) : lines.map((line, index) => {
+            if (phase === 'run' && (index > turn || (index < turn && !showHistory))) return null;
+            if (phase === 'done' && !showHistory) return null;
+            return renderLine(line, index);
           })}
-          {phase === 'run' ? (
-            <View style={styles.turnCard}>
+          {phase === 'run' && (!focused || speakerOf(turn) === 'me') ? (
+            <View style={focused ? styles.focusedTurn : styles.turnCard}>
               {speakerOf(turn) === 'operator' ? (
                 <Text style={styles.turnText}>{exam ? `جملهٔ ${fa(turn + 1)} — گوش کن و آماده باش.` : 'اپراتور دارد می‌گوید… گوش کن.'}</Text>
               ) : (
                 <>
-                  <Text style={styles.turnText}>{exam ? 'نوبت توست — جمله را از حافظه بگو:' : practicePath === 'cued' ? 'نوبت توست — جملهٔ درس را با کمک معنی به یاد بیاور:' : 'نوبت توست — همین جمله را بگو:'}</Text>
+                  {!focused ? <Text style={styles.turnText}>{exam ? 'نوبت توست — جمله را از حافظه بگو:' : practicePath === 'cued' ? 'نوبت توست — جملهٔ درس را با کمک معنی به یاد بیاور:' : 'نوبت توست — همین جمله را بگو:'}</Text> : null}
                   {!exam ? <View style={styles.coachHelp}>
                     <Pressable accessibilityRole="button" accessibilityLabel="کمک می‌خواهم" accessibilityState={{ expanded: helpVisible }} onPress={() => setHelpVisible(value => !value)} style={styles.historyToggle}><Text style={styles.restartText}>{helpVisible ? 'بستن راهنما' : 'کمک می‌خواهم'}</Text></Pressable>
                     {helpVisible ? <View style={styles.helpActions}>
@@ -499,12 +532,16 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
 
             </View>
           ) : null}
+          {focused && turn > 0 ? <View style={styles.focusedHistory}>
+            <Pressable accessibilityRole="button" accessibilityLabel="مرور جمله‌های گفت‌وگو" accessibilityState={{ expanded: showHistory }} onPress={() => setShowHistory(value => !value)} style={styles.historyToggle}><MessageCircle size={16} color={accent} /><Text style={styles.settingsText}>{showHistory ? 'بستن جمله‌های قبلی' : 'جمله‌های قبلی'}</Text></Pressable>
+            {showHistory ? lines.slice(0, turn).map(renderLine) : null}
+          </View> : null}
         </View>
       ) : null}
 
       {phase === 'done' ? (
         <View style={styles.doneCard}>
-          <Text style={styles.doneTitle}>یک قدم جلوتر رفتی!</Text><Text style={styles.callSubtitle}>نتیجهٔ گفت‌وگوی شما</Text>
+          <Text style={styles.doneTitle}>{focused ? 'نتیجهٔ تمرین' : 'یک قدم جلوتر رفتی!'}</Text>{!focused ? <Text style={styles.callSubtitle}>نتیجهٔ گفت‌وگوی شما</Text> : null}
           {score === null ? (
             <Text style={styles.doneScore}>—</Text>
           ) : (
@@ -513,16 +550,18 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
           <Text style={styles.scoreDisclaimer}>این درصد فقط شباهت متنِ تشخیص‌داده‌شده به نمونه است؛ نه نمرهٔ تلفظ، روانی یا درستی معنای پاسخ.</Text>
           <Text style={styles.doneEvaluation}>{score === null ? 'گفتاری برای مقایسه دریافت نشد؛ دسترسی میکروفن را بررسی کن.' : evaluationFor(score)}</Text>
           <View style={styles.outcomeCard}>
-            <Text style={styles.chooseQuestion}>آنچه در این تمرین انجام دادی</Text>
-            <Text style={styles.headerSituation}>{situation}</Text>
+            {!focused ? <><Text style={styles.chooseQuestion}>آنچه در این تمرین انجام دادی</Text>
+            <Text style={styles.headerSituation}>{situation}</Text></> : null}
             <Text style={styles.doneSummary}>{fa(userIndexes.filter(index => !!results[index]?.heard.trim()).length)} پاسخ با گفتار ثبت‌شده از {fa(userIndexes.length)} نوبت · {fa(helpedTurns.size)} نوبت با کمک</Text>
-            <Text style={styles.headerNote}>ثبت پاسخ، به‌تنهایی به معنی درست بودن مفهوم آن نیست.</Text>
+            {!focused ? <Text style={styles.headerNote}>ثبت پاسخ، به‌تنهایی به معنی درست بودن مفهوم آن نیست.</Text> : null}
             <Text style={styles.nextStep}>{roomNextStep(userIndexes.filter(index => !!results[index]?.heard.trim()).length, userIndexes.length, reviewIndexes.length, mode)}</Text>
           </View>
-          {summary ? <Text style={styles.doneSummary}>{summary}</Text> : null}
+          {summary && (!focused || detailsOpen) ? <Text style={styles.doneSummary}>{summary}</Text> : null}
           {trend ? <Text style={styles.doneTrend}>{trend}</Text> : null}
           {exam ? <Text style={styles.doneExamBadge}>اجرای آزمونی — بدون دیدن متن</Text> : null}
-          {showHistory ? userIndexes.map(index => {
+          {focused ? <Pressable accessibilityRole="button" accessibilityLabel="جزئیات نتیجه" accessibilityState={{ expanded: detailsOpen }} onPress={() => setDetailsOpen(value => !value)} style={styles.historyToggle}><MessageCircle size={16} color={accent} /><Text style={styles.settingsText}>{detailsOpen ? 'بستن جزئیات' : 'جزئیات نتیجه'}</Text></Pressable> : null}
+          {focused && detailsOpen ? lines.map(renderLine) : null}
+          {(focused ? detailsOpen : showHistory) ? userIndexes.map(index => {
             const result = results[index];
             if (!result) return null;
             const missed = result.words.filter(word => word.state === 'miss').map(word => word.word);
@@ -549,7 +588,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
               <Pressable accessibilityRole="button" onPress={() => setReviewIndex(reviewIndex + 1 < reviewIndexes.length ? reviewIndex + 1 : null)} style={styles.restartButton}><Text style={styles.restartText}>{reviewIndex + 1 < reviewIndexes.length ? 'جملهٔ بعدی' : 'پایان تمرین اشتباه‌ها'}</Text><ChevronLeft size={16} color={accent} /></Pressable>
             </View>
           ) : null}
-          {missedWords.length ? (
+          {missedWords.length && (!focused || detailsOpen) ? (
             <View style={styles.chipWrap}>
               <Text style={styles.doneErrors}>برای تمرین دوباره:</Text>
               <View style={styles.chipRow}>
@@ -568,6 +607,9 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
         </View>
       ) : null}
 
+      {focused ? (phase === 'done' ? <Pressable accessibilityRole="button" accessibilityLabel="گفت‌وگو با هم‌تمرین واقعی" style={styles.restartButton} onPress={openLiveConversation}>
+        <MessageCircle size={18} color={accent} /><Text style={styles.settingsText}>گفت‌وگو با هم‌تمرین واقعی</Text>
+      </Pressable> : null) : (
       <View style={styles.liveCard}>
         <Text style={styles.liveTitle}>با یک هم‌زبان تمرین کن</Text>
         <Text style={styles.liveDescription}>آمادهٔ گفت‌وگوی واقعی هستی؟ یک مخاطب دعوت کن.</Text>
@@ -577,11 +619,21 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
           <ChevronLeft size={16} color="#FFFFFF" />
         </Pressable>
       </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  focusedHeading: { width: '100%', gap: 6, paddingHorizontal: 2, paddingVertical: 4 },
+  focusedCall: { gap: 14, paddingVertical: 24 },
+  focusedIcon: { width: 64, height: 64, borderRadius: 22, alignItems: 'center', justifyContent: 'center', alignSelf: 'center' },
+  focusedPrompt: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.md, lineHeight: 28, color: Palette.ink, textAlign: 'center', writingDirection: 'rtl' },
+  focusedMeta: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, color: Palette.text, textAlign: 'center', writingDirection: 'rtl' },
+  settingsToggle: { minHeight: 44, width: '100%', flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 8 },
+  settingsText: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, color: Palette.primaryDark, textAlign: 'right', writingDirection: 'rtl' },
+  focusedTurn: { width: '100%', gap: 10 },
+  focusedHistory: { width: '100%', gap: 12, borderTopWidth: 1, borderTopColor: Palette.border, paddingTop: 8 },
   pathDescription: { fontFamily: Typography.fontFamily, fontSize: 13, lineHeight: 22, color: Palette.text, textAlign: 'right' },
   serviceNote: { fontFamily: Typography.fontFamily, fontSize: 12, lineHeight: 21, color: Palette.muted, textAlign: 'right' },
   unavailablePath: { opacity: 0.55 },

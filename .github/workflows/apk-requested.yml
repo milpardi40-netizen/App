@@ -280,6 +280,7 @@ jobs:
           npm run validate:lesson-assessment
           npm run validate:operator-speech
           npm run validate:dialogue-room
+          npm run validate:conversation-home
       - &build
         name: Build the release APK
         shell: bash

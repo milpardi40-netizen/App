@@ -62,6 +62,7 @@
     "apk:report": "node scripts/apk-report.mjs",
     "podcast:audio": "node scripts/generate-podcast-audio.mjs",
     "validate:background-notifications": "node scripts/verify-background-notifications.mjs",
+    "validate:conversation-home": "node scripts/verify-conversation-home.cjs",
     "validate:dialogue-room": "node scripts/verify-dialogue-room.cjs",
     "validate:russian-pre-a1-masculine": "node scripts/verify-russian-pre-a1-masculine.cjs",
     "validate:learner-controls": "node scripts/verify-foreground-restart.cjs && node scripts/verify-level-restart.cjs && node scripts/verify-speaking-skip.cjs && node scripts/verify-lesson-stage-navigation.cjs && node scripts/verify-seven-language-lesson-ui.cjs",

@@ -11,7 +11,7 @@ const mocks = {
   'react-native': `export const View='View', Pressable='Pressable'; export const StyleSheet={create:x=>x,absoluteFillObject:{}}; export const AccessibilityInfo={isReduceMotionEnabled:async()=>true,addEventListener:()=>({remove(){}})}; export const Easing={inOut:x=>x,ease:x=>x}; export const Animated={View:'AnimatedView',Value:class{setValue(){} interpolate(){return 1}},loop:()=>({start(){},stop(){}}),sequence:()=>({}),timing:()=>({})};`,
   'expo-router': `export const useRouter=()=>({push(){}});`,
   'react-native-svg': `export default 'Svg'; export const Circle='Circle';`,
-  'lucide-react-native': `export const Bot='Bot',ChevronLeft='ChevronLeft',EyeOff='EyeOff',Headphones='Headphones',MessageCircle='MessageCircle',Mic='Mic',RefreshCw='RefreshCw',UserRound='UserRound',Volume2='Volume2';`,
+  'lucide-react-native': `export const Settings2='Settings2',ChevronDown='ChevronDown',Bot='Bot',ChevronLeft='ChevronLeft',EyeOff='EyeOff',Headphones='Headphones',MessageCircle='MessageCircle',Mic='Mic',RefreshCw='RefreshCw',UserRound='UserRound',Volume2='Volume2';`,
   '@/components/LocalizedText': `export const LocalizedText='Text';`,
   '@/components/SpeakCheck': `import React from 'react'; export default function Check(props){return React.createElement('SpeakCheck',props)}`,
   '@/components/EnglishSupplementTask': `export const EnglishPalette=new Proxy({},{get:()=> '#5146E5'});`,
@@ -44,14 +44,24 @@ const mocks = {
   const props = { language: 'en', lessonId: 'test-lesson', lessonTitle: 'Hello', levelId: 0, situation: 'Greeting', locale: 'en-US', lines: [{ text: 'Hello', fa: 'سلام' }, { text: 'Hi there', fa: 'سلام' }], onSpeak: (text, done) => spoken.push({ text, done }), onSpeakSlow: (text, done) => slowSamples.push({ text, done }) };
   const button = label => tree.root.findAllByType('Pressable').find(node => node.props.accessibilityLabel === label);
   const text = () => JSON.stringify(tree.toJSON());
+  const openSettings = async () => {
+    const toggle = button('تنظیمات تمرین');
+    if (toggle && !toggle.props.accessibilityState.expanded) await act(async () => { toggle.props.onPress(); });
+  };
   try {
     await act(async () => { tree = create(React.createElement(Room, props)); });
     assert.equal(globalThis.__roomLoadKey, 'test-lesson', 'unrevised history keys remain stable');
     assert.ok(button('شروع گفت‌وگو'), 'single primary start action');
+    assert.equal(button('حالت آزمون'), undefined, 'settings are collapsed by default');
+    assert.ok(!text().includes('آزاد · غیرفعال'), 'no unavailable feature in the focused UI');
+    assert.ok(!text().includes('هم‌زبان تمرین کن'), 'no cross-promotion before or during practice');
+    await openSettings();
     assert.equal(button('حالت آزمون').props.accessibilityState.checked, false);
     assert.equal(spoken.length, 0, 'no audio before start');
+    await openSettings();
     await act(async () => { button('حالت آزمون').props.onPress(); });
     assert.equal(button('حالت آزمون').props.accessibilityState.checked, true);
+    await openSettings();
     await act(async () => { button('حالت آزمون').props.onPress(); });
     await act(async () => { button('شروع گفت‌وگو').props.onPress(); });
     assert.equal(spoken.length, 1);
@@ -67,6 +77,7 @@ const mocks = {
     assert.equal(tree.root.findByType('SpeakCheck').props.text, 'Hi there');
     assert.equal(history.length, 2, 'review does not overwrite full-run score');
     await act(async () => { button('شروع مجدد گفت‌وگو').props.onPress(); });
+    await openSettings();
     await act(async () => { button('من شروع می‌کنم').props.onPress(); });
     await act(async () => { button('شروع گفت‌وگو').props.onPress(); });
     assert.equal(tree.root.findByType('SpeakCheck').props.text, 'Hello');
@@ -76,6 +87,7 @@ const mocks = {
     assert.ok(text().includes('+20'), 'restart compares against the latest completed run');
     assert.equal(button('تمرین اشتباه‌ها'), undefined, 'perfect run needs no error drill');
     await act(async () => { button('شروع مجدد گفت‌وگو').props.onPress(); });
+    await openSettings();
     await act(async () => { button('مسیر با اشاره').props.onPress(); });
     assert.equal(button('مسیر با اشاره').props.accessibilityState.selected, true);
     await act(async () => { button('شروع گفت‌وگو').props.onPress(); });
@@ -97,6 +109,7 @@ const mocks = {
     assert.equal(history.at(-1).helped, 1, 'multiple help actions count as one assisted turn');
     assert.ok(!text().includes('نسبت به اجرای قبل'), 'different practice paths are not compared');
     await act(async () => { button('شروع مجدد گفت‌وگو').props.onPress(); });
+    await openSettings();
     await act(async () => { button('حالت آزمون').props.onPress(); });
     await act(async () => { button('شروع گفت‌وگو').props.onPress(); });
     assert.equal(button('کمک می‌خواهم'), undefined, 'exam never offers hints');
@@ -119,12 +132,24 @@ const mocks = {
     for (const [language, lessonId] of [['ru', 'ru-pre-01-hello'], ['ru', 'ru-a1-introducing-yourself'], ...['en', 'tr', 'ar', 'de', 'fr', 'es'].map(language => [language, `${language}-test-lesson`])]) {
       await act(async () => { tree.unmount(); });
       await act(async () => { tree = create(React.createElement(Room, { ...props, language, lessonId })); });
+      assert.equal(button('حالت آزمون'), undefined, language + ': settings initially collapsed');
+      assert.equal(button('تنظیمات تمرین').props.accessibilityState.expanded, false);
+      assert.ok(!text().includes('آزاد · غیرفعال'));
       await act(async () => { button('شروع گفت‌وگو').props.onPress(); });
       await act(async () => { spoken.at(-1).done(); });
       const counterCount = tree.root.findAllByType('Text').filter(node => node.children.join('') === '2 از 2').length;
       assert.equal(counterCount, 1, language + ': one turn counter in the shared session header');
       assert.equal(typeof tree.root.findByType('SpeakCheck').props.onSkip, 'function', 'live dialogue retains its only skip');
+      assert.ok(!text().includes('"Hello"'), 'only the current sentence is visible by default');
+      assert.equal(button('یک اشاره'), undefined, 'help opens only by request');
+      await act(async () => { button('مرور جمله‌های گفت‌وگو').props.onPress(); });
+      assert.ok(text().includes('"Hello"'), 'previous turns available on request below the mic');
+      assert.equal(tree.root.findAllByType('SpeakCheck').length, 1, 'history never duplicates or unmounts the live mic');
       await act(async () => { tree.root.findByType('SpeakCheck').props.onResult({ score: 0, heard: '', words: [] }); });
+      assert.equal(button('جزئیات نتیجه').props.accessibilityState.expanded, false, 'result details have independent collapsed state');
+      await act(async () => { button('جزئیات نتیجه').props.onPress(); });
+      assert.equal(button('جزئیات نتیجه').props.accessibilityState.expanded, true);
+      await act(async () => { button('جزئیات نتیجه').props.onPress(); });
       await act(async () => { button('تمرین اشتباه‌ها').props.onPress(); });
       assert.equal(typeof tree.root.findByType('SpeakCheck').props.onSkip, 'undefined', language + ': only duplicate review skip is removed');
       const outerNext = tree.root.findAllByType('Pressable').find(node => node.findAllByType('Text').some(text => text.children.join('') === 'پایان تمرین اشتباه‌ها'));
@@ -140,7 +165,7 @@ const mocks = {
       const learner = [];
       await act(async () => { tree = create(React.createElement(Room, { ...props, pairs, onSpeakOperator: (text, done) => operator.push({ text, done }) })); });
       assert.equal(globalThis.__roomLoadKey, 'test-lesson:full-lesson-pairs-v1:original');
-      if (starter === 'me') await act(async () => { button('من شروع می‌کنم').props.onPress(); });
+      if (starter === 'me') { await openSettings(); await act(async () => { button('من شروع می‌کنم').props.onPress(); }); }
       await act(async () => { button('شروع گفت‌وگو').props.onPress(); });
       for (let i = 0; i < 24; i++) {
         const isOperator = (i % 2 === 0) === (starter === 'operator');
@@ -164,7 +189,18 @@ const mocks = {
       assert.equal(history.at(-1).attempted, 12);
       assert.equal(globalThis.__roomSaveKey, 'test-lesson:full-lesson-pairs-v1:original');
     }
-    console.log('Dialogue-room checks passed: guided/cued/exam, help, safe sample playback, silent attempts, matching-only feedback, mode-specific trends, restart and seven-language UI deduplication.');
+    await act(async () => { tree.unmount(); });
+    const travelHashes = require('./fixtures/travel-dialogue-layout.json');
+    const hashTree = () => require('node:crypto').createHash('sha256').update(text()).digest('hex');
+    await act(async () => { tree = create(React.createElement(Room, { ...props, language: 'ru-travel', recordActivity: false, persistHistory: false })); });
+    assert.equal(hashTree(), travelHashes.choose, 'travel choose UI is unchanged');
+    await act(async () => { button('شروع گفت‌وگو').props.onPress(); });
+    assert.equal(hashTree(), travelHashes.operator, 'travel operator UI is unchanged');
+    await act(async () => { spoken.at(-1).done(); });
+    assert.equal(hashTree(), travelHashes.learner, 'travel learner UI is unchanged');
+    await act(async () => { tree.root.findByType('SpeakCheck').props.onResult({ score: 80, heard: 'Hi', words: [{ word: 'Hi', ok: true, state: 'ok' }, { word: 'there', ok: false, state: 'miss' }] }); });
+    assert.equal(hashTree(), travelHashes.done, 'travel result UI is unchanged');
+    console.log('Dialogue-room checks passed: guided/cued/exam, help, safe sample playback, silent attempts, matching-only feedback, mode-specific trends, restart, seven-language focused UI, manual history/help and unchanged travel snapshots in all four phases.');
   } finally {
     if (tree) await act(async () => { tree.unmount(); });
     fs.rmSync(outfile, { force: true });
