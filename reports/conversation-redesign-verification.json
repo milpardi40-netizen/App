@@ -1,0 +1,536 @@
+{
+  "version": "1.0.194",
+  "releaseTag": "milo-requested-94",
+  "sourceCommit": "2ec2d79b28bee1877b82e429407950cd498a38e4",
+  "runId": 46254290228,
+  "runConclusion": "success",
+  "releaseUrl": "https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-94",
+  "jobs": [
+    {
+      "name": "release-number",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141319346360"
+    },
+    {
+      "name": "learner-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141319370747"
+    },
+    {
+      "name": "learner-login-two",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141319370756"
+    },
+    {
+      "name": "admin-web",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141319370773"
+    },
+    {
+      "name": "admin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141319370778"
+    },
+    {
+      "name": "learner-english-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141319370779"
+    },
+    {
+      "name": "learner-login",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141319370800"
+    },
+    {
+      "name": "learner-five-nologin",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141319370809"
+    },
+    {
+      "name": "verify-upgrades",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141322480762"
+    },
+    {
+      "name": "publish",
+      "conclusion": "success",
+      "url": "https://github.com/milpardi40-netizen/App/actions/runs/46254290228/job/141323127658"
+    }
+  ],
+  "languages": [
+    "en",
+    "ru",
+    "tr",
+    "de",
+    "fr",
+    "es",
+    "ar"
+  ],
+  "travelRedesign": false,
+  "travelSnapshots": {
+    "baselineCommit": "869a906",
+    "fourPhasesMatch": true,
+    "hashes": {
+      "choose": "eade6d9026e17fe7f9467ac97f7404abf10eb5305b851fa98781cb163adb1ba8",
+      "operator": "d024edc70131694e08a977314eed5f1b268b5588dda3c0f55f6796ad77beb2b3",
+      "learner": "21da46c8e92ff8304b40b14971138a38e7e85dadb7768b19b310fa8e840e74d2",
+      "done": "3513f250d308d63d52800985ce830edce2cf8329983e7067922d1033695378a2"
+    }
+  },
+  "coreAlgorithmParity": {
+    "baseline": "869a906",
+    "checks": 16,
+    "unchangedAlgorithms": [
+      "revision",
+      "historyKey",
+      "lines",
+      "mode",
+      "speakerOf",
+      "advanceFor",
+      "requestHelp",
+      "onUserResult",
+      "userIndexes",
+      "score",
+      "summary",
+      "missedWords",
+      "repeatMisses",
+      "trend",
+      "replayOperator",
+      "openLiveConversation"
+    ],
+    "boundaries": "AST comparison of pure/data/speech/turn handlers; newly added UI-only state and manual-help visibility are intentionally not asserted equal."
+  },
+  "browserChecks": {
+    "cases": 56,
+    "viewports": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "languages": [
+      "en",
+      "ru",
+      "tr",
+      "de",
+      "fr",
+      "es",
+      "ar"
+    ],
+    "horizontalOverflow": false,
+    "uncaughtBrowserErrors": [],
+    "boundaries": "Real redesigned components rendered through React Native Web with bundled fonts; fixture router, contacts, text wrapper and speech/microphone adapters. Not an Android screenshot or physical-device audio test.",
+    "checks": [
+      {
+        "screen": "hub",
+        "language": "en",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "en",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "ru",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "ru",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "tr",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "tr",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "de",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "de",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "fr",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "fr",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "es",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "es",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "ar",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "ar",
+        "width": 320,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "en",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "en",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "ru",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "ru",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "tr",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "tr",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "de",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "de",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "fr",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "fr",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "es",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "es",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "ar",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "ar",
+        "width": 390,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "en",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "en",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "ru",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "ru",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "tr",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "tr",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "de",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "de",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "fr",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "fr",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "es",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "es",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "ar",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "ar",
+        "width": 768,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "en",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "en",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "ru",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "ru",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "tr",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "tr",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "de",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "de",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "fr",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "fr",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "es",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "es",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "hub",
+        "language": "ar",
+        "width": 1440,
+        "result": "PASS"
+      },
+      {
+        "screen": "room",
+        "language": "ar",
+        "width": 1440,
+        "result": "PASS"
+      }
+    ]
+  },
+  "regressions": {
+    "typecheck": "PASS",
+    "conversationHome": "PASS",
+    "dialogueRoom": "PASS",
+    "buildScopes": "PASS",
+    "lessonInventories": 1544,
+    "levelResumeChecks": 120,
+    "longNarrationChecks": 42,
+    "travelAutoMicChecks": 46,
+    "travelSpeechHandoffChecks": 35,
+    "travelTemplateChecks": 162,
+    "operatorSpeech": "PASS",
+    "speakingSkip": "PASS",
+    "appLock": "PASS",
+    "apkFilenames": "PASS"
+  },
+  "nativePayloadGates": "PASS for all six exact APKs; all prior cleanup safeguards retained",
+  "upgradeChecks": {
+    "count": 8,
+    "baselineBuilds": [
+      192,
+      191
+    ],
+    "targetBuild": 194,
+    "androidApi": 30,
+    "minSdk": 24,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "sameSignerSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+    "privateDataMarkerPreserved": true,
+    "boundaries": "APK replacement and private-data marker; no claim of physical-device audio testing or an interactive Android UI walk."
+  },
+  "automaticInAppRegistration": false,
+  "apks": [
+    {
+      "name": "AdminApp.apk",
+      "bytes": 20436083,
+      "sha256": "646ef9b4e85b8f718f3aa5e082b99e95d10ca456617619a59c55ce6043f8994d",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-94/AdminApp.apk"
+    },
+    {
+      "name": "english.apk",
+      "bytes": 22397825,
+      "sha256": "223fe07cfc33f9c5c9fd5e0d30e9ce5abc650f5067fe5e057947430db672c81e",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-94/english.apk"
+    },
+    {
+      "name": "login.MiloLang.3.apk",
+      "bytes": 43007923,
+      "sha256": "8911d1e6730d9b8b2ff1369cc5e63dc62b5d97c69a13ef19ad4f2c5036be4b60",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-94/login.MiloLang.3.apk"
+    },
+    {
+      "name": "login.MiloLang.apk",
+      "bytes": 27204153,
+      "sha256": "1570236054571a9fb1e63737a9c092017e167ddbb0e5719dcb771adf0ef61f57",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-94/login.MiloLang.apk"
+    },
+    {
+      "name": "MiloLang.3.apk",
+      "bytes": 43007927,
+      "sha256": "532e1e4dea10366c193fea3ce1bd4223f31867b1654db3474d4ee90d24dd62b3",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-94/MiloLang.3.apk"
+    },
+    {
+      "name": "MiloLang.apk",
+      "bytes": 27204321,
+      "sha256": "d8accc3cfe411f87eb4e259f2dbbbe58559e954b76db0a0cc794cca7a4b68d14",
+      "url": "https://github.com/milpardi40-netizen/App/releases/download/milo-requested-94/MiloLang.apk"
+    }
+  ],
+  "apkEvidence": "Published GitHub release asset sizes/digests and successful clean-runner payload/upgrade gates; no local APK download or remeasurement."
+}
