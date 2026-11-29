@@ -1,5 +1,5 @@
 -- Companion English production hardening: cloud progress + daily AI limits.
--- Run once in Supabase SQL Editor after SETUP-ALL-IN-ONE.sql and SETUP-CONVERSATIONS.sql.
+-- Run once in Supabase SQL Editor after SETUP-CONVERSATIONS.sql.
 
 CREATE TABLE IF NOT EXISTS learning_progress (
   user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,

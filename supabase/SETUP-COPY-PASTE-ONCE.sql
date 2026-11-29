@@ -8,8 +8,8 @@
 --    4) دکمه Run را بزنید و منتظر بمانید تا پیام Success بیاید
 --
 --  این فایل مجموع دو بخش است، به ترتیب وابستگی‌ها:
---    بخش ۲: گفتگوی خصوصی + کد دعوت  ← برای «کد دعوت» همین بخش لازم است
---    بخش ۳: پیشرفت ابری، محدودیت مصرف AI، تماس صوتی
+--    بخش ۱: گفتگوی خصوصی + کد دعوت  ← برای «کد دعوت» همین بخش لازم است
+--    بخش ۲: پیشرفت ابری، محدودیت مصرف AI، تماس صوتی
 --
 --  همه دستورها idempotent هستند؛ اجرای دوباره هیچ آسیبی نمی‌زند.
 --  بعد از اجرا، این یکی را هم انجام دهید (فقط در داشبورد قابل تغییر است):
@@ -25,7 +25,7 @@
 
 -- ============================================================
 -- Companion English: private real-person conversations
--- Run once in Supabase SQL Editor after SETUP-ALL-IN-ONE.sql.
+-- Run once in Supabase SQL Editor. No device-control schema is required.
 -- Requires Authentication > Providers > Anonymous Sign-Ins = ON.
 -- ============================================================
 
@@ -304,7 +304,7 @@ USING (
 -- #####################################################################
 
 -- Companion English production hardening: cloud progress + daily AI limits.
--- Run once in Supabase SQL Editor after SETUP-ALL-IN-ONE.sql and SETUP-CONVERSATIONS.sql.
+-- Run once in Supabase SQL Editor after SETUP-CONVERSATIONS.sql.
 
 CREATE TABLE IF NOT EXISTS learning_progress (
   user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
