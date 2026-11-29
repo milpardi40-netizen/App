@@ -23,7 +23,7 @@ globalThis.__permission=async()=>({granted:true});
 const mocks={
 'react-native':`export const View='View',Pressable='Pressable',StyleSheet={create:x=>x},Platform={OS:'android'},AppState=globalThis.__nativeAppState;`,
 '@react-navigation/native':`export const useIsFocused=()=>globalThis.__focused;`,
-'expo-speech-recognition':`import {useEffect,useRef} from 'react';export const useSpeechRecognitionEvent=(name,fn)=>{const latest=useRef(fn);latest.current=fn;useEffect(()=>{globalThis.__speechEvents[name]=(...args)=>latest.current(...args);return()=>delete globalThis.__speechEvents[name]},[name])};export const ExpoSpeechRecognitionModule={isRecognitionAvailable:()=>true,requestPermissionsAsync:()=>globalThis.__permission(),start:options=>globalThis.__speechCalls.push(['start',options]),abort:()=>globalThis.__speechCalls.push(['abort']),stop:()=>globalThis.__speechCalls.push(['stop'])};`,
+'expo-speech-recognition':`import {useEffect,useRef} from 'react';export const useSpeechRecognitionEvent=(name,fn)=>{const latest=useRef(fn);latest.current=fn;useEffect(()=>{globalThis.__speechEvents[name]=(...args)=>latest.current(...args);return()=>delete globalThis.__speechEvents[name]},[name])};export const ExpoSpeechRecognitionModule={isRecognitionAvailable:()=>true,getPermissionsAsync:()=>{throw Error('Non-travel defaults must not use the travel permission opt-in')},requestPermissionsAsync:()=>globalThis.__permission(),start:options=>globalThis.__speechCalls.push(['start',options]),abort:()=>globalThis.__speechCalls.push(['abort']),stop:()=>globalThis.__speechCalls.push(['stop'])};`,
 'lucide-react-native':`export const ChevronLeft='ChevronLeft',Mic2='Mic',RefreshCw='Refresh',Square='Square',Volume2='Volume';`,
 '@/components/LocalizedText':`export const LocalizedText='Text';`,
 '@/lib/theme':`export const Typography={};`,
@@ -33,8 +33,23 @@ const mocks={
 '@/lib/languages/registry':`export const isLanguageId=()=>true;`,
 };
 // Pin the actual release72 source, not assumptions about what its device lifecycle should do.
-// Remove ONLY the isolated skip addition; everything else must match byte for byte.
+// Project out only the explicitly isolated opt-ins and skip addition. The
+// default seven-language implementation must still match the ORIGINAL hash;
+// do not replace it with the hash of the current file to silence a failure.
 let release72 = fs.readFileSync('components/SpeakCheck.tsx', 'utf8')
+ // Travel alone opts into reusing a permission granted by the OS Activity.
+ // Its lifecycle is exercised by verify-russian-travel-speech-handoff.cjs;
+ // the default path is exercised below with a permission-read trap.
+ .replace("  /** Travel handoff: don't reopen Android's permission Activity after it just granted access. */\n  reuseGrantedPermission?: boolean;\n", '')
+ .replace('autoStart = false, reuseGrantedPermission = false, singleAttempt', 'autoStart = false, singleAttempt')
+ .replace(`      const existingPermission = reuseGrantedPermission && typeof ExpoSpeechRecognitionModule.getPermissionsAsync === 'function'
+        ? await ExpoSpeechRecognitionModule.getPermissionsAsync()
+        : undefined;
+      if (token !== generation.current) return;
+      const permission = existingPermission?.granted
+        ? existingPermission
+        : await ExpoSpeechRecognitionModule.requestPermissionsAsync();`, '      const permission = await ExpoSpeechRecognitionModule.requestPermissionsAsync();')
+ .replace('adaptiveTiming, clearListenTimers, reuseGrantedPermission]', 'adaptiveTiming, clearListenTimers]')
  // Opt-out affects travel-only activity logging, never the recognizer lifecycle.
  .replace('  recordActivity?: boolean;\n', '')
  .replace('blindExam = false, recordActivity = true', 'blindExam = false')
