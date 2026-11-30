@@ -314,10 +314,10 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson, seed?: n
     });
   }
 
-  // 9) تبدیل جمله — English: reproduce the sentence in its negative/interrogative form (1)
-  if (language === 'en') {
+  // 9) تبدیل جمله — reproduce the sentence in its negative/interrogative form (1); per-language safe rules only
+  if (language) {
     for (const sentence of shuffle(sentences, rand)) {
-      const built = englishTransformQuestion(sentence, rand);
+      const built = transformQuestionFor(language, sentence, rand);
       if (built) { questions.push(built); break; }
     }
   }
@@ -400,16 +400,17 @@ export function sentenceTypeOf(text: string, language: 'en' | 'ru' | 'ar'): 'خ�
   if (language === 'ru') {
     const toks = t.toLowerCase().replace(/[.,!؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
     if (toks.some(token => token === 'не' || token === 'ни' || token === 'нет')) return 'منفی';
-    const starters = ['кто', 'что', 'где', 'когда', 'как', 'почему', 'зачем', 'сколько', 'куда', 'откуда', 'чей', 'чья', 'чьё'];
-    if (toks.some(token => token === 'ли') || (toks.length && starters.includes(toks[0]!))) return 'پرسشی';
+    const starters = ['кто', 'что', 'где', 'когда', 'как', 'почему', 'зачем', 'сколько', 'куда', 'откуда', 'чей', 'чья', 'чьё', 'разве', 'неужели', 'неуж'];
+    if (toks.some(token => token === 'ли' || token === 'разве' || token === 'неужели' || token === 'неуж') || (toks.length && starters.includes(toks[0]!))) return 'پرسشی';
     return 'خبری';
   }
   // Arabic: strip harakat/tatweel for token comparison (same ranges as lib/arabic/text.ts).
   const stripHarakat = (value: string) => value.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
   const toks = stripHarakat(t).replace(/[.,!?؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
+  // Note: no أ-prefix rule — hamzat al-istifham is indistinguishable from a present-tense (أ…) verb by spelling alone, and mislabelling declaratives was a real bug.
   const questionStarters = ['هل', 'ماذا', 'من', 'ما', 'أين', 'متى', 'كيف', 'كم', 'لماذا', 'أي'];
-  if (toks.length && (questionStarters.includes(toks[0]!) || toks[0]!.startsWith('أ'))) return 'پرسشی';
-  const negTokens = ['لا', 'لم', 'لن', 'ليس', 'ليست', 'لست', 'ليست', 'ما', 'بلا'];
+  if (toks.length && questionStarters.includes(toks[0]!)) return 'پرسشی';
+  const negTokens = ['لا', 'لم', 'لن', 'ليس', 'ليست', 'لست', 'لستم', 'لسنا', 'لسن', 'ما', 'بلا', 'بدون', 'غير'];
   if (toks.some(token => negTokens.includes(token))) return 'منفی';
   return 'خبری';
 }
@@ -417,6 +418,75 @@ export function sentenceTypeOf(text: string, language: 'en' | 'ru' | 'ar'): 'خ�
 const EN_AUX = ['is', 'are', 'am', 'was', 'were', 'do', 'does', 'did', 'have', 'has', 'had', 'can', 'could', 'will', 'would', 'shall', 'should', 'must', 'may', 'might'];
 const EN_PRONOUNS = ['i', 'you', 'he', 'she', 'it', 'we', 'they', 'this', 'that', 'these', 'those'];
 const cleanEnToken = (token: string) => token.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, '');
+
+const ruFirstToken = (text: string) => text.split(/\s+/).filter(Boolean)[0] ?? '';
+const ruRest = (text: string) => text.split(/\s+/).filter(Boolean).slice(1).join(' ');
+const stripFinalPeriod = (text: string) => text.replace(/[.!]+\s*$/, '');
+const stripFinalQuestionMark = (text: string) => text.replace(/[?؟]+\s*$/, '');
+const makeTransformMcq = (language: 'en' | 'ru' | 'ar', sentence: NormalizedSentence, promptFa: string, correct: string, distractors: string[], explanationFa: string, rng: () => number, id: string): RealAssessmentQuestion | null => {
+  // Plain-string dedupe on purpose: punctuation differences ARE the tested concept here («?» vs «.» vs «!»), so keyOf folding must not collapse them.
+  const seen = new Set<string>();
+  const raw = [correct, ...distractors].filter(item => {
+    const key = item.trim();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  const options = shuffle(raw.slice(0, 4), rng);
+  if (options.length < 2) return null;
+  return {
+    id,
+    section: 'تبدیل جمله',
+    kind: 'mcq',
+    promptFa,
+    options,
+    correctIndex: options.findIndex(item => item === correct),
+    explanationFa,
+    focus: { type: 'sentence', id: sentence.id, text: sentence.text, fa: sentence.fa },
+  };
+};
+
+/** Russian safe patterns: polar questions keep word order (only the question mark changes); «не» right after the subject negates any affirmative declarative. */
+export function russianTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+  if (sentenceTypeOf(sentence.text, 'ru') !== 'خبری') return null;
+  const base = stripFinalPeriod(sentence.text.trim());
+  if (base.split(/\s+/).length < 2) return null;
+  const wantQuestion = rng() < 0.5;
+  if (wantQuestion) {
+    const correct = `${base}?`;
+    return makeTransformMcq('ru', sentence, `صورت پرسشیِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `${base}!`, `${ruFirstToken(base)} не ${ruRest(base)}.`],
+      `در روسی پرسش بله/خیر واژه‌ها را جابه‌جا نمی‌کند؛ فقط لحن و علامت سؤال می‌آید: «${correct}»`,
+      rng, `transform-ru-q-${sentence.id}`);
+  }
+  const correct = `${ruFirstToken(base)} не ${ruRest(base)}.`;
+  return makeTransformMcq('ru', sentence, `صورت منفیِ همین جمله کدام است؟ «${base}»`, correct,
+    [`${base}.`, `${base}?`, `${base}!`],
+    `برای منفی کردن، «не» بلافاصله بعد از شخص آورده می‌شود: «${correct}»`,
+    rng, `transform-ru-neg-${sentence.id}`);
+}
+
+/** Arabic safe pattern: polar questions prepend «هل» to the same declarative and end with «؟» — no word-order change, no tense guessing. */
+export function arabicTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+  if (sentenceTypeOf(sentence.text, 'ar') !== 'خبری') return null;
+  const raw = sentence.text.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return null;
+  const base = stripFinalPeriod(stripFinalQuestionMark(raw));
+  if (keyOf(tokens[0]!) === keyOf('هل')) return null; // already marked as a yes/no question stem
+  const correct = `هل ${base}؟`;
+  return makeTransformMcq('ar', sentence, `کدام گزینه، صورت پرسشیِ همین جمله است؟ «${base}»`, correct,
+    [`${base}.`, `${base}!`, `هل ${base}.`],
+    `در عربی برای ساختن پرسشِ بله/خیر، «هل» به ابتدای جملهٔ اخباری اضافه می‌شود و پایان جمله «؟» می‌گیرد: «${correct}»`,
+    rng, `transform-ar-q-${sentence.id}`);
+}
+
+/** Same-kind transformation for every language — only rules that always produce grammatical output. */
+export function transformQuestionFor(language: 'en' | 'ru' | 'ar', sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+  if (language === 'en') return englishTransformQuestion(sentence, rng);
+  if (language === 'ru') return russianTransformQuestion(sentence, rng);
+  return arabicTransformQuestion(sentence, rng);
+}
 
 /** Reproduce a lesson sentence in its negative or interrogative form (English safe patterns only). */
 export function englishTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {

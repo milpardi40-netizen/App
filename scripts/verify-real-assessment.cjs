@@ -23,7 +23,7 @@ const mocks = {
     build.onLoad({ filter: /.*/, namespace: 'ra-mock' }, args => ({ contents: mocks[args.path], loader: 'js', resolveDir: process.cwd() }));
   }}] });
   const RA = require(outfile);
-  const { buildRealAssessment, gradeWriteAnswer, parseRealAssessmentStore, mergeBestResult, lessonMapFromStore, readRealAssessmentMap, saveRealAssessmentResult, sentenceTypeOf, englishTransformQuestion, recordRealAssessmentErrors, readRealAssessmentErrorsTop } = RA;
+  const { buildRealAssessment, gradeWriteAnswer, parseRealAssessmentStore, mergeBestResult, lessonMapFromStore, readRealAssessmentMap, saveRealAssessmentResult, sentenceTypeOf, englishTransformQuestion, russianTransformQuestion, arabicTransformQuestion, transformQuestionFor, recordRealAssessmentErrors, readRealAssessmentErrorsTop } = RA;
 
   const fixture = {
     id: 'fixture-1',
@@ -131,6 +131,35 @@ const mocks = {
   assert.equal(questionBuilt.options[questionBuilt.correctIndex], 'Is she very kind?', 'interrogative form with auxiliary fronting');
   assert.equal(englishTransformQuestion({ id: 't3', text: 'Questions go unanswered?', fa: '؟', vocabulary: [] }, () => 0), null, 'sentences ending with a question mark are not transformed');
   assert.equal(englishTransformQuestion({ id: 't4', text: 'I do not understand', fa: 'نمی‌فهمم', vocabulary: [] }, () => 0.9), null, 'already-negative sentences are not transformed');
+
+  // Classifier regressions and per-language transform rules (RU/AR).
+  assert.equal(sentenceTypeOf('أحب القهوة.', 'ar'), 'خبری', 'a present-tense Arabic statement that begins with أ is NOT a question');
+  assert.equal(sentenceTypeOf('أحب القهوة؟', 'ar'), 'پرسشی', 'question mark decides in Arabic');
+  assert.equal(sentenceTypeOf('هل تحب القهوة؟', 'ar'), 'پرسشی', 'هل marks a polar question');
+  assert.equal(sentenceTypeOf('هذا بيت.', 'ar'), 'خبری', 'plain Arabic nominal statement is declarative');
+  assert.equal(sentenceTypeOf('Разве он пришёл', 'ru'), 'پرسشی', 'разве without question mark still marks a Russian polar question');
+  assert.equal(sentenceTypeOf('Неужели он пришёл?', 'ru'), 'پرسشی', 'неужели marks a Russian polar question');
+  const ruDeclarative = { id: 'ru1', text: 'Я люблю чай.', fa: 'چای', vocabulary: [] };
+  const ruQuestion = russianTransformQuestion(ruDeclarative, () => 0.0);
+  assert.ok(ruQuestion && ruQuestion.correctIndex >= 0, 'Russian interrogative transform built');
+  assert.equal(ruQuestion.options[ruQuestion.correctIndex], 'Я люблю чай?', 'Russian polar question keeps word order and only adds a question mark');
+  const ruNegative = russianTransformQuestion(ruDeclarative, () => 0.9);
+  assert.equal(ruNegative.options[ruNegative.correctIndex], 'Я не люблю чай.', 'Russian negation inserts не right after the subject');
+  assert.equal(ruNegative.options.length, 4, 'Russian negative ships four options (punctuation variants are distinct)');
+  assert.equal(russianTransformQuestion({ id: 'ru2', text: 'Кто это?', fa: 'او', vocabulary: [] }, () => 0.0), null, 'Russian questions are not transformed again');
+  assert.equal(russianTransformQuestion({ id: 'ru3', text: 'Я не люблю чай.', fa: 'چای', vocabulary: [] }, () => 0.9), null, 'Russian negatives are not transformed again');
+  const arDeclarative = { id: 'ar1', text: 'أحب القهوة.', fa: 'قهوه', vocabulary: [] };
+  const arQuestion = arabicTransformQuestion(arDeclarative, () => 0.5);
+  assert.ok(arQuestion && arQuestion.correctIndex >= 0, 'Arabic interrogative transform built');
+  assert.equal(arQuestion.options[arQuestion.correctIndex], 'هل أحب القهوة؟', 'Arabic polar question prepends هل and ends with ؟');
+  assert.equal(arabicTransformQuestion({ id: 'ar2', text: 'هل تحب القهوة؟', fa: 'قهوه', vocabulary: [] }, () => 0.5), null, 'Arabic هل-questions are not transformed again');
+  assert.equal(arabicTransformQuestion({ id: 'ar3', text: 'لا أحب القهوة.', fa: 'قهوه', vocabulary: [] }, () => 0.5), null, 'Arabic negative statements are not transformed');
+  assert.equal(transformQuestionFor('ar', arDeclarative, () => 0.5).section, 'تبدیل جمله', 'the dispatcher routes Arabic to the Arabic rule');
+  assert.equal(transformQuestionFor('ru', ruDeclarative, () => 0.9).section, 'تبدیل جمله', 'the dispatcher routes Russian to the Russian rule');
+  assert.equal(transformQuestionFor('en', { id: 'en1', text: 'She is very kind', fa: 'مهربان', vocabulary: [] }, () => 0.0).section, 'تبدیل جمله', 'the dispatcher routes English to the English rule');
+  // Vowelled real-lesson Arabic questions must classify as questions (harakat are ignored).
+  assert.equal(sentenceTypeOf('مَنْ هَؤُلَاءِ فِي الصُّورَةِ يَا سَلْمَى؟', 'ar'), 'پرسشی');
+  assert.equal(sentenceTypeOf('عَفْوًا، كَمِ السَّاعَةُ الْآنَ؟', 'ar'), 'پرسشی');
 
   const empty = buildRealAssessment({ id: 'empty', sentences: [{ id: 'x', text: 'Hello.', fa: 'سلام.', vocabulary: [] }], dialogue: [] });
   assert.deepEqual(empty, [], 'lessons with a single sentence produce no assessment');
