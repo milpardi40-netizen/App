@@ -1,14 +1,14 @@
 const assert = require('node:assert/strict');
 const esbuild = require('esbuild');
 (async () => {
-  const spoken = [], fallback = [], stops = [];
-  globalThis.__operatorTest = { spoken, fallback, stops };
+  const spoken = [], fallback = [], stops = [], successes = [];
+  globalThis.__operatorTest = { spoken, fallback, stops, successes };
   const built = await esbuild.build({ entryPoints: ['lib/operatorSpeech.ts'], bundle: true, write: false, platform: 'node', format: 'cjs', plugins: [{ name: 'speech-mocks', setup(build) {
     build.onResolve({ filter: /courseSpeech$|packAudio$|speechFallback$/ }, args => ({ path: args.path.split('/').at(-1), namespace: 'mock' }));
     build.onLoad({ filter: /.*/, namespace: 'mock' }, args => ({ contents: {
       courseSpeech: `export const speak=(text,options)=>globalThis.__operatorTest.spoken.push({text,options});export const stop=async()=>{globalThis.__operatorTest.stops.push('tts');};`,
       packAudio: `export const stopRecorded=()=>globalThis.__operatorTest.stops.push('recording');`,
-      speechFallback: `export const playOperatorFallback=(text,rate,language,done,current)=>new Promise((resolve,reject)=>globalThis.__operatorTest.fallback.push({text,rate,language,done,current,resolve,reject}));`,
+      speechFallback: `export const playOperatorFallback=(text,rate,language,done,current)=>new Promise((resolve,reject)=>globalThis.__operatorTest.fallback.push({text,rate,language,done,current,resolve,reject}));export const noteSpeechSuccess=()=>globalThis.__operatorTest.successes.push('tts');`,
     }[args.path] }));
   } }] });
   const mod = { exports: {} }; new Function('module', 'exports', built.outputFiles[0].text)(mod, mod.exports);
@@ -23,6 +23,7 @@ const esbuild = require('esbuild');
     opts.onDone(); opts.onDone(); assert.equal(fallback.length, 0);
   }
   assert.equal(completed, 7, 'completion once per successful TTS');
+  assert.equal(successes.length, 7, 'seven device-speech successes reported for the health counter');
   speakOperator('failed', 'en-US', 'en', () => completed++); await flush();
   spoken.at(-1).options.onError(); spoken.at(-1).options.onStopped(); await flush();
   assert.equal(fallback.length, 1, 'one fallback only after failure');

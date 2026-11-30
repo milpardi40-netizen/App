@@ -1,6 +1,6 @@
 import { speak as speakCourse, stop as stopCourse } from './courseSpeech';
 import { stopRecorded } from './content/packAudio';
-import { playOperatorFallback } from './content/speechFallback';
+import { playOperatorFallback, noteSpeechSuccess } from './content/speechFallback';
 import type { CourseLanguage } from './content/readiness';
 
 let generation = 0;
@@ -17,7 +17,9 @@ export function speakOperator(text: string, language: string, course: CourseLang
   stopRecorded();
   let ended = false;
   let fallingBack = false;
+  let successNoted = false;
   const done = () => { if (current() && !ended) { ended = true; onDone?.(); } };
+  const noteTtsSuccess = () => { if (!successNoted) { successNoted = true; noteSpeechSuccess(); } };
   const failed = () => {
     if (!current() || ended || fallingBack) return;
     fallingBack = true;
@@ -30,6 +32,6 @@ export function speakOperator(text: string, language: string, course: CourseLang
   };
   void stopCourse().then(() => {
     if (!current()) return;
-    speakCourse(text, { language, rate: 1, pitch: 1, onDone: done, onStopped: failed, onError: failed });
+    speakCourse(text, { language, rate: 1, pitch: 1, onDone: () => { noteTtsSuccess(); done(); }, onStopped: failed, onError: failed });
   }).catch(failed);
 }
