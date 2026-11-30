@@ -209,10 +209,8 @@ export default function LearningHome() {
                 <Text style={styles.todayValue}>{toPersianDigits(measuredMinutes)} <Text style={styles.todayUnit}>دقیقه</Text></Text>
                 <Text style={styles.todayLabel}>{timeError ? 'زمان ثبت‌شده خوانده نشد' : 'زمان یادگیری ثبت‌شده امروز'}</Text>
               </View>
-              <View style={styles.todayProgressRing}>
-                <View style={styles.todayProgressRingInner}>
-                  <Text style={styles.todayPercentText}>{toPersianDigits(Math.round(dailyPct))}٪</Text>
-                </View>
+              <View style={styles.todayPercentPill} accessibilityLabel={`٪${Math.round(dailyPct)} از هدف روزانه`}>
+                <Text style={styles.todayPercentText}>{toPersianDigits(Math.round(dailyPct))}٪</Text>
               </View>
             </View>
             <View style={styles.todayProgressTrack}>

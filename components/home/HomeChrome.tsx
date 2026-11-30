@@ -23,6 +23,7 @@ export function HomeHeader({ title }: { title: string }) {
           <MiloGlobeHeadphoneMark size={48} />
         </View>
         <View style={styles.brandCopy}>
+          <Text style={styles.headerEyebrow}>MILO LEARNING</Text>
           <Text style={styles.headerTitle}>{title}</Text>
         </View>
       </View>
