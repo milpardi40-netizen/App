@@ -1,4 +1,5 @@
 import { LessonRestartActions } from '@/components/LessonRestartActions';
+import { CourseContinueCard } from '@/components/CourseContinueCard';
 import { GrammarLink } from '@/components/RussianWorkshopUI';
 import { useCourseHome } from '@/hooks/useCourseHome';
 import { progressLabel, formatPercent } from '@/lib/levelProgress';
@@ -21,7 +22,6 @@ import {
   MessageCircle,
   ClipboardCheck,
   MessagesSquare,
-  Play,
   RefreshCw,
   Sparkles,
   RotateCcw,
@@ -41,14 +41,6 @@ import { toPersianDigits as fa } from '@/lib/format';
 import { Typography } from '@/lib/theme';
 
 const russianOnlyStyles = StyleSheet.create({
-  sentencePronunciation: {
-    fontFamily: Typography.fontFamily,
-    color: HomeColors.muted,
-    fontSize: 10,
-    lineHeight: 18,
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
   errorCard: {
     flexDirection: 'row-reverse',
     alignItems: 'center',
@@ -216,74 +208,34 @@ export default function RussianHome() {
           )}
 
           <PlacementCard courseId={'ru'} href={'/learn/ru/placement'} hasProgress={hasStartedCourse} />
-          <View style={styles.lessonCard}>
-            <LinearGradient colors={['#4D9AF2', '#20C49A', '#4D9AF2']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 0 }} style={styles.lessonCardAccent} />
-            <View style={styles.lessonMetaRow}>
+          <CourseContinueCard
+            tag={(
               <View style={styles.levelTag}>
                 <View style={[styles.levelTagDot, { backgroundColor: activeLevel.color }]} />
                 <Text style={[styles.levelTagName, { color: activeLevel.color }]}>{activeLevel.title}</Text>
                 <Text style={styles.levelTagDivider}>·</Text>
                 <Text style={[styles.levelTagText, { fontFamily: 'Times New Roman', color: activeLevel.color, writingDirection: 'ltr' }]}>{activeLevel.cefr}</Text>
               </View>
-              <Text style={styles.lessonOrder}>{fa(heroLessonOrder)} از {fa(RUSSIAN_LESSONS.length)}</Text>
-            </View>
-
-            <View style={styles.lessonHeading}>
-              <Text style={styles.lessonEyebrow}>ادامهٔ یادگیری روسی</Text>
-              <Text style={styles.lessonTitle}>{nextLesson ? heroLesson.title : 'مسیر آغازین تکمیل شد'}</Text>
-              {nextLesson ? <Text style={styles.lessonSubtitle}>{heroLesson.subtitle}</Text> : null}
-            </View>
-
-            <View style={styles.sentenceCard}>
-              <View style={styles.sentenceTopRow}>
-                <View style={styles.sentenceIcon}><BookOpen size={15} color={HomeColors.accent} /></View>
-                <Text style={styles.sentenceLabel}>جملهٔ منتخب این درس</Text>
-                <Text style={styles.sentenceNumber}>{fa(1)} / {fa(heroLesson.sentences.length)}</Text>
-              </View>
-              <Text style={styles.sentenceEnglish}>{firstSentence.text}</Text>
-              <Text style={styles.sentencePersian}>{firstSentence.fa}</Text>
-              <Text style={russianOnlyStyles.sentencePronunciation}>{firstSentence.pronunciation}</Text>
-              {!!firstSentence.vocabulary.length && (
-                <View style={styles.wordChipRow}>
-                  {firstSentence.vocabulary.map(item => (
-                    <View key={`${firstSentence.id}-${item.word}`} style={styles.wordChip}>
-                      <Text style={styles.wordChipEn}>{item.word}</Text>
-                      <Text style={styles.wordChipDivider}>·</Text>
-                      <Text style={styles.wordChipFa}>{item.meaning}</Text>
-                    </View>
-                  ))}
-                </View>
-              )}
-            </View>
-
-            <View style={styles.levelProgressBlock}>
-              <View style={styles.levelProgressMeta}>
-                <Text style={styles.levelProgressLabel}>پیشرفت در {activeLevel.title}</Text>
-                <Text style={styles.levelProgressValue}>{progressLabel(snapshot?.levels[activeLevel.id])}</Text>
-              </View>
-              <EnglishProgressTrack value={levelProgress} color={activeLevel.color} height={7} />
-            </View>
-
-            <View style={styles.lessonFooter}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش روسی' : 'شروع اولین درس روسی'}
-                style={({ pressed }) => [styles.continueButton, pressed && styles.buttonPressed]}
-                onPress={openNextLesson}
-              >
-                <LinearGradient colors={['#635BFF', '#4338CA']} start={{ x: .96, y: 0 }} end={{ x: .04, y: 1 }} style={styles.continueButtonGradient}>
-                  <Play size={16} color="#F5E7BC" fill="#F5E7BC" />
-                  <Text style={styles.continueButtonText}>{resumeLesson ? hasStartedCourse ? 'ادامهٔ آموزش' : 'شروع اولین درس' : 'مشاهدهٔ سطح‌های بعدی'}</Text>
-                  <ChevronLeft size={17} color="#FFFFFF" />
-                </LinearGradient>
-              </Pressable>
-              <View style={styles.lessonCountPill}>
-                <Text style={styles.lessonCountValue}>{fa(heroLesson.sentences.length)}</Text>
-                <Text style={styles.lessonCountLabel}>جمله</Text>
-              </View>
-            </View>
+            )}
+            order={heroLessonOrder}
+            total={RUSSIAN_LESSONS.length}
+            title={nextLesson ? heroLesson.title : 'مسیر آغازین تکمیل شد'}
+            subtitle={nextLesson ? heroLesson.subtitle : undefined}
+            eyebrow="ادامهٔ یادگیری روسی"
+            sentence={{ id: firstSentence.id, text: firstSentence.text, fa: firstSentence.fa, pronunciation: firstSentence.pronunciation, vocabulary: firstSentence.vocabulary }}
+            sentenceCount={heroLesson.sentences.length}
+            accentColors={['#4D9AF2', '#20C49A', '#4D9AF2']}
+            progressTitle={activeLevel.title}
+            progressLabel={progressLabel(snapshot?.levels[activeLevel.id])}
+            progress={levelProgress}
+            accent={activeLevel.color}
+            started={hasStartedCourse}
+            done={!resumeLesson}
+            accessibilityLabel={!resumeLesson ? 'مشاهدهٔ سطح‌های بعدی' : hasStartedCourse ? 'ادامهٔ آموزش روسی' : 'شروع اولین درس روسی'}
+            onOpen={openNextLesson}
+          >
             <LessonRestartActions lessonPath="/learn/ru/lesson" firstLessonId={levelLessons[0]?.id} lessonId={heroLesson.id} />
-          </View>
+          </CourseContinueCard>
 
           <HomeSectionTitle
             title="برنامهٔ امروز"

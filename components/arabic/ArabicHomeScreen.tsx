@@ -1,4 +1,5 @@
 import { LessonRestartActions } from '@/components/LessonRestartActions';
+import { CourseContinueCard } from '@/components/CourseContinueCard';
 import { useCourseHome } from '@/hooks/useCourseHome';
 import { progressLabel } from '@/lib/levelProgress';
 import { LocalizedText as Text } from '@/components/LocalizedText';
@@ -7,7 +8,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } f
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
-  ArrowLeft,
+
   BookOpen,
   Check,
   ChevronDown,
@@ -16,7 +17,6 @@ import {
   Clock3,
   Compass,
   Flame,
-  Play,
   RefreshCw,
   RotateCcw,
   Sparkles,
@@ -39,20 +39,6 @@ import { EnglishLevelRail, EnglishProgressTrack } from '@/components/EnglishUI';
 import { Typography } from '@/lib/theme';
 
 const arabicOverrides = StyleSheet.create({
-  sentenceArabic: {
-    fontFamily: Typography.boldFontFamily,
-    color: '#191919',
-    fontSize: 18,
-    lineHeight: 30,
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
-  wordChipAr: {
-    fontFamily: Typography.boldFontFamily,
-    color: HomeColors.accentDeep,
-    fontSize: 12,
-    writingDirection: 'rtl',
-  },
   levelTitleFa: {
     fontFamily: Typography.boldFontFamily,
     color: '#191919',
@@ -281,19 +267,11 @@ export default function ArabicHomeScreen() {
           </View>
 
           {currentLesson ? (
-            <View style={styles.lessonCard}>
-              <LinearGradient
-                colors={['#5146E5', '#20C49A', '#5146E5']}
-                start={{ x: 1, y: 0 }}
-                end={{ x: 0, y: 0 }}
-                style={styles.lessonCardAccent}
-              />
-              <View style={styles.lessonMetaRow}>
+            <CourseContinueCard
+              tag={(
                 <View style={styles.levelTag}>
                   <View style={[styles.levelTagDot, { backgroundColor: currentLevel.accent }]} />
-                  <Text style={[styles.levelTagText, { color: currentLevel.accent }]}>
-                    {currentLevel.arabicTitle}
-                  </Text>
+                  <Text style={[styles.levelTagText, { color: currentLevel.accent }]}>{currentLevel.arabicTitle}</Text>
                   <Text style={styles.levelTagDivider}>·</Text>
                   <Text
                     style={[
@@ -304,85 +282,24 @@ export default function ArabicHomeScreen() {
                     {currentLevel.cefr}
                   </Text>
                 </View>
-                <Text style={styles.lessonOrder}>
-                  {toPersianDigits(
-                    Math.max(1, ARABIC_LESSONS.findIndex(item => item.id === currentLesson.id) + 1),
-                  )}{' '}
-                  از {toPersianDigits(ARABIC_LESSONS.length)}
-                </Text>
-              </View>
-
-              <View style={styles.lessonHeading}>
-                <Text style={styles.lessonEyebrow}>ادامهٔ یادگیری</Text>
-                <Text style={styles.lessonTitle}>{currentLesson.title}</Text>
-                <Text style={styles.lessonSubtitle}>{currentLesson.subtitle}</Text>
-              </View>
-
-              {currentSentence ? (
-                <View style={styles.sentenceCard}>
-                  <View style={styles.sentenceTopRow}>
-                    <View style={styles.sentenceIcon}>
-                      <BookOpen size={15} color={HomeColors.accent} />
-                    </View>
-                    <Text style={styles.sentenceLabel}>جملهٔ منتخب این درس</Text>
-                    <Text style={styles.sentenceNumber}>
-                      {toPersianDigits(1)} / {toPersianDigits(currentLesson.sentences.length)}
-                    </Text>
-                  </View>
-                  <Text style={arabicOverrides.sentenceArabic}>{currentSentence.ar}</Text>
-                  <Text style={styles.sentencePersian}>{currentSentence.fa}</Text>
-                  {!!currentSentence.vocabulary.length && (
-                    <View style={styles.wordChipRow}>
-                      {currentSentence.vocabulary.map(item => (
-                        <View key={`${currentSentence.id}-${item.word}`} style={styles.wordChip}>
-                          <Text style={arabicOverrides.wordChipAr}>{item.word}</Text>
-                          <Text style={styles.wordChipDivider}>·</Text>
-                          <Text style={styles.wordChipFa}>{item.meaning}</Text>
-                        </View>
-                      ))}
-                    </View>
-                  )}
-                </View>
-              ) : null}
-
-              <View style={styles.levelProgressBlock}>
-                <View style={styles.levelProgressMeta}>
-                  <Text style={styles.levelProgressLabel}>پیشرفت در {currentLevel.title}</Text>
-                  <Text style={styles.levelProgressValue}>{progressLabel(levelCounts[currentLevel.id])}</Text>
-                </View>
-                <EnglishProgressTrack value={levelProgress} color={currentLevel.accent} height={7} />
-              </View>
-
-              <View style={styles.lessonFooter}>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش عربی' : 'شروع اولین درس عربی'}
-                  style={({ pressed }) => [styles.continueButton, pressed && styles.buttonPressed]}
-                  onPress={openCurrentLesson}
-                >
-                  <LinearGradient
-                    colors={['#635BFF', '#4338CA']}
-                    start={{ x: 0.96, y: 0 }}
-                    end={{ x: 0.04, y: 1 }}
-                    style={styles.continueButtonGradient}
-                  >
-                    <Play size={16} color="#F5E7BC" fill="#F5E7BC" />
-                    <Text style={styles.continueButtonText}>
-                      {hasStartedCourse ? 'ادامهٔ آموزش' : 'شروع اولین درس'}
-                    </Text>
-                    <ArrowLeft size={17} color="#FFFFFF" />
-                  </LinearGradient>
-                </Pressable>
-                <View style={styles.lessonCountPill}>
-                  <Text style={styles.lessonCountValue}>
-                    {toPersianDigits(currentLesson.sentences.length)}
-                  </Text>
-                  <Text style={styles.lessonCountLabel}>جمله</Text>
-                </View>
-              </View>
-
+              )}
+              order={Math.max(1, ARABIC_LESSONS.findIndex(item => item.id === currentLesson.id) + 1)}
+              total={ARABIC_LESSONS.length}
+              title={currentLesson.title}
+              subtitle={currentLesson.subtitle}
+              sentence={currentSentence ? { id: currentSentence.id, text: currentSentence.ar, fa: currentSentence.fa, vocabulary: currentSentence.vocabulary } : undefined}
+              sentenceCount={currentLesson.sentences.length}
+              sentenceScript="rtl"
+              progressTitle={currentLevel.title}
+              progressLabel={progressLabel(levelCounts[currentLevel.id])}
+              progress={levelProgress}
+              accent={currentLevel.accent}
+              started={hasStartedCourse}
+              accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش عربی' : 'شروع اولین درس عربی'}
+              onOpen={openCurrentLesson}
+            >
               <LessonRestartActions lessonPath="/learn/ar/lesson" firstLessonId={ARABIC_LESSONS.find(item => item.levelId === currentLevel.id)?.id} lessonId={currentLesson.id} />
-            </View>
+            </CourseContinueCard>
           ) : null}
 
           {plan.length ? (

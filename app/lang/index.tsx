@@ -2,7 +2,6 @@ import { CourseContinueCard } from '@/components/CourseContinueCard';
 import { LessonRestartActions } from '@/components/LessonRestartActions';
 import { useCourseHome } from '@/hooks/useCourseHome';
 import { progressLabel } from '@/lib/levelProgress';
-import { lessonUnit } from '@/lib/lessonUnits';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import EnglishPodcastEntry from '@/components/EnglishPodcastEntry';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -11,7 +10,7 @@ import { Alert, Pressable, ScrollView, View, useWindowDimensions } from 'react-n
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
-  ArrowLeft,
+
   BookOpen,
   Check,
   ChevronDown,
@@ -24,7 +23,6 @@ import {
   Download,
   Flame,
   MessagesSquare,
-  Play,
   Podcast,
   RefreshCw,
   RotateCcw,
@@ -180,7 +178,7 @@ export default function LearningHome() {
                 <Text style={[styles.levelTagName, { color: currentLevel.color }]}>{currentLevel.title}</Text>
                 <Text style={styles.levelTagDivider}>·</Text>
                 <Text style={[styles.levelTagText, { color: currentLevel.color, writingDirection: currentLevel.id === 0 ? 'rtl' : 'ltr' }]}>{currentLevel.cefr}</Text>
-              </View>} order={currentLesson.order} total={SENTENCE_LESSONS.length} title={currentLesson.title} subtitle={currentLesson.subtitle} sentence={currentSentence ? {...currentSentence, text: currentSentence.en} : undefined} sentenceCount={currentLesson.sentences.length} unitLabel={lessonUnit(currentLesson.id)} progressTitle={currentLevel.title} progressLabel={progressLabel(levelCounts[currentLevel.id])} progress={levelProgress} accent={currentLevel.color} started={hasStartedCourse} accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش انگلیسی' : 'شروع اولین درس انگلیسی'} onOpen={openCurrentLesson}>
+              </View>} order={currentLesson.order} total={SENTENCE_LESSONS.length} title={currentLesson.title} subtitle={currentLesson.subtitle} sentence={currentSentence ? { id: currentSentence.id, text: currentSentence.en, fa: currentSentence.fa, vocabulary: currentSentence.vocabulary } : undefined} sentenceCount={currentLesson.sentences.length} progressTitle={currentLevel.title} progressLabel={progressLabel(levelCounts[currentLevel.id])} progress={levelProgress} accent={currentLevel.color} started={hasStartedCourse} accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش انگلیسی' : 'شروع اولین درس انگلیسی'} onOpen={openCurrentLesson}>
             <LessonRestartActions lessonPath="/course/lesson" firstLessonId={SENTENCE_LESSONS.find(item => item.levelId === currentLevel.id)?.id} lessonId={currentLesson.id} />
           </CourseContinueCard>
 
