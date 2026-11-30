@@ -159,7 +159,7 @@ export const learningHomeStyles = StyleSheet.create({
   quickSection: { gap: 12 },
   quickRow: { flexDirection: 'row-reverse', gap: 10 },
   quickRowCompact: { flexDirection: 'column' },
-  quickCard: { minHeight: 76, flex: 1, flexDirection: 'row-reverse', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 18, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6DFEA', shadowColor: '#30254E', shadowOpacity: 0.045, shadowRadius: 11, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  quickCard: { minHeight: 76, flex: 1, flexDirection: 'row-reverse', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 20, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8E3DA', shadowColor: '#30254E', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 3 },
   quickIcon: { width: 39, height: 39, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(90,80,120,0.08)', alignItems: 'center', justifyContent: 'center' },
   quickCopy: { flex: 1, alignItems: 'stretch', gap: 2 },
   quickTitle: { fontFamily: Typography.fontFamily, color: LearningHomeColors.ink, fontSize: 11, fontWeight: '400', textAlign: 'right', writingDirection: 'rtl' },
