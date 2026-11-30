@@ -92,7 +92,7 @@ export default function LearningHome() {
             compact={compact}
             title="انگلیسی؛ زبان کار، سفر و دنیای دیجیتال"
             description="از جمله‌های روزمره تا گفت‌وگوی حرفه‌ای؛ هر درس یک موقعیت واقعی."
-            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تمرین کوتاه روزانه', color: '#07886A' }]}
+            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تمرین کوتاه روزانه', color: '#7EE0C2' }]}
             stampMain="EN"
             stampSub="LEARN"
             artwork={require('../../assets/english-learning-hero.jpg')}
@@ -231,67 +231,62 @@ export default function LearningHome() {
           </LinearGradient>
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
-            </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
               <HomeQuickAction icon={Flame} iconColor="#D97706" backgroundColor="#FEF3C7" title="مرور و آزمون سطح" description="مرور کامل هر سطح، آزمون و تمرین روزانه" onPress={() => router.push('/learn/en/studio' as never)} />
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌ها" description="کارت‌های زمان‌بندی‌شدهٔ تو" onPress={() => router.push('/review' as never)} />
+              <HomeQuickAction
+                            icon={Sparkles}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="واژه‌خانهٔ انگلیسی"
+                            description="ببین، یک بار بشنو، بعد از فارسی بگو"
+                            accessibilityLabel="باز کردن واژه‌خانهٔ انگلیسی"
+                            onPress={() => router.push('/learn/en/vocabulary' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Volume2}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="کارگاه تلفظ انگلیسی"
+                            description="صداها، تکیه و آهنگ جمله"
+                            accessibilityLabel="باز کردن کارگاه تلفظ انگلیسی"
+                            accessibilityHint="تمرین صداهای انگلیسی، تکیه و آهنگ جمله؛ بدون ضبط میکروفن"
+                            onPress={() => router.push('/learn/en/pronunciation' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Podcast}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="پادکست انگلیسی"
+                            description="هر درس یک اپیزود"
+                            accessibilityLabel="باز کردن پادکست انگلیسی"
+                            accessibilityHint="هر درس یک اپیزود شنیداری با متن و ترجمهٔ هم‌زمان"
+                            onPress={() => router.push('/lang/podcast' as never)}
+                          />
+              <HomeQuickAction
+                            icon={MessagesSquare}
+                            iconColor={HomeColors.sage}
+                            backgroundColor={HomeColors.sageSoft}
+                            title="گفت‌وگوهای پایان درس"
+                            description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود"
+                            accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های انگلیسی"
+                            accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند"
+                            onPress={() => router.push('/lang/dialogues' as never)}
+                          />
+              <HomeQuickAction
+                            icon={ClipboardCheck}
+                            iconColor="#D97706"
+                            backgroundColor="#FEF3C7"
+                            title="سنجش واقعی"
+                            description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش"
+                            accessibilityLabel="باز کردن سنجش واقعی درس‌های انگلیسی"
+                            accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود"
+                            onPress={() => router.push('/lang/assessments' as never)}
+                          />
+              <HomeQuickAction icon={Download} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="پشتیبان پیشرفت" description="ذخیره و بازیابی پیشرفت" accessibilityLabel="پشتیبان‌گیری محلی از پیشرفت انگلیسی" onPress={() => router.push('/lang/backup' as never)} />
+              <HomeQuickAction iconNode={<ProfileIcon size={34} />} backgroundColor="transparent" title="پروفایل و تنظیمات" description="حساب، پیشرفت و تنظیمات برنامه" accessibilityLabel="پروفایل و تنظیمات" onPress={() => router.push('/profile' as never)} />
             </View>
-            <HomeQuickAction
-              icon={Sparkles}
-              iconColor={HomeColors.accent}
-              backgroundColor={HomeColors.accentSoft}
-              title="واژه‌خانهٔ انگلیسی"
-              description="ببین، یک بار بشنو، بعد از فارسی بگو"
-              accessibilityLabel="باز کردن واژه‌خانهٔ انگلیسی"
-              onPress={() => router.push('/learn/en/vocabulary' as never)}
-            />
-            <HomeQuickAction
-              icon={Volume2}
-              iconColor={HomeColors.accent}
-              backgroundColor={HomeColors.accentSoft}
-              title="کارگاه تلفظ انگلیسی"
-              description="صداها، تکیه و آهنگ جمله"
-              accessibilityLabel="باز کردن کارگاه تلفظ انگلیسی"
-              accessibilityHint="تمرین صداهای انگلیسی، تکیه و آهنگ جمله؛ بدون ضبط میکروفن"
-              onPress={() => router.push('/learn/en/pronunciation' as never)}
-            />
-            <HomeQuickAction
-              icon={Podcast}
-              iconColor={HomeColors.accent}
-              backgroundColor={HomeColors.accentSoft}
-              title="پادکست انگلیسی"
-              description="هر درس یک اپیزود"
-              accessibilityLabel="باز کردن پادکست انگلیسی"
-              accessibilityHint="هر درس یک اپیزود شنیداری با متن و ترجمهٔ هم‌زمان"
-              onPress={() => router.push('/lang/podcast' as never)}
-            />
-            <HomeQuickAction
-              icon={MessagesSquare}
-              iconColor={HomeColors.sage}
-              backgroundColor={HomeColors.sageSoft}
-              title="گفت‌وگوهای پایان درس"
-              description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود"
-              accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های انگلیسی"
-              accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند"
-              onPress={() => router.push('/lang/dialogues' as never)}
-            />
-            <HomeQuickAction
-              icon={ClipboardCheck}
-              iconColor="#D97706"
-              backgroundColor="#FEF3C7"
-              title="سنجش واقعی"
-              description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش"
-              accessibilityLabel="باز کردن سنجش واقعی درس‌های انگلیسی"
-              accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود"
-              onPress={() => router.push('/lang/assessments' as never)}
-            />
-            <HomeQuickAction icon={Download} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="پشتیبان پیشرفت" description="ذخیره و بازیابی پیشرفت" accessibilityLabel="پشتیبان‌گیری محلی از پیشرفت انگلیسی" onPress={() => router.push('/lang/backup' as never)} />
-
-            <HomeQuickAction iconNode={<ProfileIcon size={34} />} backgroundColor="transparent" title="پروفایل و تنظیمات" description="حساب، پیشرفت و تنظیمات برنامه" accessibilityLabel="پروفایل و تنظیمات" onPress={() => router.push('/profile' as never)} />
           </View>
 
           <HomeNoteCard text="هر روز، یک قدم کوچک." />

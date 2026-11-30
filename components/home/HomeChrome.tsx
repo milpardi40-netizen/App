@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BookOpen, ChevronLeft, Flame, MessageCircle, Sparkles, Headphones, type LucideIcon } from 'lucide-react-native';
+import { BookOpen, Flame, MessageCircle, Sparkles, Headphones, type LucideIcon } from 'lucide-react-native';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { PageNavigation } from '@/components/PageNavigation';
 import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
@@ -36,7 +36,7 @@ const TAG_ICONS: Record<TagIcon, LucideIcon> = { book: BookOpen, sparkles: Spark
 export interface HomeHeroTag {
   icon: TagIcon;
   text: string;
-  /** Icon tint; defaults to the brand gold. Pass a sage green for the second tag. */
+  /** Icon tint; defaults to the warm gold used on the dark hero. */
   color?: string;
 }
 
@@ -53,16 +53,16 @@ export function HomeHero({ compact, title, description, tags, stampMain, stampSu
 }) {
   return (
     <LinearGradient
-      colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']}
-      start={{ x: .95, y: .08 }}
-      end={{ x: .04, y: 1 }}
+      colors={['#26215C', '#3730A3', '#5146E5']}
+      start={{ x: .95, y: .05 }}
+      end={{ x: .03, y: 1 }}
       style={[styles.welcomeBlock, compact && styles.welcomeBlockCompact]}
     >
       <View pointerEvents="none" style={styles.welcomeGlowOne} />
       <View pointerEvents="none" style={styles.welcomeGlowTwo} />
       <View style={styles.welcomeCopy}>
         <View style={styles.welcomeEyebrowRow}>
-          <Sparkles size={13} color={HomeColors.gold} />
+          <Sparkles size={13} color="#F5E7BC" />
         </View>
         <Text style={styles.welcomeTitle}>{title}</Text>
         <Text style={styles.welcomeDescription}>{description}</Text>
@@ -71,7 +71,7 @@ export function HomeHero({ compact, title, description, tags, stampMain, stampSu
             const Icon = TAG_ICONS[tag.icon];
             return (
               <View key={tag.text} style={styles.welcomeTag}>
-                <Icon size={12} color={tag.color ?? HomeColors.gold} />
+                <Icon size={12} color={tag.color ?? '#F5E7BC'} />
                 <Text style={styles.welcomeTagText}>{tag.text}</Text>
               </View>
             );
@@ -106,14 +106,13 @@ export function HomeQuickAction({ icon, iconNode, iconColor, backgroundColor, ti
   const Icon = icon;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} accessibilityHint={accessibilityHint} style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]} onPress={onPress}>
-      <View style={[styles.quickIcon, { backgroundColor }]}>
+      <View style={[styles.quickIcon, { backgroundColor, alignSelf: 'flex-end' }]}>
         {iconNode ?? (Icon ? <Icon size={18} color={iconColor} /> : null)}
       </View>
       <View style={styles.quickCopy}>
         <Text style={styles.quickTitle}>{title}</Text>
-        <Text style={styles.quickDesc}>{description}</Text>
+        <Text style={styles.quickDesc} numberOfLines={2}>{description}</Text>
       </View>
-      <ChevronLeft size={17} color={HomeColors.muted} />
     </Pressable>
   );
 }

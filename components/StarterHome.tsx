@@ -142,7 +142,7 @@ export default function StarterHome({course}: {course: StarterCourse}) {
             compact={compact}
             title={COURSE_WELCOME[course.id]?.title ?? course.name}
             description={COURSE_WELCOME[course.id]?.text ?? 'از نخستین سلام تا گفت‌وگوی روزمره.'}
-            tags={[{ icon: 'book', text: 'یادگیری گام‌به‌گام' }, { icon: 'sparkles', text: 'تلفظ و شنیدن', color: '#07886A' }]}
+            tags={[{ icon: 'book', text: 'یادگیری گام‌به‌گام' }, { icon: 'sparkles', text: 'تلفظ و شنیدن', color: '#7EE0C2' }]}
             stampMain="✦"
             stampSub={course.brand}
             artwork={require('../assets/language-learning-hero.jpg')}
@@ -364,12 +364,8 @@ export default function StarterHome({course}: {course: StarterCourse}) {
           </LinearGradient>
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
-            </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور آموخته‌های این زبان" description="کارت‌های زمان‌بندی‌شدهٔ این زبان" onPress={() => open(`${course.home}/review`)} />
               {course.id === 'de' ? (
                 <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژه‌های آلمانی" description="ببین، یک بار بشنو، بعد از فارسی بگو" onPress={() => open(`${course.home}/vocabulary`)} />

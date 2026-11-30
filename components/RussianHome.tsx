@@ -114,7 +114,7 @@ export default function RussianHome() {
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.page}>
-          <Pressable accessibilityRole="button" accessibilityLabel="روسی در سفر؛ آموزش و مرجع مستقل" style={styles.quickCard} onPress={() => router.push('/learn/ru/travel' as never)}>
+          <Pressable accessibilityRole="button" accessibilityLabel="روسی در سفر؛ آموزش و مرجع مستقل" style={styles.quickCardRow} onPress={() => router.push('/learn/ru/travel' as never)}>
             <Compass size={24} color={HomeColors.accent} />
             <View style={styles.brandCopy}>
               <Text style={styles.headerTitle}>روسی در سفر</Text>
@@ -127,7 +127,7 @@ export default function RussianHome() {
             compact={compact}
             title="روسی؛ از خط سیریلیک تا گفت‌وگوی روزمره"
             description="زبان بیش از ۲۵۰ میلیون نفر، با جمله‌هایی که از روز اول به کار می‌آیند."
-            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تلفظ و تکیهٔ روسی', color: '#07886A' }]}
+            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تلفظ و تکیهٔ روسی', color: '#7EE0C2' }]}
             stampMain="РУ"
             stampSub="RUSSIAN"
             artwork={require('../assets/language-learning-hero.jpg')}
@@ -327,12 +327,8 @@ export default function RussianHome() {
           </View> : null}
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
-            </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌های روسی" description="کارت‌های زمان‌بندی‌شدهٔ روسی" onPress={() => router.push('/learn/ru/review' as never)} />
               <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژهخانهٔ روسی" description="ببین، یک بار بشنو، بعد از فارسی بگو" onPress={() => router.push('/learn/ru/vocabulary' as never)} />
               <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => router.push('/learn/ru/studio' as never)} />

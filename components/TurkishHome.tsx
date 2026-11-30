@@ -117,7 +117,7 @@ export default function TurkishHome() {
             compact={compact}
             title="ترکی استانبولی؛ همسایهٔ نزدیک، زبان آشنا"
             description="ساختار منظم و واژه‌های مشترک با فارسی؛ زودتر از آنچه فکر می‌کنید حرف می‌زنید."
-            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تلفظ و هماهنگی واکه‌ها', color: '#07886A' }]}
+            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تلفظ و هماهنگی واکه‌ها', color: '#7EE0C2' }]}
             stampMain="TR"
             stampSub="TURKISH"
             artwork={require('../assets/language-learning-hero.jpg')}
@@ -319,12 +319,8 @@ export default function TurkishHome() {
           </LinearGradient>
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
-            </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌های ترکی" description="کارت‌های زمان‌بندی‌شدهٔ ترکی استانبولی" onPress={() => router.push('/learn/tr/review' as never)} />
               <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => router.push('/learn/tr/studio' as never)} />
               <HomeQuickAction icon={MessageCircle} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="کتابخانهٔ درس‌های ترکی" description="سطح و درس ترکی استانبولی را انتخاب کن" onPress={() => router.push('/learn/tr/library' as never)} />

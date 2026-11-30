@@ -142,7 +142,7 @@ export default function ArabicHomeScreen() {
             compact={compact}
             title="عربی؛ زبان فرهنگ، گفت‌وگو و جهان معاصر"
             description="عربی فصیح معاصر از Pre-A1 تا C1؛ با خط حرکات‌دار، ساخت جملهٔ راست‌به‌چپ و مکالمهٔ واقعی."
-            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تمرین کوتاه روزانه', color: '#07886A' }]}
+            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تمرین کوتاه روزانه', color: '#7EE0C2' }]}
             stampMain="AR"
             stampSub="LEARN"
             artwork={require('../../assets/images/language-ar-watercolor.jpg')}
@@ -453,79 +453,72 @@ export default function ArabicHomeScreen() {
           </LinearGradient>
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
-            </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
               <HomeQuickAction
-                icon={BookOpen}
-                iconColor="#D97706"
-                backgroundColor="#FEF3C7"
-                title="کتابخانهٔ درس‌ها"
-                description="فهرست کامل سطوح Pre-A1 تا C1"
-                onPress={() => router.push('/learn/ar/library' as never)}
-              />
+                              icon={BookOpen}
+                              iconColor="#D97706"
+                              backgroundColor="#FEF3C7"
+                              title="کتابخانهٔ درس‌ها"
+                              description="فهرست کامل سطوح Pre-A1 تا C1"
+                              onPress={() => router.push('/learn/ar/library' as never)}
+                            />
               <HomeQuickAction
-                icon={RefreshCw}
-                iconColor={HomeColors.sage}
-                backgroundColor={HomeColors.sageSoft}
-                title="مرور جمله‌ها"
-                description="کارت‌های زمان‌بندی‌شدهٔ تو"
-                onPress={() => router.push('/learn/ar/review' as never)}
+                              icon={RefreshCw}
+                              iconColor={HomeColors.sage}
+                              backgroundColor={HomeColors.sageSoft}
+                              title="مرور جمله‌ها"
+                              description="کارت‌های زمان‌بندی‌شدهٔ تو"
+                              onPress={() => router.push('/learn/ar/review' as never)}
+                            />
+              <HomeQuickAction
+                            icon={Sparkles}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="واژه‌خانهٔ عربی"
+                            description="ببین، یک بار بشنو، بعد از فارسی بگو"
+                            accessibilityLabel="باز کردن واژه‌خانهٔ عربی"
+                            onPress={() => router.push('/learn/ar/vocabulary' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Volume2}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="کارگاه تلفظ عربی"
+                            description="مخارج حروف، حرکات و آهنگ جمله"
+                            accessibilityLabel="باز کردن کارگاه تلفظ عربی"
+                            accessibilityHint="تمرین مخارج حروف، حرکات و آهنگ جمله؛ بدون ضبط میکروفن"
+                            onPress={() => router.push('/learn/ar/pronunciation' as never)}
+                          />
+              <HomeQuickAction
+                            icon={MessagesSquare}
+                            iconColor={HomeColors.sage}
+                            backgroundColor={HomeColors.sageSoft}
+                            title="گفت‌وگوهای پایان درس"
+                            description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود"
+                            accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های عربی"
+                            accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند"
+                            onPress={() => router.push('/learn/ar/dialogues' as never)}
+                          />
+              <HomeQuickAction
+                            icon={ClipboardCheck}
+                            iconColor="#D97706"
+                            backgroundColor="#FEF3C7"
+                            title="سنجش واقعی"
+                            description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش"
+                            accessibilityLabel="باز کردن سنجش واقعی درس‌های عربی"
+                            accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود"
+                            onPress={() => router.push('/learn/ar/assessments' as never)}
+                          />
+              <HomeQuickAction
+                iconNode={<ProfileIcon size={34} />}
+                backgroundColor="transparent"
+                title="پروفایل و تنظیمات"
+                description="حساب، پیشرفت و تنظیمات برنامه"
+                accessibilityLabel="پروفایل و تنظیمات"
+                onPress={() => router.push('/profile' as never)}
               />
             </View>
-
-            <HomeQuickAction
-              icon={Sparkles}
-              iconColor={HomeColors.accent}
-              backgroundColor={HomeColors.accentSoft}
-              title="واژه‌خانهٔ عربی"
-              description="ببین، یک بار بشنو، بعد از فارسی بگو"
-              accessibilityLabel="باز کردن واژه‌خانهٔ عربی"
-              onPress={() => router.push('/learn/ar/vocabulary' as never)}
-            />
-
-            <HomeQuickAction
-              icon={Volume2}
-              iconColor={HomeColors.accent}
-              backgroundColor={HomeColors.accentSoft}
-              title="کارگاه تلفظ عربی"
-              description="مخارج حروف، حرکات و آهنگ جمله"
-              accessibilityLabel="باز کردن کارگاه تلفظ عربی"
-              accessibilityHint="تمرین مخارج حروف، حرکات و آهنگ جمله؛ بدون ضبط میکروفن"
-              onPress={() => router.push('/learn/ar/pronunciation' as never)}
-            />
-
-            <HomeQuickAction
-              icon={MessagesSquare}
-              iconColor={HomeColors.sage}
-              backgroundColor={HomeColors.sageSoft}
-              title="گفت‌وگوهای پایان درس"
-              description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود"
-              accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های عربی"
-              accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند"
-              onPress={() => router.push('/learn/ar/dialogues' as never)}
-            />
-            <HomeQuickAction
-              icon={ClipboardCheck}
-              iconColor="#D97706"
-              backgroundColor="#FEF3C7"
-              title="سنجش واقعی"
-              description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش"
-              accessibilityLabel="باز کردن سنجش واقعی درس‌های عربی"
-              accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود"
-              onPress={() => router.push('/learn/ar/assessments' as never)}
-            />
-            <HomeQuickAction
-              iconNode={<ProfileIcon size={34} />}
-              backgroundColor="transparent"
-              title="پروفایل و تنظیمات"
-              description="حساب، پیشرفت و تنظیمات برنامه"
-              accessibilityLabel="پروفایل و تنظیمات"
-              onPress={() => router.push('/profile' as never)}
-            />
           </View>
 
           <HomeNoteCard text="هر روز، یک قدم کوچک." />
