@@ -14,13 +14,13 @@ Release page: https://github.com/milpardi40-netizen/App/releases/tag/milo-reques
 
 ## SHA-256
 
-مقادیر digest فایل‌های `<name>.sha256` کنار هر asset هستند؛ direct digest asset با ابزار gh در دسترس نبود، پس فایل‌ها از API گرفته شدند و محلی هاش نشدند.
+مقادیر digest متادیتای خودِ assetها از API ریلیز GitHub (فیلد `digest`) گرفته شده‌اند؛ فایل‌ها محلی هاش نشدند. فایل‌های `<name>.sha256` کنار هر asset هم روی همین ریلیز هستند.
 
 ```
-AdminApp-web.zip   UNAVAILABLE (<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>)
-AdminApp.apk       UNAVAILABLE (<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>)
-MiloLang.3.apk     UNAVAILABLE (<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>)
-MiloLang.apk       UNAVAILABLE (<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>)
-english.apk        UNAVAILABLE (<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>)
+AdminApp-web.zip     5a892f66dc7eb16a837c6375247f6c0f139ad5a7b7dcd1868c5f4065e73ef0ff
+AdminApp.apk         9adc6901ad6a05080d710fe2967e78a98ce1e1de0677aa4a88af2ec62f10f8ae
+english.apk          5b3c08ade5a91e83066eac5b04bafe510e83f5722e5755ae690ad6eadefd0926
+MiloLang.3.apk       dac09afbae0d083bb4a4737392e4dc987c97d60d6ef4f774a89b75bb44cbf2c4
+MiloLang.apk         2bf17a3740f86ebdcd63fb8eedcfcdcc8393665b0c63b324fed9bd3e11958bb675
 ```
 
