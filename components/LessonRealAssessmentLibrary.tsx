@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ComponentType } from 'r
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { LocalizedText as Text } from '@/components/LocalizedText';
-import { ChevronLeft, ClipboardCheck, Lock } from 'lucide-react-native';
+import { ChevronLeft, ClipboardCheck, Lock, Star } from 'lucide-react-native';
 import { PageNavigation } from '@/components/PageNavigation';
 import { ProgressTrack } from '@/components/ProgressTrack';
 import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
@@ -42,6 +42,13 @@ export default function LessonRealAssessmentLibrary({ language, courseNameFa, le
   const [completed, setCompleted] = useState<readonly string[] | null>(null);
   const [best, setBest] = useState<Record<string, { percent: number; attempts?: number; mastered?: boolean }>>({});
   const loadBest = useMemo(() => readBest ?? (() => readRealAssessmentMap(language)), [readBest, language]);
+  const [filter, setFilter] = useState<'all' | 'open' | 'todo' | 'mastered'>('all');
+  const FILTERS = [
+    { id: 'all' as const, label: 'همه' },
+    { id: 'open' as const, label: 'بازشده' },
+    { id: 'todo' as const, label: 'هنوز انجام نداده' },
+    { id: 'mastered' as const, label: 'نشانه‌دار' },
+  ];
 
   const reload = useCallback(() => {
     let alive = true;
@@ -62,9 +69,23 @@ export default function LessonRealAssessmentLibrary({ language, courseNameFa, le
   const doneSet = useMemo(() => new Set(completed ?? []), [completed]);
   const openCount = useMemo(() => lessons.reduce((count, lesson) => count + (doneSet.has(lesson.id) ? 1 : 0), 0), [lessons, doneSet]);
   const assessedCount = useMemo(() => lessons.reduce((count, lesson) => count + (best[lesson.id] ? 1 : 0), 0), [lessons, best]);
+  const masteredCount = useMemo(() => lessons.reduce((count, lesson) => count + (best[lesson.id]?.mastered ? 1 : 0), 0), [lessons, best]);
+  const matchesFilter = useCallback((lessonId: string) => {
+    const unlocked = doneSet.has(lessonId);
+    const record = best[lessonId];
+    switch (filter) {
+      case 'open': return unlocked;
+      case 'todo': return unlocked && !record;
+      case 'mastered': return !!record?.mastered;
+      default: return true;
+    }
+  }, [doneSet, best, filter]);
   const sections = useMemo(() => levels
-    .map(level => ({ level, levelLessons: lessons.filter(lesson => lesson.levelId === level.id) }))
-    .filter(section => section.levelLessons.length > 0), [levels, lessons]);
+    .map(level => {
+      const levelLessons = lessons.filter(lesson => lesson.levelId === level.id);
+      return { level, levelLessons, visibleLessons: levelLessons.filter(lesson => matchesFilter(lesson.id)) };
+    })
+    .filter(section => section.visibleLessons.length > 0), [levels, lessons, matchesFilter]);
 
   const openAssessment = (lessonId: string) => {
     router.push({ pathname: assessmentPath, params: { lessonId } } as never);
@@ -86,14 +107,33 @@ export default function LessonRealAssessmentLibrary({ language, courseNameFa, le
             <Text style={styles.summaryText}>سنجش واقعی هر درس از خود جمله‌ها، واژگان و گفت‌وگوی همان درس ساخته می‌شود (حدود ۲۰ تا ۲۴ سؤال). فقط درس‌هایی که به پایان رسانده‌اید باز می‌شوند و با اتمام هر درس، سنجش آن درس هم خودش باز می‌شود.</Text>
             <Text style={styles.summaryMeta}>{fa(openCount)} از {fa(total)} درس باز است</Text>
             <Text style={styles.summaryMeta}>سنجش گرفته‌شده: {fa(assessedCount)} از {fa(openCount)} درسِ باز</Text>
+            <Text style={styles.summaryMeta}>نشان تسلط: {fa(masteredCount)} از {fa(openCount)} درسِ باز</Text>
             <ProgressTrack value={percent} height={5} />
           </View>
+        </View>
+
+        <View style={styles.filterRow}>
+          {FILTERS.map(item => {
+            const selected = filter === item.id;
+            return (
+              <Pressable
+                key={item.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                accessibilityLabel={`فیلتر ${item.label}`}
+                onPress={() => setFilter(item.id)}
+                style={({ pressed }) => [styles.filterChip, selected && styles.filterChipActive, pressed && styles.rowPressed]}
+              >
+                <Text style={[styles.filterChipText, selected && styles.filterChipTextActive]}>{item.label}</Text>
+              </Pressable>
+            );
+          })}
         </View>
 
         {completed === null ? (
           <View style={styles.loadingWrap}><ActivityIndicator color={Palette.primary} size="large" /></View>
         ) : (
-          sections.map(({ level, levelLessons }) => {
+          sections.map(({ level, levelLessons, visibleLessons }) => {
             const openInLevel = levelLessons.reduce((count, lesson) => count + (doneSet.has(lesson.id) ? 1 : 0), 0);
             return (
               <View key={level.id} style={styles.levelCard}>
@@ -108,8 +148,19 @@ export default function LessonRealAssessmentLibrary({ language, courseNameFa, le
                   </View>
                 </View>
                 <ProgressTrack value={(openInLevel / levelLessons.length) * 100} height={4} />
+                <View style={styles.masteryStrip}>
+                  <View style={styles.masteryDots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                    {levelLessons.map(lesson => {
+                      const unlocked = doneSet.has(lesson.id);
+                      const record = best[lesson.id];
+                      const dotStyle = record?.mastered ? styles.dotMastered : record ? styles.dotDone : unlocked ? styles.dotOpen : styles.dotLocked;
+                      return <View key={lesson.id} style={[styles.masteryDot, dotStyle]} />;
+                    })}
+                  </View>
+                  <Text style={styles.masteryCaption}>نشانه‌های تسلط این سطح: {fa(levelLessons.filter(lesson => best[lesson.id]?.mastered).length)} از {fa(levelLessons.length)}</Text>
+                </View>
                 <View style={styles.rows}>
-                  {levelLessons.map((lesson, index) => {
+                  {visibleLessons.map((lesson, index) => {
                     const unlocked = doneSet.has(lesson.id);
                     const record = best[lesson.id];
                     return (
@@ -118,14 +169,14 @@ export default function LessonRealAssessmentLibrary({ language, courseNameFa, le
                         accessibilityRole="button"
                         accessibilityLabel={unlocked
                           ? (record ? `سنجش واقعی «${lesson.title}»؛ بهترین نتیجه ${fa(record.percent)}٪ در ${fa(record.attempts ?? 1)} تلاش${record.mastered ? ' · نشان تسلط' : ''}` : `سنجش واقعی «${lesson.title}»`)
-                          : `درس ${fa(index + 1)}: ${lesson.title}؛ با تکمیل این درس باز می‌شود`}
+                          : `درس ${fa(levelLessons.indexOf(lesson) + 1)}: ${lesson.title}؛ با تکمیل این درس باز می‌شود`}
                         accessibilityState={{ disabled: !unlocked }}
                         disabled={!unlocked}
                         onPress={() => openAssessment(lesson.id)}
                         style={({ pressed }) => [styles.row, !unlocked && styles.rowLocked, unlocked && pressed && styles.rowPressed]}
                       >
                         <View style={[styles.indexChip, !unlocked && styles.indexChipLocked]}>
-                          <Text style={[styles.indexText, !unlocked && styles.indexTextLocked]}>{fa(index + 1)}</Text>
+                          <Text style={[styles.indexText, !unlocked && styles.indexTextLocked]}>{fa(levelLessons.indexOf(lesson) + 1)}</Text>
                         </View>
                         <View style={styles.rowCopy}>
                           <Text style={[styles.rowTitle, !unlocked && styles.rowTitleLocked]} numberOfLines={2}>{lesson.title}</Text>
@@ -135,6 +186,7 @@ export default function LessonRealAssessmentLibrary({ language, courseNameFa, le
                         </View>
                         {unlocked ? (
                           <View style={styles.openAction}>
+                            {record?.mastered ? <Star size={15} color="#F59E0B" /> : null}
                             <Text style={styles.openText}>{record ? `${fa(record.percent)}٪` : 'سنجش'}</Text>
                             <ChevronLeft size={17} color={Palette.primaryDark} />
                           </View>
@@ -188,4 +240,17 @@ const styles = StyleSheet.create({
   rowHint: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Palette.text, textAlign: 'right', writingDirection: 'rtl' },
   openAction: { flexDirection: 'row-reverse', alignItems: 'center', gap: 2 },
   openText: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Palette.primaryDark },
+  filterRow: { flexDirection: 'row-reverse', gap: 8, flexWrap: 'wrap' },
+  filterChip: { borderRadius: 999, borderWidth: 1, borderColor: Palette.border, backgroundColor: Palette.surface, paddingHorizontal: 14, paddingVertical: 8 },
+  filterChipActive: { backgroundColor: Palette.primarySoft, borderColor: Palette.primary },
+  filterChipText: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Palette.text },
+  filterChipTextActive: { color: Palette.primaryDark },
+  masteryStrip: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  masteryDots: { flexDirection: 'row-reverse', flexWrap: 'wrap', gap: 4 },
+  masteryDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 1.5 },
+  dotMastered: { backgroundColor: '#F59E0B', borderColor: '#D97706' },
+  dotDone: { backgroundColor: '#34D399', borderColor: '#10B981' },
+  dotOpen: { backgroundColor: '#FFFFFF', borderColor: Palette.primary },
+  dotLocked: { backgroundColor: Palette.surfaceMuted, borderColor: '#C7CBD4' },
+  masteryCaption: { flexShrink: 1, fontFamily: Typography.fontFamily, fontSize: 10, color: Palette.text, textAlign: 'right', writingDirection: 'rtl' },
 });

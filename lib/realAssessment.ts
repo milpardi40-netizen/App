@@ -190,7 +190,32 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson, seed?: n
     });
   }
 
-  // 5) واژگان — word→meaning and meaning→word (up to 3)
+  // 5) ساختار جمله — classify a sentence from this lesson (1)
+  if (language) {
+    const target = sentences[Math.floor(rand() * sentences.length)];
+    const correct = sentenceTypeOf(target.text, language);
+    const options = shuffle(['خبری', 'پرسشی', 'منفی'] as const, rand);
+    questions.push({
+      id: `type-${target.id}`,
+      section: 'ساختار جمله',
+      kind: 'mcq',
+      promptFa: `جملهٔ «${target.text}» از همین درس، چگونه جمله‌ای است؟`,
+      options: [...options],
+      correctIndex: options.indexOf(correct as 'خبری' | 'پرسشی' | 'منفی'),
+      explanationFa: `${target.text} — ${target.fa}`,
+      focus: sentenceFocus(target),
+    });
+  }
+
+  // 6) تبدیل جمله — reproduce the sentence in its negative/interrogative form (1); per-language safe rules only
+  if (language) {
+    for (const sentence of shuffle(sentences, rand)) {
+      const built = transformQuestionFor(language, sentence, rand);
+      if (built) { questions.push(built); break; }
+    }
+  }
+
+  // 7) واژگان — word→meaning and meaning→word (up to 3)
   const vocab = distinctVocab(sentences.flatMap(sentence => sentence.vocabulary ?? []));
   // At most one entry per word reaches the questions, so two entries that share a word with different glosses can never collide.
   const vocabByWord: typeof vocab = [];
@@ -217,7 +242,7 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson, seed?: n
     }
   });
 
-  // 5b) جاخالی جمله — fill the blank with a word from this lesson (2)
+  // 8) جاخالی جمله — fill the blank with a word from this lesson (2)
   const clozeCandidates = shuffle(sentences.filter(sentence => (sentence.vocabulary ?? []).length > 0 && sentence.text.trim().split(/\s+/).length >= 4), rand);
   const clozeWords = distinct([...vocabByWord.map(item => item.word), ...poolVocab.map(item => item.word)]);
   let clozeBuilt = 0;
@@ -237,106 +262,7 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson, seed?: n
     clozeBuilt += 1;
   }
 
-  // 6) درک گفت‌وگو — what comes next in the lesson dialogue (1)
-  const dialogue = lesson.dialogue.filter(line => line.text.trim() && line.fa.trim());
-  if (dialogue.length >= 4) {
-    const pair = dialogue.slice(0, dialogue.length - 1).findIndex((line, index) => keyOf(dialogue[index + 1].text) !== keyOf(line.text));
-    const anchorIndex = pair >= 0 ? pair : 0;
-    const nextLine = dialogue[anchorIndex + 1];
-    const options = distinct([nextLine.text, ...dialogue.filter(line => line !== nextLine).slice(0, 3).map(line => line.text)]).slice(0, 4);
-    if (options.length >= 2) {
-      const rotated = shuffle(options, rand);
-      const dialogueFocus = sentences.find(sentence => keyOf(sentence.text) === keyOf(nextLine.text));
-      questions.push({
-        id: `dialogue-${anchorIndex}`,
-        section: 'درک گفت‌وگو',
-        kind: 'mcq',
-        promptFa: `در گفت‌وگوی این درس، پس از «${dialogue[anchorIndex].text}» (${dialogue[anchorIndex].fa}) چه می‌آید؟`,
-        options: rotated,
-        correctIndex: rotated.findIndex(item => keyOf(item) === keyOf(nextLine.text)),
-        explanationFa: `${nextLine.text} — ${nextLine.fa}`,
-        ...(dialogueFocus ? { focus: sentenceFocus(dialogueFocus) } : {}),
-      });
-    }
-  }
-
-  // 7) نگارش — type the foreign sentence for a Persian prompt (2)
-  const writeTargets = spread(sentences, Math.min(2, sentences.length), rand);
-  const writtenIds = new Set<string>();
-  for (const sentence of writeTargets) {
-    const sameFa = sentences.filter(item => keyOf(item.fa) === keyOf(sentence.fa));
-    const answers = distinct([
-      sentence.text,
-      ...(sentence.plain ? [sentence.plain] : []),
-      ...sameFa.flatMap(item => [item.text, ...(item.plain ? [item.plain] : [])]),
-    ]);
-    writtenIds.add(sentence.id);
-    questions.push({
-      id: `write-${sentence.id}`,
-      section: 'نگارش',
-      kind: 'write',
-      promptFa: `عبارت همین درس را برای «${sentence.fa}» بنویس.`,
-      answers,
-      explanationFa: `${sentence.text} — ${sentence.fa}`,
-      focus: sentenceFocus(sentence),
-    });
-  }
-
-  // 7b) دیکته — hear it, then type it (2; skipped when audio target overlaps the writing items)
-  const dictationTargets = spread(sentences.filter(item => !writtenIds.has(item.id)), Math.min(2, sentences.length), rand);
-  for (const sentence of dictationTargets) {
-    questions.push({
-      id: `dictate-${sentence.id}`,
-      section: 'دیکته',
-      kind: 'write',
-      promptFa: 'عبارت درس را گوش کن؛ آن را دقیق بنویس.',
-      audioText: sentence.text,
-      answers: distinct([sentence.text, ...(sentence.plain ? [sentence.plain] : [])]),
-      explanationFa: `${sentence.text} — ${sentence.fa}`,
-      focus: sentenceFocus(sentence),
-    });
-  }
-
-  // 8) ساختار جمله — classify a sentence from this lesson (1)
-  if (language) {
-    const target = sentences[Math.floor(rand() * sentences.length)];
-    const correct = sentenceTypeOf(target.text, language);
-    const options = shuffle(['خبری', 'پرسشی', 'منفی'] as const, rand);
-    questions.push({
-      id: `type-${target.id}`,
-      section: 'ساختار جمله',
-      kind: 'mcq',
-      promptFa: `جملهٔ «${target.text}» از همین درس، چگونه جمله‌ای است؟`,
-      options: [...options],
-      correctIndex: options.indexOf(correct as 'خبری' | 'پرسشی' | 'منفی'),
-      explanationFa: `${target.text} — ${target.fa}`,
-      focus: sentenceFocus(target),
-    });
-  }
-
-  // 9) تبدیل جمله — reproduce the sentence in its negative/interrogative form (1); per-language safe rules only
-  if (language) {
-    for (const sentence of shuffle(sentences, rand)) {
-      const built = transformQuestionFor(language, sentence, rand);
-      if (built) { questions.push(built); break; }
-    }
-  }
-
-  // 10) گفتار — say a lesson sentence aloud; the device recognizer transcribes it (1)
-  if (language) {
-    const spoken = [...sentences].sort((a, b) => a.text.length - b.text.length)[0];
-    questions.push({
-      id: `speak-${spoken.id}`,
-      section: 'گفتار',
-      kind: 'speak',
-      promptFa: `همین عبارت را با صدای رسا بگو: «${spoken.text}»`,
-      audioText: spoken.text,
-      explanationFa: `${spoken.text} — ${spoken.fa}`,
-      focus: sentenceFocus(spoken),
-    });
-  }
-
-  // 11) غلط‌یابی — one swapped word from this lesson; find the impostor (1)
+  // 9) غلط‌یابی — one swapped word from this lesson; find the impostor (1)
   const singleWordVocab = vocab.filter(entry => !/\s/.test(entry.word.trim()) && keyOf(entry.word).length >= 3);
   if (singleWordVocab.length >= 2) {
     const stripEdges = (token: string) => token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
@@ -365,7 +291,7 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson, seed?: n
     }
   }
 
-  // 12) تطبیق واژگان — match four lesson words to their meanings (1)
+  // 10) تطبیق واژگان — match four lesson words to their meanings (1)
   if (vocab.length >= 4) {
     const chosen = spread(vocab, 4, rand);
     const rightOrder = shuffle([0, 1, 2, 3], rand);
@@ -380,7 +306,81 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson, seed?: n
     });
   }
 
-  // Stable interleave: recognition first, then production, but keep every generated question.
+  // 11) درک گفت‌وگو — what comes next in the lesson dialogue (1)
+  const dialogue = lesson.dialogue.filter(line => line.text.trim() && line.fa.trim());
+  if (dialogue.length >= 4) {
+    const pair = dialogue.slice(0, dialogue.length - 1).findIndex((line, index) => keyOf(dialogue[index + 1].text) !== keyOf(line.text));
+    const anchorIndex = pair >= 0 ? pair : 0;
+    const nextLine = dialogue[anchorIndex + 1];
+    const options = distinct([nextLine.text, ...dialogue.filter(line => line !== nextLine).slice(0, 3).map(line => line.text)]).slice(0, 4);
+    if (options.length >= 2) {
+      const rotated = shuffle(options, rand);
+      const dialogueFocus = sentences.find(sentence => keyOf(sentence.text) === keyOf(nextLine.text));
+      questions.push({
+        id: `dialogue-${anchorIndex}`,
+        section: 'درک گفت‌وگو',
+        kind: 'mcq',
+        promptFa: `در گفت‌وگوی این درس، پس از «${dialogue[anchorIndex].text}» (${dialogue[anchorIndex].fa}) چه می‌آید؟`,
+        options: rotated,
+        correctIndex: rotated.findIndex(item => keyOf(item) === keyOf(nextLine.text)),
+        explanationFa: `${nextLine.text} — ${nextLine.fa}`,
+        ...(dialogueFocus ? { focus: sentenceFocus(dialogueFocus) } : {}),
+      });
+    }
+  }
+
+  // 12) نگارش — type the foreign sentence for a Persian prompt (2)
+  const writeTargets = spread(sentences, Math.min(2, sentences.length), rand);
+  const writtenIds = new Set<string>();
+  for (const sentence of writeTargets) {
+    const sameFa = sentences.filter(item => keyOf(item.fa) === keyOf(sentence.fa));
+    const answers = distinct([
+      sentence.text,
+      ...(sentence.plain ? [sentence.plain] : []),
+      ...sameFa.flatMap(item => [item.text, ...(item.plain ? [item.plain] : [])]),
+    ]);
+    writtenIds.add(sentence.id);
+    questions.push({
+      id: `write-${sentence.id}`,
+      section: 'نگارش',
+      kind: 'write',
+      promptFa: `عبارت همین درس را برای «${sentence.fa}» بنویس.`,
+      answers,
+      explanationFa: `${sentence.text} — ${sentence.fa}`,
+      focus: sentenceFocus(sentence),
+    });
+  }
+
+  // 13) دیکته — hear it, then type it (2; skipped when audio target overlaps the writing items)
+  const dictationTargets = spread(sentences.filter(item => !writtenIds.has(item.id)), Math.min(2, sentences.length), rand);
+  for (const sentence of dictationTargets) {
+    questions.push({
+      id: `dictate-${sentence.id}`,
+      section: 'دیکته',
+      kind: 'write',
+      promptFa: 'عبارت درس را گوش کن؛ آن را دقیق بنویس.',
+      audioText: sentence.text,
+      answers: distinct([sentence.text, ...(sentence.plain ? [sentence.plain] : [])]),
+      explanationFa: `${sentence.text} — ${sentence.fa}`,
+      focus: sentenceFocus(sentence),
+    });
+  }
+
+  // 14) گفتار — say a lesson sentence aloud; the device recognizer transcribes it (1)
+  if (language) {
+    const spoken = [...sentences].sort((a, b) => a.text.length - b.text.length)[0];
+    questions.push({
+      id: `speak-${spoken.id}`,
+      section: 'گفتار',
+      kind: 'speak',
+      promptFa: `همین عبارت را با صدای رسا بگو: «${spoken.text}»`,
+      audioText: spoken.text,
+      explanationFa: `${spoken.text} — ${spoken.fa}`,
+      focus: sentenceFocus(spoken),
+    });
+  }
+
+  // Station order: reading/listening → sentence craft → vocabulary → dialogue → writing → speaking. Every generated question is kept.
   return questions.filter(question => question.kind !== 'mcq' || question.correctIndex >= 0);
 }
 
@@ -718,4 +718,124 @@ export async function saveRealAssessmentResult(language: RealAssessmentLanguage,
     await AsyncStorage.setItem(REAL_ASSESSMENT_KEY, raw);
   }
   return merged.results[storeKey(language, lessonId)];
+}
+
+/** The seven-station arc of a «سنجش واقعی» attempt: reading/listening first, then sentence craft, vocabulary, dialogue, writing and finally speaking. */
+export type RealAssessmentStationId = 'meaning' | 'listening' | 'sentence' | 'vocab' | 'dialogue' | 'writing' | 'speaking';
+export interface RealAssessmentStation {
+  id: RealAssessmentStationId;
+  title: string;
+  hint: string;
+  sections: readonly RealAssessmentSection[];
+}
+
+export const ASSESSMENT_STATIONS: readonly RealAssessmentStation[] = [
+  {
+    id: 'meaning',
+    title: 'معنا و بازیابی',
+    hint: 'معنای عبارت‌ها را تشخیص بده و صورت درستشان را از متن همین درس پیدا کن.',
+    sections: ['درک معنی', 'بازیابی فعال'],
+  },
+  {
+    id: 'listening',
+    title: 'شنیدن',
+    hint: 'صدا را گوش کن و معنی درست را انتخاب کن.',
+    sections: ['شنیدن'],
+  },
+  {
+    id: 'sentence',
+    title: 'جمله‌سازی',
+    hint: 'واژه‌ها را به ترتیب بچین و ساختار جمله را بشناس.',
+    sections: ['ترتیب واژه‌ها', 'ساختار جمله', 'تبدیل جمله'],
+  },
+  {
+    id: 'vocab',
+    title: 'واژگان',
+    hint: 'واژه‌های همین درس را مثل کف دستت بشناس.',
+    sections: ['واژگان', 'جاخالی جمله', 'غلط‌یابی', 'تطبیق واژگان'],
+  },
+  {
+    id: 'dialogue',
+    title: 'گفت‌وگو',
+    hint: 'گفت‌وگوی پایان درس را دنبال کن.',
+    sections: ['درک گفت‌وگو'],
+  },
+  {
+    id: 'writing',
+    title: 'نگارش',
+    hint: 'بدون نگاه به درس، با قلمت بنویس.',
+    sections: ['نگارش', 'دیکته'],
+  },
+  {
+    id: 'speaking',
+    title: 'گفتار',
+    hint: 'با صدای رسا، همان عبارت درس را بگو.',
+    sections: ['گفتار'],
+  },
+];
+
+const STATION_INDEX_BY_SECTION = ASSESSMENT_STATIONS.reduce((map, station, index) => {
+  for (const section of station.sections) map[section] = index;
+  return map;
+}, {} as Record<RealAssessmentSection, number>);
+
+export function stationIndexForSection(section: RealAssessmentSection): number {
+  return STATION_INDEX_BY_SECTION[section] ?? 0;
+}
+
+export interface RealAssessmentStationGroup {
+  station: RealAssessmentStation;
+  sections: readonly RealAssessmentSection[];
+  startIndex: number;
+  endIndex: number;
+  questions: RealAssessmentQuestion[];
+}
+
+/** Group a generated question list into its contiguous station runs (builder emits questions in station order). */
+export function groupIntoStations(questions: readonly RealAssessmentQuestion[]): RealAssessmentStationGroup[] {
+  const out: RealAssessmentStationGroup[] = [];
+  questions.forEach((question, index) => {
+    const station = ASSESSMENT_STATIONS[stationIndexForSection(question.section)]!;
+    const last = out[out.length - 1];
+    if (last && last.station.id === station.id) {
+      last.questions.push(question);
+      last.endIndex = index;
+    } else {
+      out.push({ station, sections: station.sections, startIndex: index, endIndex: index, questions: [question] });
+    }
+  });
+  return out;
+}
+
+/**
+ * One remedial (unscored) question, built from the same lesson, targeting the most recent missed
+ * sentence. Used when a learner misses two questions in a row — it never reaches the score, the
+ * report card or the mistake log; it only re-drills the sentence that tripped them up.
+ */
+export function buildRemedialQuestion(
+  lesson: NormalizedAssessmentLesson,
+  seed: number,
+  missed: ReadonlyArray<RealAssessmentFocus | undefined> = [],
+): RealAssessmentQuestion | null {
+  const rand = mulberry32((seed >>> 0) || 1);
+  const sentences = lesson.sentences.filter(item => item.text.trim() && item.fa.trim());
+  if (sentences.length < 2) return null;
+  const missedFocus = [...missed].reverse().find(focus => focus?.type === 'sentence');
+  const missedId = missedFocus && missedFocus.type === 'sentence' ? missedFocus.id : null;
+  const found = missedId ? sentences.find(item => item.id === missedId) : undefined;
+  const target = found ?? sentences[Math.floor(rand() * sentences.length)]!;
+  const meaningPool = distinct([...sentences.map(item => item.fa), ...(lesson.poolSentences ?? []).map(item => item.fa)]);
+  const distractors = distinct(shuffle(meaningPool.filter(value => keyOf(value) !== keyOf(target.fa)), rand)).slice(0, 3);
+  const options = distinct(shuffle([target.fa, ...distractors], rand));
+  if (options.length < 2) return null;
+  return {
+    id: `remedial-${target.id}-${Math.floor(rand() * 1e9)}`,
+    section: 'درک معنی',
+    kind: 'mcq',
+    promptFa: `سؤال کمکی (بدون نمره) — «${target.text}» چه معنایی دارد؟`,
+    options,
+    correctIndex: options.findIndex(option => keyOf(option) === keyOf(target.fa)),
+    explanationFa: `${target.text} — ${target.fa}`,
+    focus: { type: 'sentence', id: target.id, text: target.text, fa: target.fa },
+  };
 }

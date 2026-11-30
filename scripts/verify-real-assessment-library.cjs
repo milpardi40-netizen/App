@@ -10,7 +10,7 @@ globalThis.__best = {};
 const mocks = {
   'react-native': `export const View='View', Pressable='Pressable', ScrollView='ScrollView', ActivityIndicator='ActivityIndicator'; export const StyleSheet={create:x=>x,absoluteFillObject:{}};`,
   'expo-router': `import React,{useEffect} from 'react'; export const useRouter=()=>({push:arg=>{ globalThis.__pushed.push(arg); }}); export const useFocusEffect=cb=>{ globalThis.__focusReload=cb; useEffect(()=>cb(),[]); };`,
-  'lucide-react-native': `export const ChevronLeft='ChevronLeft', ClipboardCheck='ClipboardCheck', Lock='Lock';`,
+  'lucide-react-native': `export const ChevronLeft='ChevronLeft', ClipboardCheck='ClipboardCheck', Lock='Lock', Star='Star';`,
   '@/lib/realAssessment': `export const readRealAssessmentMap = async () => globalThis.__best ?? {};`,
   '@/components/LocalizedText': `export const LocalizedText='Text';`,
   '@/components/PageNavigation': `export const PageNavigation='PageNavigation';`,
@@ -87,6 +87,28 @@ const mocks = {
   await act(async () => { globalThis.__focusReload(); });
   assert.ok(button('سنجش واقعی «معرفی خود»'), 'freshly completed lesson unlocks its assessment row');
   assert.ok(!button('درس 2: معرفی خود؛ با تکمیل این درس باز می‌شود'), 'stale locked label is gone after unlock');
+
+  // Phase 2: mastery strip and filters.
+  assert.ok(text().includes('نشان تسلط: 0 از 2 درسِ باز'), 'summary starts with zero mastered lessons');
+  globalThis.__best = { l1: { percent: 90, attempts: 3, mastered: true } };
+  await act(async () => { globalThis.__focusReload(); });
+  assert.ok(text().includes('نشان تسلط: 1 از 2 درسِ باز'), 'summary counts the mastered badge');
+  assert.ok(text().includes('نشانه‌های تسلط این سطح: 1 از 2'), 'level strip counts mastered lessons');
+  const tapFilter = async label => {
+    const chip = tree.root.findAllByType('Pressable').find(node => node.props.accessibilityLabel === `فیلتر ${label}`);
+    assert.ok(chip, `filter chip not found: ${label}`);
+    await act(async () => { chip.props.onPress(); });
+  };
+  await tapFilter('نشانه‌دار');
+  assert.ok(button('سنجش واقعی «سلام و احوالپرسی»؛ بهترین نتیجه 90٪ در 3 تلاش · نشان تسلط'), 'mastered filter keeps the mastered row');
+  assert.ok(!button('درس 2: معرفی خود؛ با تکمیل این درس باز می‌شود'), 'mastered filter hides non-mastered rows');
+  assert.ok(!button('درس 1: آزمودن در فروشگاه؛ با تکمیل این درس باز می‌شود'), 'mastered filter hides locked rows');
+  await tapFilter('بازشده');
+  assert.ok(button('سنجش واقعی «معرفی خود»'), 'open filter shows unlocked lessons without a record');
+  assert.ok(button('سنجش واقعی «سلام و احوالپرسی»؛ بهترین نتیجه 90٪ در 3 تلاش · نشان تسلط'), 'open filter also shows attempted lessons');
+  assert.ok(!button('درس 1: آزمودن در فروشگاه؛ با تکمیل این درس باز می‌شود'), 'open filter hides locked rows');
+  await tapFilter('همه');
+  assert.ok(button('درس 2: معرفی خود؛ با تکمیل این درس باز می‌شود') || button('سنجش واقعی «معرفی خود»'), 'resetting to all restores every row');
 
   console.log('Real assessment library: gating, unlock, attempts badge and navigation checks passed.');
 })().catch(error => { console.error(error); process.exit(1); });

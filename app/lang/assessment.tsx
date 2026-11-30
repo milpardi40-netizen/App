@@ -9,7 +9,7 @@ import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { Radius, Spacing, Typography } from '@/lib/theme';
 import { ENGLISH_LEARNER_LESSONS, SENTENCE_LESSONS } from '@/lib/courseContent';
 import { readLocalProgress } from '@/lib/courseProgress';
-import { buildRealAssessment, type NormalizedAssessmentLesson } from '@/lib/realAssessment';
+import { buildRealAssessment, buildRemedialQuestion, type NormalizedAssessmentLesson, type RealAssessmentFocus } from '@/lib/realAssessment';
 import { addSentenceToReview } from '@/lib/courseProgress';
 import { COURSE_LEVELS } from '@/lib/courseContent';
 import { ENGLISH_NORMAL_SPEECH_RATE, ENGLISH_SLOW_SPEECH_RATE, playResponsiveSpeech } from '@/lib/responsiveSpeech';
@@ -45,6 +45,7 @@ export default function EnglishAssessmentRoute() {
 
   const normalized = useMemo(() => (lesson ? normalizeEnglish(lesson) : null), [lesson]);
   const buildQuestions = useCallback((seed: number) => (normalized ? buildRealAssessment(normalized, seed) : []), [normalized]);
+  const buildRemedial = useCallback((missed: ReadonlyArray<RealAssessmentFocus | undefined>) => (normalized ? buildRemedialQuestion(normalized, Math.floor(Math.random() * 2147483647), missed) : null), [normalized]);
   const addMissedToReview = useCallback(async (sentenceIds: string[], lessonId: string) => {
     for (const id of sentenceIds) { try { await addSentenceToReview(id, lessonId); } catch { /* review deck is best-effort */ } }
     return sentenceIds.length;
@@ -83,6 +84,7 @@ export default function EnglishAssessmentRoute() {
       lessonTitle={lesson.title}
       situation={lesson.situation}
       buildQuestions={buildQuestions}
+      buildRemedial={buildRemedial}
       onSpeak={onSpeak}
       backFallback="/lang/dialogues"
       addMissedToReview={addMissedToReview}

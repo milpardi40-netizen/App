@@ -12,7 +12,8 @@ const logicBundle = path.resolve(root, 'node_modules/.cache/real-assessment-ui-l
 const mocks = {
   'react-native': `export const View='View', Pressable='Pressable', ScrollView='ScrollView', ActivityIndicator='ActivityIndicator', TextInput='TextInput'; export const StyleSheet={create:x=>x,hairlineWidth:1};`,
   'expo-router': `export const useRouter=()=>({push(){},replace(){},back(){}});`,
-  'lucide-react-native': `export const ArrowLeft='ArrowLeft', BookOpenCheck='BookOpenCheck', Check='Check', ChevronLeft='ChevronLeft', RotateCcw='RotateCcw', Sparkles='Sparkles', Volume2='Volume2', X='X';`,
+  'lucide-react-native': `export const ArrowLeft='ArrowLeft', ArrowRightLeft='ArrowRightLeft', BookOpenCheck='BookOpenCheck', Check='Check', ChevronLeft='ChevronLeft', Ear='Ear', Flag='Flag', Library='Library', ListChecks='ListChecks', MessagesSquare='MessagesSquare', Mic='Mic', PenLine='PenLine', Play='Play', RotateCcw='RotateCcw', Sparkles='Sparkles', Star='Star', Timer='Timer', Trophy='Trophy', Volume2='Volume2', X='X';`,
+  'react-native-svg': `export const Circle='Circle'; export default 'Svg';`,
   '@/components/LocalizedText': `export const LocalizedText='Text';`,
   '@/components/PageNavigation': `export const PageNavigation='PageNavigation';`,
   '@/components/ProgressTrack': `export const ProgressTrack='ProgressTrack';`,
@@ -109,6 +110,7 @@ const logicMocks = {
     recordErrors: async misses => { recordedMisses.push(misses); },
     readTopErrors: async () => [{ kind: 'vocab', label: 'station — ایستگاه', count: 3, lastAt: '2026-11-01' }, { kind: 'section', label: 'شنیدن', count: 2, lastAt: '2026-11-01' }],
     levelLabel: 'A1',
+    autoAdvanceMs: 10000,
   };
   const pressables = () => tree.root.findAllByType('Pressable');
   const texts = () => tree.root.findAllByType('Text').map(node => node.children.filter(child => typeof child === 'string').join(''));
@@ -132,8 +134,12 @@ const logicMocks = {
   };
 
   await act(async () => { tree = create(React.createElement(Player, props)); });
-  assert.ok(visibleText().includes('درس نمونه'), 'player header renders the lesson title');
-  assert.ok(visibleText().includes('مکالمهٔ در فرودگاه'), 'situation line renders');
+  assert.ok(visibleText().includes('درس نمونه'), 'briefing renders the lesson title');
+  assert.ok(visibleText().includes('مکالمهٔ در فرودگاه'), 'briefing renders the situation line');
+  assert.ok(visibleText().includes('شروع سنجش'), 'briefing offers the start button before any question');
+  assert.ok(visibleText().includes('ایستگاه'), 'briefing previews the station rail');
+  await tapByText('شروع سنجش');
+  assert.ok(visibleText().includes('معنا و بازیابی'), 'the first station banner opens the journey');
 
   for (let i = 0; i < questions.length; i += 1) {
     const question = questions[i];
@@ -146,10 +152,8 @@ const logicMocks = {
         assert.ok(chip, `word chip not found: ${word}`);
         await tap(chip);
       }
-      await tapByText('ثبت پاسخ');
     } else if (question.kind === 'match') {
       for (const pair of question.pairs) { await tapByText(pair.left); await tapByText(pair.right); }
-      await tapByText('ثبت پاسخ');
     } else if (question.kind === 'speak') {
       await tapByText('بگو');
     } else if (question.kind === 'write') {
@@ -184,6 +188,7 @@ const logicMocks = {
   globalThis.__MOCK_SPEAK_SCORE = 10;
   const wrongProps = { ...props, saveResult: async (language, lessonId, correct, total, extra) => { saved.push({ language, lessonId, correct, total, mastered: !!(extra && extra.mastered) }); return { percent: Math.round((correct / total) * 100), correct, total, at: 'now', attempts: 1, mastered: !!(extra && extra.mastered) }; } };
   await act(async () => { tree = create(React.createElement(Player, wrongProps)); });
+  await tapByText('شروع سنجش');
   for (let i = 0; i < questions.length; i += 1) {
     const question = questions[i];
     if (question.kind === 'mcq' || question.kind === 'listen') {
@@ -191,7 +196,6 @@ const logicMocks = {
       await tapByText(question.options[wrongIndex]);
     } else if (question.kind === 'match') {
       for (const pair of question.pairs) { await tapByText(pair.left); await tapByText(pair.right); }
-      await tapByText('ثبت پاسخ');
     } else if (question.kind === 'speak') {
       await tapByText('بگو');
     } else if (question.kind === 'write') {
@@ -202,7 +206,6 @@ const logicMocks = {
       for (const node of pressables().filter(p => p.props.accessibilityState && p.props.accessibilityState.selected !== true && question.words.includes(nodeText(p)))) {
         await tap(node);
       }
-      await tapByText('ثبت پاسخ');
     }
     const nextLabel = i + 1 < questions.length ? 'سؤال بعدی' : 'دیدن نتیجه';
     await tapByText(nextLabel);
@@ -215,6 +218,26 @@ const logicMocks = {
   assert.ok(visibleText().includes('خودکار به مرور'), 'the result screen reports the automatic review-deck update');
   assert.ok(recordedMisses.length === 1, 'one failing attempt records its misses in a single error-log write');
   assert.ok(recordedMisses[0].length >= 1, 'the recorded error log contains at least one miss');
+
+  // 4) Phase 3: two consecutive misses inside one station trigger exactly one unscored remedial question.
+  const remedialQuestion = { id: 'remedial-fixture', section: 'درک معنی', kind: 'mcq', promptFa: 'سؤال کمکی (بدون نمره) — انتخاب درست را بزن.', options: ['الف-درست', 'ب-غلط', 'پ-غلط'], correctIndex: 0, explanationFa: 'راهنمای کوتاه' };
+  const remedialCalls = [];
+  const remedialProps = { ...props, buildRemedial: (missed) => { remedialCalls.push(missed.length); return remedialQuestion; } };
+  await act(async () => { tree = create(React.createElement(Player, remedialProps)); });
+  await tapByText('شروع سنجش');
+  for (let i = 0; i < 2; i += 1) {
+    const question = questions[i];
+    const wrongIndex = (question.correctIndex + 1) % question.options.length;
+    await tapByText(question.options[wrongIndex]);
+    await tapByText('سؤال بعدی');
+  }
+  assert.ok(visibleText().includes('سؤال کمکی'), 'two consecutive misses in one station surface the unscored remedial question');
+  assert.equal(remedialCalls.length, 1, 'the remedial builder fires exactly once for the station');
+  await tapByText('الف-درست');
+  assert.ok(visibleText().includes('ادامهٔ مسیر'), 'answering the remedial question reveals the continue button');
+  assert.equal(saved.length, savedBefore + 1, 'the remedial question never reaches the saved score');
+  await tapByText('ادامهٔ مسیر');
+  assert.ok(!visibleText().includes('سؤال کمکی (بدون نمره) — انتخاب درست'), 'the remedial card is dismissed after continuing');
 
   console.log(`Real assessment UI: full playthrough of ${questions.length} questions passed; score screen, best-result save, listening playback and automatic SRS queue verified.`);
 })().catch(error => { console.error(error && error.message ? error.message : error); process.exit(1); });

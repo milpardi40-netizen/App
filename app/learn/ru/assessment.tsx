@@ -9,7 +9,7 @@ import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { Radius, Spacing, Typography } from '@/lib/theme';
 import { FEATURES } from '@/lib/features';
 import { RUSSIAN_LESSONS, RUSSIAN_LEVELS, russianProgress, type RussianCourseLesson } from '@/lib/languages/russian';
-import { buildRealAssessment, type NormalizedAssessmentLesson } from '@/lib/realAssessment';
+import { buildRealAssessment, buildRemedialQuestion, type NormalizedAssessmentLesson, type RealAssessmentFocus } from '@/lib/realAssessment';
 import { playRussianSpeech } from '@/lib/russianSpeech';
 import { narrationRate } from '@/lib/narration';
 
@@ -45,6 +45,7 @@ export default function RussianAssessmentRoute() {
 
   const normalized = useMemo(() => (lesson ? normalizeRussian(lesson) : null), [lesson]);
   const buildQuestions = useCallback((seed: number) => (normalized ? buildRealAssessment(normalized, seed) : []), [normalized]);
+  const buildRemedial = useCallback((missed: ReadonlyArray<RealAssessmentFocus | undefined>) => (normalized ? buildRemedialQuestion(normalized, Math.floor(Math.random() * 2147483647), missed) : null), [normalized]);
   const addMissedToReview = useCallback(async (sentenceIds: string[], lessonId: string) => {
     for (const id of sentenceIds) { try { await russianProgress.addSentenceToReview(id, lessonId); } catch { /* review deck is best-effort */ } }
     return sentenceIds.length;
@@ -85,6 +86,7 @@ export default function RussianAssessmentRoute() {
       lessonTitle={lesson.title}
       situation={lesson.situation}
       buildQuestions={buildQuestions}
+      buildRemedial={buildRemedial}
       onSpeak={onSpeak}
       backFallback="/learn/ru/dialogues"
       addMissedToReview={addMissedToReview}

@@ -12,7 +12,7 @@ import { ARABIC_LESSONS, ARABIC_LEVELS, type ArabicLesson } from '@/lib/arabic/c
 import { ARABIC_NORMAL_SPEECH_RATE, ARABIC_SLOW_SPEECH_RATE, playArabicSpeech } from '@/lib/arabic/speech';
 import { stripArabicDiacritics } from '@/lib/arabic/text';
 import { addArabicSentenceToReview, getArabicProgress } from '@/lib/arabic/progress';
-import { buildRealAssessment, type NormalizedAssessmentLesson } from '@/lib/realAssessment';
+import { buildRealAssessment, buildRemedialQuestion, type NormalizedAssessmentLesson, type RealAssessmentFocus } from '@/lib/realAssessment';
 
 /** «سنجش واقعی» برای یک درس عربی؛ فقط برای درس‌های تکمیل‌شده باز می‌شود. */
 const POOL_SENTENCES = ARABIC_LESSONS.flatMap(item => item.sentences.map(sentence => ({ text: sentence.ar, fa: sentence.fa })));
@@ -52,6 +52,7 @@ export default function ArabicAssessmentRoute() {
 
   const normalized = useMemo(() => (lesson ? normalizeArabic(lesson) : null), [lesson]);
   const buildQuestions = useCallback((seed: number) => (normalized ? buildRealAssessment(normalized, seed) : []), [normalized]);
+  const buildRemedial = useCallback((missed: ReadonlyArray<RealAssessmentFocus | undefined>) => (normalized ? buildRemedialQuestion(normalized, Math.floor(Math.random() * 2147483647), missed) : null), [normalized]);
   const addMissedToReview = useCallback(async (sentenceIds: string[], lessonId: string) => {
     for (const id of sentenceIds) { try { await addArabicSentenceToReview(id, lessonId); } catch { /* review deck is best-effort */ } }
     return sentenceIds.length;
@@ -92,6 +93,7 @@ export default function ArabicAssessmentRoute() {
       lessonTitle={lesson.title}
       situation={lesson.situation}
       buildQuestions={buildQuestions}
+      buildRemedial={buildRemedial}
       onSpeak={onSpeak}
       backFallback="/learn/ar/assessments"
       addMissedToReview={addMissedToReview}
