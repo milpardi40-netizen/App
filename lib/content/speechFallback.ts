@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { ensureRecordedAudio, loadCoreAudio } from './coreAudio';
 import { hasRecordedAudio, tryPlayRecorded, stopRecorded } from './packAudio';
-import type { CourseLanguage } from './readiness';
+import type { AudioLanguage } from './readiness';
 
 /**
  * Per-device speech fallback.
@@ -167,7 +167,7 @@ export async function noteSpeechFailure(): Promise<void> {
   }
 }
 
-async function ensureIndexFor(text: string, language?: CourseLanguage, isAbandoned?: () => boolean): Promise<void> {
+async function ensureIndexFor(text: string, language?: AudioLanguage, isAbandoned?: () => boolean): Promise<void> {
   if (!language || hasRecordedAudio(text)) return;
   await loadCoreAudio(language).catch(() => undefined);
   if (isAbandoned?.()) return; // never start a full-bundle download after the sentence moved on
@@ -181,7 +181,7 @@ async function ensureIndexFor(text: string, language?: CourseLanguage, isAbandon
 /** Use a recording first, but ONLY on devices that opted in or were auto-switched.
  *  The probe is budgeted so a network that blackholes the content host can never
  *  stall every sentence — the device voice speaks instead. */
-export async function playPreferredRecording(text: string, rate: number, language?: CourseLanguage, onDone?: () => void, stillCurrent?: () => boolean): Promise<boolean> {
+export async function playPreferredRecording(text: string, rate: number, language?: AudioLanguage, onDone?: () => void, stillCurrent?: () => boolean): Promise<boolean> {
   if (!(await prefersRecordedSpeech())) return false;
   const probe = { enteredPlayback: false };
   let abandoned = false;
@@ -209,14 +209,14 @@ export async function playPreferredRecording(text: string, rate: number, languag
 }
 
 /** Last resort when the device engine failed: remember the failure and try the recording. */
-export async function playFallbackRecording(text: string, rate: number, language?: CourseLanguage, onDone?: () => void, stillCurrent?: () => boolean): Promise<boolean> {
+export async function playFallbackRecording(text: string, rate: number, language?: AudioLanguage, onDone?: () => void, stillCurrent?: () => boolean): Promise<boolean> {
   await noteSpeechFailure();
   await ensureIndexFor(text, language);
   return stillCurrent && !stillCurrent() ? false : tryPlayRecorded(text, rate, onDone);
 }
 
 /** Operator-only fallback: never reads or changes the learner's general recorded-voice preference. */
-export async function playOperatorFallback(text: string, rate: number, language: CourseLanguage | undefined, onDone: () => void, stillCurrent: () => boolean): Promise<boolean> {
+export async function playOperatorFallback(text: string, rate: number, language: AudioLanguage | undefined, onDone: () => void, stillCurrent: () => boolean): Promise<boolean> {
   await ensureIndexFor(text, language);
   return stillCurrent() ? tryPlayRecorded(text, rate, onDone) : false;
 }

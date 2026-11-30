@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const ESPEAK_VOICE = { en: 'en-us', de: 'de', fr: 'fr', es: 'es', tr: 'tr', ru: 'ru' };
+const ESPEAK_VOICE = { en: 'en-us', de: 'de', fr: 'fr', es: 'es', tr: 'tr', ru: 'ru', ar: 'ar' };
 
 let lamejs = null;
 function encoder() {

@@ -34,7 +34,9 @@ const bundled = await build({
       import { SENTENCE_LESSONS } from './lib/courseContent';
       import { WORD_LAB_WORDS } from './lib/languages/wordLab';
       import { pronunciationUnits } from './lib/languages/pronunciationCourse';
-      export { RUSSIAN_LESSONS, TURKISH_LESSONS, NEW_COURSES, SENTENCE_LESSONS, WORD_LAB_WORDS, pronunciationUnits };
+      import { ARABIC_LESSONS } from './lib/arabic/content';
+      import { ARABIC_PRONUNCIATION_UNITS } from './lib/arabic/pronunciation';
+      export { RUSSIAN_LESSONS, TURKISH_LESSONS, NEW_COURSES, SENTENCE_LESSONS, WORD_LAB_WORDS, pronunciationUnits, ARABIC_LESSONS, ARABIC_PRONUNCIATION_UNITS };
     `,
     resolveDir: process.cwd(),
     loader: 'ts',
@@ -60,7 +62,7 @@ const bundled = await build({
 
 const mod = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
 
-const LANGUAGES = ['en', 'de', 'fr', 'es', 'ru', 'tr'];
+const LANGUAGES = ['en', 'de', 'fr', 'es', 'ru', 'tr', 'ar'];
 const norm = text => String(text || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
 const byLang = Object.fromEntries(LANGUAGES.map(l => [l, new Map()]));
 const add = (lang, raw) => {
@@ -96,7 +98,19 @@ for (const [lang, list] of Object.entries(mod.WORD_LAB_WORDS || {})) {
     add(lang, w.example);
   }
 }
+for (const lesson of mod.ARABIC_LESSONS || []) {
+  for (const s of lesson.sentences || []) {
+    add('ar', s.ar);
+    for (const vocab of s.vocabulary || []) add('ar', vocab.word);
+  }
+  for (const d of lesson.dialogue || []) add('ar', d.ar);
+}
+for (const unit of mod.ARABIC_PRONUNCIATION_UNITS || []) {
+  for (const ex of unit.examples || []) add('ar', ex.text);
+  add('ar', unit.practiceText);
+}
 for (const lang of LANGUAGES) {
+  if (lang === 'ar') continue;
   for (const unit of mod.pronunciationUnits(lang) || []) {
     for (const ex of unit.examples || []) add(lang, ex.text);
     add(lang, unit.practiceText);
