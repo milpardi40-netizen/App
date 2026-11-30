@@ -28,7 +28,7 @@ interface Props {
   /** Local-first completion read; must resolve to the completed lesson ids. */
   readCompleted: () => Promise<readonly string[]>;
   /** Optional per-lesson best «سنجش واقعی» percentages; defaults to the local real-assessment store. */
-  readBest?: () => Promise<Record<string, { percent: number }>>;
+  readBest?: () => Promise<Record<string, { percent: number; attempts?: number; mastered?: boolean }>>;
   BottomNav: ComponentType;
   backFallback: string;
   /** Route the per-lesson «سنجش واقعی» chip opens, e.g. '/lang/assessment'. */
@@ -38,7 +38,7 @@ interface Props {
 export default function LessonDialogueLibrary({ language, courseNameFa, levels, lessons, readCompleted, readBest, BottomNav, backFallback, assessmentPath }: Props) {
   const router = useRouter();
   const [completed, setCompleted] = useState<readonly string[] | null>(null);
-  const [best, setBest] = useState<Record<string, { percent: number }>>({});
+  const [best, setBest] = useState<Record<string, { percent: number; mastered?: boolean }>>({});
   const loadBest = useMemo(() => readBest ?? (() => readRealAssessmentMap(language)), [readBest, language]);
 
   const reload = useCallback(() => {
@@ -127,13 +127,13 @@ export default function LessonDialogueLibrary({ language, courseNameFa, levels, 
                         </View>
                         <View style={styles.rowCopy}>
                           <Text style={[styles.rowTitle, !unlocked && styles.rowTitleLocked]} numberOfLines={2}>{lesson.title}</Text>
-                          <Text style={styles.rowHint}>{unlocked ? (best[lesson.id] ? `گفت‌وگو و سنجش واقعی آماده‌اند · بهترین سنجش ${fa(best[lesson.id].percent)}٪` : 'گفت‌وگو و سنجش واقعی آماده‌اند') : 'با تکمیل این درس باز می‌شود'}</Text>
+                          <Text style={styles.rowHint}>{unlocked ? (best[lesson.id] ? `گفت‌وگو و سنجش واقعی آماده‌اند · بهترین سنجش ${fa(best[lesson.id].percent)}٪${best[lesson.id].mastered ? ' · نشان تسلط' : ''}` : 'گفت‌وگو و سنجش واقعی آماده‌اند') : 'با تکمیل این درس باز می‌شود'}</Text>
                         </View>
                         {unlocked ? (
                           <View style={styles.rowActions}>
                             <Pressable
                               accessibilityRole="button"
-                              accessibilityLabel={best[lesson.id] ? `سنجش واقعی «${lesson.title}»؛ بهترین نتیجه ${fa(best[lesson.id].percent)}٪` : `سنجش واقعی «${lesson.title}»`}
+                              accessibilityLabel={best[lesson.id] ? `سنجش واقعی «${lesson.title}»؛ بهترین نتیجه ${fa(best[lesson.id].percent)}٪${best[lesson.id].mastered ? ' · نشان تسلط' : ''}` : `سنجش واقعی «${lesson.title}»`}
                               onPress={() => openAssessment(lesson.id)}
                               style={({ pressed }) => [styles.assessChip, pressed && styles.assessChipPressed]}
                             >

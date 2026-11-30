@@ -8,7 +8,7 @@ import { PageNavigation } from '@/components/PageNavigation';
 import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { Radius, Spacing, Typography } from '@/lib/theme';
 import { FEATURES } from '@/lib/features';
-import { RUSSIAN_LESSONS, russianProgress, type RussianCourseLesson } from '@/lib/languages/russian';
+import { RUSSIAN_LESSONS, RUSSIAN_LEVELS, russianProgress, type RussianCourseLesson } from '@/lib/languages/russian';
 import { buildRealAssessment, type NormalizedAssessmentLesson } from '@/lib/realAssessment';
 import { playRussianSpeech } from '@/lib/russianSpeech';
 import { narrationRate } from '@/lib/narration';
@@ -19,6 +19,7 @@ const POOL_VOCABULARY = RUSSIAN_LESSONS.flatMap(item => item.sentences.flatMap(s
 
 const normalizeRussian = (lesson: RussianCourseLesson): NormalizedAssessmentLesson => ({
   id: lesson.id,
+  language: 'ru',
   sentences: lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.text, fa: sentence.fa, vocabulary: sentence.vocabulary })),
   dialogue: lesson.dialogue.map(line => ({ text: line.text, fa: line.fa })),
   poolSentences: POOL_SENTENCES,
@@ -43,7 +44,11 @@ export default function RussianAssessmentRoute() {
   }, [lesson]);
 
   const normalized = useMemo(() => (lesson ? normalizeRussian(lesson) : null), [lesson]);
-  const buildQuestions = useCallback(() => (normalized ? buildRealAssessment(normalized) : []), [normalized]);
+  const buildQuestions = useCallback((seed: number) => (normalized ? buildRealAssessment(normalized, seed) : []), [normalized]);
+  const addMissedToReview = useCallback(async (sentenceIds: string[], lessonId: string) => {
+    for (const id of sentenceIds) { try { await russianProgress.addSentenceToReview(id, lessonId); } catch { /* review deck is best-effort */ } }
+    return sentenceIds.length;
+  }, []);
   const onSpeak: RealAssessmentSpeak = useCallback((text, slow, onDone) => {
     void playRussianSpeech(text, narrationRate('ru-RU', slow ? 'slow' : 'normal'), onDone, onDone);
   }, []);
@@ -82,6 +87,8 @@ export default function RussianAssessmentRoute() {
       buildQuestions={buildQuestions}
       onSpeak={onSpeak}
       backFallback="/learn/ru/dialogues"
+      addMissedToReview={addMissedToReview}
+      levelLabel={lesson ? RUSSIAN_LEVELS.find(item => item.id === lesson.levelId)?.cefr : undefined}
     />
   );
 }

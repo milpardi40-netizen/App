@@ -10,11 +10,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export const REAL_ASSESSMENT_KEY = 'lesson_real_assessment_v1';
 
 export type RealAssessmentLanguage = 'en' | 'ru' | 'ar';
-export type RealAssessmentSection = 'درک معنی' | 'بازیابی فعال' | 'ترتیب واژه‌ها' | 'واژگان' | 'شنیدن' | 'درک گفت‌وگو' | 'نگارش';
+export type RealAssessmentSection = 'درک معنی' | 'بازیابی فعال' | 'ترتیب واژه‌ها' | 'واژگان' | 'شنیدن' | 'درک گفت‌وگو' | 'نگارش'
+  | 'جاخالی جمله' | 'دیکته' | 'ساختار جمله' | 'تبدیل جمله' | 'گفتار' | 'غلط‌یابی' | 'تطبیق واژگان';
+export type RealAssessmentFocus =
+  | { type: 'sentence'; id: string; text: string; fa: string }
+  | { type: 'vocab'; word: string; meaning: string; sourceId?: string };
 export type RealAssessmentQuestion =
-  | { id: string; section: RealAssessmentSection; kind: 'mcq' | 'listen'; promptFa: string; audioText?: string; options: string[]; correctIndex: number; explanationFa: string }
-  | { id: string; section: RealAssessmentSection; kind: 'order'; promptFa: string; words: string[]; correctOrder: string[]; explanationFa: string }
-  | { id: string; section: RealAssessmentSection; kind: 'write'; promptFa: string; answers: string[]; explanationFa: string };
+  | { id: string; section: RealAssessmentSection; kind: 'mcq' | 'listen'; promptFa: string; audioText?: string; slowListen?: boolean; options: string[]; correctIndex: number; explanationFa: string; focus?: RealAssessmentFocus }
+  | { id: string; section: RealAssessmentSection; kind: 'order'; promptFa: string; words: string[]; correctOrder: string[]; explanationFa: string; focus?: RealAssessmentFocus }
+  | { id: string; section: RealAssessmentSection; kind: 'write'; promptFa: string; answers: string[]; audioText?: string; explanationFa: string; focus?: RealAssessmentFocus }
+  | { id: string; section: RealAssessmentSection; kind: 'speak'; promptFa: string; audioText?: string; explanationFa: string; focus?: RealAssessmentFocus }
+  | { id: string; section: RealAssessmentSection; kind: 'match'; promptFa: string; pairs: Array<{ left: string; right: string }>; rightOrder: number[]; explanationFa: string; focus?: RealAssessmentFocus };
 
 export interface NormalizedSentence { id: string; text: string; fa: string; vocabulary: Array<{ word: string; meaning: string }>; /** Unvowelled/plain form accepted as an answer in writing tasks (Arabic). */ plain?: string }
 export interface NormalizedDialogueLine { text: string; fa: string }
@@ -22,6 +28,8 @@ export interface NormalizedAssessmentLesson {
   id: string;
   sentences: readonly NormalizedSentence[];
   dialogue: readonly NormalizedDialogueLine[];
+  /** Course language; enables the language-specific structural sections (ساختار جمله / تبدیل جمله) and the speaking task. */
+  language?: RealAssessmentLanguage;
   /** Course-wide fallbacks used only when a lesson cannot supply 3 distinct distractors. */
   poolSentences?: ReadonlyArray<{ text: string; fa: string }>;
   poolVocabulary?: ReadonlyArray<{ word: string; meaning: string }>;
@@ -42,24 +50,38 @@ export function gradeWriteAnswer(input: string, answers: readonly string[]): boo
   return answers.some(answer => keyOf(answer) === target);
 }
 
-function shuffle<T>(items: readonly T[]): T[] {
+/** Deterministic PRNG so a seeded assessment build is stable (tests, replays). */
+export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffle<T>(items: readonly T[], rng: () => number = Math.random): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rng() * (i + 1));
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
 }
 
-/** Pick `count` evenly spread items so the assessment covers the whole lesson, not just its opening. */
-function spread<T>(items: readonly T[], count: number): T[] {
+/** Stratified random pick: one item per bucket, so coverage spans the lesson while the selection still varies between attempts. */
+function spread<T>(items: readonly T[], count: number, rng: () => number = Math.random): T[] {
   if (count <= 0 || items.length === 0) return [];
   if (items.length <= count) return [...items];
-  if (count === 1) return [items[0]];
-  const step = (items.length - 1) / (count - 1);
+  const step = items.length / count;
   const out: T[] = [];
-  for (let i = 0; i < count; i += 1) out.push(items[Math.round(i * step)]);
-  return [...new Set(out)];
+  for (let bucket = 0; bucket < count; bucket += 1) {
+    const start = Math.floor(bucket * step);
+    const end = Math.max(start + 1, Math.floor((bucket + 1) * step));
+    out.push(items[start + Math.floor(rng() * (end - start))]);
+  }
+  return out;
 }
 
 function distinct(values: readonly string[]): string[] {
@@ -74,14 +96,6 @@ function distinct(values: readonly string[]): string[] {
   return out;
 }
 
-const rotate = <T,>(items: T[]): T[] => (items.length > 1 ? [...items.slice(1), items[0]] : items);
-
-function withRotation<T>(items: T[], seed: number): T[] {
-  let result = items;
-  for (let i = 0; i < ((seed % items.length) + items.length) % items.length; i += 1) result = rotate(result);
-  return result;
-}
-
 function pickDistractors(answer: string, candidates: readonly string[], count: number): string[] {
   const out: string[] = [];
   for (const candidate of candidates) {
@@ -92,20 +106,22 @@ function pickDistractors(answer: string, candidates: readonly string[], count: n
   return out;
 }
 
-function meaningDistractors(answer: string, lessonFa: readonly string[], poolFa: readonly string[]): string[] {
+function meaningDistractors(answer: string, lessonFa: readonly string[], poolFa: readonly string[], rng: () => number = Math.random): string[] {
   return [
-    ...pickDistractors(answer, shuffle(lessonFa), 3),
-    ...pickDistractors(answer, shuffle(poolFa), 3),
+    ...pickDistractors(answer, shuffle(lessonFa, rng), 3),
+    ...pickDistractors(answer, shuffle(poolFa, rng), 3),
   ].slice(0, 3).filter((item, index, all) => all.findIndex(other => keyOf(other) === keyOf(item)) === index);
 }
 
-function textDistractors(answer: string, lessonTexts: readonly string[], poolTexts: readonly string[]): string[] {
-  const primary = pickDistractors(answer, shuffle(lessonTexts), 3);
-  const fallback = primary.length >= 3 ? [] : pickDistractors(answer, shuffle(poolTexts), 3);
+function textDistractors(answer: string, lessonTexts: readonly string[], poolTexts: readonly string[], rng: () => number = Math.random): string[] {
+  const primary = pickDistractors(answer, shuffle(lessonTexts, rng), 3);
+  const fallback = primary.length >= 3 ? [] : pickDistractors(answer, shuffle(poolTexts, rng), 3);
   return distinct([...primary, ...fallback]).slice(0, 3);
 }
 
-export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAssessmentQuestion[] {
+export function buildRealAssessment(lesson: NormalizedAssessmentLesson, seed?: number): RealAssessmentQuestion[] {
+  const rand = seed === undefined ? Math.random : mulberry32(seed);
+  const language = lesson.language;
   const sentences = lesson.sentences.filter(item => item.text.trim() && item.fa.trim());
   if (sentences.length < 2) return [];
   const poolFa = distinct((lesson.poolSentences ?? []).map(item => item.fa));
@@ -113,50 +129,55 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
   const lessonFa = sentences.map(item => item.fa);
   const lessonTexts = sentences.map(item => item.text);
   const questions: RealAssessmentQuestion[] = [];
-  const pushMcq = (section: RealAssessmentSection, promptFa: string, answer: string, distractors: string[], explanationFa: string, audioText?: string, id = '') => {
-    const options = withRotation([answer, ...distractors.slice(0, 3)], questions.length + 1);
+  const pushMcq = (section: RealAssessmentSection, promptFa: string, answer: string, distractors: string[], explanationFa: string, extras: { audioText?: string; id?: string; focus?: RealAssessmentFocus; slowListen?: boolean } = {}) => {
+    const options = shuffle(distinct([answer, ...distractors.slice(0, 3)]), rand);
     if (options.length < 2) return;
     questions.push({
-      id: id || `${section}-${questions.length}`,
+      id: extras.id || `${section}-${questions.length}`,
       section,
-      kind: audioText ? 'listen' : 'mcq',
+      kind: extras.audioText ? 'listen' : 'mcq',
       promptFa,
-      ...(audioText ? { audioText } : {}),
+      ...(extras.audioText ? { audioText: extras.audioText } : {}),
+      ...(extras.slowListen ? { slowListen: true } : {}),
       options,
       correctIndex: options.findIndex(item => keyOf(item) === keyOf(answer)),
       explanationFa,
+      ...(extras.focus ? { focus: extras.focus } : {}),
     });
   };
+  const sentenceFocus = (sentence: NormalizedSentence): RealAssessmentFocus => ({ type: 'sentence', id: sentence.id, text: sentence.text, fa: sentence.fa });
 
-  // 1) درک معنی — even spread across the whole lesson (5)
-  const meaningTargets = spread(sentences, Math.min(5, sentences.length));
+  // 1) درک معنی — spread across the whole lesson (4)
+  const meaningTargets = spread(sentences, Math.min(4, sentences.length), rand);
   for (const sentence of meaningTargets) {
-    const distractors = meaningDistractors(sentence.fa, lessonFa.filter(item => item !== sentence.fa), poolFa);
-    pushMcq('درک معنی', `«${sentence.text}» چه معنایی دارد؟`, sentence.fa, distractors, `${sentence.text} — ${sentence.fa}`, undefined, `meaning-${sentence.id}`);
+    const distractors = meaningDistractors(sentence.fa, lessonFa.filter(item => item !== sentence.fa), poolFa, rand);
+    pushMcq('درک معنی', `«${sentence.text}» چه معنایی دارد؟`, sentence.fa, distractors, `${sentence.text} — ${sentence.fa}`, { id: `meaning-${sentence.id}`, focus: sentenceFocus(sentence) });
   }
 
-  // 2) بازیابی فعال — Persian prompt, pick the foreign sentence (5, different sentences where possible)
-  const retrievalTargets = spread(sentences, Math.min(5, sentences.length)).slice().reverse();
+  // 2) بازیابی فعال — Persian prompt, pick the foreign sentence (4)
+  const retrievalTargets = spread(sentences, Math.min(4, sentences.length), rand);
   for (const sentence of retrievalTargets) {
-    const distractors = textDistractors(sentence.text, lessonTexts.filter(item => item !== sentence.text), poolTexts);
-    pushMcq('بازیابی فعال', `برای «${sentence.fa}» کدام عبارت از متن همین درس است؟`, sentence.text, distractors, `${sentence.text} — ${sentence.fa}`, undefined, `retrieve-${sentence.id}`);
+    const distractors = textDistractors(sentence.text, lessonTexts.filter(item => item !== sentence.text), poolTexts, rand);
+    pushMcq('بازیابی فعال', `برای «${sentence.fa}» کدام عبارت از متن همین درس است؟`, sentence.text, distractors, `${sentence.text} — ${sentence.fa}`, { id: `retrieve-${sentence.id}`, focus: sentenceFocus(sentence) });
   }
 
-  // 3) شنیدن — TTS playback, pick the meaning (3)
-  const listenTargets = spread(sentences, Math.min(3, sentences.length));
-  for (const sentence of listenTargets) {
-    const distractors = meaningDistractors(sentence.fa, lessonFa.filter(item => item !== sentence.fa), poolFa);
-    pushMcq('شنیدن', 'عبارت درس را گوش کن؛ معنی درست را انتخاب کن.', sentence.fa, distractors, `${sentence.text} — ${sentence.fa}`, sentence.text, `listen-${sentence.id}`);
-  }
+  // 3) شنیدن — TTS playback, pick the meaning (3; the last one is read slowly)
+  const listenTargets = spread(sentences, Math.min(3, sentences.length), rand);
+  listenTargets.forEach((sentence, position) => {
+    const slow = position === listenTargets.length - 1;
+    const distractors = meaningDistractors(sentence.fa, lessonFa.filter(item => item !== sentence.fa), poolFa, rand);
+    pushMcq('شنیدن', slow ? 'عبارت درس را آهسته گوش کن؛ معنی درست را انتخاب کن.' : 'عبارت درس را گوش کن؛ معنی درست را انتخاب کن.', sentence.fa, distractors, `${sentence.text} — ${sentence.fa}`, { audioText: sentence.text, id: `listen-${sentence.id}`, focus: sentenceFocus(sentence), ...(slow ? { slowListen: true } : {}) });
+  });
 
-  // 4) ترتیب واژه‌ها — short sentences only (up to 4)
-  const orderTargets = sentences
-    .map(sentence => ({ sentence, words: sentence.text.trim().split(/\s+/).filter(Boolean) }))
-    .filter(item => item.words.length >= 3 && item.words.length <= 9)
-    .slice(0, Math.min(4, sentences.length));
-  for (const { sentence, words } of orderTargets) {
-    let shuffled = shuffle(words);
-    for (let tries = 0; tries < 8 && keyOf(shuffled.join(' ')) === keyOf(words.join(' ')); tries += 1) shuffled = shuffle(words);
+  // 4) ترتیب واژه‌ها — short sentences only (up to 3)
+  const orderTargets = shuffle(sentences.filter(sentence => {
+    const words = sentence.text.trim().split(/\s+/).filter(Boolean);
+    return words.length >= 3 && words.length <= 9;
+  }), rand).slice(0, Math.min(3, sentences.length));
+  for (const sentence of orderTargets) {
+    const words = sentence.text.trim().split(/\s+/).filter(Boolean);
+    let shuffled = shuffle(words, rand);
+    for (let tries = 0; tries < 8 && keyOf(shuffled.join(' ')) === keyOf(words.join(' ')); tries += 1) shuffled = shuffle(words, rand);
     questions.push({
       id: `order-${sentence.id}`,
       section: 'ترتیب واژه‌ها',
@@ -165,10 +186,11 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
       words: shuffled,
       correctOrder: words,
       explanationFa: `${sentence.text} — ${sentence.fa}`,
+      focus: sentenceFocus(sentence),
     });
   }
 
-  // 5) واژگان — word→meaning and meaning→word (up to 4)
+  // 5) واژگان — word→meaning and meaning→word (up to 3)
   const vocab = distinctVocab(sentences.flatMap(sentence => sentence.vocabulary ?? []));
   // At most one entry per word reaches the questions, so two entries that share a word with different glosses can never collide.
   const vocabByWord: typeof vocab = [];
@@ -180,18 +202,40 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
     vocabByWord.push(entry);
   }
   const poolVocab = distinctVocab(lesson.poolVocabulary ?? []);
-  const vocabTargets = spread(vocabByWord, Math.min(4, vocabByWord.length));
+  const vocabTargets = spread(vocabByWord, Math.min(3, vocabByWord.length), rand);
   vocabTargets.forEach((entry, index) => {
+    const source = sentences.find(sentence => (sentence.vocabulary ?? []).some(item => keyOf(item.word) === keyOf(entry.word)));
+    const entryFocus: RealAssessmentFocus = { type: 'vocab', word: entry.word, meaning: entry.meaning, ...(source ? { sourceId: source.id } : {}) };
     const meaningPool = [...vocabByWord.filter(item => item.word !== entry.word).map(item => item.meaning), ...poolVocab.filter(item => item.word !== entry.word).map(item => item.meaning)];
     const wordPool = [...vocabByWord.filter(item => item.word !== entry.word).map(item => item.word), ...poolVocab.filter(item => item.word !== entry.word).map(item => item.word)];
     if (index % 2 === 0) {
-      const distractors = distinct(shuffle(meaningPool.filter(item => keyOf(item) !== keyOf(entry.meaning)))).slice(0, 3);
-      pushMcq('واژگان', `واژهٔ «${entry.word}» در همین درس چه معنایی دارد؟`, entry.meaning, distractors, `${entry.word} — ${entry.meaning}`, undefined, `vocab-wm-${keyOf(entry.word)}-${keyOf(entry.meaning)}`);
+      const distractors = distinct(shuffle(meaningPool.filter(item => keyOf(item) !== keyOf(entry.meaning)), rand)).slice(0, 3);
+      pushMcq('واژگان', `واژهٔ «${entry.word}» در همین درس چه معنایی دارد؟`, entry.meaning, distractors, `${entry.word} — ${entry.meaning}`, { id: `vocab-wm-${keyOf(entry.word)}-${keyOf(entry.meaning)}`, focus: entryFocus });
     } else {
-      const distractors = distinct(shuffle(wordPool.filter(item => keyOf(item) !== keyOf(entry.word)))).slice(0, 3);
-      pushMcq('واژگان', `کدام واژهٔ درس به معنای «${entry.meaning}» است؟`, entry.word, distractors, `${entry.word} — ${entry.meaning}`, undefined, `vocab-mw-${keyOf(entry.word)}-${keyOf(entry.meaning)}`);
+      const distractors = distinct(shuffle(wordPool.filter(item => keyOf(item) !== keyOf(entry.word)), rand)).slice(0, 3);
+      pushMcq('واژگان', `کدام واژهٔ درس به معنای «${entry.meaning}» است؟`, entry.word, distractors, `${entry.word} — ${entry.meaning}`, { id: `vocab-mw-${keyOf(entry.word)}-${keyOf(entry.meaning)}`, focus: entryFocus });
     }
   });
+
+  // 5b) جاخالی جمله — fill the blank with a word from this lesson (2)
+  const clozeCandidates = shuffle(sentences.filter(sentence => (sentence.vocabulary ?? []).length > 0 && sentence.text.trim().split(/\s+/).length >= 4), rand);
+  const clozeWords = distinct([...vocabByWord.map(item => item.word), ...poolVocab.map(item => item.word)]);
+  let clozeBuilt = 0;
+  for (const sentence of clozeCandidates) {
+    if (clozeBuilt >= 2) break;
+    const tokens = sentence.text.trim().split(/\s+/);
+    const blankable = (sentence.vocabulary ?? [])
+      .filter(entry => tokens.some(token => keyOf(token) === keyOf(entry.word)))
+      .sort((a, b) => b.word.length - a.word.length);
+    const target = blankable[0];
+    if (!target) continue;
+    const blankIndex = tokens.findIndex(token => keyOf(token) === keyOf(target.word));
+    const clozeText = tokens.map((token, position) => (position === blankIndex ? '____' : token)).join(' ');
+    const distractors = distinct(shuffle(clozeWords.filter(word => keyOf(word) !== keyOf(target.word)), rand)).slice(0, 3);
+    if (distractors.length < 1) continue;
+    pushMcq('جاخالی جمله', `جای خالی را از واژگان همین درس پر کن: «${clozeText}»`, target.word, distractors, `${sentence.text} — ${sentence.fa}`, { id: `cloze-${sentence.id}`, focus: sentenceFocus(sentence) });
+    clozeBuilt += 1;
+  }
 
   // 6) درک گفت‌وگو — what comes next in the lesson dialogue (1)
   const dialogue = lesson.dialogue.filter(line => line.text.trim() && line.fa.trim());
@@ -201,7 +245,8 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
     const nextLine = dialogue[anchorIndex + 1];
     const options = distinct([nextLine.text, ...dialogue.filter(line => line !== nextLine).slice(0, 3).map(line => line.text)]).slice(0, 4);
     if (options.length >= 2) {
-      const rotated = withRotation(options, questions.length + anchorIndex);
+      const rotated = shuffle(options, rand);
+      const dialogueFocus = sentences.find(sentence => keyOf(sentence.text) === keyOf(nextLine.text));
       questions.push({
         id: `dialogue-${anchorIndex}`,
         section: 'درک گفت‌وگو',
@@ -210,12 +255,14 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
         options: rotated,
         correctIndex: rotated.findIndex(item => keyOf(item) === keyOf(nextLine.text)),
         explanationFa: `${nextLine.text} — ${nextLine.fa}`,
+        ...(dialogueFocus ? { focus: sentenceFocus(dialogueFocus) } : {}),
       });
     }
   }
 
   // 7) نگارش — type the foreign sentence for a Persian prompt (2)
-  const writeTargets = spread(sentences, Math.min(2, sentences.length));
+  const writeTargets = spread(sentences, Math.min(2, sentences.length), rand);
+  const writtenIds = new Set<string>();
   for (const sentence of writeTargets) {
     const sameFa = sentences.filter(item => keyOf(item.fa) === keyOf(sentence.fa));
     const answers = distinct([
@@ -223,6 +270,7 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
       ...(sentence.plain ? [sentence.plain] : []),
       ...sameFa.flatMap(item => [item.text, ...(item.plain ? [item.plain] : [])]),
     ]);
+    writtenIds.add(sentence.id);
     questions.push({
       id: `write-${sentence.id}`,
       section: 'نگارش',
@@ -230,11 +278,188 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
       promptFa: `عبارت همین درس را برای «${sentence.fa}» بنویس.`,
       answers,
       explanationFa: `${sentence.text} — ${sentence.fa}`,
+      focus: sentenceFocus(sentence),
+    });
+  }
+
+  // 7b) دیکته — hear it, then type it (2; skipped when audio target overlaps the writing items)
+  const dictationTargets = spread(sentences.filter(item => !writtenIds.has(item.id)), Math.min(2, sentences.length), rand);
+  for (const sentence of dictationTargets) {
+    questions.push({
+      id: `dictate-${sentence.id}`,
+      section: 'دیکته',
+      kind: 'write',
+      promptFa: 'عبارت درس را گوش کن؛ آن را دقیق بنویس.',
+      audioText: sentence.text,
+      answers: distinct([sentence.text, ...(sentence.plain ? [sentence.plain] : [])]),
+      explanationFa: `${sentence.text} — ${sentence.fa}`,
+      focus: sentenceFocus(sentence),
+    });
+  }
+
+  // 8) ساختار جمله — classify a sentence from this lesson (1)
+  if (language) {
+    const target = sentences[Math.floor(rand() * sentences.length)];
+    const correct = sentenceTypeOf(target.text, language);
+    const options = shuffle(['خبری', 'پرسشی', 'منفی'] as const, rand);
+    questions.push({
+      id: `type-${target.id}`,
+      section: 'ساختار جمله',
+      kind: 'mcq',
+      promptFa: `جملهٔ «${target.text}» از همین درس، چگونه جمله‌ای است؟`,
+      options: [...options],
+      correctIndex: options.indexOf(correct as 'خبری' | 'پرسشی' | 'منفی'),
+      explanationFa: `${target.text} — ${target.fa}`,
+      focus: sentenceFocus(target),
+    });
+  }
+
+  // 9) تبدیل جمله — English: reproduce the sentence in its negative/interrogative form (1)
+  if (language === 'en') {
+    for (const sentence of shuffle(sentences, rand)) {
+      const built = englishTransformQuestion(sentence, rand);
+      if (built) { questions.push(built); break; }
+    }
+  }
+
+  // 10) گفتار — say a lesson sentence aloud; the device recognizer transcribes it (1)
+  if (language) {
+    const spoken = [...sentences].sort((a, b) => a.text.length - b.text.length)[0];
+    questions.push({
+      id: `speak-${spoken.id}`,
+      section: 'گفتار',
+      kind: 'speak',
+      promptFa: `همین عبارت را با صدای رسا بگو: «${spoken.text}»`,
+      audioText: spoken.text,
+      explanationFa: `${spoken.text} — ${spoken.fa}`,
+      focus: sentenceFocus(spoken),
+    });
+  }
+
+  // 11) غلط‌یابی — one swapped word from this lesson; find the impostor (1)
+  const singleWordVocab = vocab.filter(entry => !/\s/.test(entry.word.trim()) && keyOf(entry.word).length >= 3);
+  if (singleWordVocab.length >= 2) {
+    const stripEdges = (token: string) => token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    const vocabByKey = new Map(singleWordVocab.map(entry => [keyOf(entry.word), entry] as const));
+    const swappable = sentences.flatMap(sentence => {
+      const tokens = sentence.text.split(/\s+/).filter(Boolean);
+      const hitIndexes = tokens.map((token, index) => (vocabByKey.has(keyOf(stripEdges(token))) ? index : -1)).filter(index => index >= 0);
+      return hitIndexes.length ? [{ sentence, tokens, hitIndexes }] : [];
+    });
+    if (swappable.length) {
+      const picked = swappable[Math.floor(rand() * swappable.length)]!;
+      const tokenIndex = picked.hitIndexes[Math.floor(rand() * picked.hitIndexes.length)]!;
+      const genuine = stripEdges(picked.tokens[tokenIndex]!);
+      const replacementPool = singleWordVocab.filter(entry => keyOf(entry.word) !== keyOf(genuine));
+      const replacement = replacementPool[Math.floor(rand() * replacementPool.length)]!;
+      const mutatedTokens = [...picked.tokens];
+      mutatedTokens[tokenIndex] = replacement.word;
+      const siblingWords = singleWordVocab.map(entry => entry.word).filter(word => keyOf(word) !== keyOf(genuine) && keyOf(word) !== keyOf(replacement.word) && !/\s/.test(word));
+      const tokenWords = picked.tokens.map(stripEdges).filter(token => keyOf(token) !== keyOf(genuine) && keyOf(token) !== keyOf(replacement.word) && token.length >= 3);
+      const distractorPool = distinct([...siblingWords, ...tokenWords]);
+      const impostorDistractors = shuffle(distractorPool, rand).slice(0, 3);
+      const impostorOptions = distinct([replacement.word, ...impostorDistractors]);
+      if (impostorOptions.length >= 2) {
+        pushMcq('غلط‌یابی', `عبارت زیر از همین درس است اما یک واژهٔ اشتباه در آن جابه‌جا شده است؛ کدام واژه اشتباه است؟\n«${mutatedTokens.join(' ')}»`, replacement.word, impostorOptions.filter(option => keyOf(option) !== keyOf(replacement.word)), `درست: «${picked.sentence.text}» — ${picked.sentence.fa}`, { id: `odd-${picked.sentence.id}-${keyOf(replacement.word)}`, focus: sentenceFocus(picked.sentence) });
+      }
+    }
+  }
+
+  // 12) تطبیق واژگان — match four lesson words to their meanings (1)
+  if (vocab.length >= 4) {
+    const chosen = spread(vocab, 4, rand);
+    const rightOrder = shuffle([0, 1, 2, 3], rand);
+    questions.push({
+      id: 'match-vocab-1',
+      section: 'تطبیق واژگان',
+      kind: 'match',
+      promptFa: 'هر واژهٔ درس را به معنای درستش وصل کن.',
+      pairs: chosen.map(entry => ({ left: entry.word, right: entry.meaning })),
+      rightOrder,
+      explanationFa: chosen.map(entry => `${entry.word} = ${entry.meaning}`).join(' · '),
     });
   }
 
   // Stable interleave: recognition first, then production, but keep every generated question.
   return questions.filter(question => question.kind !== 'mcq' || question.correctIndex >= 0);
+}
+
+
+/** Classify a lesson sentence as خبری / پرسشی / منفی using orthographic markers only (no NLP). */
+export function sentenceTypeOf(text: string, language: 'en' | 'ru' | 'ar'): 'خبری' | 'پرسشی' | 'منفی' {
+  const t = text.trim();
+  if (/[?؟]\s*$/.test(t)) return 'پرسشی';
+  if (language === 'en') {
+    const raw = t.toLowerCase();
+    if (/\b(not|never|no)\b/.test(raw) || /\wn't/.test(raw)) return 'منفی';
+    const first = (raw.match(/[a-z']+/) ?? [''])[0]!;
+    const starters = ['who', 'what', 'where', 'when', 'why', 'how', 'which', 'whom', 'whose', 'do', 'does', 'did', 'is', 'are', 'am', 'was', 'were', 'can', 'could', 'will', 'would', 'shall', 'should', 'must', 'may', 'might'];
+    if (first && starters.includes(first)) return 'پرسشی';
+    return 'خبری';
+  }
+  if (language === 'ru') {
+    const toks = t.toLowerCase().replace(/[.,!؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
+    if (toks.some(token => token === 'не' || token === 'ни' || token === 'нет')) return 'منفی';
+    const starters = ['кто', 'что', 'где', 'когда', 'как', 'почему', 'зачем', 'сколько', 'куда', 'откуда', 'чей', 'чья', 'чьё'];
+    if (toks.some(token => token === 'ли') || (toks.length && starters.includes(toks[0]!))) return 'پرسشی';
+    return 'خبری';
+  }
+  // Arabic: strip harakat/tatweel for token comparison (same ranges as lib/arabic/text.ts).
+  const stripHarakat = (value: string) => value.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
+  const toks = stripHarakat(t).replace(/[.,!?؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
+  const questionStarters = ['هل', 'ماذا', 'من', 'ما', 'أين', 'متى', 'كيف', 'كم', 'لماذا', 'أي'];
+  if (toks.length && (questionStarters.includes(toks[0]!) || toks[0]!.startsWith('أ'))) return 'پرسشی';
+  const negTokens = ['لا', 'لم', 'لن', 'ليس', 'ليست', 'لست', 'ليست', 'ما', 'بلا'];
+  if (toks.some(token => negTokens.includes(token))) return 'منفی';
+  return 'خبری';
+}
+
+const EN_AUX = ['is', 'are', 'am', 'was', 'were', 'do', 'does', 'did', 'have', 'has', 'had', 'can', 'could', 'will', 'would', 'shall', 'should', 'must', 'may', 'might'];
+const EN_PRONOUNS = ['i', 'you', 'he', 'she', 'it', 'we', 'they', 'this', 'that', 'these', 'those'];
+const cleanEnToken = (token: string) => token.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, '');
+
+/** Reproduce a lesson sentence in its negative or interrogative form (English safe patterns only). */
+export function englishTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+  const original = sentence.text.trim();
+  if (/[?؟!]/.test(original)) return null;
+  if (/(^|\s)(not|never)\b|n't/i.test(original)) return null;
+  const tokens = original.split(/\s+/);
+  const cleaned = tokens.map(cleanEnToken);
+  const auxIndex = cleaned.findIndex(token => EN_AUX.includes(token));
+  if (auxIndex < 0) return null;
+  const negativeTokens = [...tokens];
+  negativeTokens[auxIndex] = `${tokens[auxIndex]!} not`;
+  const negativeTarget = negativeTokens.join(' ');
+  let questionTarget: string | null = null;
+  if (EN_PRONOUNS.includes(cleaned[0]!) && auxIndex > 0) {
+    const aux = tokens[auxIndex]!;
+    const auxCased = aux.charAt(0).toUpperCase() + aux.slice(1).toLowerCase();
+    const rest = [...tokens.slice(1, auxIndex), ...tokens.slice(auxIndex + 1)];
+    const subjectWord = cleaned[0] === 'i' ? 'I' : cleaned[0]!;
+    questionTarget = `${auxCased} ${subjectWord} ${rest.join(' ')}`.replace(/[.!]+$/, '?');
+    if (!/[?؟]$/.test(questionTarget)) questionTarget = `${questionTarget}?`;
+  }
+  const wantQuestion = questionTarget !== null && rng() < 0.5;
+  let correct: string; let mode: 'neg' | 'q';
+  if (wantQuestion && questionTarget !== null) { correct = questionTarget; mode = 'q'; } else { correct = negativeTarget; mode = 'neg'; }
+  const promptFa = mode === 'neg'
+    ? `صورت منفیِ همین جمله کدام است؟ «${original}»`
+    : `پرسشیِ همین جمله کدام است؟ «${original}»`;
+  const distractors = [...new Set([original, mode === 'neg' ? questionTarget : negativeTarget].filter((item): item is string => Boolean(item)))]
+    .filter(item => keyOf(item) !== keyOf(correct));
+  if (distractors.length === 0) return null;
+  const options = shuffle(distinct([correct, ...distractors]).slice(0, 4), rng);
+  const focus: RealAssessmentFocus = { type: 'sentence', id: sentence.id, text: sentence.text, fa: sentence.fa };
+  return {
+    id: `transform-${mode}-${sentence.id}`,
+    section: 'تبدیل جمله',
+    kind: 'mcq',
+    promptFa,
+    options,
+    correctIndex: options.findIndex(item => keyOf(item) === keyOf(correct)),
+    explanationFa: correct,
+    focus,
+  };
 }
 
 function distinctVocab(entries: ReadonlyArray<{ word: string; meaning: string }>) {
@@ -251,7 +476,7 @@ function distinctVocab(entries: ReadonlyArray<{ word: string; meaning: string }>
 
 // ---------- Persistence (best result per language+lesson) ----------
 
-export interface RealAssessmentResult { percent: number; correct: number; total: number; at: string; attempts: number }
+export interface RealAssessmentResult { percent: number; correct: number; total: number; at: string; attempts: number; /** True once the learner met the mastery bar (overall ≥75, شنیدن ≥80, نگارش+دیکته ≥80); never un-sets. */ mastered?: boolean }
 type RealAssessmentStoreShape = { version: 1; results: Record<string, RealAssessmentResult> };
 
 export function parseRealAssessmentStore(raw: string | null): RealAssessmentStoreShape {
@@ -266,7 +491,7 @@ export function parseRealAssessmentStore(raw: string | null): RealAssessmentStor
         const percent = Number(entry.percent); const correct = Number(entry.correct); const total = Number(entry.total);
         const rawAttempts = Number((entry as { attempts?: unknown }).attempts);
         const attempts = Number.isFinite(rawAttempts) ? Math.max(1, Math.round(rawAttempts)) : 1;
-        results[key] = { percent: Math.max(0, Math.min(100, Math.round(percent))), correct: Math.round(correct), total: Math.max(1, Math.round(total)), at: entry.at, attempts };
+        results[key] = { percent: Math.max(0, Math.min(100, Math.round(percent))), correct: Math.round(correct), total: Math.max(1, Math.round(total)), at: entry.at, attempts, ...((entry as { mastered?: unknown }).mastered === true ? { mastered: true } : {}) };
       }
     }
     return { version: 1, results };
@@ -286,11 +511,17 @@ export function mergeBestResult(store: RealAssessmentStoreShape, key: string, in
   const previousAttempts = previous?.attempts ?? 0;
   const rawAttempts = Number(incoming.attempts);
   const attempts = Math.max(previousAttempts + 1, Number.isFinite(rawAttempts) ? Math.round(rawAttempts) : previousAttempts + 1);
+  const mastered = !!previous?.mastered || !!incoming.mastered || undefined;
+  const withFlags = (value: RealAssessmentResult): RealAssessmentResult => {
+    const next = { ...value, attempts };
+    if (mastered) next.mastered = true; else delete next.mastered;
+    return next;
+  };
   const better = !previous || incoming.percent > previous.percent
     || (incoming.percent === previous.percent && incoming.at > previous.at);
-  if (better) return { version: 1, results: { ...store.results, [key]: { ...incoming, attempts } } };
-  if (!previous) return { version: 1, results: { ...store.results, [key]: { ...incoming, attempts } } };
-  return { version: 1, results: { ...store.results, [key]: { ...previous, attempts } } };
+  if (better) return { version: 1, results: { ...store.results, [key]: withFlags(incoming) } };
+  if (!previous) return { version: 1, results: { ...store.results, [key]: withFlags(incoming) } };
+  return { version: 1, results: { ...store.results, [key]: withFlags(previous) } };
 }
 
 export type RealAssessmentMap = Record<string, RealAssessmentResult>;
@@ -319,10 +550,95 @@ export async function readRealAssessmentMap(language: RealAssessmentLanguage): P
   }
 }
 
-export async function saveRealAssessmentResult(language: RealAssessmentLanguage, lessonId: string, correct: number, total: number): Promise<RealAssessmentResult> {
+// ---------- Error-analysis log (most-missed sections & vocabulary, per language) ----------
+
+export const REAL_ASSESSMENT_ERRORS_KEY = 'lesson_real_assessment_errors_v1';
+export interface RealAssessmentErrorEntry { kind: 'section' | 'vocab' | 'sentence'; label: string; count: number; lastAt: string }
+type RealAssessmentErrorsShape = { version: 1; entries: Record<string, RealAssessmentErrorEntry> };
+const ERROR_STORE_LIMIT = 400;
+
+export function parseRealAssessmentErrors(raw: string | null): RealAssessmentErrorsShape {
+  if (!raw) return { version: 1, entries: {} };
+  try {
+    const parsed = JSON.parse(raw) as Partial<RealAssessmentErrorsShape> | null;
+    if (!parsed || parsed.version !== 1 || !parsed.entries || typeof parsed.entries !== 'object') return { version: 1, entries: {} };
+    const entries: Record<string, RealAssessmentErrorEntry> = {};
+    for (const [key, value] of Object.entries(parsed.entries)) {
+      const entry = value as Partial<RealAssessmentErrorEntry> | null;
+      if (entry && (entry.kind === 'section' || entry.kind === 'vocab' || entry.kind === 'sentence')
+        && typeof entry.label === 'string' && entry.label.trim().length > 0
+        && Number.isFinite(Number(entry.count)) && typeof entry.lastAt === 'string') {
+        entries[key] = { kind: entry.kind, label: entry.label.slice(0, 200), count: Math.max(1, Math.round(Number(entry.count))), lastAt: entry.lastAt };
+      }
+    }
+    return { version: 1, entries };
+  } catch {
+    return { version: 1, entries: {} };
+  }
+}
+
+const errorKeyOf = (language: RealAssessmentLanguage, kind: RealAssessmentErrorEntry['kind'], label: string) =>
+  `${language}:${kind}:${keyOf(label).slice(0, 120)}`;
+
+/** Merge wrong-answer misses from one attempt into the cumulative local log. Never throws. */
+export async function recordRealAssessmentErrors(language: RealAssessmentLanguage, misses: ReadonlyArray<{ section: string; focus?: RealAssessmentFocus }>): Promise<void> {
+  if (misses.length === 0) return;
+  try {
+    const raw = Platform.OS === 'web'
+      ? (typeof window === 'undefined' ? null : window.localStorage.getItem(REAL_ASSESSMENT_ERRORS_KEY))
+      : await AsyncStorage.getItem(REAL_ASSESSMENT_ERRORS_KEY);
+    const store = parseRealAssessmentErrors(raw);
+    const now = new Date().toISOString();
+    const bump = (kind: RealAssessmentErrorEntry['kind'], label: string) => {
+      const key = errorKeyOf(language, kind, label);
+      const previous = store.entries[key];
+      store.entries[key] = { kind, label: label.slice(0, 200), count: (previous?.count ?? 0) + 1, lastAt: now };
+    };
+    for (const miss of misses) {
+      bump('section', miss.section);
+      if (miss.focus?.type === 'vocab') bump('vocab', `${miss.focus.word} — ${miss.focus.meaning}`);
+      else if (miss.focus?.type === 'sentence') bump('sentence', miss.focus.text);
+    }
+    // Cap the log: keep the 400 heaviest entries so storage stays small.
+    const ordered = Object.entries(store.entries).sort((a, b) => b[1].count - a[1].count);
+    if (ordered.length > ERROR_STORE_LIMIT) {
+      const keep = new Set(ordered.slice(0, ERROR_STORE_LIMIT).map(([key]) => key));
+      for (const key of Object.keys(store.entries)) if (!keep.has(key)) delete store.entries[key];
+    }
+    const serialized = JSON.stringify(store);
+    if (Platform.OS === 'web') {
+      if (typeof window === 'undefined') return;
+      window.localStorage.setItem(REAL_ASSESSMENT_ERRORS_KEY, serialized);
+    } else {
+      await AsyncStorage.setItem(REAL_ASSESSMENT_ERRORS_KEY, serialized);
+    }
+  } catch {
+    // best effort only
+  }
+}
+
+/** Top-N heaviest misses for a language, heaviest first. Never throws. */
+export async function readRealAssessmentErrorsTop(language: RealAssessmentLanguage, limit = 5): Promise<RealAssessmentErrorEntry[]> {
+  try {
+    const raw = Platform.OS === 'web'
+      ? (typeof window === 'undefined' ? null : window.localStorage.getItem(REAL_ASSESSMENT_ERRORS_KEY))
+      : await AsyncStorage.getItem(REAL_ASSESSMENT_ERRORS_KEY);
+    const store = parseRealAssessmentErrors(raw);
+    const prefix = `${language}:`;
+    return Object.entries(store.entries)
+      .filter(([key]) => key.startsWith(prefix))
+      .map(([, value]) => value)
+      .sort((a, b) => b.count - a.count || b.lastAt.localeCompare(a.lastAt))
+      .slice(0, limit);
+  } catch {
+    return [];
+  }
+}
+
+export async function saveRealAssessmentResult(language: RealAssessmentLanguage, lessonId: string, correct: number, total: number, extra?: { mastered?: boolean }): Promise<RealAssessmentResult> {
   const existing = await readRealAssessmentStore();
   const previousAttempts = existing.results[storeKey(language, lessonId)]?.attempts ?? 0;
-  const incoming: RealAssessmentResult = { percent: total > 0 ? Math.round((correct / total) * 100) : 0, correct, total, at: new Date().toISOString(), attempts: previousAttempts + 1 };
+  const incoming: RealAssessmentResult = { percent: total > 0 ? Math.round((correct / total) * 100) : 0, correct, total, at: new Date().toISOString(), attempts: previousAttempts + 1, ...(extra?.mastered ? { mastered: true } : {}) };
   const merged = mergeBestResult(existing, storeKey(language, lessonId), incoming);
   const raw = JSON.stringify(merged);
   if (Platform.OS === 'web') {

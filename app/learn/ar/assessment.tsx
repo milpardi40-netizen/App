@@ -8,10 +8,10 @@ import { PageNavigation } from '@/components/PageNavigation';
 import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { Radius, Spacing, Typography } from '@/lib/theme';
 import { isLanguageEnabled } from '@/lib/features';
-import { ARABIC_LESSONS, type ArabicLesson } from '@/lib/arabic/content';
+import { ARABIC_LESSONS, ARABIC_LEVELS, type ArabicLesson } from '@/lib/arabic/content';
 import { ARABIC_NORMAL_SPEECH_RATE, ARABIC_SLOW_SPEECH_RATE, playArabicSpeech } from '@/lib/arabic/speech';
 import { stripArabicDiacritics } from '@/lib/arabic/text';
-import { getArabicProgress } from '@/lib/arabic/progress';
+import { addArabicSentenceToReview, getArabicProgress } from '@/lib/arabic/progress';
 import { buildRealAssessment, type NormalizedAssessmentLesson } from '@/lib/realAssessment';
 
 /** «سنجش واقعی» برای یک درس عربی؛ فقط برای درس‌های تکمیل‌شده باز می‌شود. */
@@ -20,6 +20,7 @@ const POOL_VOCABULARY = ARABIC_LESSONS.flatMap(item => item.sentences.flatMap(se
 
 const normalizeArabic = (lesson: ArabicLesson): NormalizedAssessmentLesson => ({
   id: lesson.id,
+  language: 'ar',
   sentences: lesson.sentences.map(sentence => ({
     id: sentence.id,
     text: sentence.ar,
@@ -50,7 +51,11 @@ export default function ArabicAssessmentRoute() {
   }, [lesson]);
 
   const normalized = useMemo(() => (lesson ? normalizeArabic(lesson) : null), [lesson]);
-  const buildQuestions = useCallback(() => (normalized ? buildRealAssessment(normalized) : []), [normalized]);
+  const buildQuestions = useCallback((seed: number) => (normalized ? buildRealAssessment(normalized, seed) : []), [normalized]);
+  const addMissedToReview = useCallback(async (sentenceIds: string[], lessonId: string) => {
+    for (const id of sentenceIds) { try { await addArabicSentenceToReview(id, lessonId); } catch { /* review deck is best-effort */ } }
+    return sentenceIds.length;
+  }, []);
   const onSpeak: RealAssessmentSpeak = useCallback((text, slow, onDone) => {
     playArabicSpeech(text, { rate: slow ? ARABIC_SLOW_SPEECH_RATE : ARABIC_NORMAL_SPEECH_RATE, onDone, onError: onDone });
   }, []);
@@ -89,6 +94,8 @@ export default function ArabicAssessmentRoute() {
       buildQuestions={buildQuestions}
       onSpeak={onSpeak}
       backFallback="/learn/ar/assessments"
+      addMissedToReview={addMissedToReview}
+      levelLabel={lesson ? ARABIC_LEVELS.find(item => item.id === lesson.levelId)?.cefr : undefined}
     />
   );
 }

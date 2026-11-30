@@ -23,10 +23,11 @@ const mocks = {
     build.onLoad({ filter: /.*/, namespace: 'ra-mock' }, args => ({ contents: mocks[args.path], loader: 'js', resolveDir: process.cwd() }));
   }}] });
   const RA = require(outfile);
-  const { buildRealAssessment, gradeWriteAnswer, parseRealAssessmentStore, mergeBestResult, lessonMapFromStore, readRealAssessmentMap, saveRealAssessmentResult } = RA;
+  const { buildRealAssessment, gradeWriteAnswer, parseRealAssessmentStore, mergeBestResult, lessonMapFromStore, readRealAssessmentMap, saveRealAssessmentResult, sentenceTypeOf, englishTransformQuestion, recordRealAssessmentErrors, readRealAssessmentErrorsTop } = RA;
 
   const fixture = {
     id: 'fixture-1',
+    language: 'en',
     sentences: [
       { id: 's1', text: 'Hello, how are you?', fa: 'سلام، حال شما چطور است؟', vocabulary: [{ word: 'hello', meaning: 'سلام' }, { word: 'how', meaning: 'چطور' }] },
       { id: 's2', text: 'I am fine, thank you', fa: 'خوب هستم، ممنون', vocabulary: [{ word: 'fine', meaning: 'خوب' }, { word: 'thank you', meaning: 'ممنون' }] },
@@ -61,9 +62,26 @@ const mocks = {
   assert.equal(ids.size, questions.length, 'question ids must be unique');
 
   const sections = new Set(questions.map(q => q.section));
-  for (const required of ['درک معنی', 'بازیابی فعال', 'ترتیب واژه‌ها', 'واژگان', 'شنیدن', 'درک گفت‌وگو', 'نگارش']) {
+  for (const required of ['درک معنی', 'بازیابی فعال', 'ترتیب واژه‌ها', 'واژگان', 'شنیدن', 'درک گفت‌وگو', 'نگارش', 'جاخالی جمله', 'دیکته', 'ساختار جمله', 'تبدیل جمله', 'گفتار', 'غلط‌یابی', 'تطبیق واژگان']) {
     assert.ok(sections.has(required), `missing section: ${required}`);
   }
+
+  // Seeded builds are deterministic and actually vary with the seed.
+  const seededA = buildRealAssessment(fixture, 1234);
+  const seededB = buildRealAssessment(fixture, 1234);
+  const seededC = buildRealAssessment(fixture, 4321);
+  assert.deepEqual(seededA.map(q => [q.id, q.correctIndex]), seededB.map(q => [q.id, q.correctIndex]), 'the same seed must reproduce the same question draw');
+  assert.notDeepEqual(seededA.map(q => [q.id, q.correctIndex]), seededC.map(q => [q.id, q.correctIndex]), 'different seeds should present different draws');
+  assert.ok(seededA.some(q => q.kind === 'speak' && q.audioText), 'the speaking question carries the lesson audio text');
+  assert.ok(questions.some(q => q.slowListen), 'at least one listening item uses slow playback');
+  assert.ok(questions.filter(q => q.kind !== 'mcq' || q.section !== 'درک گفت‌وگو').filter(q => q.kind !== 'match').every(q => q.focus), 'focus metadata is attached to every question that can carry it');
+  const match = questions.find(q => q.kind === 'match');
+  assert.ok(match && match.pairs.length === 4, 'the matching question carries four pairs');
+  assert.equal(new Set(match.pairs.map(pair => pair.right)).size, 4, 'matching rights are distinct');
+  assert.deepEqual([...match.rightOrder].sort(), [0, 1, 2, 3], 'rightOrder is a permutation of the pair indexes');
+  const odd = questions.find(q => q.section === 'غلط‌یابی');
+  assert.ok(odd, 'error-spotting question generated');
+  assert.ok(/[^\s«»]{3,}/.test(odd.options[odd.correctIndex]), 'error-spotting answer is a real word');
 
   for (const question of questions) {
     if (question.kind === 'mcq' || question.kind === 'listen') {
@@ -88,6 +106,32 @@ const mocks = {
   assert.equal(gradeWriteAnswer('completely different', ['Hello, how are you?']), false, 'write grading rejects wrong answers');
   assert.equal(gradeWriteAnswer('  ', ['Hello, how are you?']), false, 'write grading rejects empty answers');
 
+  // Sentence-structure classifier (orthographic markers only).
+  assert.equal(sentenceTypeOf('Where is the station?', 'en'), 'پرسشی');
+  assert.equal(sentenceTypeOf('I live in Tehran now', 'en'), 'خبری');
+  assert.equal(sentenceTypeOf('I do not understand.', 'en'), 'منفی');
+  assert.equal(sentenceTypeOf("He doesn't like tea.", 'en'), 'منفی');
+  assert.equal(sentenceTypeOf('Do you come here?', 'en'), 'پرسشی');
+  assert.equal(sentenceTypeOf('Я не люблю чай.', 'ru'), 'منفی');
+  assert.equal(sentenceTypeOf('Кто это?', 'ru'), 'پرسشی');
+  assert.equal(sentenceTypeOf('Ты ли любишь чай?', 'ru'), 'پرسشی');
+  assert.equal(sentenceTypeOf('Это мой дом.', 'ru'), 'خبری');
+  assert.equal(sentenceTypeOf('هل تحب القهوة؟', 'ar'), 'پرسشی');
+  assert.equal(sentenceTypeOf('لا أحب القهوة.', 'ar'), 'منفی');
+  assert.equal(sentenceTypeOf('هذا بيتي.', 'ar'), 'خبری');
+
+  // English transformation engine (safe patterns: present auxiliary fronting only).
+  const transformSource = { id: 't1', text: 'I am fine, thank you', fa: 'خوب', vocabulary: [] };
+  const negBuilt = englishTransformQuestion(transformSource, () => 0.9);
+  assert.ok(negBuilt && negBuilt.kind === 'mcq', 'negative transform built');
+  assert.ok(negBuilt.options.some(option => option === 'I am not fine, thank you'), 'negative option present');
+  assert.equal(negBuilt.options[negBuilt.correctIndex], 'I am not fine, thank you', 'negative is the keyed answer');
+  const questionBuilt = englishTransformQuestion({ id: 't2', text: 'She is very kind', fa: 'مهربان', vocabulary: [] }, () => 0.0);
+  assert.ok(questionBuilt, 'interrogative transform built when subject+auxiliary detected');
+  assert.equal(questionBuilt.options[questionBuilt.correctIndex], 'Is she very kind?', 'interrogative form with auxiliary fronting');
+  assert.equal(englishTransformQuestion({ id: 't3', text: 'Questions go unanswered?', fa: '؟', vocabulary: [] }, () => 0), null, 'sentences ending with a question mark are not transformed');
+  assert.equal(englishTransformQuestion({ id: 't4', text: 'I do not understand', fa: 'نمی‌فهمم', vocabulary: [] }, () => 0.9), null, 'already-negative sentences are not transformed');
+
   const empty = buildRealAssessment({ id: 'empty', sentences: [{ id: 'x', text: 'Hello.', fa: 'سلام.', vocabulary: [] }], dialogue: [] });
   assert.deepEqual(empty, [], 'lessons with a single sentence produce no assessment');
 
@@ -104,6 +148,9 @@ const mocks = {
   const mergedHigher = mergeBestResult(mergedLow, 'en:l1', { percent: 100, correct: 5, total: 5, at: '2026-01-03T00:00:00.000Z', attempts: 3 });
   assert.equal(mergedHigher.results['en:l1'].percent, 100, 'a better retake replaces the best result');
   assert.equal(mergedHigher.results['en:l1'].attempts, 3, 'attempts counter grows on a better retake');
+  const masteredMerge = mergeBestResult(mergedHigher, 'en:l1', { percent: 40, correct: 2, total: 5, at: '2026-01-04T00:00:00.000Z', attempts: 4, mastered: true });
+  assert.equal(masteredMerge.results['en:l1'].mastered, true, 'mastery flag persists once earned');
+  assert.equal(masteredMerge.results['en:l1'].percent, 100, 'mastery flag never replaces the better stored percent');
 
   // Persistence round-trip through the real save/read functions (web localStorage mock).
   window.localStorage.clear();
@@ -117,7 +164,27 @@ const mocks = {
   map = await readRealAssessmentMap('en');
   assert.equal(map['lesson-a'].percent, 100, 'better attempt is stored');
   assert.equal(map['lesson-a'].attempts, 3, 'attempts counter persisted and incremented across saves');
+  await saveRealAssessmentResult('en', 'lesson-a', 4, 4, { mastered: true });
+  map = await readRealAssessmentMap('en');
+  assert.equal(map['lesson-a'].mastered, true, 'mastery flag survives a save round trip');
   assert.equal(lessonMapFromStore(parseRealAssessmentStore(window.localStorage.getItem('lesson_real_assessment_v1')), 'ru')['lesson-a'], undefined, 'languages are namespaced apart');
+
+  // Error-analysis log: accumulate, namespace per language, sorted heaviest-first.
+  window.localStorage.removeItem('lesson_real_assessment_errors_v1');
+  await recordRealAssessmentErrors('en', [
+    { section: 'شنیدن', focus: { type: 'sentence', id: 's3', text: 'Where is the station?', fa: 'ایستگاه؟' } },
+    { section: 'شنیدن', focus: { type: 'vocab', word: 'station', meaning: 'ایستگاه' } },
+    { section: 'دیکته', focus: { type: 'vocab', word: 'station', meaning: 'ایستگاه' } },
+  ]);
+  await recordRealAssessmentErrors('en', [{ section: 'شنیدن', focus: { type: 'vocab', word: 'please', meaning: 'لطفاً' } }]);
+  const topEn = await readRealAssessmentErrorsTop('en', 5);
+  assert.equal(topEn.length > 0 && topEn[0].count >= 2 || topEn.filter(e => e.kind === 'section' && e.label === 'شنیدن')[0].count === 3, true, 'section miss accumulates to three across both attempts');
+  const listenEntry = topEn.find(entry => entry.kind === 'section' && entry.label === 'شنیدن');
+  assert.equal(listenEntry && listenEntry.count, 3, 'the listening section shows three misses');
+  const stationEntry = topEn.find(entry => entry.kind === 'vocab' && entry.label.startsWith('station'));
+  assert.equal(stationEntry && stationEntry.count, 2, 'the vocabulary miss accumulates to two');
+  const topRu = await readRealAssessmentErrorsTop('ru', 5);
+  assert.deepEqual(topRu, [], 'the error log is namespaced per language');
 
   console.log(`Real assessment: generator, grading and persistence checks passed (${questions.length} questions built from the fixture lesson).`);
 })().catch(error => { console.error(error); process.exit(1); });

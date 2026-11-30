@@ -10,6 +10,8 @@ import { Radius, Spacing, Typography } from '@/lib/theme';
 import { ENGLISH_LEARNER_LESSONS, SENTENCE_LESSONS } from '@/lib/courseContent';
 import { readLocalProgress } from '@/lib/courseProgress';
 import { buildRealAssessment, type NormalizedAssessmentLesson } from '@/lib/realAssessment';
+import { addSentenceToReview } from '@/lib/courseProgress';
+import { COURSE_LEVELS } from '@/lib/courseContent';
 import { ENGLISH_NORMAL_SPEECH_RATE, ENGLISH_SLOW_SPEECH_RATE, playResponsiveSpeech } from '@/lib/responsiveSpeech';
 
 /** «سنجش واقعی» برای یک درس انگلیسی؛ فقط برای درس‌های تکمیل‌شده باز می‌شود. */
@@ -18,6 +20,7 @@ const POOL_VOCABULARY = SENTENCE_LESSONS.flatMap(item => item.sentences.flatMap(
 
 const normalizeEnglish = (lesson: (typeof ENGLISH_LEARNER_LESSONS)[number]): NormalizedAssessmentLesson => ({
   id: lesson.id,
+  language: 'en',
   sentences: lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.en, fa: sentence.fa, vocabulary: sentence.vocabulary })),
   dialogue: lesson.dialogue.map(line => ({ text: line.text, fa: line.fa })),
   poolSentences: POOL_SENTENCES,
@@ -41,7 +44,11 @@ export default function EnglishAssessmentRoute() {
   }, [lesson]);
 
   const normalized = useMemo(() => (lesson ? normalizeEnglish(lesson) : null), [lesson]);
-  const buildQuestions = useCallback(() => (normalized ? buildRealAssessment(normalized) : []), [normalized]);
+  const buildQuestions = useCallback((seed: number) => (normalized ? buildRealAssessment(normalized, seed) : []), [normalized]);
+  const addMissedToReview = useCallback(async (sentenceIds: string[], lessonId: string) => {
+    for (const id of sentenceIds) { try { await addSentenceToReview(id, lessonId); } catch { /* review deck is best-effort */ } }
+    return sentenceIds.length;
+  }, []);
   const onSpeak: RealAssessmentSpeak = useCallback((text, slow, onDone) => {
     playResponsiveSpeech({ text, locale: 'en-US', rate: slow ? ENGLISH_SLOW_SPEECH_RATE : ENGLISH_NORMAL_SPEECH_RATE, onDone, onError: onDone });
   }, []);
@@ -78,6 +85,8 @@ export default function EnglishAssessmentRoute() {
       buildQuestions={buildQuestions}
       onSpeak={onSpeak}
       backFallback="/lang/dialogues"
+      addMissedToReview={addMissedToReview}
+      levelLabel={lesson ? COURSE_LEVELS.find(item => item.id === lesson.levelId)?.cefr : undefined}
     />
   );
 }

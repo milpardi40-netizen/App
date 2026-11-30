@@ -30,7 +30,7 @@ interface Props {
   /** Local-first completion read; must resolve to the completed lesson ids. */
   readCompleted: () => Promise<readonly string[]>;
   /** Optional per-lesson records; defaults to the local real-assessment store. */
-  readBest?: () => Promise<Record<string, { percent: number; attempts?: number }>>;
+  readBest?: () => Promise<Record<string, { percent: number; attempts?: number; mastered?: boolean }>>;
   BottomNav: ComponentType;
   backFallback: string;
   /** Route the per-lesson assessment opens, e.g. '/lang/assessment'. */
@@ -40,7 +40,7 @@ interface Props {
 export default function LessonRealAssessmentLibrary({ language, courseNameFa, levels, lessons, readCompleted, readBest, BottomNav, backFallback, assessmentPath }: Props) {
   const router = useRouter();
   const [completed, setCompleted] = useState<readonly string[] | null>(null);
-  const [best, setBest] = useState<Record<string, { percent: number; attempts?: number }>>({});
+  const [best, setBest] = useState<Record<string, { percent: number; attempts?: number; mastered?: boolean }>>({});
   const loadBest = useMemo(() => readBest ?? (() => readRealAssessmentMap(language)), [readBest, language]);
 
   const reload = useCallback(() => {
@@ -117,7 +117,7 @@ export default function LessonRealAssessmentLibrary({ language, courseNameFa, le
                         key={lesson.id}
                         accessibilityRole="button"
                         accessibilityLabel={unlocked
-                          ? (record ? `سنجش واقعی «${lesson.title}»؛ بهترین نتیجه ${fa(record.percent)}٪ در ${fa(record.attempts ?? 1)} تلاش` : `سنجش واقعی «${lesson.title}»`)
+                          ? (record ? `سنجش واقعی «${lesson.title}»؛ بهترین نتیجه ${fa(record.percent)}٪ در ${fa(record.attempts ?? 1)} تلاش${record.mastered ? ' · نشان تسلط' : ''}` : `سنجش واقعی «${lesson.title}»`)
                           : `درس ${fa(index + 1)}: ${lesson.title}؛ با تکمیل این درس باز می‌شود`}
                         accessibilityState={{ disabled: !unlocked }}
                         disabled={!unlocked}
@@ -130,7 +130,7 @@ export default function LessonRealAssessmentLibrary({ language, courseNameFa, le
                         <View style={styles.rowCopy}>
                           <Text style={[styles.rowTitle, !unlocked && styles.rowTitleLocked]} numberOfLines={2}>{lesson.title}</Text>
                           <Text style={styles.rowHint}>{unlocked
-                            ? (record ? `بهترین نتیجه ${fa(record.percent)}٪ · ${fa(record.attempts ?? 1)} تلاش` : 'آمادهٔ سنجش — ۲۰ تا ۲۴ سؤال از خود همین درس')
+                            ? (record ? `بهترین نتیجه ${fa(record.percent)}٪ · ${fa(record.attempts ?? 1)} تلاش${record.mastered ? ' · نشان تسلط' : ''}` : 'آمادهٔ سنجش — ۲۰ تا ۲۴ سؤال از خود همین درس')
                             : 'با تکمیل این درس باز می‌شود'}</Text>
                         </View>
                         {unlocked ? (

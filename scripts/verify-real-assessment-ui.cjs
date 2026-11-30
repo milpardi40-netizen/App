@@ -12,11 +12,12 @@ const logicBundle = path.resolve(root, 'node_modules/.cache/real-assessment-ui-l
 const mocks = {
   'react-native': `export const View='View', Pressable='Pressable', ScrollView='ScrollView', ActivityIndicator='ActivityIndicator', TextInput='TextInput'; export const StyleSheet={create:x=>x,hairlineWidth:1};`,
   'expo-router': `export const useRouter=()=>({push(){},replace(){},back(){}});`,
-  'lucide-react-native': `export const ArrowLeft='ArrowLeft', Check='Check', ChevronLeft='ChevronLeft', RotateCcw='RotateCcw', Sparkles='Sparkles', Volume2='Volume2', X='X';`,
+  'lucide-react-native': `export const ArrowLeft='ArrowLeft', BookOpenCheck='BookOpenCheck', Check='Check', ChevronLeft='ChevronLeft', RotateCcw='RotateCcw', Sparkles='Sparkles', Volume2='Volume2', X='X';`,
   '@/components/LocalizedText': `export const LocalizedText='Text';`,
   '@/components/PageNavigation': `export const PageNavigation='PageNavigation';`,
   '@/components/ProgressTrack': `export const ProgressTrack='ProgressTrack';`,
   '@/components/EnglishSupplementTask': `export const EnglishPalette=new Proxy({},{get:()=> '#5146E5'});`,
+  '@/components/SpeakCheck': `module.exports = { __esModule: true, default: (props) => { const React = require('react'); return React.createElement('Pressable', { onPress: () => props.onResult && props.onResult({ score: globalThis.__MOCK_SPEAK_SCORE || 92, words: [], heard: props.text }), accessibilityLabel: 'بگو' }, 'بگو'); } };`,
   '@/lib/theme': `export const Radius={sm:8,md:12,lg:16}, Spacing={xs:4,sm:8,md:12,lg:16,xl:20,xxl:24}, Typography={fontFamily:'System',sizes:{xs:12,sm:14,md:16,lg:18}};`,
   '@/lib/format': `export const toPersianDigits=String;`,
 };
@@ -35,6 +36,7 @@ const logicMocks = {
 
   const fixtureLesson = {
     id: 'fixture-lesson',
+    language: 'en',
     sentences: [
       { id: 's1', text: 'Hello, how are you?', fa: 'سلام، حال شما چطور است؟', vocabulary: [{ word: 'hello', meaning: 'سلام' }, { word: 'how', meaning: 'چطور' }] },
       { id: 's2', text: 'I am fine, thank you', fa: 'خوب هستم، ممنون', vocabulary: [{ word: 'fine', meaning: 'خوب' }, { word: 'thank you', meaning: 'ممنون' }] },
@@ -62,7 +64,10 @@ const logicMocks = {
     ],
     poolVocabulary: [{ word: 'please', meaning: 'لطفاً' }, { word: 'yes', meaning: 'بله' }],
   };
-  const questions = RA.buildRealAssessment(fixtureLesson);
+  const questions = RA.buildRealAssessment(fixtureLesson, 7);
+  assert.ok(questions.some(q => q.section === 'جاخالی جمله'), 'cloze questions generated');
+  assert.ok(questions.some(q => q.section === 'دیکته'), 'dictation questions generated');
+  assert.ok(questions.some(q => q.section === 'گفتار' && q.kind === 'speak'), 'speaking question generated');
   assert.ok(questions.length >= 20, `fixture should produce at least 20 questions, got ${questions.length}`);
 
   // 2) Bundle the player; its @/ imports resolve against the repo with the logic mocks underneath.
@@ -89,6 +94,8 @@ const logicMocks = {
   let tree;
   const saved = [];
   const spoken = [];
+  const reviewCalls = [];
+  const recordedMisses = [];
   const props = {
     language: 'en',
     lessonId: fixtureLesson.id,
@@ -97,7 +104,11 @@ const logicMocks = {
     buildQuestions: () => questions,
     onSpeak: (text, slow, onDone) => { spoken.push(text); onDone(); },
     backFallback: '/lang/dialogues',
-    saveResult: async (language, lessonId, correct, total) => { saved.push({ language, lessonId, correct, total }); return { percent: Math.round((correct / total) * 100), correct, total, at: 'now' }; },
+    saveResult: async (language, lessonId, correct, total, extra) => { saved.push({ language, lessonId, correct, total, mastered: !!(extra && extra.mastered) }); return { percent: Math.round((correct / total) * 100), correct, total, at: 'now', attempts: 1, mastered: !!(extra && extra.mastered) }; },
+    addMissedToReview: async ids => { reviewCalls.push(ids); return ids.length; },
+    recordErrors: async misses => { recordedMisses.push(misses); },
+    readTopErrors: async () => [{ kind: 'vocab', label: 'station — ایستگاه', count: 3, lastAt: '2026-11-01' }, { kind: 'section', label: 'شنیدن', count: 2, lastAt: '2026-11-01' }],
+    levelLabel: 'A1',
   };
   const pressables = () => tree.root.findAllByType('Pressable');
   const texts = () => tree.root.findAllByType('Text').map(node => node.children.filter(child => typeof child === 'string').join(''));
@@ -136,6 +147,11 @@ const logicMocks = {
         await tap(chip);
       }
       await tapByText('ثبت پاسخ');
+    } else if (question.kind === 'match') {
+      for (const pair of question.pairs) { await tapByText(pair.left); await tapByText(pair.right); }
+      await tapByText('ثبت پاسخ');
+    } else if (question.kind === 'speak') {
+      await tapByText('بگو');
     } else if (question.kind === 'write') {
       const input = tree.root.findByType('TextInput');
       await act(async () => { input.props.onChangeText(question.answers[0]); });
@@ -145,14 +161,60 @@ const logicMocks = {
     await tapByText(nextLabel);
   }
 
-  assert.ok(visibleText().includes('ریز نتیجهٔ بخش‌ها'), 'result screen shows the section breakdown');
+  assert.ok(visibleText().includes('کارنامهٔ مهارتی این درس'), 'result screen shows the skill report card');
+  assert.ok(visibleText().includes('سطح A1'), 'the skill report card carries the CEFR level tag of the lesson');
+  assert.ok(visibleText().includes('کارنامهٔ خطاهای پرتکرار تو'), 'result screen shows the cumulative error-analysis card');
+  assert.ok(visibleText().includes('station — ایستگاه'), 'the error-analysis card lists the stored top miss');
+  assert.ok(visibleText().includes('مرور همین‌ها'), 'the error-analysis card offers the مرور همین‌ها shortcut');
+  assert.ok(visibleText().includes('مرور بخش‌های ضعیف'), 'the result screen offers the weak-section review button');
+  assert.ok(visibleText().includes('نشان تسلط'), 'mastery badge shows on the result screen for a 100% run');
+  assert.ok(visibleText().includes('بیشترین اشتباهاتت'), 'result screen shows the error-analysis card');
   assert.ok(visibleText().includes('100٪'), 'a flawless run reports 100 percent');
   assert.equal(saved.length, 1, 'result is saved exactly once');
+  assert.equal(saved[0].mastered, true, 'mastery flag is passed to the save call for a strong run');
+  assert.equal(reviewCalls.length, 0, 'no missed sentences means the review deck is never touched on a perfect run');
   assert.deepEqual(
     { language: saved[0].language, lessonId: saved[0].lessonId, correct: saved[0].correct, total: saved[0].total },
     { language: 'en', lessonId: fixtureLesson.id, correct: questions.length, total: questions.length },
   );
   assert.ok(spoken.length > 0, 'listening questions use the speech callback');
 
-  console.log(`Real assessment UI: full playthrough of ${questions.length} questions passed; score screen, best-result save and listening playback verified.`);
+  // 3) A failing attempt must auto-queue the missed lesson sentences into the review deck.
+  const savedBefore = saved.length;
+  globalThis.__MOCK_SPEAK_SCORE = 10;
+  const wrongProps = { ...props, saveResult: async (language, lessonId, correct, total, extra) => { saved.push({ language, lessonId, correct, total, mastered: !!(extra && extra.mastered) }); return { percent: Math.round((correct / total) * 100), correct, total, at: 'now', attempts: 1, mastered: !!(extra && extra.mastered) }; } };
+  await act(async () => { tree = create(React.createElement(Player, wrongProps)); });
+  for (let i = 0; i < questions.length; i += 1) {
+    const question = questions[i];
+    if (question.kind === 'mcq' || question.kind === 'listen') {
+      const wrongIndex = (question.correctIndex + 1) % question.options.length;
+      await tapByText(question.options[wrongIndex]);
+    } else if (question.kind === 'match') {
+      for (const pair of question.pairs) { await tapByText(pair.left); await tapByText(pair.right); }
+      await tapByText('ثبت پاسخ');
+    } else if (question.kind === 'speak') {
+      await tapByText('بگو');
+    } else if (question.kind === 'write') {
+      const input = tree.root.findByType('TextInput');
+      await act(async () => { input.props.onChangeText('definitely not the answer'); });
+      await tapByText('ثبت پاسخ');
+    } else if (question.kind === 'order') {
+      for (const node of pressables().filter(p => p.props.accessibilityState && p.props.accessibilityState.selected !== true && question.words.includes(nodeText(p)))) {
+        await tap(node);
+      }
+      await tapByText('ثبت پاسخ');
+    }
+    const nextLabel = i + 1 < questions.length ? 'سؤال بعدی' : 'دیدن نتیجه';
+    await tapByText(nextLabel);
+  }
+  await act(async () => { /* let the review-deck promise flush */ });
+  assert.equal(saved.length, savedBefore + 1, 'the failing attempt is saved too');
+  assert.equal(saved[saved.length - 1].mastered, false, 'a failing attempt does not earn mastery');
+  assert.equal(reviewCalls.length, 1, 'a failing attempt auto-queues the missed sentences');
+  assert.ok(reviewCalls[0].length >= 1, 'the auto-queued review deck contains at least one sentence id');
+  assert.ok(visibleText().includes('خودکار به مرور'), 'the result screen reports the automatic review-deck update');
+  assert.ok(recordedMisses.length === 1, 'one failing attempt records its misses in a single error-log write');
+  assert.ok(recordedMisses[0].length >= 1, 'the recorded error log contains at least one miss');
+
+  console.log(`Real assessment UI: full playthrough of ${questions.length} questions passed; score screen, best-result save, listening playback and automatic SRS queue verified.`);
 })().catch(error => { console.error(error && error.message ? error.message : error); process.exit(1); });
