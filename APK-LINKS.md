@@ -1,4 +1,36 @@
-# Milo APKs — build #103 (versionCode 203 / 1.0.203)
+# Milo APKs — build #105 (versionCode 205 / 1.0.205)
+
+Release page: https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-105
+
+این بیلد از شاخۀ `arena/2deba9fd-app` در کامیت `602a380` ساخته شده است (workflow_dispatch با `learner_login=true`، run 46500823209؛ همهٔ ۱۰ جاب سبز؛ شماره‌گذاری بیلد توسط workflow به دنبال شکست بیلد ۲۰۴ تکرار نشده و مستقیم ۱۰۵ شد). محتوایش همان بیلد ۲۰۳ است **به‌اضافهٔ:** (۱) فیکس صدای اپراتور — برچسب زبان به‌صورت کد کامل (`ar-SA`) به موتور اندروید داده می‌شد و موتور آن را «ناشناخته» رد می‌کرد؛ حالا مثل بقیهٔ مسیرها کد ساده داده می‌شود (`ar`). (۲) **بستهٔ صدای ضبط‌شدهٔ عربی** — تا امروز هیچ صدایی برای عربی وجود نداشت (نه پک دانلودی، نه پکی داخل اپ؛ هر زبان دیگری صدای ضبط‌شده داشت به‌جز عربی). حالا ۲۱۰۵ عبارت عربی (همهٔ ۷۴۹ جملهٔ درس‌ها + خطوط دیالوگ + لغات درون‌خطی + ۴ واحد تلفظ) با eSpeak NG داخل CI ساخته شده و در همین ریلیز عمومی `milo-content-v1` کنار بقیهٔ زبان‌ها منتشر شده است (`core-ar-*.mp3`، `core-audio-index.json` بزرگ‌تر در همان ریلیز). در خود اپ: `playArabicSpeech` اول ضبط‌شده‌ها را (فقط برای دستگاه‌های «صدای ضبط‌شده» یا سوییچ خودکار پس از ۳ خطای موتور) امتحان می‌کند؛ در غیر این صورت صدای گوشی؛ اگر موتور گوشی خطا داد، به‌جای سکوت، ضبط‌شدهٔ عربی پخش می‌شود؛ `warmArabicSpeech` بستهٔ عربی را هم ثبت می‌کند؛ اپراتور گفت‌وگو هم به ضبط‌شده پناه می‌برد. اگر صفحهٔ اپراتور را با گوشی‌ای که موتور گوشی عربی ندارد امتحان کنید، حالا صدای ضبط‌شده می‌آید. هیچ محتوا/ساختار/متن درسی تغییر نکرده است. ارتقای درجا ۲۰۳/۲۰۲ ← ۲۰۵ روی شبیه‌ساز API 30 با حفظ امضاء (`fac61745…`) و بدون Uninstall و حذف داده پاس شد. رکوردهای به‌روزرسانی درون‌برنامه‌ای خودکار ثبت نشدند؛ برای به‌روزرسانی درون‌برنامه، فایل را از Admin App منتشر کنید. بیلدهای قدیمی‌تر از این با سیاست «۵ ریلیز آخر» هرس می‌شوند.
+
+| فایل | زبان‌ها | ورود | حجم | لینک مستقیم |
+|---|---|---|---|---|
+| `MiloLang.apk` | en, fr, tr, es, de, ar | ندارد | ۲۶٫۰ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-105/MiloLang.apk |
+| `MiloLang.3.apk` | en, ru | ندارد | ۴۱٫۱ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-105/MiloLang.3.apk |
+| `login.MiloLang.apk` | en, de, fr, tr, es, ar | دارد | ۲۶٫۰ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-105/login.MiloLang.apk |
+| `login.MiloLang.3.apk` | en, ru | دارد | ۴۱٫۱ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-105/login.MiloLang.3.apk |
+| `english.apk` | en | ندارد | ۲۱٫۴ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-105/english.apk |
+| `AdminApp.apk` | en, tr (پنل مدیریت) | — | ۱۹٫۵ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-105/AdminApp.apk |
+| `AdminApp-web.zip` | پنل مدیریت وب | — | ۲٫۵ MB | https://github.com/milpardi40-netizen/App/releases/download/milo-requested-105/AdminApp-web.zip |
+
+## SHA-256
+
+مقادیر digest متادیتای خودِ assetها از API ریلیز GitHub (فیلد `digest`) گرفته شده‌اند؛ فایل‌ها محلی هاش نشدند. فایل‌های `<name>.sha256` کنار هر asset هم روی همین ریلیز هستند.
+
+```
+AdminApp-web.zip     fb7c8f9a1965e7cfaf61bad1e2be6fd6a93d8e22119cbbf33ff74d51c867099e
+AdminApp.apk         ae78ef1554edac2585d65b58c436a534fe9968fe3a3a5a2ca125682d83926157
+english.apk          ac05896d7a8b204855a0f17c453e98ac84d2606bc63b6bd47689400a653d2cb3
+login.MiloLang.3.apk b79cb8ea6e95d459046cd7eac94fb56225bc3fb6c4de1a4ddaf96536e387c982
+login.MiloLang.apk   c14d5b504805519b3ac486ce42e2456ccf84d53afe084608e3e2f34df90060b7
+MiloLang.3.apk       0958870e78ca0ac454733f462f61ca2a3d13d810ab3d537616d16cc326b0a56f
+MiloLang.apk         37770511c158b9a287631dd2460c12fa1cea218e3d9f8cb42f1a7e7d362e38f0
+```
+
+---
+
+## قبلی — build #103 (versionCode 203 / 1.0.203)
 
 Release page: https://github.com/milpardi40-netizen/App/releases/tag/milo-requested-103
 
