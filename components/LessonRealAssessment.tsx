@@ -18,7 +18,7 @@ import { gradeWriteAnswer, saveRealAssessmentResult, type RealAssessmentQuestion
 export type RealAssessmentSpeak = (text: string, slow: boolean, onDone: () => void) => void;
 
 interface Props {
-  language: 'en' | 'ru';
+  language: 'en' | 'ru' | 'ar';
   lessonId: string;
   lessonTitle: string;
   situation: string;
@@ -26,7 +26,7 @@ interface Props {
   onSpeak: RealAssessmentSpeak;
   backFallback: string;
   /** Injected for tests; defaults to the real store. */
-  saveResult?: (language: 'en' | 'ru', lessonId: string, correct: number, total: number) => Promise<RealAssessmentResult>;
+  saveResult?: (language: 'en' | 'ru' | 'ar', lessonId: string, correct: number, total: number) => Promise<RealAssessmentResult>;
 }
 
 const SECTION_HINTS: Record<string, string> = {

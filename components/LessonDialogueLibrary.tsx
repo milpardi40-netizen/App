@@ -19,8 +19,8 @@ export interface DialogueLibraryLesson { id: string; title: string; levelId: num
 export interface DialogueLibraryLevel { id: number; title: string; cefr: string; color?: string }
 
 interface Props {
-  /** Language slug used in the room route, e.g. 'en' | 'ru'. */
-  language: 'en' | 'ru';
+  /** Language slug used in the room route, e.g. 'en' | 'ru' | 'ar'. */
+  language: 'en' | 'ru' | 'ar';
   /** Persian course name used in headings, e.g. 'انگلیسی'. */
   courseNameFa: string;
   levels: readonly DialogueLibraryLevel[];

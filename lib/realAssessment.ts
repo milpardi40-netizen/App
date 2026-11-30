@@ -9,14 +9,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const REAL_ASSESSMENT_KEY = 'lesson_real_assessment_v1';
 
-export type RealAssessmentLanguage = 'en' | 'ru';
+export type RealAssessmentLanguage = 'en' | 'ru' | 'ar';
 export type RealAssessmentSection = 'درک معنی' | 'بازیابی فعال' | 'ترتیب واژه‌ها' | 'واژگان' | 'شنیدن' | 'درک گفت‌وگو' | 'نگارش';
 export type RealAssessmentQuestion =
   | { id: string; section: RealAssessmentSection; kind: 'mcq' | 'listen'; promptFa: string; audioText?: string; options: string[]; correctIndex: number; explanationFa: string }
   | { id: string; section: RealAssessmentSection; kind: 'order'; promptFa: string; words: string[]; correctOrder: string[]; explanationFa: string }
   | { id: string; section: RealAssessmentSection; kind: 'write'; promptFa: string; answers: string[]; explanationFa: string };
 
-export interface NormalizedSentence { id: string; text: string; fa: string; vocabulary: Array<{ word: string; meaning: string }> }
+export interface NormalizedSentence { id: string; text: string; fa: string; vocabulary: Array<{ word: string; meaning: string }>; /** Unvowelled/plain form accepted as an answer in writing tasks (Arabic). */ plain?: string }
 export interface NormalizedDialogueLine { text: string; fa: string }
 export interface NormalizedAssessmentLesson {
   id: string;
@@ -29,6 +29,9 @@ export interface NormalizedAssessmentLesson {
 
 const keyOf = (value: string) => value.normalize('NFKC').toLocaleLowerCase()
   .replace(/[.!?؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ')
+  // Arabic orthography: harakat/tatweel out, letter variants folded — so typed Arabic matches the vowelled lesson text.
+  .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىی]/g, 'ي').replace(/ک/g, 'ك').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
   .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
   .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
   .replace(/\s+/g, ' ').trim();
@@ -167,17 +170,26 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
 
   // 5) واژگان — word→meaning and meaning→word (up to 4)
   const vocab = distinctVocab(sentences.flatMap(sentence => sentence.vocabulary ?? []));
+  // At most one entry per word reaches the questions, so two entries that share a word with different glosses can never collide.
+  const vocabByWord: typeof vocab = [];
+  const seenWords = new Set<string>();
+  for (const entry of vocab) {
+    const key = keyOf(entry.word);
+    if (seenWords.has(key)) continue;
+    seenWords.add(key);
+    vocabByWord.push(entry);
+  }
   const poolVocab = distinctVocab(lesson.poolVocabulary ?? []);
-  const vocabTargets = spread(vocab, Math.min(4, vocab.length));
+  const vocabTargets = spread(vocabByWord, Math.min(4, vocabByWord.length));
   vocabTargets.forEach((entry, index) => {
-    const meaningPool = [...vocab.filter(item => item.word !== entry.word).map(item => item.meaning), ...poolVocab.filter(item => item.word !== entry.word).map(item => item.meaning)];
-    const wordPool = [...vocab.filter(item => item.word !== entry.word).map(item => item.word), ...poolVocab.filter(item => item.word !== entry.word).map(item => item.word)];
+    const meaningPool = [...vocabByWord.filter(item => item.word !== entry.word).map(item => item.meaning), ...poolVocab.filter(item => item.word !== entry.word).map(item => item.meaning)];
+    const wordPool = [...vocabByWord.filter(item => item.word !== entry.word).map(item => item.word), ...poolVocab.filter(item => item.word !== entry.word).map(item => item.word)];
     if (index % 2 === 0) {
       const distractors = distinct(shuffle(meaningPool.filter(item => keyOf(item) !== keyOf(entry.meaning)))).slice(0, 3);
-      pushMcq('واژگان', `واژهٔ «${entry.word}» در همین درس چه معنایی دارد؟`, entry.meaning, distractors, `${entry.word} — ${entry.meaning}`, undefined, `vocab-wm-${keyOf(entry.word)}`);
+      pushMcq('واژگان', `واژهٔ «${entry.word}» در همین درس چه معنایی دارد؟`, entry.meaning, distractors, `${entry.word} — ${entry.meaning}`, undefined, `vocab-wm-${keyOf(entry.word)}-${keyOf(entry.meaning)}`);
     } else {
       const distractors = distinct(shuffle(wordPool.filter(item => keyOf(item) !== keyOf(entry.word)))).slice(0, 3);
-      pushMcq('واژگان', `کدام واژهٔ درس به معنای «${entry.meaning}» است؟`, entry.word, distractors, `${entry.word} — ${entry.meaning}`, undefined, `vocab-mw-${keyOf(entry.word)}`);
+      pushMcq('واژگان', `کدام واژهٔ درس به معنای «${entry.meaning}» است؟`, entry.word, distractors, `${entry.word} — ${entry.meaning}`, undefined, `vocab-mw-${keyOf(entry.word)}-${keyOf(entry.meaning)}`);
     }
   });
 
@@ -205,9 +217,11 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson): RealAss
   // 7) نگارش — type the foreign sentence for a Persian prompt (2)
   const writeTargets = spread(sentences, Math.min(2, sentences.length));
   for (const sentence of writeTargets) {
+    const sameFa = sentences.filter(item => keyOf(item.fa) === keyOf(sentence.fa));
     const answers = distinct([
       sentence.text,
-      ...sentences.filter(item => keyOf(item.fa) === keyOf(sentence.fa)).map(item => item.text),
+      ...(sentence.plain ? [sentence.plain] : []),
+      ...sameFa.flatMap(item => [item.text, ...(item.plain ? [item.plain] : [])]),
     ]);
     questions.push({
       id: `write-${sentence.id}`,
