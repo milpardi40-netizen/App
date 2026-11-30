@@ -140,7 +140,7 @@ export default function TurkishHome() {
             </View>
 
             <View style={styles.currentLevelCard}>
-              <View style={[styles.levelNumber, { backgroundColor: `${activeLevel.color}14` }]}>
+              <View style={[styles.levelNumber, { backgroundColor: `${activeLevel.color}1F` }]}>
                 <Text style={[styles.levelNumberText, { color: activeLevel.color }]}>{fa(activeLevel.id)}</Text>
               </View>
               <View style={styles.currentLevelCopy}>
@@ -175,7 +175,7 @@ export default function TurkishHome() {
                       style={({ pressed }) => [styles.levelCard, level.id === activeLevel.id && styles.levelCardActive, pressed && styles.buttonPressed]}
                       onPress={() => openLevel(level.id)}
                     >
-                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}14` }]}>
+                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}1F` }]}>
                         {passed ? <Check size={17} color={level.color} strokeWidth={2.6} /> : <Text style={[styles.levelNumberText, { color: level.color }]}>{fa(level.id)}</Text>}
                       </View>
                       <View style={styles.levelText}>

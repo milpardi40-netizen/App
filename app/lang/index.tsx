@@ -116,7 +116,7 @@ export default function LearningHome() {
             </View>
 
             <View style={styles.currentLevelCard}>
-              <View style={[styles.levelNumber, { backgroundColor: `${currentLevel.color}14` }]}>
+              <View style={[styles.levelNumber, { backgroundColor: `${currentLevel.color}1F` }]}>
                 <Text style={[styles.levelNumberText, { color: currentLevel.color }]}>{toPersianDigits(currentLevel.id)}</Text>
               </View>
               <View style={styles.currentLevelCopy}>
@@ -151,7 +151,7 @@ export default function LearningHome() {
                       style={({ pressed }) => [styles.levelCard, level.id === currentLevel.id && styles.levelCardActive, pressed && styles.buttonPressed]}
                       onPress={() => openLevel(level.id)}
                     >
-                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}14` }]}>
+                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}1F` }]}>
                         {passed ? <Check size={17} color={level.color} strokeWidth={2.6} /> : <Text style={[styles.levelNumberText, { color: level.color }]}>{toPersianDigits(level.id)}</Text>}
                       </View>
                       <View style={styles.levelText}>

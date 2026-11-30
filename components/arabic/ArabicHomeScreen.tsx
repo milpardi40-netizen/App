@@ -181,7 +181,7 @@ export default function ArabicHomeScreen() {
             </View>
 
             <View style={styles.currentLevelCard}>
-              <View style={[styles.levelNumber, { backgroundColor: `${currentLevel.accent}14` }]}>
+              <View style={[styles.levelNumber, { backgroundColor: `${currentLevel.accent}1F` }]}>
                 <Text style={[styles.levelNumberText, { color: currentLevel.accent }]}>
                   {toPersianDigits(currentLevel.id)}
                 </Text>
@@ -243,7 +243,7 @@ export default function ArabicHomeScreen() {
                       ]}
                       onPress={() => openLevel(level.id)}
                     >
-                      <View style={[styles.levelNumber, { backgroundColor: `${level.accent}14` }]}>
+                      <View style={[styles.levelNumber, { backgroundColor: `${level.accent}1F` }]}>
                         {passed ? (
                           <Check size={17} color={level.accent} strokeWidth={2.6} />
                         ) : (

@@ -28,10 +28,10 @@ export default function PlacementCard({ courseId, href, hasProgress, color = '#4
         <Text style={styles.text}>با حداکثر {fa(15)} سؤال کوتاه، درس مناسب شما پیدا می‌شود.</Text>
         <View style={styles.actions}>
           <Pressable accessibilityRole="button" style={({ pressed }) => [styles.primary, { backgroundColor: color }, pressed && styles.pressed]} onPress={() => router.push(href as never)}>
-            <Text style={styles.primaryText}>تعیین سطح</Text><ChevronLeft size={15} color="#FFFFFF" />
+            <Text style={styles.primaryText} numberOfLines={1}>تعیین سطح</Text><ChevronLeft size={15} color="#FFFFFF" />
           </Pressable>
           <Pressable accessibilityRole="button" style={({ pressed }) => [styles.ghost, pressed && styles.pressed]} onPress={() => { setVisible(false); void savePlacement(courseId, { status: 'skipped' }); }}>
-            <Text style={styles.ghostText}>از اول شروع می‌کنم</Text>
+            <Text style={styles.ghostText} numberOfLines={1}>از اول شروع می‌کنم</Text>
           </Pressable>
         </View>
       </View>
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   title: { fontFamily: Typography.fontFamily, fontSize: 14, color: '#0F172A', textAlign: 'right', writingDirection: 'rtl' },
   text: { fontFamily: Typography.fontFamily, fontSize: 12, lineHeight: 19, color: '#475569', textAlign: 'right', writingDirection: 'rtl' },
   actions: { flexDirection: 'row-reverse', alignItems: 'center', gap: 10, marginTop: 6 },
-  primary: { flexDirection: 'row-reverse', alignItems: 'center', gap: 4, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999 },
+  primary: { flexDirection: 'row-reverse', alignItems: 'center', flexShrink: 0, gap: 4, paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999 },
   primaryText: { fontFamily: Typography.fontFamily, fontSize: 12, color: '#FFFFFF' },
   ghost: { paddingHorizontal: 8, paddingVertical: 8 },
   ghostText: { fontFamily: Typography.fontFamily, fontSize: 12, color: '#64748B' },

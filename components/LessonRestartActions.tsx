@@ -39,7 +39,7 @@ export function LessonRestartActions({ lessonPath, firstLessonId, lessonId, colo
 const styles = StyleSheet.create({
   wrap: { width: '100%', marginTop: 10 },
   row: { flexDirection: 'row-reverse', gap: 6 },
-  button: { flex: 1, minWidth: 0, minHeight: 44, paddingVertical: 6, paddingHorizontal: 6, borderRadius: 10, borderWidth: 1, borderColor: '#DDE2EF', backgroundColor: '#F5F6FC', flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 5 },
+  button: { flex: 1, minWidth: 0, minHeight: 44, paddingVertical: 6, paddingHorizontal: 6, borderRadius: 12, borderWidth: 1, borderColor: '#E4E1D8', backgroundColor: '#FCFBF8', flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 5 },
   label: { flexShrink: 1, fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 16, textAlign: 'center', writingDirection: 'rtl' },
   error: { fontFamily: Typography.fontFamily, color: '#B91C1C', textAlign: 'right', marginTop: 6 },
 });
