@@ -4,11 +4,12 @@ const esbuild = require('esbuild');
   const spoken = [], fallback = [], stops = [], successes = [];
   globalThis.__operatorTest = { spoken, fallback, stops, successes };
   const built = await esbuild.build({ entryPoints: ['lib/operatorSpeech.ts'], bundle: true, write: false, platform: 'node', format: 'cjs', plugins: [{ name: 'speech-mocks', setup(build) {
-    build.onResolve({ filter: /courseSpeech$|packAudio$|speechFallback$/ }, args => ({ path: args.path.split('/').at(-1), namespace: 'mock' }));
+    build.onResolve({ filter: /courseSpeech$|packAudio$|speechFallback$|speechLanguage$/ }, args => ({ path: args.path.split('/').at(-1), namespace: 'mock' }));
     build.onLoad({ filter: /.*/, namespace: 'mock' }, args => ({ contents: {
       courseSpeech: `export const speak=(text,options)=>globalThis.__operatorTest.spoken.push({text,options});export const stop=async()=>{globalThis.__operatorTest.stops.push('tts');};`,
       packAudio: `export const stopRecorded=()=>globalThis.__operatorTest.stops.push('recording');`,
       speechFallback: `export const playOperatorFallback=(text,rate,language,done,current)=>new Promise((resolve,reject)=>globalThis.__operatorTest.fallback.push({text,rate,language,done,current,resolve,reject}));export const noteSpeechSuccess=()=>globalThis.__operatorTest.successes.push('tts');`,
+      speechLanguage: `// Mirrors the Android contract: the engine receives the bare language code (region tags are an unknown language to a single-argument Locale). iOS keeps the full locale, which this harness does not bundle.\nexport const speechTagFor=tag=>String(tag).split('-')[0];`,
     }[args.path] }));
   } }] });
   const mod = { exports: {} }; new Function('module', 'exports', built.outputFiles[0].text)(mod, mod.exports);
@@ -18,7 +19,7 @@ const esbuild = require('esbuild');
   for (const [course, locale] of [['en','en-US'],['de','de-DE'],['fr','fr-FR'],['es','es-ES'],['tr','tr-TR'],['ru','ru-RU'],['ar','ar-SA']]) {
     speakOperator('test', locale, course, () => completed++); await flush();
     const opts = spoken.at(-1).options;
-    assert.equal(opts.language, locale); assert.equal(opts.voice, undefined);
+    assert.equal(opts.language, locale.split('-')[0], 'engine receives the bare language code on Android'); assert.equal(opts.voice, undefined);
     assert.equal(opts.pitch, 1); assert.equal(opts.rate, 1);
     opts.onDone(); opts.onDone(); assert.equal(fallback.length, 0);
   }
@@ -44,5 +45,5 @@ const esbuild = require('esbuild');
   speakOperator('new', 'en-US', 'en', () => completed++); await flush();
   assert.equal(spoken.at(-1).text, 'new'); assert.ok(!spoken.some(item => item.text === 'old'));
   await stopOperatorSpeech();
-  console.log('Operator speech passed: seven device-default locales, normal pitch/rate, fallback-only-on-failure, one completion, cancellation and asynchronous fallback guards.');
+  console.log('Operator speech passed: bare language codes for the engine on Android, normal pitch/rate, fallback-only-on-failure, one completion, cancellation and asynchronous fallback guards.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
