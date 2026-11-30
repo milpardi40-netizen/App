@@ -1,4 +1,5 @@
 import { speak as speakCourse, stop as stopCourse } from './courseSpeech';
+import { speechTagFor } from './speechLanguage';
 import { stopRecorded } from './content/packAudio';
 import { playOperatorFallback, noteSpeechSuccess } from './content/speechFallback';
 import type { CourseLanguage } from './content/readiness';
@@ -32,6 +33,10 @@ export function speakOperator(text: string, language: string, course: CourseLang
   };
   void stopCourse().then(() => {
     if (!current()) return;
-    speakCourse(text, { language, rate: 1, pitch: 1, onDone: () => { noteTtsSuccess(); done(); }, onStopped: failed, onError: failed });
+    // expo-speech on Android builds a single-argument Locale from the tag, so a
+    // region-tagged locale ("ar-SA") is an unknown language and the engine silently
+    // falls back to the device default voice. Speak an Arabic sentence with the bare
+    // language code there, exactly like the rest of the app.
+    speakCourse(text, { language: speechTagFor(language), rate: 1, pitch: 1, onDone: () => { noteTtsSuccess(); done(); }, onStopped: failed, onError: failed });
   }).catch(failed);
 }
