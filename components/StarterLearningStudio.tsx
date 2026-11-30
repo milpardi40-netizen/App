@@ -3,14 +3,14 @@ import {useEffect,useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
 import {learningStudio,type StudioTask} from '@/lib/languages/learningStudio';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {playStarterSpeech,stopStarterSpeech} from '@/lib/starterSpeech';
 import { narrationRate } from '@/lib/narration';
 import {Typography} from '@/lib/theme';
 import StarterPracticeDraft from '@/components/StarterPracticeDraft';
 import StarterOralSelfReview from '@/components/StarterOralSelfReview';
 import {toPersianDigits as fa} from '@/lib/format';
-function Exercise({task,language,locale}:{task:StudioTask;language:NewLanguageId;locale:string}){
+function Exercise({task,language,locale}:{task:StudioTask;language:EuropeanLanguageId;locale:string}){
  const [answers,setAnswers]=useState<Record<number,number>>({}),[grammarAnswer,setGrammarAnswer]=useState<number|null>(null),[showModel,setShowModel]=useState(false),[error,setError]=useState('');const grammar=task.grammar[language];
  const speak=(text:string)=>{setError('');void playStarterSpeech(locale, text, narrationRate(locale, 'listen'),()=>setError('پخش صدا در دسترس نیست.'),()=>setError('صدای منطقه‌ای تأیید نشد؛ تلفظ ممکن است متفاوت باشد.'));};
  return <View style={s.detail}><Text style={s.heading}>{task.title}</Text><Text style={s.target}>{task.text[language]}</Text><Pressable accessibilityRole="button" accessibilityLabel={`شنیدن متن استودیو ${task.title}`} onPress={()=>speak(task.text[language])} style={s.action}><Text style={s.actionText}>پخش متن با صدای دستگاه</Text></Pressable>{!!error&&<Text accessibilityRole="alert" style={s.error}>{error}</Text>}
@@ -22,7 +22,7 @@ function Exercise({task,language,locale}:{task:StudioTask;language:NewLanguageId
  <Pressable accessibilityRole="button" accessibilityState={{expanded:showModel}} onPress={()=>setShowModel(v=>!v)} style={s.action}><Text style={s.actionText}>{showModel?'پنهان کردن نمونهٔ نوشتار مرحله‌ای':'نمایش نمونهٔ نوشتار مرحله‌ای'}</Text></Pressable>{showModel&&<><Text style={s.target}>{task.model[language]}</Text></>}
  </View>;
 }
-export default function StarterLearningStudio({level,language,locale,request=null}:{level:'b1'|'b2';language:NewLanguageId;locale:string;request?:{id:string;serial:number}|null}){
+export default function StarterLearningStudio({level,language,locale,request=null}:{level:'b1'|'b2';language:EuropeanLanguageId;locale:string;request?:{id:string;serial:number}|null}){
  const [open,setOpen]=useState(false),[active,setActive]=useState<string|null>(null);const items=learningStudio(level),task=items.find(x=>x.id===active);useEffect(()=>()=>{void stopStarterSpeech();},[language,level]);useEffect(()=>{if(request&&items.some(item=>item.id===request.id)){void stopStarterSpeech();setOpen(true);setActive(request.id);}},[request,language,level]);
  return <View style={s.card}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>{if(open)void stopStarterSpeech();setOpen(v=>!v);}} style={s.toggle}><Text style={s.title}>استودیوی کاربرد زبان {level.toUpperCase()}</Text><Text style={s.title}>{open?'−':'+'}</Text></Pressable>{open&&<><View style={s.row}>{items.map(item=><Pressable key={item.id} accessibilityRole="button" accessibilityState={{selected:item.id===active}} accessibilityLabel={`انتخاب استودیو ${item.title}`} onPress={()=>{void stopStarterSpeech();setActive(item.id);}} style={[s.choice,active===item.id&&s.selected]}><Text style={s.body}>{item.title}</Text></Pressable>)}</View>{task&&<Exercise key={`${language}-${level}-${task.id}`} task={task} language={language} locale={locale}/>}</>}</View>;
 }

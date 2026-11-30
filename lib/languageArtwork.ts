@@ -6,4 +6,5 @@ export const languageArtwork: Record<string, number> = {
   fr: require('../assets/images/language-fr-watercolor.jpg'),
   es: require('../assets/images/language-es-watercolor.jpg'),
   ar: require('../assets/images/language-ar-watercolor.jpg'),
+  iq: require('../assets/images/language-iq-watercolor.jpg'),
 };

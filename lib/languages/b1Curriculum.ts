@@ -1,7 +1,7 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 /** The user's syllabus. Links below represent related partial practice, not a
  * statement of CEFR mastery or complete coverage of each topic. */
-const foundation:Record<NewLanguageId,readonly string[]>={
+const foundation:Record<EuropeanLanguageId,readonly string[]>={
  fr:[
   'روایت کامل اتفاق‌ها و تجربه‌های گذشته','بیان تجربه‌ها با زمان گذشته مرکب (Passé composé)','بیان تفاوت گذشته مرکب و گذشته استمراری (Passé composé / Imparfait)','بیان عادت‌های گذشته و تغییرات زندگی با Imparfait','بیان برنامه‌ها، اهداف و تصمیم‌های آینده','بیان پیش‌بینی‌ها و احتمال وقوع اتفاق‌ها با Futur simple','بیان شرط‌های واقعی و احتمالی (Si + Présent / Futur)','بیان موقعیت‌های فرضی (Si + Imparfait / Conditionnel présent)','بیان علت، نتیجه و پیامد (Parce que / Puisque / Donc / Par conséquent)','بیان هدف و دلیل انجام کارها (Pour / Afin de / Pour que)','بیان نظر شخصی و دفاع از دیدگاه (À mon avis / Selon moi / Je pense que)','بیان موافقت و مخالفت همراه با استدلال','مقایسه پیشرفته‌تر اشخاص، موقعیت‌ها و گزینه‌ها (Comparatif / Superlatif)','بیان ضرورت، توصیه و الزام با ساختارهای متنوع (Devoir / Falloir / Il est nécessaire de)','بیان احتمال، قطعیت و حدس (Peut-être / Probablement / Sans doute)','استفاده از افعال و ترکیب‌های فعلی پرکاربرد','استفاده از وجه شرطی برای درخواست مؤدبانه و بیان احتمال (Conditionnel présent)','نقل گفته‌های دیگران به زبان ساده (Discours indirect)','استفاده از جملات موصولی (Pronoms relatifs: Qui / Que / Où / Dont)','استفاده از ساختار مجهول پایه (Voix passive)','اتصال ایده‌ها با حروف ربط متنوع (Cependant / Pourtant / Même si / Tandis que)','بیان روابط زمانی و توالی رویدادها','خلاصه‌سازی و بازگویی اطلاعات','توضیح فرایندها و دستورالعمل‌ها','ساخت پاراگراف‌های منسجم با جمله‌های مرتبط',
  ],
@@ -23,7 +23,7 @@ const survivalLinks:Partial<Record<number,readonly string[]>>={
 };
 const foundationExpansion:Partial<Record<number,readonly string[]>>={1:['sequence-incident'],4:['emotions-reactions'],7:['complaint-followup'],9:['purpose-consequences'],10:['purpose-consequences'],11:['negotiating','short-presentation'],12:['negotiating'],14:['advice-rules'],16:['relatives-prepositions','work-coordination'],19:['relatives-prepositions'],21:['short-presentation'],22:['sequence-incident'],23:['short-presentation'],25:['short-presentation']};
 const survivalExpansion:Partial<Record<number,readonly string[]>>={1:['sequence-incident'],2:['complaint-followup'],4:['negotiating'],7:['work-coordination'],9:['work-coordination'],10:['negotiating'],11:['complaint-followup'],12:['negotiating'],18:['sequence-incident'],19:['advice-rules'],20:['purpose-consequences'],23:['emotions-reactions'],24:['conversation-repair'],25:['short-presentation'],26:['short-presentation'],27:['conversation-repair'],29:['conversation-repair'],30:['conversation-repair']};
-export function getB1Curriculum(id:NewLanguageId){return [
+export function getB1Curriculum(id:EuropeanLanguageId){return [
  {id:'foundation',title:'بخش اول: Foundation',topics:foundation[id].map((title,i)=>({number:i+1,title,relatedLessonIds:[...(i+1===17 && id!=='fr' ? ['inference-past-modals'] : foundationLinks[i+1]??[]),...(foundationExpansion[i+1]??[])].map(s=>`${id}-b1-${s}`)}))},
  {id:'survival',title:'بخش دوم: Survival',topics:survival.map((title,i)=>({number:i+1,title,relatedLessonIds:[...(survivalLinks[i+1]??[]),...(survivalExpansion[i+1]??[])].map(s=>`${id}-b1-${s}`)}))},
 ] as const;}

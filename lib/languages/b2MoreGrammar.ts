@@ -1,7 +1,7 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 import type {B2GrammarCard} from './b2GrammarLab';
 /** Language-specific contrasts complement the first ten cards. */
-export const B2_MORE_GRAMMAR:Record<NewLanguageId,readonly B2GrammarCard[]>={
+export const B2_MORE_GRAMMAR:Record<EuropeanLanguageId,readonly B2GrammarCard[]>={
 fr:[
 {id:'future-prior',title:'تقدم نسبت به آینده',explanation:'futur antérieur می‌تواند کاری را نشان دهد که پیش از کاری دیگر در آینده پایان می‌یابد؛ پس از dès que نیز می‌تواند بیاید.',example:'Dès que nous aurons reçu les données, nous publierons le rapport.',translation:'به‌محض اینکه داده‌ها را دریافت کرده باشیم، گزارش را منتشر خواهیم کرد.',prompt:'برای دریافت کامل داده‌ها پیش از انتشار آینده، کدام جمله مناسب است؟',choices:['Dès que nous aurons reçu les données, nous publierons le rapport.','Dès que nous aurions reçu les données, nous publions hier le rapport.','Dès que nous avions reçu les données demain, nous publiions le rapport hier.'],correctIndex:0,feedback:'aurons reçu رویداد کامل‌شدهٔ پیش از publierons را در آینده نشان می‌دهد.'},
 {id:'past-regret',title:'فرض خلاف واقع در گذشته',explanation:'si + plus-que-parfait همراه conditionnel passé می‌تواند پیامد فرضیِ گذشته‌ای را که تحقق نیافته بیان کند.',example:'Si nous avions vérifié la source, nous aurions évité cette erreur.',translation:'اگر منبع را بررسی کرده بودیم، از این خطا جلوگیری می‌کردیم.',prompt:'کدام جمله شرط و نتیجهٔ فرضی در گذشته را بیان می‌کند؟',choices:['Si nous vérifierons la source, nous évitions cette erreur.','Si nous avions vérifié la source, nous aurions évité cette erreur.','Si nous aurions vérifié la source, nous avons évité cette erreur.'],correctIndex:1,feedback:'پس از si در این ساختار avions vérifié می‌آید و نتیجهٔ فرضی aurions évité است.'},

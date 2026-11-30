@@ -1,5 +1,5 @@
-import type {NewLanguageId} from './newCourses';
-type Local=Record<NewLanguageId,string>;
+import type {EuropeanLanguageId} from './newCourses';
+type Local=Record<EuropeanLanguageId,string>;
 export type SurvivalListening={number:number;text:Local;prompt:string;choices:readonly [string,string,string];explanation:string;evidence:Local;task:string;model:Local};
 /** Fresh fictional listening situations, separate from the reading passages. */
 export const c1SurvivalListening:readonly SurvivalListening[]=[

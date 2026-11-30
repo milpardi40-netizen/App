@@ -2,7 +2,7 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import {useEffect,useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
 import {b2GrammarLab,type B2GrammarCard} from '@/lib/languages/b2GrammarLab';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {playStarterSpeech,stopStarterSpeech} from '@/lib/starterSpeech';
 import { narrationRate } from '@/lib/narration';
 import {Typography} from '@/lib/theme';
@@ -17,7 +17,7 @@ function Card({card,locale}:{card:B2GrammarCard;locale:string}){
   {answer!==null&&<Text accessibilityLiveRegion="polite" style={answer===card.correctIndex?s.feedback:s.error}>{answer===card.correctIndex?`درست است. ${card.feedback}`:'این گزینه در موقعیت خواسته‌شده مناسب نیست؛ دوباره تلاش کنید.'}</Text>}
  </View>;
 }
-export default function StarterB2GrammarLab({language,locale,request}:{language:NewLanguageId;locale:string;request:Request|null}){
+export default function StarterB2GrammarLab({language,locale,request}:{language:EuropeanLanguageId;locale:string;request:Request|null}){
  const [open,setOpen]=useState(false),[active,setActive]=useState<string|null>(null);const cards=b2GrammarLab(language);
  useEffect(()=>{if(request&&cards.some(card=>card.id===request.id)){setOpen(true);setActive(request.id);void stopStarterSpeech();}},[request,language]);
  useEffect(()=>()=>{void stopStarterSpeech();},[language]);

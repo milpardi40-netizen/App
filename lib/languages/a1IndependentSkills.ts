@@ -1,4 +1,4 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { A1SkillTask } from './a1Skills';
 
 /** Independently authored, short A1 messages. Each answer follows from the
@@ -185,7 +185,7 @@ const MESSAGES: Readonly<Record<string, Pair>> = {
 /** Each pair is adapted across languages but the messages and answers are
  * authored for the topic. Rotation keeps the correct answer from always
  * appearing at the same position. */
-export function independentTopicSkills(id:NewLanguageId, slug:string): readonly A1SkillTask[] {
+export function independentTopicSkills(id:EuropeanLanguageId, slug:string): readonly A1SkillTask[] {
   const pair: Pair | undefined = id === 'es' && slug === 'past-events' ? [
     ['گوینده امروز چه می‌کند؟','کار می‌کند','درس می‌خواند','فیلم می‌بیند','', '', 'Hoy trabajo. No estudio.'],
     ['گوینده امروز چه می‌کند؟','در خانه درس می‌خواند','در خانه کار می‌کند','به کافه می‌رود','', '', 'Hoy estudio en casa. No trabajo.'],

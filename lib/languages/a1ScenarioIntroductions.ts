@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { TopicIntro } from './a1TopicIntroductions';
 
 /** Situational introductions: each dialogue is authored in the target language. */
-export const A1_SCENARIO_INTROS: Record<NewLanguageId,TopicIntro[]> = {
+export const A1_SCENARIO_INTROS: Record<EuropeanLanguageId,TopicIntro[]> = {
   fr:[
     {slug:'ordering-food',title:'سفارش غذا و نوشیدنی',subtitle:'انتخاب غذا و پرسیدن مواد آن',situation:'در یک غذاخوری دربارهٔ یک ساندویچ سؤال می‌کنید.',teachingFa:'Je voudrais درخواست مؤدبانه است. Est-ce que … ? پرسش بله یا نه می‌سازد. برای حساسیت غذایی تنها به این مثال اکتفا نکنید و مواد را با مسئول غذا بررسی کنید. آوانویسی تقریبی است.',rows:[
       ['Je voudrais un sandwich, s’il vous plaît.','یک ساندویچ می‌خواهم، لطفاً.','ژُ وودغه اَن ساندویچ، سیل وو پله','un sandwich','یک ساندویچ'],

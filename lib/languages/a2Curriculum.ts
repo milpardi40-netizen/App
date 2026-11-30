@@ -1,7 +1,7 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 
 /** Requested topics are a syllabus, not a claim of completed lessons or CEFR certification. */
-const foundation: Record<NewLanguageId, readonly string[]> = {
+const foundation: Record<EuropeanLanguageId, readonly string[]> = {
   fr: [
     'گسترش جمله‌ها در زمان حال (Présent)',
     'بیان عادت‌ها و فعالیت‌های روزمره',
@@ -88,7 +88,7 @@ const survival = [
   'تعریف داستان با ترتیب زمانی مشخص', 'شرکت در مکالمه‌های طولانی‌تر با چند جمله مرتبط', 'مدیریت یک گفت‌وگوی روزمره از شروع تا پایان',
 ] as const;
 
-const foundationLinks: Record<NewLanguageId, Partial<Record<number,string[]>>> = {
+const foundationLinks: Record<EuropeanLanguageId, Partial<Record<number,string[]>>> = {
  fr:{1:['present'],2:['routine-now'],3:['routine-now'],4:['past-activities'],5:['past-activities'],6:['experiences'],7:['future-arrangements'],8:['future-arrangements'],9:['comparison-quantity'],10:['comparison-quantity'],12:['necessity-advice'],13:['necessity-advice'],14:['necessity-advice'],15:['food-preferences'],16:['reasons-conditions'],17:['reasons-conditions'],19:['routine-now'],20:['routine-now'],21:['objects-and-place'],22:['reasons-conditions']},
  de:{1:['present'],2:['routine-now'],3:['routine-now'],4:['past-activities'],5:['past-activities'],6:['past-activities'],7:['experiences'],8:['future-arrangements'],9:['comparison-quantity'],10:['comparison-quantity'],12:['necessity-advice'],13:['necessity-advice'],14:['necessity-advice'],15:['food-preferences'],16:['reasons-conditions'],17:['reasons-conditions'],19:['routine-now'],20:['routine-now'],21:['objects-and-place'],22:['reasons-conditions']},
  es:{1:['present'],2:['routine-now'],3:['routine-now'],4:['past-activities'],5:['past-activities'],6:['experiences'],7:['future-arrangements'],9:['comparison-quantity'],10:['comparison-quantity'],12:['necessity-advice'],13:['necessity-advice'],14:['necessity-advice'],15:['food-preferences'],16:['reasons-conditions'],17:['reasons-conditions'],19:['routine-now'],20:['routine-now'],21:['objects-and-place'],22:['reasons-conditions']},
@@ -96,7 +96,7 @@ const foundationLinks: Record<NewLanguageId, Partial<Record<number,string[]>>> =
 const survivalLinks: Partial<Record<number,string[]>> = {1:['past-activities','experiences'],3:['future-arrangements'],4:['future-arrangements'],5:['shopping-return'],6:['shopping-return'],7:['food-preferences'],8:['hotel-change'],11:['health-symptoms'],12:['health-symptoms'],15:['housing-problems'],16:['housing-problems'],17:['housing-problems'],18:['housing-problems'],22:['comparison-quantity'],25:['necessity-advice']};
 // New links point only to lessons that explicitly practise the named topic;
 // they indicate related material, not full mastery or official A2 coverage.
-const extraFoundation: Record<NewLanguageId,Partial<Record<number,string[]>>> = {
+const extraFoundation: Record<EuropeanLanguageId,Partial<Record<number,string[]>>> = {
  fr:{8:['future-simple-extension'],11:['belonging-relations'],14:['ability-permission'],18:['story-sequence']},
  de:{8:['future-simple-extension'],11:['belonging-relations'],14:['ability-permission'],18:['story-sequence']},
  es:{8:['future-simple-extension'],11:['belonging-relations'],14:['ability-permission'],18:['story-sequence']},
@@ -107,7 +107,7 @@ const extraSurvival: Partial<Record<number,string[]>> = {
   21:['opinions-agreement'],23:['life-changes'],24:['feelings-worries'],26:['inviting-arranging','reporting-messages'],
   27:['reporting-messages'],28:['story-sequence'],29:['inviting-arranging'],30:['reporting-messages'],
 };
-export function getA2Curriculum(id: NewLanguageId) {
+export function getA2Curriculum(id: EuropeanLanguageId) {
   return [
     {id:'foundation', title:'بخش اول: Foundation', topics:foundation[id].map((title,i) => ({number:i+1, title, relatedLessonIds: [...(foundationLinks[id][i+1] ?? []), ...(extraFoundation[id][i+1] ?? [])].map(slug=>`${id}-a2-${slug}`)}))},
     {id:'survival', title:'بخش دوم: Survival', topics:survival.map((title,i) => ({number:i+1, title, relatedLessonIds: [...(survivalLinks[i+1] ?? []), ...(extraSurvival[i+1] ?? [])].map(slug=>`${id}-a2-${slug}`)}))},

@@ -48,7 +48,7 @@ export type TurnScenario = {
 };
 
 export type TurnConversationPlan = {
-  language: TurnConversationLanguage;
+  language: TurnConversationLanguage | 'iq';
   scenarioId: string;
   titleFa: string;
   missionFa: string;
@@ -1084,9 +1084,10 @@ const conceptHitsOf = (answer: string, concepts: readonly (readonly string[])[])
  * language (or digits), so pure off-language Persian chat is caught cleanly
  * while genuine short greetings and natural learner replies can be sent.
  */
-export function hasTargetLanguageText(answer: string, language: TurnConversationLanguage): boolean {
+export function hasTargetLanguageText(answer: string, language: TurnConversationLanguage | 'iq'): boolean {
   const clean = answer.trim();
   if (!clean) return false;
+  if (language === 'iq') return /[\u0600-\u06FF\u0750-\u077F0-9]/.test(clean);
   if (language === 'ru') return /[\u0400-\u04FF0-9]/.test(clean);
   if (language === 'tr' || language === 'de' || language === 'fr' || language === 'es') {
     return /[A-Za-z\u00C0-\u024F0-9]/.test(clean);

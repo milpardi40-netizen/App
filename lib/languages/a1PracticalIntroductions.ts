@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { TopicIntro } from './a1TopicIntroductions';
 
 /** Introductory practical situations; personal data in examples is fictional. */
-export const A1_PRACTICAL_INTROS: Record<NewLanguageId,TopicIntro[]> = {
+export const A1_PRACTICAL_INTROS: Record<EuropeanLanguageId,TopicIntro[]> = {
   fr:[
     {slug:'dates-and-time',title:'اعداد ترتیبی، ساعت و تاریخ',subtitle:'روز قرار و ترتیب',situation:'با دوستی زمان و تاریخ یک قرار را هماهنگ می‌کنید.',teachingFa:'Quelle heure est-il ? ساعت را می‌پرسد. در تاریخ فرانسوی معمولاً از عدد اصلی استفاده می‌شود، ولی برای روز اول ماه premier می‌آید. premier و deuxième در اینجا عدد ترتیبی‌اند. آوانویسی تقریبی است.',rows:[
       ['Quelle heure est-il ?','ساعت چند است؟','کِل اُغ اِتیل','heure','ساعت'],['Il est dix heures.','ساعت ده است.','ایل اِ دیز اُغ','dix heures','ساعت ده'],

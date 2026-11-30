@@ -1,7 +1,7 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 type Question={prompt:string;choices:readonly [string,string,string];correctIndex:0|1|2;explanation:string};
 export type B1Scenario={id:string;title:string;mode:'listening'|'reading';text:string;questions:readonly Question[];production:string};
-type SharedScenario=Omit<B1Scenario,'text'> & {texts:Record<NewLanguageId,string>};
+type SharedScenario=Omit<B1Scenario,'text'> & {texts:Record<EuropeanLanguageId,string>};
 const scenarios:readonly SharedScenario[]=[
  {id:'order',title:'پیام مشتری دربارهٔ سفارش',mode:'listening',texts:{
   fr:'Bonjour, je vous contacte au sujet de la cafetière que j’ai commandée le 3 mai. Le colis est arrivé le 8 mai, mais la poignée est cassée. L’appareil ne peut donc pas être utilisé en sécurité. J’ai joint une photo et indiqué le numéro de commande dans mon message. Je préférerais recevoir un appareil de remplacement. Si le même modèle n’est plus disponible, je souhaiterais un remboursement. Je travaille jusqu’à dix-sept heures ; merci de me répondre par courriel plutôt que par téléphone.',
@@ -31,4 +31,4 @@ const scenarios:readonly SharedScenario[]=[
   {prompt:'کدام مورد هنوز مشخص نشده است؟',choices:['وجود خط اتوبوس در محله','هزینهٔ تغییر و تصمیم نهایی','روز جلسهٔ عمومی'],correctIndex:1,explanation:'هزینه تأیید نشده و هنوز تصمیم نهایی گرفته نشده است؛ جلسه شنبه برگزار می‌شود.'},
  ],production:'نظر کوتاهی برای شهرداری بنویسید: یک پیشنهاد را انتخاب کنید، یک دلیل بیاورید و به نگرانی گروه دیگر پاسخ دهید.'},
 ];
-export function b1Scenarios(id:NewLanguageId):readonly B1Scenario[]{return scenarios.map(({texts,...rest})=>({...rest,text:texts[id]}));}
+export function b1Scenarios(id:EuropeanLanguageId):readonly B1Scenario[]{return scenarios.map(({texts,...rest})=>({...rest,text:texts[id]}));}

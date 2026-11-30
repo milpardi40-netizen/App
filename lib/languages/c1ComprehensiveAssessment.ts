@@ -1,5 +1,5 @@
-import type {NewLanguageId} from './newCourses';
-type Local=Record<NewLanguageId,string>;
+import type {EuropeanLanguageId} from './newCourses';
+type Local=Record<EuropeanLanguageId,string>;
 export type C1ExamQuestion={prompt:string;choices:readonly [string,string,string];correctIndex:0;explanation:string;evidence:Local};
 export type C1ExamSource={id:string;kind:'reading'|'listening';text:Local;questions:readonly C1ExamQuestion[]};
 export type C1ExamProduction={id:string;kind:'speaking'|'writing';prompt:string;criteria:readonly string[];model:Local};

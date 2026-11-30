@@ -1,10 +1,10 @@
-import type { NewLanguageId, SentenceSeed } from './newCourses';
+import type { EuropeanLanguageId, SentenceSeed } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 type Q = [string,[number,number,number,number],number,string];
 function lesson(slug:string,title:string,subtitle:string,situation:string,teachingFa:string,rows:SentenceSeed[],dialogue:number[],checks:Q[]):A1Seed {
   return {slug,title,subtitle,situation,teachingFa,rows,dialogue,checks:checks.map(([promptFa,choices,correctIndex,explanationFa])=>({promptFa,choices,correctIndex,explanationFa}))};
 }
-export const A1_PEOPLE_UNITS: Record<NewLanguageId,A1Seed[]> = {
+export const A1_PEOPLE_UNITS: Record<EuropeanLanguageId,A1Seed[]> = {
   fr:[
     lesson('numbers-age','اعداد، سن و اطلاعات شخصی','پرسیدن سن و شمارش در بافت','در کلاس دربارهٔ سن و تعداد افراد صحبت می‌کنید.','برای سن از فعل avoir استفاده می‌کنیم: J’ai vingt ans یعنی من بیست سال دارم؛ در فرانسوی برای سن از être استفاده نمی‌شود. عدد به کمک شنیدن نیز تمرین شود؛ آوانویسی تقریبی است.',[
       ['Quel âge as-tu ?','چند سال داری؟','کِل آژ آ تو','âge','سن'],

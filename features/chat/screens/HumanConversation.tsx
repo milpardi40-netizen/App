@@ -63,6 +63,7 @@ const LANGUAGE_LABELS_FA: Record<SharedLanguage, string> = {
   de: 'آلمانی',
   fr: 'فرانسوی',
   es: 'اسپانیایی',
+  iq: 'عربی عراقی',
 };
 
 const TEXT_PLACEHOLDER_BY_LANG: Record<SharedLanguage, string> = {
@@ -72,6 +73,7 @@ const TEXT_PLACEHOLDER_BY_LANG: Record<SharedLanguage, string> = {
   de: 'پاسخ آلمانی این نوبت را بنویس…',
   fr: 'پاسخ فرانسوی این نوبت را بنویس…',
   es: 'پاسخ اسپانیایی این نوبت را بنویس…',
+  iq: 'پاسخ عراقی این نوبت را به عربی بنویس…',
 };
 
 type RouteParams = {
@@ -229,7 +231,7 @@ function TurnConversationScreen({
         setMyCompletedByLang(levels);
         void syncMyEnglishLevel(encodeCourseLevels(levels)).catch(() => undefined);
       })
-      .catch(() => { if (active) setMyCompletedByLang({ en: [], ru: [], tr: [], de: [], fr: [], es: [] }); });
+      .catch(() => { if (active) setMyCompletedByLang({ en: [], ru: [], tr: [], de: [], fr: [], es: [], iq: [] }); });
     if (partnerLevel !== undefined) {
       setPartnerRawLevel(partnerLevel);
     } else {

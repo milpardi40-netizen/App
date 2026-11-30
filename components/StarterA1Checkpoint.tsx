@@ -7,7 +7,7 @@ import { B2_CHECKPOINT } from '@/lib/languages/b2Checkpoint';
 import { B1_CHECKPOINT } from '@/lib/languages/b1Checkpoint';
 import { A2_CHECKPOINT } from '@/lib/languages/a2Checkpoint';
 import { A1_CHECKPOINT, type A1CheckpointProduction, type A1CheckpointQuestion } from '@/lib/languages/a1Checkpoint';
-import type { NewLanguageId } from '@/lib/languages/newCourses';
+import type { EuropeanLanguageId } from '@/lib/languages/newCourses';
 import { playStarterSpeech, stopStarterSpeech } from '@/lib/starterSpeech';
 import { narrationRate } from '@/lib/narration';
 import { Typography } from '@/lib/theme';
@@ -45,7 +45,7 @@ function Production({task, kind, index, speak}:{task:A1CheckpointProduction;kind
     {showModel && <><Text style={s.target}>{task.model}</Text><Pressable accessibilityRole="button" accessibilityLabel={`شنیدن پاسخ نمونه ${fa(index+1)} ${speaking ? 'گفتار' : 'نوشتن'}`} style={s.action} onPress={()=>speak(task.model)}><Volume2 size={16} color="#5148C8"/><Text style={s.actionText}>شنیدن نمونه</Text></Pressable></>}
   </View>;
 }
-export default function StarterA1Checkpoint({language,locale,level=1}:{language:NewLanguageId;locale:string;level?:1|2|3|4}) {
+export default function StarterA1Checkpoint({language,locale,level=1}:{language:EuropeanLanguageId;locale:string;level?:1|2|3|4}) {
   const [open,setOpen]=useState(false);
   const [speechError,setSpeechError]=useState('');
   const data=(level === 4 ? B2_CHECKPOINT : level === 3 ? B1_CHECKPOINT : level === 2 ? A2_CHECKPOINT : A1_CHECKPOINT)[language];

@@ -1,11 +1,11 @@
-import type { NewLanguageId, SentenceSeed } from './newCourses';
+import type { EuropeanLanguageId, SentenceSeed } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
 /** Short authored introductions, not claims of full topic coverage.
  * Lesson checks use the authored examples; listening and reading are separate messages.
  */
 export type TopicIntro = {slug:string; title:string; subtitle:string; situation:string; teachingFa:string; rows:SentenceSeed[]; dialogue?:number[]};
-export const A1_TOPIC_INTROS: Record<NewLanguageId,TopicIntro[]> = {
+export const A1_TOPIC_INTROS: Record<EuropeanLanguageId,TopicIntro[]> = {
   fr:[
     {slug:'nouns-gender-plural',title:'اسم‌ها، جنسیت و جمع',subtitle:'اسم‌های مذکر، مؤنث و جمع در کلاس',situation:'در کلاس دربارهٔ کتاب‌ها و کیف‌ها صحبت می‌کنید.',teachingFa:'اسم فرانسوی جنس دستوری دارد: un livre مذکر و une table مؤنث است. در این نمونه‌ها اسم جمع با des می‌آید و معمولاً s نوشته می‌شود، اما اغلب شنیده نمی‌شود. همهٔ جمع‌ها از یک قاعده پیروی نمی‌کنند. تلفظ فارسی تقریبی است.',rows:[
       ['C’est un livre ?','این یک کتاب است؟','سِ اَن لیوْغ','livre','کتاب'],

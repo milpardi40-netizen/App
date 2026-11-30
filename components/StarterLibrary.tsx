@@ -38,6 +38,7 @@ import {b2Workshops} from '@/lib/languages/b2Workshops';
 import {b2GrammarLab} from '@/lib/languages/b2GrammarLab';
 import {b2GrammarLinks,b2WorkshopLinks} from '@/lib/languages/b2PracticeLinks';
 import type { StarterCourse, StarterLesson } from '@/lib/languages/newCourses';
+import { isEuropeanStarter, type EuropeanLanguageId } from '@/lib/languages/newLanguageIds';
 import type { CourseLevelId as StarterLevelId } from '@/lib/courseContent';
 import type { CourseProgress } from '@/lib/courseProgress';
 import { toPersianDigits as fa } from '@/lib/format';
@@ -57,6 +58,9 @@ function lessonStatus(lesson: StarterLesson, progress: CourseProgress | null, se
 }
 
 export default function StarterLibrary({course}: {course: StarterCourse}) {
+  // The A2–C1 curriculum/skill screens are authored only for German/French/Spanish;
+  // the Iraqi starter (and any future non-European starter) sees lessons, review and progress only.
+  const europeanId: EuropeanLanguageId | null = isEuropeanStarter(course.id) ? course.id : null;
   const {lessons, levels} = course;
   const router = useRouter();
   // Every card on this page answers the tap before the next screen is built.
@@ -153,19 +157,19 @@ export default function StarterLibrary({course}: {course: StarterCourse}) {
   }, [selectedLessons]);
   const sentenceCount = selectedLessons.reduce((count, lesson) => count + lesson.sentences.length, 0);
   const words = selectedWords;
-  const patternCount = useMemo(() => (selected?.id === 2
-    ? countA2GrammarPatterns(course.id, selectedLessons.map(lesson => lesson.id))
-    : selected?.id === 3 ? countB1GrammarPatterns(course.id, selectedLessons.map(lesson => lesson.id))
-    : selected?.id === 4 ? countB2GrammarPatterns(course.id, selectedLessons.map(lesson => lesson.id))
-    : selectedLessons.reduce((count, lesson) => count + lesson.sentences.filter(sentence => !!sentence.pattern).length, 0)), [course.id, selected?.id, selectedLessons]);
+  const patternCount = useMemo(() => (europeanId && selected?.id === 2
+    ? countA2GrammarPatterns(europeanId, selectedLessons.map(lesson => lesson.id))
+    : europeanId && selected?.id === 3 ? countB1GrammarPatterns(europeanId, selectedLessons.map(lesson => lesson.id))
+    : europeanId && selected?.id === 4 ? countB2GrammarPatterns(europeanId, selectedLessons.map(lesson => lesson.id))
+    : selectedLessons.reduce((count, lesson) => count + lesson.sentences.filter(sentence => !!sentence.pattern).length, 0)), [europeanId, selected?.id, selectedLessons]);
   const allWords = courseTotals.words;
   const totalSentences = courseTotals.sentences;
 
-  const curriculumSections = useMemo(() => (selected?.id === 1 ? getA1Curriculum(course.id)
-    : selected?.id === 2 ? getA2Curriculum(course.id)
-    : selected?.id === 3 ? getB1Curriculum(course.id)
-    : selected?.id === 4 ? getB2Curriculum(course.id)
-    : []), [course.id, selected?.id]);
+  const curriculumSections = useMemo(() => (europeanId && selected?.id === 1 ? getA1Curriculum(europeanId)
+    : europeanId && selected?.id === 2 ? getA2Curriculum(europeanId)
+    : europeanId && selected?.id === 3 ? getB1Curriculum(europeanId)
+    : europeanId && selected?.id === 4 ? getB2Curriculum(europeanId)
+    : []), [europeanId, selected?.id]);
   const shownSections = curriculumSections.slice(0, visibleSections);
   // Reveal the remaining sections one per frame, and stop as soon as the page changes.
   useEffect(() => {
@@ -249,30 +253,30 @@ export default function StarterLibrary({course}: {course: StarterCourse}) {
               <LessonRestartActions lessonPath={`${course.home}/lesson`} firstLessonId={selectedLessons[0]?.id} lessonId={levelStartLesson?.id} color={selected.color} />
             </LinearGradient>
 
-            {selected.id === 5 && <StarterC1Curriculum key={course.id} language={course.id} locale={course.locale}/>}
-            {selected.id === 1 || selected.id === 2 || selected.id === 3 || selected.id === 4 ? <View style={styles.groupList}>
+            {europeanId && selected.id === 5 && <StarterC1Curriculum key={course.id} language={europeanId} locale={course.locale}/>}
+            {europeanId && (selected.id === 1 || selected.id === 2 || selected.id === 3 || selected.id === 4) ? <View style={styles.groupList}>
               {selected.id === 4 && <>
-                <View ref={grammarRef} collapsable={false}><StarterB2GrammarLab key={`${course.id}-b2-grammar`} language={course.id} locale={course.locale} request={grammarRequest}/></View>
-                <View ref={workshopRef} collapsable={false}><StarterB2Workshops key={`${course.id}-b2-workshops`} language={course.id} locale={course.locale} request={workshopRequest}/></View>
+                <View ref={grammarRef} collapsable={false}><StarterB2GrammarLab key={`${course.id}-b2-grammar`} language={europeanId} locale={course.locale} request={grammarRequest}/></View>
+                <View ref={workshopRef} collapsable={false}><StarterB2Workshops key={`${course.id}-b2-workshops`} language={europeanId} locale={course.locale} request={workshopRequest}/></View>
               </>}
               {(selected.id === 3 || selected.id === 4) && <>
-                <View ref={studioRef} collapsable={false}><StarterLearningStudio key={`${course.id}-${selected.id}-studio`} level={selected.id === 3 ? 'b1' : 'b2'} language={course.id} locale={course.locale} request={studioRequest}/></View>
-                <StarterBranchConversations key={`${course.id}-${selected.id}-branch`} level={selected.id === 3 ? 'b1' : 'b2'} language={course.id} locale={course.locale}/>
-                <StarterSkillsAssessment key={`${course.id}-${selected.id}-skills`} level={selected.id === 3 ? 'b1' : 'b2'} language={course.id} locale={course.locale} items={selected.id === 3 ? b1Intensive(course.id) : b2Workshops(course.id)}/>
-                <StarterSkillsAssessment key={`${course.id}-${selected.id}-independent`} level={selected.id === 3 ? 'b1' : 'b2'} language={course.id} locale={course.locale} items={independentSkills(course.id, selected.id === 3 ? 'b1' : 'b2')} independent/>
+                <View ref={studioRef} collapsable={false}><StarterLearningStudio key={`${course.id}-${selected.id}-studio`} level={selected.id === 3 ? 'b1' : 'b2'} language={europeanId} locale={course.locale} request={studioRequest}/></View>
+                <StarterBranchConversations key={`${course.id}-${selected.id}-branch`} level={selected.id === 3 ? 'b1' : 'b2'} language={europeanId} locale={course.locale}/>
+                <StarterSkillsAssessment key={`${course.id}-${selected.id}-skills`} level={selected.id === 3 ? 'b1' : 'b2'} language={europeanId} locale={course.locale} items={selected.id === 3 ? b1Intensive(europeanId) : b2Workshops(europeanId)}/>
+                <StarterSkillsAssessment key={`${course.id}-${selected.id}-independent`} level={selected.id === 3 ? 'b1' : 'b2'} language={europeanId} locale={course.locale} items={independentSkills(europeanId, selected.id === 3 ? 'b1' : 'b2')} independent/>
               </>}
-              <StarterA1Checkpoint key={`${course.id}-${selected.id}`} language={course.id} locale={course.locale} level={selected.id} />
-              {selected.id === 3 && <StarterB1Scenarios key={`${course.id}-b1-scenarios`} language={course.id} locale={course.locale} />}
-              {selected.id === 3 && <StarterB2Workshops key={`${course.id}-b1-intensives`} language={course.id} locale={course.locale} request={null} level="b1" items={b1Intensive(course.id)}/>}
+              <StarterA1Checkpoint key={`${course.id}-${selected.id}`} language={europeanId} locale={course.locale} level={selected.id} />
+              {selected.id === 3 && <StarterB1Scenarios key={`${course.id}-b1-scenarios`} language={europeanId} locale={course.locale} />}
+              {selected.id === 3 && <StarterB2Workshops key={`${course.id}-b1-intensives`} language={europeanId} locale={course.locale} request={null} level="b1" items={b1Intensive(europeanId)}/>}
               <Text style={styles.focusDescription}>{selected.id === 1 ? 'نقشهٔ اختصاصی A1 این زبان دو بخش دارد. درس‌های موجود فقط پوشش بخشی از موضوع هستند؛ تکمیل یک درس به معنای تکمیل کل سرفصل یا سطح نیست.' : selected.id === 2 ? 'نقشهٔ اختصاصی A2 بر اساس سرفصل‌های درخواستی است؛ ارتباط یک درس با سرفصل به معنی پوشش کامل آن یا احراز سطح نیست.' : selected.id === 3 ? 'نقشهٔ B1 بر اساس سرفصل‌های درخواستی است؛ درس‌های موجود فقط بخشی از هر موضوع مرتبط را تمرین می‌دهند.' : 'نقشهٔ B2 بر اساس سرفصل‌های درخواستی است؛ پیوندها فقط تمرین مرتبط و جزئی را نشان می‌دهند و موضوع‌های بدون درس در حال تدوین‌اند.'}</Text>
               {shownSections.map(section => <View key={section.id} style={styles.groupList}>
                 <Text style={styles.lessonSectionTitle}>{section.title} · {fa(section.topics.length)} موضوع</Text>
                 {section.topics.map(topic => <View key={`${section.id}-${topic.number}`} style={styles.focusCard}>
                   <Text style={styles.topicTitle}>{fa(topic.number)}. {topic.title}</Text>
-                  {(selected.id===3 || selected.id===4) && (section.id==='foundation' || section.id==='survival') && <StarterTopicPractice key={`${course.id}-${selected.id}-${section.id}-${topic.number}`} level={selected.id===3?'b1':'b2'} section={section.id} number={topic.number} title={topic.title} language={course.id} locale={course.locale} lessons={topic.relatedLessonIds.flatMap(id=>{const lesson=selectedLessons.find(item=>item.id===id);return lesson?[lesson]:[];})}/>}
+                  {(selected.id===3 || selected.id===4) && (section.id==='foundation' || section.id==='survival') && <StarterTopicPractice key={`${course.id}-${selected.id}-${section.id}-${topic.number}`} level={selected.id===3?'b1':'b2'} section={section.id} number={topic.number} title={topic.title} language={europeanId!} locale={course.locale} lessons={topic.relatedLessonIds.flatMap(id=>{const lesson=selectedLessons.find(item=>item.id===id);return lesson?[lesson]:[];})}/>}
                   {!topic.relatedLessonIds.length && <Text style={styles.focusDescription}>در حال تدوین</Text>}
-                  {selected.id === 4 && b2GrammarLinks(course.id,section.id,topic.number).map(id=>{const item=b2GrammarLab(course.id).find(card=>card.id===id);return item?<Pressable key={`grammar-${id}`} accessibilityRole="button" accessibilityLabel={`باز کردن نکتهٔ دستور ${item.title}`} style={styles.topicButton} onPress={()=>openPractice('grammar',id)}><Text style={styles.topicButtonText}>دستور تکمیلی · {item.title}</Text><ChevronLeft size={16} color={Palette.primary}/></Pressable>:null;})}
-                  {selected.id === 4 && b2WorkshopLinks(section.id,topic.number).map(id=>{const item=b2Workshops(course.id).find(task=>task.id===id);return item?<Pressable key={`workshop-${id}`} accessibilityRole="button" accessibilityLabel={`باز کردن کارگاه ${item.title}`} style={styles.topicButton} onPress={()=>openPractice('workshop',id)}><Text style={styles.topicButtonText}>کارگاه مرتبط · {item.title}</Text><ChevronLeft size={16} color={Palette.primary}/></Pressable>:null;})}
+                  {selected.id === 4 && b2GrammarLinks(europeanId!,section.id,topic.number).map(id=>{const item=b2GrammarLab(europeanId!).find(card=>card.id===id);return item?<Pressable key={`grammar-${id}`} accessibilityRole="button" accessibilityLabel={`باز کردن نکتهٔ دستور ${item.title}`} style={styles.topicButton} onPress={()=>openPractice('grammar',id)}><Text style={styles.topicButtonText}>دستور تکمیلی · {item.title}</Text><ChevronLeft size={16} color={Palette.primary}/></Pressable>:null;})}
+                  {selected.id === 4 && b2WorkshopLinks(section.id,topic.number).map(id=>{const item=b2Workshops(europeanId!).find(task=>task.id===id);return item?<Pressable key={`workshop-${id}`} accessibilityRole="button" accessibilityLabel={`باز کردن کارگاه ${item.title}`} style={styles.topicButton} onPress={()=>openPractice('workshop',id)}><Text style={styles.topicButtonText}>کارگاه مرتبط · {item.title}</Text><ChevronLeft size={16} color={Palette.primary}/></Pressable>:null;})}
                   {(selected.id===3 || selected.id===4) && studioLinks(selected.id===3?'b1':'b2',section.id,topic.number).map(id=>{const item=learningStudio(selected.id===3?'b1':'b2').find(task=>task.id===id);return item?<Pressable key={`studio-${id}`} accessibilityRole="button" accessibilityLabel={`باز کردن استودیو ${item.title}`} style={styles.topicButton} onPress={()=>openPractice('studio',id)}><Text style={styles.topicButtonText}>استودیوی مرتبط · {item.title}</Text><ChevronLeft size={16} color={Palette.primary}/></Pressable>:null;})}
                   {topic.relatedLessonIds.map(id => {
                     const item = selectedLessons.find(lesson => lesson.id === id);

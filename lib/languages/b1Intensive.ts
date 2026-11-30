@@ -1,6 +1,6 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 import type {B2Workshop} from './b2Workshops';
-type Local=Record<NewLanguageId,string>;
+type Local=Record<EuropeanLanguageId,string>;
 type Source=Omit<B2Workshop,'text'|'model'|'spokenModel'> & {texts:Local;models:Local;spoken:Local};
 /** Fictional B1 situations; the same facts are expressed in each language. */
 const entries:readonly Source[]=[
@@ -101,4 +101,4 @@ const entries:readonly Source[]=[
  de:'In meiner Familie fragen wir oft, ob der Gastgeber etwas braucht. Aber die Gewohnheiten können je nach Person unterschiedlich sein. Wie ist es bei dir? Bringt man manchmal einen Nachtisch mit? Ich frage lieber vorher.',
  es:'En mi familia solemos preguntar si el anfitrión necesita algo. Pero las costumbres pueden ser diferentes según la persona. ¿Y en tu casa? ¿Se lleva a veces un postre? Yo prefiero preguntar antes de decidir.'}}
 ];
-export function b1Intensive(id:NewLanguageId):readonly B2Workshop[]{return entries.map(({texts,models,spoken,...rest})=>({...rest,text:texts[id],model:models[id],spokenModel:spoken[id]}));}
+export function b1Intensive(id:EuropeanLanguageId):readonly B2Workshop[]{return entries.map(({texts,models,spoken,...rest})=>({...rest,text:texts[id],model:models[id],spokenModel:spoken[id]}));}

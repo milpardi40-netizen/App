@@ -2,12 +2,12 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import {useEffect,useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
 import {branchConversations,type BranchConversation} from '@/lib/languages/branchConversations';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {playStarterSpeech,stopStarterSpeech} from '@/lib/starterSpeech';
 import { narrationRate } from '@/lib/narration';
 import {Typography} from '@/lib/theme';
 import {toPersianDigits as fa} from '@/lib/format';
-function Conversation({task,language,locale}:{task:BranchConversation;language:NewLanguageId;locale:string}){
+function Conversation({task,language,locale}:{task:BranchConversation;language:EuropeanLanguageId;locale:string}){
  const [nodeId,setNodeId]=useState('start'),[chosen,setChosen]=useState<number|null>(null),[history,setHistory]=useState<{message:string;response:string}[]>([]),[finished,setFinished]=useState(false),[error,setError]=useState('');
  const node=task.nodes.find(x=>x.id===nodeId);if(!node)return null;const selected=chosen===null?undefined:node.options[chosen];
  const speak=(text:string)=>{setError('');void playStarterSpeech(locale, text, narrationRate(locale, 'listen'),()=>setError('پخش صدا در دسترس نیست.'),()=>setError('صدای منطقه‌ای تأیید نشد؛ تلفظ ممکن است متفاوت باشد.'));};
@@ -20,7 +20,7 @@ function Conversation({task,language,locale}:{task:BranchConversation;language:N
  {selected&&<><Text accessibilityLiveRegion="polite" style={selected.appropriate?s.good:s.error}>{selected.feedbackFa}</Text><Pressable accessibilityRole="button" accessibilityLabel={`شنیدن پاسخ انتخاب‌شده ${task.title}`} onPress={()=>speak(selected.text[language])} style={s.action}><Text style={s.actionText}>شنیدن پاسخ انتخاب‌شده</Text></Pressable>{selected.appropriate&&<Pressable accessibilityRole="button" onPress={advance} style={s.next}><Text style={s.nextText}>{selected.next?'ادامهٔ این مسیر':'پایان گفت‌وگو'}</Text></Pressable>}</>}
  </>}{!!error&&<Text accessibilityRole="alert" style={s.error}>{error}</Text>}</View>;
 }
-export default function StarterBranchConversations({level,language,locale}:{level:'b1'|'b2';language:NewLanguageId;locale:string}){
+export default function StarterBranchConversations({level,language,locale}:{level:'b1'|'b2';language:EuropeanLanguageId;locale:string}){
  const [open,setOpen]=useState(false),[active,setActive]=useState<string|null>(null);const items=branchConversations(level);const task=items.find(x=>x.id===active);useEffect(()=>()=>{void stopStarterSpeech();},[language,level]);
  return <View style={s.card}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>{if(open)void stopStarterSpeech();setOpen(v=>!v);}} style={s.toggle}><Text style={s.title}>گفت‌وگوی شاخه‌ای {level.toUpperCase()}</Text><Text style={s.title}>{open?'−':'+'}</Text></Pressable>{open&&<><View style={s.row}>{items.map(item=><Pressable key={item.id} accessibilityRole="button" accessibilityState={{selected:item.id===active}} accessibilityLabel={`انتخاب گفت‌وگو ${item.title}`} onPress={()=>{void stopStarterSpeech();setActive(item.id);}} style={[s.choice,item.id===active&&s.selected]}><Text style={s.body}>{item.title}</Text></Pressable>)}</View>{task&&<Conversation key={`${language}-${level}-${task.id}`} task={task} language={language} locale={locale}/>}</>}</View>;
 }

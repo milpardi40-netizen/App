@@ -1,4 +1,4 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 import type {B1ProductionPrompt} from './b1Production';
 const entries:Record<string,readonly [string,string,readonly string[]]>={
  'mixed-conditions':['یک تصمیم فرضی گذشته و پیامد احتمالی آن در زمان حال را توضیح دهید.','دو شرط ترکیبی در جهت‌های زمانی متفاوت بنویسید و تفاوت فرض با واقعیت را توضیح دهید.',['زمان شرط و نتیجه را مشخص کرده‌اید؟','فرض را به جای واقعیت قطعی معرفی نکرده‌اید؟']],
@@ -19,5 +19,5 @@ const entries:Record<string,readonly [string,string,readonly string[]]>={
  'interview-expertise':['در مصاحبه موقعیت، اقدام، نتیجه و محدودیت یک تجربهٔ فرضی را توضیح دهید.','پاسخ مصاحبه‌ای دربارهٔ حل مسئله بنویسید و از ادعاهای غیرقابل اثبات پرهیز کنید.',['اقدام خود و نتیجه از هم تفکیک شده‌اند؟','محدودیت یا درس آموخته‌شده آمده است؟']],
  'media-analysis':['یک اثر رسانه‌ای فرضی را با شرح ادعا، شواهد، دیدگاه غایب و ارزیابی نقد کنید.','نقدی منسجم با مثال، ارزیابی کیفیت شواهد و نتیجه‌ای متناسب با اطلاعات بنویسید.',['ادعای سازنده از نظر خودتان جداست؟','شواهد و دیدگاه‌های غایب بررسی شده‌اند؟']],
 };
-export function b2Production(language:NewLanguageId,lessonId:string):B1ProductionPrompt|undefined{const prefix=`${language}-b2-`;if(!lessonId.startsWith(prefix))return;const p=entries[lessonId.slice(prefix.length)];return p?{speaking:p[0],writing:p[1],checklist:p[2]}:undefined;}
+export function b2Production(language:EuropeanLanguageId,lessonId:string):B1ProductionPrompt|undefined{const prefix=`${language}-b2-`;if(!lessonId.startsWith(prefix))return;const p=entries[lessonId.slice(prefix.length)];return p?{speaking:p[0],writing:p[1],checklist:p[2]}:undefined;}
 export const B2_PRODUCTION_SLUGS=Object.keys(entries);

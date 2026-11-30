@@ -76,10 +76,15 @@ const COURSE_WELCOME: Record<string, { title: string; text: string }> = {
   de: { title: 'آلمانی', text: 'از نخستین سلام تا گفت‌وگوی روزمره.' },
   fr: { title: 'فرانسوی', text: 'از نخستین سلام تا گفت‌وگوی روزمره.' },
   es: { title: 'اسپانیایی', text: 'از نخستین سلام تا گفت‌وگوی روزمره.' },
+  iq: { title: 'عربی عراقی', text: 'جمله‌های واقعاً عراقی برای زیارت و سفر عراق؛ از اولین سلام تا مرقد.' },
 };
 
 export default function StarterHome({course}: {course: StarterCourse}) {
-  const readiness = useMemo(() => courseReadiness(course.id as 'de' | 'fr' | 'es', auditLessonsFromLearning(course.lessons as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>)), [course]);
+  // Iraqi readiness needs a curated Iraqi frequency list, which does not exist yet —
+  // rather than show the learner a number scored against the wrong corpus, the level bar is hidden for /learn/iq.
+  const readiness = useMemo(() => (course.id === 'iq'
+    ? null
+    : courseReadiness(course.id, auditLessonsFromLearning(course.lessons as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>))), [course]);
   const {lessons, levels} = course;
   const { width } = useWindowDimensions();
   const compact = width < 640;
@@ -204,7 +209,7 @@ export default function StarterHome({course}: {course: StarterCourse}) {
                         <Text style={styles.levelDesc} numberOfLines={1}>{level.description}</Text>
                         <Text style={styles.levelStats}>{progressLabel(snapshot?.levels[level.id])} · {level.status === 'planned' ? 'در نقشهٔ آینده' : 'محتوای موجود'}</Text>
                         <EnglishProgressTrack value={count.percent ?? 0} color={level.color} height={5} />
-                        <LevelReadinessLine course={readiness} levelId={level.id} color={level.color} />
+                        {readiness ? <LevelReadinessLine course={readiness} levelId={level.id} color={level.color} /> : null}
                       </View>
                       <ChevronLeft size={18} color={HomeColors.muted} />
                     </Pressable>

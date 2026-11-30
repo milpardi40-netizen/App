@@ -1,7 +1,7 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 import type {A1Checkpoint} from './a1Checkpoint';
 /** Independent self-practice, not an assessment or certificate. */
-export const A2_CHECKPOINT:Record<NewLanguageId,A1Checkpoint>={
+export const A2_CHECKPOINT:Record<EuropeanLanguageId,A1Checkpoint>={
  fr:{questions:[
   {kind:'listening',text:'Bonjour Léa, je ne peux pas venir au café à trois heures parce que je travaille. Est-ce qu’on peut se retrouver à cinq heures ?',question:'چرا گوینده ساعت سه نمی‌تواند بیاید؟',choices:['کار می‌کند','بیمار است','به سفر می‌رود'],correctIndex:0,explanation:'گوینده می‌گوید parce que je travaille: چون کار می‌کنم.'},
   {kind:'listening',text:'Hier, j’ai pris le train pour Lyon. Ensuite, j’ai visité le musée avec mon frère.',question:'پس از سفر با قطار چه کرد؟',choices:['به بازار رفت','از موزه دیدن کرد','به خانه برگشت'],correctIndex:1,explanation:'j’ai visité le musée یعنی از موزه دیدن کردم.'},

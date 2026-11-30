@@ -1,7 +1,7 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 import type {A1Checkpoint} from './a1Checkpoint';
 /** Independent practice messages, not a standardized test or certification. */
-export const B1_CHECKPOINT:Record<NewLanguageId,A1Checkpoint>={
+export const B1_CHECKPOINT:Record<EuropeanLanguageId,A1Checkpoint>={
  fr:{questions:[
   {kind:'listening',text:'Bonjour, c’est Léa. Je devais arriver à dix heures, mais mon train a été annulé. Je prendrai le suivant et j’arriverai vers onze heures. Peux-tu prévenir l’équipe ?',question:'چرا لئا دیر می‌رسد؟',choices:['قطارش لغو شده است','جلسه را فراموش کرده است','هوا بسیار گرم است'],correctIndex:0,explanation:'mon train a été annulé یعنی قطارم لغو شد.'},
   {kind:'listening',text:'Quand j’étais enfant, je vivais à la campagne. Puis, à dix-huit ans, j’ai déménagé en ville pour étudier. Aujourd’hui, je retourne souvent voir ma famille.',question:'چرا گوینده به شهر رفت؟',choices:['برای کار در بیمارستان','برای تحصیل','برای گردش'],correctIndex:1,explanation:'pour étudier یعنی برای تحصیل.'},

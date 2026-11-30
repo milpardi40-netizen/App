@@ -1,9 +1,9 @@
-import type { NewLanguageId, SentenceSeed } from './newCourses';
+import type { EuropeanLanguageId, SentenceSeed } from './newCourses';
 import type { A1SkillTask } from './a1Skills';
 
 /** First A2 topic only. These are introductory lessons, not complete A2 coverage. */
 type Intro = {slug:string; title:string; subtitle:string; situation:string; teachingFa:string; rows:SentenceSeed[]};
-export const A2_FIRST_LESSONS: Record<NewLanguageId, Intro> = {
+export const A2_FIRST_LESSONS: Record<EuropeanLanguageId, Intro> = {
   fr: {
     slug:'present', title:'گسترش جمله‌ها در زمان حال', subtitle:'کار، زمان و مکان در زمان حال',
     situation:'با همکارتان دربارهٔ کار و برنامهٔ امروز گفت‌وگو می‌کنید.',
@@ -64,7 +64,7 @@ export const A2_FIRST_LESSONS: Record<NewLanguageId, Intro> = {
 };
 
 /** Listening and reading messages are separate from the lesson sentences. */
-export const A2_FIRST_SKILLS: Record<NewLanguageId, readonly A1SkillTask[]> = {
+export const A2_FIRST_SKILLS: Record<EuropeanLanguageId, readonly A1SkillTask[]> = {
  fr:[
   {kind:'listening', passage:'Aujourd’hui, je travaille à la maison. Je commence à huit heures et je finis à quatre heures.', promptFa:'گوینده امروز کجا کار می‌کند؟', choices:['در خانه','در ایستگاه','در اداره'], correctIndex:0, explanationFa:'à la maison یعنی در خانه.'},
   {kind:'reading', passage:'Bonjour Léa, je termine à six heures. Après le travail, je retrouve Karim devant la gare. À bientôt !', promptFa:'گوینده بعد از کار چه کسی را می‌بیند؟', choices:['لئا','کریم','همکارش'], correctIndex:1, explanationFa:'je retrouve Karim یعنی کریم را می‌بینم.'},

@@ -1,4 +1,4 @@
-import type {NewLanguageId,SentenceSeed} from './newCourses';
+import type {EuropeanLanguageId,SentenceSeed} from './newCourses';
 import type {TopicIntro} from './a1TopicIntroductions';
 import type {A1SkillTask} from './a1Skills';
 import type {A2GrammarPattern} from './a2Grammar';
@@ -204,10 +204,10 @@ rows:[
 ],patterns:{fr:[['bien que + subjonctif','تضاد را بیان می‌کند و فعل بند وابسته به subjonctif می‌رود.',4],['sans + infinitif','نبود پاسخ قطعی را در کنار اقدام فیلم بیان می‌کند.',6]],de:[['obwohl + Nebensatz','تضاد با فعل پایانی در بند وابسته بیان می‌شود.',4],['ohne … zu + Infinitiv','نبود نتیجهٔ نهایی را با فاعل مشترک بیان می‌کند.',6]],es:[['aunque + indicativo','در این جمله تضاد با واقعیتی بیان‌شده آمده است.',4],['sin + infinitivo','نبود پاسخ نهایی را بیان می‌کند.',6]]}},
 ];
 const units:readonly B1Unit[]=[...baseUnits,...B2_EXPANSION];
-const rowIndex:Record<NewLanguageId,2|3|4>={fr:2,de:3,es:4};
-const msgIndex:Record<NewLanguageId,4|5|6>={fr:4,de:5,es:6};
-export function b2Units(id:NewLanguageId):TopicIntro[]{return units.map(u=>({slug:u.slug,title:u.title,subtitle:'تمرین ارتباط پیشرفته B2',situation:u.situation,teachingFa:`${u.notes[id]} آوانویسی فارسی تقریبی است.`,rows:u.rows.map(r=>{const [text,pronunciation,word]=r[rowIndex[id]];return [text,r[0],pronunciation,word,r[1]] as SentenceSeed;})}));}
-export function b2UnitSkills(id:NewLanguageId):Record<string,readonly A1SkillTask[]>{return Object.fromEntries(units.map(u=>[`${id}-b2-${u.slug}`,u.messages.map((m,i)=>{const choices=[m[2],m[3]];choices.splice(i+1,0,m[1]);return {kind:i===0?'listening':'reading',passage:m[msgIndex[id]],promptFa:m[0],choices,correctIndex:i+1,explanationFa:`بر اساس پیام، پاسخ «${m[1]}» است.`};})]));}
-export function b2GrammarPatterns(id:NewLanguageId,lessonId:string):A2GrammarPattern[]{const prefix=`${id}-b2-`;if(!lessonId.startsWith(prefix))return [];return (units.find(u=>u.slug===lessonId.slice(prefix.length))?.patterns[id]??[]).map(([form,explanationFa,example])=>({form,explanationFa,example}));}
-export function countB2GrammarPatterns(id:NewLanguageId,ids:readonly string[]):number{return new Set(ids.flatMap(lessonId=>b2GrammarPatterns(id,lessonId).map(p=>p.form))).size;}
+const rowIndex:Record<EuropeanLanguageId,2|3|4>={fr:2,de:3,es:4};
+const msgIndex:Record<EuropeanLanguageId,4|5|6>={fr:4,de:5,es:6};
+export function b2Units(id:EuropeanLanguageId):TopicIntro[]{return units.map(u=>({slug:u.slug,title:u.title,subtitle:'تمرین ارتباط پیشرفته B2',situation:u.situation,teachingFa:`${u.notes[id]} آوانویسی فارسی تقریبی است.`,rows:u.rows.map(r=>{const [text,pronunciation,word]=r[rowIndex[id]];return [text,r[0],pronunciation,word,r[1]] as SentenceSeed;})}));}
+export function b2UnitSkills(id:EuropeanLanguageId):Record<string,readonly A1SkillTask[]>{return Object.fromEntries(units.map(u=>[`${id}-b2-${u.slug}`,u.messages.map((m,i)=>{const choices=[m[2],m[3]];choices.splice(i+1,0,m[1]);return {kind:i===0?'listening':'reading',passage:m[msgIndex[id]],promptFa:m[0],choices,correctIndex:i+1,explanationFa:`بر اساس پیام، پاسخ «${m[1]}» است.`};})]));}
+export function b2GrammarPatterns(id:EuropeanLanguageId,lessonId:string):A2GrammarPattern[]{const prefix=`${id}-b2-`;if(!lessonId.startsWith(prefix))return [];return (units.find(u=>u.slug===lessonId.slice(prefix.length))?.patterns[id]??[]).map(([form,explanationFa,example])=>({form,explanationFa,example}));}
+export function countB2GrammarPatterns(id:EuropeanLanguageId,ids:readonly string[]):number{return new Set(ids.flatMap(lessonId=>b2GrammarPatterns(id,lessonId).map(p=>p.form))).size;}
 export const B2_UNIT_SLUGS=units.map(u=>u.slug);

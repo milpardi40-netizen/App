@@ -1,4 +1,4 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import { a2ExpansionPatterns } from './a2Expansion';
 
 /** A pattern is an authored, reusable structure, not an inferred sentence count.
@@ -7,7 +7,7 @@ import { a2ExpansionPatterns } from './a2Expansion';
 export type A2GrammarPattern = { form:string; explanationFa:string; example:number };
 type PatternTuple = readonly [form:string, explanationFa:string, example:number];
 type LessonPatterns = Readonly<Record<string, readonly PatternTuple[]>>;
-const data:Record<NewLanguageId,LessonPatterns> = {
+const data:Record<EuropeanLanguageId,LessonPatterns> = {
  de:{
   present:[
    ['Verb + Subjekt + …?','در پرسش بله یا خیر، فعل صرف‌شده پیش از فاعل می‌آید.',1],
@@ -233,7 +233,7 @@ const data:Record<NewLanguageId,LessonPatterns> = {
  },
 };
 
-export function a2GrammarPatterns(id:NewLanguageId, lessonId:string): A2GrammarPattern[] {
+export function a2GrammarPatterns(id:EuropeanLanguageId, lessonId:string): A2GrammarPattern[] {
   const prefix=`${id}-a2-`;
   if (!lessonId.startsWith(prefix)) return [];
   return [...(data[id][lessonId.slice(prefix.length)] ?? []).map(([form,explanationFa,example])=>({form,explanationFa,example})), ...a2ExpansionPatterns(id,lessonId)];
@@ -241,6 +241,6 @@ export function a2GrammarPatterns(id:NewLanguageId, lessonId:string): A2GrammarP
 
 /** A level count uses the exact canonical form shared by lessons; explanatory
  * text and occurrences of that same form do not inflate the count. */
-export function countA2GrammarPatterns(id:NewLanguageId, lessonIds:readonly string[]): number {
+export function countA2GrammarPatterns(id:EuropeanLanguageId, lessonIds:readonly string[]): number {
   return new Set(lessonIds.flatMap(lessonId=>a2GrammarPatterns(id,lessonId).map(p=>p.form))).size;
 }

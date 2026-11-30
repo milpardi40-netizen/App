@@ -7,7 +7,7 @@ module.exports = function(api) {
   const {types:t}=api;
   const p=policy();
   const active=new Set(p.languages);
-  const prefixes={ENGLISH:'en',RUSSIAN:'ru',TURKISH:'tr',GERMAN:'de',FRENCH:'fr',SPANISH:'es',ARABIC:'ar',EN:'en',RU:'ru',TR:'tr',DE:'de',FR:'fr',ES:'es',AR:'ar'};
+  const prefixes={ENGLISH:'en',RUSSIAN:'ru',TURKISH:'tr',GERMAN:'de',FRENCH:'fr',SPANISH:'es',ARABIC:'ar',IRAQI:'iq',EN:'en',RU:'ru',TR:'tr',DE:'de',FR:'fr',ES:'es',AR:'ar',IQ:'iq'};
   function filename(state){return path.relative(ROOT,state.filename||state.file.opts.filename||'').replaceAll('\\','/');}
   const emptyFor = node => {
     while(t.isTSAsExpression(node)||t.isTSSatisfiesExpression(node))node=node.expression;
@@ -31,7 +31,7 @@ module.exports = function(api) {
       const file=filename(state);
       const key=node.node.computed?null:t.isIdentifier(node.node.key)?node.node.key.name:node.node.key.value;
       const contentTable=['lib/languages/pronunciationCourse.ts','lib/content/labLessons.generated.ts','lib/languages/wordLabCore.ts'].includes(file);
-      if(contentTable&&typeof key==='string'&&['en','ru','tr','de','fr','es','ar'].includes(key)&&!active.has(key)) {
+      if(contentTable&&typeof key==='string'&&['en','ru','tr','de','fr','es','ar','iq'].includes(key)&&!active.has(key)) {
         // Keep the table's shape so shared callers get an empty collection.
         node.node.value=t.arrayExpression([]);
       }

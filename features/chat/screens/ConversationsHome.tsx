@@ -39,6 +39,7 @@ const CONVERSATION_COPY = {
   fr: { shortName: 'فرانسوی' },
   es: { shortName: 'اسپانیایی' },
   ar: { shortName: 'عربی' },
+  iq: { shortName: 'عربی عراقی' },
 };
 
 const toSharedLanguage = (value: string | null | undefined): SharedLanguage | null =>

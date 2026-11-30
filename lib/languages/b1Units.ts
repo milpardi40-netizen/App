@@ -1,5 +1,5 @@
 import {b1VocabularyMeaning} from './b1VocabularyCorrections';
-import type {NewLanguageId,SentenceSeed} from './newCourses';
+import type {EuropeanLanguageId,SentenceSeed} from './newCourses';
 import type {TopicIntro} from './a1TopicIntroductions';
 import type {A1SkillTask} from './a1Skills';
 import type {A2GrammarPattern} from './a2Grammar';
@@ -9,7 +9,7 @@ type Local=readonly [text:string,pronunciation:string,word:string];
 type Row=readonly [fa:string,meaning:string,fr:Local,de:Local,es:Local];
 type Message=readonly [question:string,answer:string,wrong1:string,wrong2:string,fr:string,de:string,es:string];
 type Pattern=readonly [form:string,explanationFa:string,example:number];
-export type B1Unit={slug:string;title:string;situation:string;notes:Record<NewLanguageId,string>;rows:readonly Row[];messages:readonly [Message,Message];patterns:Record<NewLanguageId,readonly Pattern[]>};
+export type B1Unit={slug:string;title:string;situation:string;notes:Record<EuropeanLanguageId,string>;rows:readonly Row[];messages:readonly [Message,Message];patterns:Record<EuropeanLanguageId,readonly Pattern[]>};
 
 /** B1 lessons use language-specific expressions; Iranian transliterations are
  * approximate. Independent messages are separate from the examples. */
@@ -305,10 +305,10 @@ const baseUnits:readonly B1Unit[]=[
 
 ];
 const units:readonly B1Unit[]=[...baseUnits,...B1_EXPANSION];
-const rowIndex:Record<NewLanguageId,2|3|4>={fr:2,de:3,es:4};
-const msgIndex:Record<NewLanguageId,4|5|6>={fr:4,de:5,es:6};
-export function b1Units(id:NewLanguageId):TopicIntro[]{return units.map(u=>({slug:u.slug,title:u.title,subtitle:'تمرین ارتباط مستقل B1',situation:u.situation,teachingFa:`${u.notes[id]} آوانویسی فارسی تقریبی است.`,rows:u.rows.map((r,index)=>{const [text,pronunciation,word]=r[rowIndex[id]];return [text,r[0],pronunciation,word,b1VocabularyMeaning(`${id}-b1-${u.slug}`,index,word,r[1])] as SentenceSeed;})}));}
-export function b1UnitSkills(id:NewLanguageId):Record<string,readonly A1SkillTask[]>{return Object.fromEntries(units.map(u=>[`${id}-b1-${u.slug}`,u.messages.map((m,i)=>{const choices=[m[2],m[3]];choices.splice(i+1,0,m[1]);return {kind:i===0?'listening':'reading',passage:m[msgIndex[id]],promptFa:m[0],choices,correctIndex:i+1,explanationFa:`بر اساس پیام، پاسخ «${m[1]}» است.`};})]));}
-export function b1GrammarPatterns(id:NewLanguageId,lessonId:string):A2GrammarPattern[]{const prefix=`${id}-b1-`;if(!lessonId.startsWith(prefix))return [];return (units.find(u=>u.slug===lessonId.slice(prefix.length))?.patterns[id]??[]).map(([form,explanationFa,example])=>({form,explanationFa,example}));}
-export function countB1GrammarPatterns(id:NewLanguageId,lessonIds:readonly string[]):number{return new Set(lessonIds.flatMap(lessonId=>b1GrammarPatterns(id,lessonId).map(p=>p.form))).size;}
+const rowIndex:Record<EuropeanLanguageId,2|3|4>={fr:2,de:3,es:4};
+const msgIndex:Record<EuropeanLanguageId,4|5|6>={fr:4,de:5,es:6};
+export function b1Units(id:EuropeanLanguageId):TopicIntro[]{return units.map(u=>({slug:u.slug,title:u.title,subtitle:'تمرین ارتباط مستقل B1',situation:u.situation,teachingFa:`${u.notes[id]} آوانویسی فارسی تقریبی است.`,rows:u.rows.map((r,index)=>{const [text,pronunciation,word]=r[rowIndex[id]];return [text,r[0],pronunciation,word,b1VocabularyMeaning(`${id}-b1-${u.slug}`,index,word,r[1])] as SentenceSeed;})}));}
+export function b1UnitSkills(id:EuropeanLanguageId):Record<string,readonly A1SkillTask[]>{return Object.fromEntries(units.map(u=>[`${id}-b1-${u.slug}`,u.messages.map((m,i)=>{const choices=[m[2],m[3]];choices.splice(i+1,0,m[1]);return {kind:i===0?'listening':'reading',passage:m[msgIndex[id]],promptFa:m[0],choices,correctIndex:i+1,explanationFa:`بر اساس پیام، پاسخ «${m[1]}» است.`};})]));}
+export function b1GrammarPatterns(id:EuropeanLanguageId,lessonId:string):A2GrammarPattern[]{const prefix=`${id}-b1-`;if(!lessonId.startsWith(prefix))return [];return (units.find(u=>u.slug===lessonId.slice(prefix.length))?.patterns[id]??[]).map(([form,explanationFa,example])=>({form,explanationFa,example}));}
+export function countB1GrammarPatterns(id:EuropeanLanguageId,lessonIds:readonly string[]):number{return new Set(lessonIds.flatMap(lessonId=>b1GrammarPatterns(id,lessonId).map(p=>p.form))).size;}
 export const B1_UNIT_SLUGS=units.map(u=>u.slug);

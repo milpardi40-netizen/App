@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { TopicIntro } from './a1TopicIntroductions';
 
 /** Short social-situation lessons with explicitly authored utterances. */
-export const A1_SOCIAL_INTROS: Record<NewLanguageId,TopicIntro[]> = {
+export const A1_SOCIAL_INTROS: Record<EuropeanLanguageId,TopicIntro[]> = {
   fr:[
     {slug:'social-chat',title:'مکالمه در موقعیت‌های اجتماعی',subtitle:'آشنایی کوتاه در یک جمع',situation:'در یک جمع دوستانه با شخص تازه‌ای صحبت می‌کنید.',teachingFa:'در جمع دوستانه می‌توانید از tu استفاده کنید. برای خوش‌آمدگویی Bienvenue و برای پرسیدن حال Ça va ? رایج است. در آشنایی رسمی vous مناسب‌تر است. آوانویسی تقریبی است.',rows:[
       ['Salut ! Tu es nouvelle ici ?','سلام! اینجا تازه‌واردی؟ (مخاطب زن)','سَلو! تو اِ نووِل ایسی','nouvelle','تازه‌وارد، زن'],['Oui, je suis nouvelle.','بله، من تازه‌واردم. (گوینده زن)','وی، ژُ سوی نووِل','nouvelle','تازه‌وارد، زن'],

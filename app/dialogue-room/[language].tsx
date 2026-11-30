@@ -43,7 +43,7 @@ function pickLessonId(ids: readonly string[], completed: readonly string[], less
   return ids.find(id => !completed.includes(id)) ?? ids[ids.length - 1] ?? null;
 }
 
-const ROOM_LANGUAGES = ['en', 'ru', 'tr', 'de', 'fr', 'es', 'ar'] as const;
+const ROOM_LANGUAGES = ['en', 'ru', 'tr', 'de', 'fr', 'es', 'ar', 'iq'] as const;
 
 async function resolveRoomLesson(rawLanguage: string, lessonIdParam: string): Promise<RoomLesson | null> {
   // An unknown or missing language must never end in a dead end: fall back to the first course.
@@ -80,7 +80,8 @@ async function resolveFor(language: string, lessonIdParam: string): Promise<Room
     }
     case 'de':
     case 'fr':
-    case 'es': {
+    case 'es':
+    case 'iq': {
       const course = NEW_COURSES[language];
       if (!course) return null;
       const completed = await completedOf(course.progress);
@@ -116,6 +117,7 @@ function speakFor(language: string, locale: string, pitch?: number, slow = false
       case 'de':
       case 'fr':
       case 'es':
+      case 'iq':
         void playStarterSpeech(locale, text, narrationRate(locale, slow ? 'slow' : 'normal'), onDone, undefined, onDone, { pitch });
         return;
       case 'ar':

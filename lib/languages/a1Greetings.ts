@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
 /** A first new topic-specific lesson per language; the rest of the syllabus remains planned. */
-export const A1_GREETINGS: Record<NewLanguageId, A1Seed> = {
+export const A1_GREETINGS: Record<EuropeanLanguageId, A1Seed> = {
   fr:{slug:'greetings',title:'سلام و احوال‌پرسی',subtitle:'سلام، احوال‌پرسی و خداحافظی در فرانسه',
     situation:'در کلاس زبان با یک هم‌کلاسی تازه آشنا می‌شوید و در پایان خداحافظی می‌کنید.',
     teachingFa:'Bonjour در برخورد روزانه به کار می‌رود و salut دوستانه‌تر است. برای یک دوست از tu و برای خطاب رسمی یا جمع از vous استفاده کنید. در مثال enchantée گوینده زن است؛ شکل مذکر enchanté نوشته می‌شود. آوانویسی فارسی تقریبی است.',

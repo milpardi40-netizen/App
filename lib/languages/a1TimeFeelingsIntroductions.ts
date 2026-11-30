@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { TopicIntro } from './a1TopicIntroductions';
 
 /** Introductory examples for user-requested time, feelings and comparison topics. */
-export const A1_TIME_FEELINGS_INTROS: Record<NewLanguageId,TopicIntro[]> = {
+export const A1_TIME_FEELINGS_INTROS: Record<EuropeanLanguageId,TopicIntro[]> = {
   fr:[
     {slug:'past-events',title:'گذشته و اتفاق‌های اخیر',subtitle:'نمونه‌های آغازین passé composé',situation:'با یک دوست دربارهٔ کارهایی که انجام داده‌اید صحبت می‌کنید.',teachingFa:'hier یعنی دیروز. برای شروع، j’ai travaillé hier را به‌صورت عبارت «دیروز کار کردم» تمرین کنید. شکل فعل‌ها را همراه جمله یاد بگیرید. آوانویسی تقریبی است.',rows:[
       ['Tu as travaillé hier ?','دیروز کار کردی؟','تو آ تْغاوایه اِیِغ','travaillé','کار کرده'],['Oui, j’ai travaillé hier.','بله، دیروز کار کردم.','وی، ژِ تْغاوایه اِیِغ','hier','دیروز'],

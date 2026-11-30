@@ -10,12 +10,12 @@ import {topicPracticePlan} from '@/lib/languages/topicPracticePlans';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
 import {b1UnitSkills,b1GrammarPatterns} from '@/lib/languages/b1Units';
 import {b2UnitSkills,b2GrammarPatterns} from '@/lib/languages/b2Units';
-import type {NewLanguageId,StarterLesson} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId,StarterLesson} from '@/lib/languages/newCourses';
 import {playStarterSpeech,stopStarterSpeech} from '@/lib/starterSpeech';
 import { narrationRate } from '@/lib/narration';
 import {Typography} from '@/lib/theme';
 
-type Props={level:'b1'|'b2';section:'foundation'|'survival';number:number;title:string;language:NewLanguageId;locale:string;lessons:StarterLesson[]};
+type Props={level:'b1'|'b2';section:'foundation'|'survival';number:number;title:string;language:EuropeanLanguageId;locale:string;lessons:StarterLesson[]};
 function Practice({level,section,number,title,language,locale,lessons}:Props){
  const plan=topicPracticePlan(level,section,number,language);
  const [lessonId,setLessonId]=useState(lessons[0]?.id),[error,setError]=useState('');

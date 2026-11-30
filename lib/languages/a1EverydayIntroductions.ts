@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { TopicIntro } from './a1TopicIntroductions';
 
 /** Short, lesson-specific introductions to the final Foundation topics. */
-export const A1_EVERYDAY_INTROS: Record<NewLanguageId,TopicIntro[]> = {
+export const A1_EVERYDAY_INTROS: Record<EuropeanLanguageId,TopicIntro[]> = {
   fr:[
     {slug:'location',title:'مکان و موقعیت مکانی',subtitle:'اینجا، آنجا و نزدیک',situation:'جای کتاب و کیف را در کلاس می‌پرسید.',teachingFa:'où مکان را می‌پرسد؛ ici یعنی اینجا و là یعنی آنجا. près de و loin de نزدیکی و دوری را نشان می‌دهند. آوانویسی تقریبی است.',rows:[
       ['Où est le livre ?','کتاب کجاست؟','او اِ لُ لیوْغ','Où','کجا'],['Il est ici.','اینجاست.','ایل اِ ایسی','ici','اینجا'],

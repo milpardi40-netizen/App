@@ -1,6 +1,6 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 /** Possible oral responses, not official answers or recordings. */
-const models:Record<NewLanguageId,Record<string,string>>={
+const models:Record<EuropeanLanguageId,Record<string,string>>={
 fr:{
  transport:'À mon avis, une nouvelle expérimentation serait utile, mais les résultats des vacances ne suffisent pas pour toute l’année. Je comprends la préoccupation des commerçants. Pourrait-on observer les livraisons pendant l’essai scolaire et publier les données avant de décider ?',
  meeting:'Je soutiens un test limité, à condition que la formation soit incluse dans le budget. Nous devrions comparer le temps nécessaire et les difficultés signalées. Malik, selon vous, quelles informations le groupe indépendant devrait-il examiner en priorité ?',
@@ -35,4 +35,4 @@ es:{
  research:'Participaron veinte voluntarios durante ocho semanas. El tiempo declarado bajó de diez a seis minutos, pero no se midió de forma independiente. Por eso no recomiendo una compra inmediata. Necesitamos una prueba más amplia y una comparación de todos los costes.',
  unexpected:'Antes de la conferencia habíamos revisado la sala. Después, una avería inutilizó el proyector. Empezamos sin proyección y trasladamos los talleres de la tarde. Si hubiéramos reservado un aparato de repuesto, quizá el comienzo habría sufrido menos interrupciones.'}
 };
-export function b2SpokenModel(language:NewLanguageId,scenarioId:string):string|undefined{return models[language][scenarioId];}
+export function b2SpokenModel(language:EuropeanLanguageId,scenarioId:string):string|undefined{return models[language][scenarioId];}

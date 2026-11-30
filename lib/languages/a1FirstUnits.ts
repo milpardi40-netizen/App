@@ -1,4 +1,4 @@
-import type { NewLanguageId, SentenceSeed } from './newCourses';
+import type { EuropeanLanguageId, SentenceSeed } from './newCourses';
 
 /** The first authored A1 units, not a complete CEFR syllabus or certified assessment. */
 export type A1Seed = {
@@ -8,7 +8,7 @@ export type A1Seed = {
   checks: Array<{promptFa: string; choices: number[]; correctIndex: number; explanationFa: string}>;
 };
 
-export const A1_FIRST_UNITS: Record<NewLanguageId, A1Seed[]> = {
+export const A1_FIRST_UNITS: Record<EuropeanLanguageId, A1Seed[]> = {
   de: [
     {
       slug:'profile', title:'آشنایی و اطلاعات شخصی', subtitle:'نام، محل زندگی و زبان',

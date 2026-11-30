@@ -4,7 +4,7 @@ import {useEffect,useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
 import {playStarterSpeech,stopStarterSpeech} from '@/lib/starterSpeech';
 import { narrationRate } from '@/lib/narration';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import type {B2Workshop} from '@/lib/languages/b2Workshops';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
 import StarterPracticeDraft from '@/components/StarterPracticeDraft';
@@ -13,7 +13,7 @@ import {Typography} from '@/lib/theme';
 import {toPersianDigits as fa} from '@/lib/format';
 
 type Mode='listening'|'reading';
-function Receptive({tasks,mode,locale,language}:{tasks:readonly B2Workshop[];mode:Mode;locale:string;language:NewLanguageId}){
+function Receptive({tasks,mode,locale,language}:{tasks:readonly B2Workshop[];mode:Mode;locale:string;language:EuropeanLanguageId}){
  const [answers,setAnswers]=useState<Record<string,number>>({}),[result,setResult]=useState<number|null>(null),[showText,setShowText]=useState<Record<string,boolean>>({}),[error,setError]=useState('');
  const total=tasks.length*2;const complete=tasks.every(task=>task.questions.slice(0,2).every((_,i)=>answers[`${task.id}-${i}`]!==undefined));
  const speak=(text:string)=>{setError('');void playStarterSpeech(locale, text, narrationRate(locale, 'listen'),()=>setError('پخش صدا در دسترس نیست؛ تنظیمات دستگاه را بررسی کنید.'),()=>setError('صدای منطقه‌ای تأیید نشد؛ تلفظ ممکن است متفاوت باشد.'));};
@@ -28,7 +28,7 @@ function WritingReflection(){
  const [ratings,setRatings]=useState<Record<number,number>>({});const items=['خواستهٔ تمرین را پاسخ داده‌ام','ایده‌ها و ترتیب متن روشن‌اند','لحن و واژگان را برای مخاطب بررسی کرده‌ام'];const choices=['نیاز به تمرین','تا حدی','برای این تمرین مناسب'];
  return <View style={s.section}><Text style={s.heading}>خودبازبینی نوشتار</Text>{items.map((item,i)=><View key={item} style={s.question}><Text style={s.body}>{item}</Text><View style={s.row}>{choices.map((choice,j)=><Pressable key={choice} accessibilityRole="radio" accessibilityLabel={`${item}: ${choice}`} accessibilityState={{checked:ratings[i]===j}} onPress={()=>setRatings(v=>({...v,[i]:j}))} style={[s.choice,ratings[i]===j&&s.selected]}><Text style={s.body}>{choice}</Text></Pressable>)}</View></View>)}</View>;
 }
-function Productive({tasks,level,language,locale,independent=false}:{tasks:readonly B2Workshop[];level:'b1'|'b2';language:NewLanguageId;locale:string;independent?:boolean}){
+function Productive({tasks,level,language,locale,independent=false}:{tasks:readonly B2Workshop[];level:'b1'|'b2';language:EuropeanLanguageId;locale:string;independent?:boolean}){
  const [spoken,setSpoken]=useState(false),[written,setWritten]=useState(false),[error,setError]=useState('');const oral=tasks[0],writtenTask=tasks[1];
  const speak=(text:string)=>{setError('');void playStarterSpeech(locale, text, narrationRate(locale, 'listen'),()=>setError('پخش صدا در دسترس نیست.'),()=>setError('صدای منطقه‌ای تأیید نشد؛ تلفظ ممکن است متفاوت باشد.'));};
  return <View style={s.section}><Text style={s.heading}>گفتار</Text><Text style={s.body}>{oral.speaking}</Text><StarterOralSelfReview/>
@@ -37,7 +37,7 @@ function Productive({tasks,level,language,locale,independent=false}:{tasks:reado
  <Text style={s.heading}>نوشتار</Text><Text style={s.body}>{writtenTask.writing}</Text><StarterPracticeDraft label={`نوشتار سنجش ${independent?'مستقل ':''}${level.toUpperCase()}`} storageKey={practiceDraftKey(language,level,'workshop',`${independent?'independent':'assessment'}-${writtenTask.id}`)}/><WritingReflection/>
  <Pressable accessibilityRole="button" accessibilityState={{expanded:written}} style={s.action} onPress={()=>setWritten(v=>!v)}><Text style={s.actionText}>{written?'پنهان کردن نمونهٔ نوشتار':'نمایش نمونهٔ نوشتار'}</Text></Pressable>{written&&<Text style={s.target}>{writtenTask.model}</Text>}</View>;
 }
-export default function StarterSkillsAssessment({language,locale,level,items,independent=false}:{language:NewLanguageId;locale:string;level:'b1'|'b2';items:readonly B2Workshop[];independent?:boolean}){
+export default function StarterSkillsAssessment({language,locale,level,items,independent=false}:{language:EuropeanLanguageId;locale:string;level:'b1'|'b2';items:readonly B2Workshop[];independent?:boolean}){
  const [open,setOpen]=useState(false);useEffect(()=>()=>{void stopStarterSpeech();},[language,level]);
  const listening=items.filter(x=>x.mode==='listening').slice(0,2),reading=items.filter(x=>x.mode==='reading').slice(0,2);if(listening.length<2||reading.length<2)return null;
  return <View style={s.card}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} onPress={()=>{if(open)void stopStarterSpeech();setOpen(v=>!v);}} style={s.toggle}><Text style={s.title}>{independent?'سنجش مستقل چهار مهارت':'سنجش تمرینی چهار مهارت'} {level.toUpperCase()}</Text><Text style={s.title}>{open?'−':'+'}</Text></Pressable>{open&&<><Text style={s.body}>شنیدن و خواندن جداگانه بازخورد گزینه‌ای دارند؛ گفتار و نوشتار با خودبازبینی انجام می‌شوند. {independent?'متن‌ها جدا از درس‌ها و کارگاه‌ها برای این سنجش نوشته شده‌اند؛ پس از تکرار سنجش دیگر ناآشنا نیستند.':'متن‌ها از کارگاه‌های همین سطح انتخاب شده‌اند و ممکن است قبلاً دیده باشید.'} این فعالیت کوتاه، بدون زمان‌بندی و غیررسمی است؛ نمرهٔ آن سنجش معتبر سطح، قبولی یا مدرک نیست. نتیجهٔ گزینه‌ها ذخیره نمی‌شود.</Text><Receptive tasks={listening} mode="listening" language={language} locale={locale}/><Receptive tasks={reading} mode="reading" language={language} locale={locale}/><Productive tasks={reading} level={level} language={language} locale={locale} independent={independent}/></>}</View>;

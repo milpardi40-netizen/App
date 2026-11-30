@@ -17,7 +17,8 @@ export function useCourseHome(id: LanguageId) {
       lessonDone: false, // the plan's dated lesson marker is set on completion, not on a review
       reviewsDue: dueCount, lessonRoute: id === 'en' ? '/course/lesson' : `/learn/${id}/lesson`,
       reviewRoute: id === 'en' ? '/review' : `/learn/${id}/review`,
-      speakRoute: `/learn/${id}/${id === 'ru' ? 'vocabulary' : 'pronunciation'}`,
+      // Iraqi has no pronunciation workshop yet — its daily listening practice is the lesson itself.
+      speakRoute: id === 'ru' ? `/learn/ru/vocabulary` : id === 'iq' ? '/learn/iq/lesson' : `/learn/${id}/pronunciation`,
     }).then(steps => { if (active) setPlan(steps); }).catch(() => undefined);
     return () => { active = false; };
   }, [id, dueCount, snapshot?.progress.updatedAt]));

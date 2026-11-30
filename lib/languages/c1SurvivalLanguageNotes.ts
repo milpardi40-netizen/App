@@ -1,5 +1,5 @@
-import type {NewLanguageId} from './newCourses';
-type Comparison={number:number;explanation:string;difference:string;examples:Record<NewLanguageId,readonly [string,string]>};
+import type {EuropeanLanguageId} from './newCourses';
+type Comparison={number:number;explanation:string;difference:string;examples:Record<EuropeanLanguageId,readonly [string,string]>};
 /** Topic-specific contrasts: actual phrases in each target language, not literal translations of evidence. */
 export const c1SurvivalLanguageNotes:readonly Comparison[]=[
 {number:1,explanation:'در بحث تخصصی می‌توان هدف را پذیرفت و نگرانی یا شرطی متفاوت افزود.',difference:'اولی هم‌سویی با هدف و دومی طرح محدودیت محرمانگی است.',examples:{fr:['Je partage l’objectif de transparence.','Cependant, les petits groupes peuvent être identifiables.'],de:['Ich teile das Ziel der Transparenz.','Kleine Gruppen können jedoch identifizierbar sein.'],es:['Comparto el objetivo de transparencia.','Sin embargo, los grupos pequeños pueden ser identificables.']}},
