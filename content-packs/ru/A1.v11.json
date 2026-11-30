@@ -1,0 +1,1820 @@
+{
+ "schema": 1,
+ "language": "ru",
+ "band": "A1",
+ "version": 11,
+ "generatedAt": "2026-11-25",
+ "source": "factory v3 · hand-drafted lines: 10% sample review · generated lines: 100% linguistic review (72 reviewed frames + every line) · automatic gates · human native sign-off unavailable in this environment",
+ "sentences": [
+  {
+   "id": "ru-a1-001",
+   "text": "Я думаю о тебе.",
+   "fa": "به تو فکر می‌کنم.",
+   "pronunciation": "ya DÚ-ma-yu a ti-BYÉ",
+   "pattern": "Я думаю о <предл.>.",
+   "targetWords": [
+    "о"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=0&dur=1176"
+  },
+  {
+   "id": "ru-a1-002",
+   "text": "Расскажи о себе.",
+   "fa": "از خودت بگو.",
+   "pronunciation": "ras-ska-ZHÍ a si-BYÉ",
+   "pattern": "Расскажи о <предл.>.",
+   "targetWords": [
+    "о"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=1176&dur=1202"
+  },
+  {
+   "id": "ru-a1-003",
+   "text": "Мы говорим о работе.",
+   "fa": "دربارهٔ کار حرف می‌زنیم.",
+   "pronunciation": "my ga-va-RÍM a ra-BÓ-tye",
+   "pattern": "Мы говорим о <предл.>.",
+   "targetWords": [
+    "о"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=2378&dur=1280"
+  },
+  {
+   "id": "ru-a1-004",
+   "text": "Я хочу, но не могу.",
+   "fa": "می‌خواهم، ولی نمی‌توانم.",
+   "pronunciation": "ya kha-CHÚ, no ni ma-GÚ",
+   "pattern": "<фраза>, но <фраза>.",
+   "targetWords": [
+    "но"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=3658&dur=1463"
+  },
+  {
+   "id": "ru-a1-005",
+   "text": "Дорого, но вкусно.",
+   "fa": "گران است، ولی خوشمزه.",
+   "pronunciation": "DÓ-ra-ga, no FKÚS-na",
+   "pattern": "<прил.>, но <прил.>.",
+   "targetWords": [
+    "но"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=5121&dur=1280"
+  },
+  {
+   "id": "ru-a1-006",
+   "text": "Если нет, то завтра.",
+   "fa": "اگر نه، پس فردا.",
+   "pronunciation": "YÉS-li nyet, to ZÁF-tra",
+   "pattern": "Если <фраза>, то <фраза>.",
+   "targetWords": [
+    "то"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=6401&dur=1698"
+  },
+  {
+   "id": "ru-a1-007",
+   "text": "Это не то.",
+   "fa": "این آن نیست.",
+   "pronunciation": "É-ta ni to",
+   "pattern": "Это не то.",
+   "targetWords": [
+    "то"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=8099&dur=862"
+  },
+  {
+   "id": "ru-a1-008",
+   "text": "Все уже дома.",
+   "fa": "همه دیگر خانه‌اند.",
+   "pronunciation": "fsye u-ZHÉ DÓ-ma",
+   "pattern": "Все уже <место>.",
+   "targetWords": [
+    "все"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=8961&dur=967"
+  },
+  {
+   "id": "ru-a1-009",
+   "text": "Всё уже готово.",
+   "fa": "همه‌چیز دیگر آماده است.",
+   "pronunciation": "fsyo u-ZHÉ ga-TÓ-va",
+   "pattern": "Всё уже <прил.>.",
+   "targetWords": [
+    "все"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=9928&dur=1071"
+  },
+  {
+   "id": "ru-a1-010",
+   "text": "Я знаю все слова.",
+   "fa": "همهٔ کلمات را بلدم.",
+   "pronunciation": "ya ZNÁ-yu fsye sla-VÁ",
+   "pattern": "Я знаю все <мн.>.",
+   "targetWords": [
+    "все"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=10999&dur=1384"
+  },
+  {
+   "id": "ru-a1-011",
+   "text": "Так делать нельзя.",
+   "fa": "این‌طور نمی‌شود کرد.",
+   "pronunciation": "tak DYÉ-lat' nil-ZYÁ",
+   "pattern": "Так <инф.> нельзя.",
+   "targetWords": [
+    "так"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=12383&dur=1254"
+  },
+  {
+   "id": "ru-a1-012",
+   "text": "Я так устал.",
+   "fa": "این‌قدر خسته‌ام.",
+   "pronunciation": "ya tak us-TÁL",
+   "pattern": "Я так <прил.>.",
+   "targetWords": [
+    "так"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=13637&dur=993"
+  },
+  {
+   "id": "ru-a1-013",
+   "text": "Это так просто.",
+   "fa": "این خیلی ساده است.",
+   "pronunciation": "É-ta tak PRÓS-ta",
+   "pattern": "Это так <прил.>.",
+   "targetWords": [
+    "так"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=14630&dur=1176"
+  },
+  {
+   "id": "ru-a1-014",
+   "text": "Где же ты?",
+   "fa": "پس کجایی؟",
+   "pronunciation": "gdye zhe ty",
+   "pattern": "<вопрос> же <фраза>?",
+   "targetWords": [
+    "же"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=15806&dur=888"
+  },
+  {
+   "id": "ru-a1-015",
+   "text": "Я тоже так же думаю.",
+   "fa": "من هم همین‌طور فکر می‌کنم.",
+   "pronunciation": "ya TÓ-zhe tak zhe DÚ-ma-yu",
+   "pattern": "Я тоже так же <глагол>.",
+   "targetWords": [
+    "же"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=16694&dur=1384"
+  },
+  {
+   "id": "ru-a1-016",
+   "text": "Я был дома вчера.",
+   "fa": "دیروز خانه بودم.",
+   "pronunciation": "ya byl DÓ-ma fchi-RÁ",
+   "pattern": "Я был <место> <время>.",
+   "targetWords": [
+    "был"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=18078&dur=1228"
+  },
+  {
+   "id": "ru-a1-017",
+   "text": "Фильм был хороший.",
+   "fa": "فیلم خوب بود.",
+   "pronunciation": "film byl kha-RÓ-shiy",
+   "pattern": "<сущ.> был <прил.>.",
+   "targetWords": [
+    "был"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=19306&dur=1228"
+  },
+  {
+   "id": "ru-a1-018",
+   "text": "Она была в Москве.",
+   "fa": "او در مسکو بود.",
+   "pronunciation": "a-NÁ by-LÁ v mask-VYÉ",
+   "pattern": "Она была в <предл.>.",
+   "targetWords": [
+    "была"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=20534&dur=1228"
+  },
+  {
+   "id": "ru-a1-019",
+   "text": "Погода была плохая.",
+   "fa": "هوا بد بود.",
+   "pronunciation": "pa-GÓ-da by-LÁ pla-KHÁ-ya",
+   "pattern": "<сущ.> была <прил.>.",
+   "targetWords": [
+    "была"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=21762&dur=1254"
+  },
+  {
+   "id": "ru-a1-020",
+   "text": "Мы были в кино.",
+   "fa": "سینما بودیم.",
+   "pronunciation": "my BÝ-li f ki-NÓ",
+   "pattern": "Мы были в <предл.>.",
+   "targetWords": [
+    "были"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=23016&dur=1097"
+  },
+  {
+   "id": "ru-a1-021",
+   "text": "Где вы были?",
+   "fa": "کجا بودید؟",
+   "pronunciation": "gdye vy BÝ-li",
+   "pattern": "Где вы были?",
+   "targetWords": [
+    "были"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=24113&dur=993"
+  },
+  {
+   "id": "ru-a1-022",
+   "text": "Если хочешь, пойдём.",
+   "fa": "اگر می‌خواهی، برویم.",
+   "pronunciation": "YÉS-li KHÓ-chish, pay-DYÓM",
+   "pattern": "Если <фраза>, <фраза>.",
+   "targetWords": [
+    "если"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=25106&dur=1698"
+  },
+  {
+   "id": "ru-a1-023",
+   "text": "Если будет дождь, я дома.",
+   "fa": "اگر باران بیاید، خانه‌ام.",
+   "pronunciation": "YÉS-li BÚ-dit dozhd', ya DÓ-ma",
+   "pattern": "Если будет <сущ.>, <фраза>.",
+   "targetWords": [
+    "если"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=26804&dur=1776"
+  },
+  {
+   "id": "ru-a1-024",
+   "text": "Я уже поел.",
+   "fa": "دیگر غذا خورده‌ام.",
+   "pronunciation": "ya u-ZHÉ pa-YÉL",
+   "pattern": "Я уже <глагол>.",
+   "targetWords": [
+    "уже"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=28580&dur=914"
+  },
+  {
+   "id": "ru-a1-025",
+   "text": "Уже очень поздно.",
+   "fa": "دیگر خیلی دیر است.",
+   "pronunciation": "u-ZHÉ Ó-chin' PÓZ-na",
+   "pattern": "Уже очень <наречие>.",
+   "targetWords": [
+    "уже"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=29494&dur=1123"
+  },
+  {
+   "id": "ru-a1-026",
+   "text": "Ещё один кофе, пожалуйста.",
+   "fa": "یک قهوهٔ دیگر، لطفاً.",
+   "pronunciation": "yi-SHÓ a-DÍN KÓ-fye, pa-ZHÁ-lus-ta",
+   "pattern": "Ещё <сущ.>, пожалуйста.",
+   "targetWords": [
+    "еще"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=30617&dur=1776"
+  },
+  {
+   "id": "ru-a1-027",
+   "text": "Я ещё не знаю.",
+   "fa": "هنوز نمی‌دانم.",
+   "pronunciation": "ya yi-SHÓ ni ZNÁ-yu",
+   "pattern": "Я ещё не <глагол>.",
+   "targetWords": [
+    "еще"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=32393&dur=1254"
+  },
+  {
+   "id": "ru-a1-028",
+   "text": "Я бы хотел чай.",
+   "fa": "چای می‌خواستم.",
+   "pronunciation": "ya by kha-TYÉL chay",
+   "pattern": "Я бы хотел <вин.>.",
+   "targetWords": [
+    "бы"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=33647&dur=1228"
+  },
+  {
+   "id": "ru-a1-029",
+   "text": "Было бы хорошо.",
+   "fa": "خوب می‌شد.",
+   "pronunciation": "BÝ-la by kha-ra-SHÓ",
+   "pattern": "Было бы <наречие>.",
+   "targetWords": [
+    "бы"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=34875&dur=1019"
+  },
+  {
+   "id": "ru-a1-030",
+   "text": "Чай или кофе?",
+   "fa": "چای یا قهوه؟",
+   "pronunciation": "chay Í-li KÓ-fye",
+   "pattern": "<сущ.> или <сущ.>?",
+   "targetWords": [
+    "или"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=35894&dur=1045"
+  },
+  {
+   "id": "ru-a1-031",
+   "text": "Сегодня или завтра?",
+   "fa": "امروز یا فردا؟",
+   "pronunciation": "si-VÓD-nya Í-li ZÁF-tra",
+   "pattern": "<время> или <время>?",
+   "targetWords": [
+    "или"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=36939&dur=1384"
+  },
+  {
+   "id": "ru-a1-032",
+   "text": "Это их дом.",
+   "fa": "این خانهٔ آن‌هاست.",
+   "pronunciation": "É-ta ikh dom",
+   "pattern": "Это их <сущ.>.",
+   "targetWords": [
+    "их"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=38323&dur=940"
+  },
+  {
+   "id": "ru-a1-033",
+   "text": "Я их не знаю.",
+   "fa": "من آن‌ها را نمی‌شناسم.",
+   "pronunciation": "ya ikh ni ZNÁ-yu",
+   "pattern": "Я их не <глагол>.",
+   "targetWords": [
+    "их"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=39263&dur=1097"
+  },
+  {
+   "id": "ru-a1-034",
+   "text": "При мне нет денег.",
+   "fa": "پول همراهم نیست.",
+   "pronunciation": "pri mnye nyet DYÉ-nik",
+   "pattern": "При мне нет <род.>.",
+   "targetWords": [
+    "при"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=40360&dur=1384"
+  },
+  {
+   "id": "ru-a1-035",
+   "text": "Завтра будет тепло.",
+   "fa": "فردا گرم است.",
+   "pronunciation": "ZÁF-tra BÚ-dit tip-LÓ",
+   "pattern": "<время> будет <наречие>.",
+   "targetWords": [
+    "будет"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=41744&dur=1411"
+  },
+  {
+   "id": "ru-a1-036",
+   "text": "Что будет на ужин?",
+   "fa": "شام چی داریم؟",
+   "pronunciation": "shto BÚ-dit na Ú-zhin",
+   "pattern": "Что будет на <вин.>?",
+   "targetWords": [
+    "будет"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=43155&dur=1149"
+  },
+  {
+   "id": "ru-a1-037",
+   "text": "Всё будет хорошо.",
+   "fa": "همه‌چیز درست می‌شود.",
+   "pronunciation": "fsyo BÚ-dit kha-ra-SHÓ",
+   "pattern": "Всё будет хорошо.",
+   "targetWords": [
+    "будет"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=44304&dur=1306"
+  },
+  {
+   "id": "ru-a1-038",
+   "text": "Мне тридцать два года.",
+   "fa": "من سی و دو سالم است.",
+   "pronunciation": "mnye TRÍ-tsat' dva GÓ-da",
+   "pattern": "Мне <число> года.",
+   "targetWords": [
+    "года"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=45610&dur=1489"
+  },
+  {
+   "id": "ru-a1-039",
+   "text": "Я здесь уже два года.",
+   "fa": "دو سال است اینجا هستم.",
+   "pronunciation": "ya zdyes' u-ZHÉ dva GÓ-da",
+   "pattern": "Я здесь уже <число> года.",
+   "targetWords": [
+    "года"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=47099&dur=1411"
+  },
+  {
+   "id": "ru-a1-040",
+   "text": "Я учу русский, чтобы работать.",
+   "fa": "روسی می‌خوانم تا کار کنم.",
+   "pronunciation": "ya u-CHÚ RÚS-kiy, SHTÓ-by ra-BÓ-tat'",
+   "pattern": "<фраза>, чтобы <инф.>.",
+   "targetWords": [
+    "чтобы"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=48510&dur=2011"
+  },
+  {
+   "id": "ru-a1-041",
+   "text": "Я хочу, чтобы ты пришёл.",
+   "fa": "می‌خواهم که بیایی.",
+   "pronunciation": "ya kha-CHÚ, SHTÓ-by ty pri-SHÓL",
+   "pattern": "Я хочу, чтобы <фраза>.",
+   "targetWords": [
+    "чтобы"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=50521&dur=1829"
+  },
+  {
+   "id": "ru-a1-042",
+   "text": "Может быть, завтра.",
+   "fa": "شاید فردا.",
+   "pronunciation": "MÓ-zhit byt', ZÁF-tra",
+   "pattern": "Может быть, <фраза>.",
+   "targetWords": [
+    "может"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=52350&dur=1489"
+  },
+  {
+   "id": "ru-a1-043",
+   "text": "Он может помочь.",
+   "fa": "او می‌تواند کمک کند.",
+   "pronunciation": "on MÓ-zhit pa-MÓCH",
+   "pattern": "<лицо> может <инф.>.",
+   "targetWords": [
+    "может"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=53839&dur=1149"
+  },
+  {
+   "id": "ru-a1-045",
+   "text": "Позвони после шести.",
+   "fa": "بعد از ساعت شش زنگ بزن.",
+   "pronunciation": "paz-va-NÍ PÓS-li shis-TÍ",
+   "pattern": "<повелит.> после <род.>.",
+   "targetWords": [
+    "после"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=54988&dur=1411"
+  },
+  {
+   "id": "ru-a1-046",
+   "text": "Я живу со своей семьёй.",
+   "fa": "با خانواده‌ام زندگی می‌کنم.",
+   "pronunciation": "ya zhi-VÚ sa sva-YÉY sim-YÓY",
+   "pattern": "Я живу со <твор.>.",
+   "targetWords": [
+    "со"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=56399&dur=1646"
+  },
+  {
+   "id": "ru-a1-047",
+   "text": "Кофе со сливками, пожалуйста.",
+   "fa": "قهوه با خامه، لطفاً.",
+   "pronunciation": "KÓ-fye sa SLÍF-ka-mi",
+   "pattern": "<сущ.> со <твор.>, пожалуйста.",
+   "targetWords": [
+    "со"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=58045&dur=1933"
+  },
+  {
+   "id": "ru-a1-048",
+   "text": "Я также говорю по-английски.",
+   "fa": "انگلیسی هم حرف می‌زنم.",
+   "pronunciation": "ya TÁK-zhe ga-va-RYÚ pa-an-GLÍY-ski",
+   "pattern": "Я также <глагол>.",
+   "targetWords": [
+    "также"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=59978&dur=1776"
+  },
+  {
+   "id": "ru-a1-049",
+   "text": "Это её сумка.",
+   "fa": "این کیف اوست.",
+   "pronunciation": "É-ta yi-YÓ SÚM-ka",
+   "pattern": "Это её <сущ.>.",
+   "targetWords": [
+    "ее"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=61754&dur=1123"
+  },
+  {
+   "id": "ru-a1-050",
+   "text": "Я её не вижу.",
+   "fa": "او را نمی‌بینم.",
+   "pronunciation": "ya yi-YÓ ni VÍ-zhu",
+   "pattern": "Я её не <глагол>.",
+   "targetWords": [
+    "ее"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=62877&dur=1097"
+  },
+  {
+   "id": "ru-a1-051",
+   "text": "Чем могу помочь?",
+   "fa": "چه کمکی می‌توانم بکنم؟",
+   "pronunciation": "chem ma-GÚ pa-MÓCH",
+   "pattern": "Чем могу помочь?",
+   "targetWords": [
+    "чем"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=63974&dur=1176"
+  },
+  {
+   "id": "ru-a1-052",
+   "text": "Чай дешевле, чем кофе.",
+   "fa": "چای ارزان‌تر از قهوه است.",
+   "pronunciation": "chay di-SHÉV-lye, chem KÓ-fye",
+   "pattern": "<сущ.> <сравн.>, чем <сущ.>.",
+   "targetWords": [
+    "чем"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=65150&dur=1829"
+  },
+  {
+   "id": "ru-a1-053",
+   "text": "Я хочу быть дома.",
+   "fa": "می‌خواهم خانه باشم.",
+   "pronunciation": "ya kha-CHÚ byt' DÓ-ma",
+   "pattern": "Я хочу быть <место>.",
+   "targetWords": [
+    "быть"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=66979&dur=1202"
+  },
+  {
+   "id": "ru-a1-054",
+   "text": "Может быть, он дома.",
+   "fa": "شاید او خانه باشد.",
+   "pronunciation": "MÓ-zhit byt', on DÓ-ma",
+   "pattern": "Может быть, <фраза>.",
+   "targetWords": [
+    "быть"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=68181&dur=1411"
+  },
+  {
+   "id": "ru-a1-055",
+   "text": "Сумка под столом.",
+   "fa": "کیف زیر میز است.",
+   "pronunciation": "SÚM-ka pat sta-LÓM",
+   "pattern": "<сущ.> под <твор.>.",
+   "targetWords": [
+    "под"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=69592&dur=1306"
+  },
+  {
+   "id": "ru-a1-056",
+   "text": "Ключ под ковриком.",
+   "fa": "کلید زیر پادری است.",
+   "pronunciation": "klyuch pat KÓV-ri-kam",
+   "pattern": "<сущ.> под <твор.>.",
+   "targetWords": [
+    "под"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=70898&dur=1515"
+  },
+  {
+   "id": "ru-a1-057",
+   "text": "Даже я это знаю.",
+   "fa": "حتی من هم این را می‌دانم.",
+   "pronunciation": "DÁ-zhe ya É-ta ZNÁ-yu",
+   "pattern": "Даже <лицо> <фраза>.",
+   "targetWords": [
+    "даже"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=72413&dur=1202"
+  },
+  {
+   "id": "ru-a1-058",
+   "text": "Я даже не устал.",
+   "fa": "حتی خسته هم نشدم.",
+   "pronunciation": "ya DÁ-zhe ni us-TÁL",
+   "pattern": "Я даже не <глагол>.",
+   "targetWords": [
+    "даже"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=73615&dur=1097"
+  },
+  {
+   "id": "ru-a1-059",
+   "text": "Это очень просто.",
+   "fa": "این خیلی ساده است.",
+   "pronunciation": "É-ta Ó-chin' PRÓS-ta",
+   "pattern": "Это очень просто.",
+   "targetWords": [
+    "просто"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=74712&dur=1202"
+  },
+  {
+   "id": "ru-a1-060",
+   "text": "Я просто спросил.",
+   "fa": "فقط پرسیدم.",
+   "pronunciation": "ya PRÓS-ta spra-SÍL",
+   "pattern": "Я просто <глагол>.",
+   "targetWords": [
+    "просто"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=75914&dur=1202"
+  },
+  {
+   "id": "ru-a1-061",
+   "text": "Я этого не знал.",
+   "fa": "این را نمی‌دانستم.",
+   "pronunciation": "ya É-ta-va ni znal",
+   "pattern": "Я этого не <глагол>.",
+   "targetWords": [
+    "этого"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=77116&dur=1149"
+  },
+  {
+   "id": "ru-a1-062",
+   "text": "Мне этого хватит.",
+   "fa": "همین برایم کافی است.",
+   "pronunciation": "mnye É-ta-va KHVÁ-tit",
+   "pattern": "Мне этого хватит.",
+   "targetWords": [
+    "этого"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=78265&dur=1228"
+  },
+  {
+   "id": "ru-a1-063",
+   "text": "Мы говорили о том фильме.",
+   "fa": "دربارهٔ آن فیلم صحبت کردیم.",
+   "pronunciation": "my ga-va-RÍ-li a tom FÍL'-mye",
+   "pattern": "Мы говорили о том <предл.>.",
+   "targetWords": [
+    "том"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=79493&dur=1437"
+  },
+  {
+   "id": "ru-a1-065",
+   "text": "Ну, пойдём домой!",
+   "fa": "خب، برویم خانه!",
+   "pronunciation": "nu, pay-DYÓM da-MÓY",
+   "pattern": "Ну, <фраза>!",
+   "targetWords": [
+    "ну"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=80930&dur=1463"
+  },
+  {
+   "id": "ru-a1-066",
+   "text": "Ну как дела?",
+   "fa": "خب، چه خبر؟",
+   "pronunciation": "nu kak di-LÁ",
+   "pattern": "Ну <вопрос>?",
+   "targetWords": [
+    "ну"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=82393&dur=967"
+  },
+  {
+   "id": "ru-a1-067",
+   "text": "В этом году я учу русский.",
+   "fa": "امسال روسی یاد می‌گیرم.",
+   "pronunciation": "v É-tam ga-DÚ ya u-CHÚ RÚS-kiy",
+   "pattern": "В этом году <фраза>.",
+   "targetWords": [
+    "году"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=83360&dur=1646"
+  },
+  {
+   "id": "ru-a1-068",
+   "text": "В прошлом году мы были в Сочи.",
+   "fa": "پارسال در سوچی بودیم.",
+   "pronunciation": "f PRÓSH-lam ga-DÚ my BÝ-li f SÓ-chi",
+   "pattern": "В прошлом году <фраза>.",
+   "targetWords": [
+    "году"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=85006&dur=1802"
+  },
+  {
+   "id": "ru-a1-069",
+   "text": "Ни да, ни нет.",
+   "fa": "نه بله، نه نه.",
+   "pronunciation": "ni da, ni nyet",
+   "pattern": "Ни <А>, ни <Б>.",
+   "targetWords": [
+    "ни"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=86808&dur=1228"
+  },
+  {
+   "id": "ru-a1-070",
+   "text": "У меня нет ни минуты.",
+   "fa": "یک دقیقه هم وقت ندارم.",
+   "pronunciation": "u mi-NYÁ nyet ni mi-NÚ-ty",
+   "pattern": "У меня нет ни <род.>.",
+   "targetWords": [
+    "ни"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=88036&dur=1411"
+  },
+  {
+   "id": "ru-a1-071",
+   "text": "Он хороший человек.",
+   "fa": "او آدم خوبی است.",
+   "pronunciation": "on kha-RÓ-shiy chi-la-VYÉK",
+   "pattern": "<лицо> <прил.> человек.",
+   "targetWords": [
+    "человек"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=89447&dur=1411"
+  },
+  {
+   "id": "ru-a1-072",
+   "text": "Сколько человек в группе?",
+   "fa": "چند نفر در گروه هستند؟",
+   "pronunciation": "SKÓL'-ka chi-la-VYÉK v GRÚ-pye",
+   "pattern": "Сколько человек в <предл.>?",
+   "targetWords": [
+    "человек"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=90858&dur=1567"
+  },
+  {
+   "id": "ru-a1-073",
+   "text": "Не знаю, придёт ли он.",
+   "fa": "نمی‌دانم می‌آید یا نه.",
+   "pronunciation": "ni ZNÁ-yu, pri-DYÓT li on",
+   "pattern": "Не знаю, <глагол> ли <лицо>.",
+   "targetWords": [
+    "ли"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=92425&dur=1724"
+  },
+  {
+   "id": "ru-a1-074",
+   "text": "Есть ли у вас вода?",
+   "fa": "آب دارید؟",
+   "pronunciation": "yest' li u vas va-DÁ",
+   "pattern": "Есть ли у вас <сущ.>?",
+   "targetWords": [
+    "ли"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=94149&dur=1254"
+  },
+  {
+   "id": "ru-a1-075",
+   "text": "Я знаю всех здесь.",
+   "fa": "همه را اینجا می‌شناسم.",
+   "pronunciation": "ya ZNÁ-yu fsyekh zdyes'",
+   "pattern": "Я знаю всех <место>.",
+   "targetWords": [
+    "всех"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=95403&dur=1515"
+  },
+  {
+   "id": "ru-a1-076",
+   "text": "Привет от всех!",
+   "fa": "سلام از طرف همه!",
+   "pronunciation": "pri-VYÉT at fsyekh",
+   "pattern": "Привет от всех!",
+   "targetWords": [
+    "всех"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=96918&dur=1280"
+  },
+  {
+   "id": "ru-a1-077",
+   "text": "Теперь я понимаю.",
+   "fa": "حالا می‌فهمم.",
+   "pronunciation": "ti-PYÉR' ya pa-ni-MÁ-yu",
+   "pattern": "Теперь я <глагол>.",
+   "targetWords": [
+    "теперь"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=98198&dur=1280"
+  },
+  {
+   "id": "ru-a1-078",
+   "text": "Что теперь делать?",
+   "fa": "حالا چه کار کنیم؟",
+   "pronunciation": "shto ti-PYÉR' DYÉ-lat'",
+   "pattern": "Что теперь <инф.>?",
+   "targetWords": [
+    "теперь"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=99478&dur=1176"
+  },
+  {
+   "id": "ru-a1-079",
+   "text": "Всего хорошего вам!",
+   "fa": "روز خوبی داشته باشید!",
+   "pronunciation": "fsi-VÓ kha-RÓ-shi-va vam",
+   "pattern": "Всего хорошего <дат.>!",
+   "targetWords": [
+    "всего"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=100654&dur=1541"
+  },
+  {
+   "id": "ru-a1-080",
+   "text": "Сколько это всего стоит?",
+   "fa": "جمعاً چقدر می‌شود؟",
+   "pronunciation": "SKÓL'-ka É-ta fsi-VÓ STÓ-it",
+   "pattern": "Сколько это всего стоит?",
+   "targetWords": [
+    "всего"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=102195&dur=1437"
+  },
+  {
+   "id": "ru-a1-081",
+   "text": "Мне надо идти.",
+   "fa": "باید بروم.",
+   "pronunciation": "mnye NÁ-da it-TÍ",
+   "pattern": "Мне надо <инф.>.",
+   "targetWords": [
+    "надо"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=103632&dur=1019"
+  },
+  {
+   "id": "ru-a1-082",
+   "text": "Надо купить хлеб.",
+   "fa": "باید نان بخریم.",
+   "pronunciation": "NÁ-da ku-PÍT' khlyep",
+   "pattern": "Надо <инф.> <вин.>.",
+   "targetWords": [
+    "надо"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=104651&dur=1228"
+  },
+  {
+   "id": "ru-a1-083",
+   "text": "Через час я дома.",
+   "fa": "تا یک ساعت دیگر خانه‌ام.",
+   "pronunciation": "CHÉ-ris chas ya DÓ-ma",
+   "pattern": "Через <время> <фраза>.",
+   "targetWords": [
+    "через"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=105879&dur=1332"
+  },
+  {
+   "id": "ru-a1-084",
+   "text": "Идите через парк.",
+   "fa": "از میان پارک بروید.",
+   "pronunciation": "i-DÍ-tye CHÉ-ris park",
+   "pattern": "Идите через <вин.>.",
+   "targetWords": [
+    "через"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=107211&dur=1254"
+  },
+  {
+   "id": "ru-a1-085",
+   "text": "Ему двадцать лет.",
+   "fa": "او بیست ساله است.",
+   "pronunciation": "yi-MÚ DVÁ-tsat' lyet",
+   "pattern": "Ему <число> лет.",
+   "targetWords": [
+    "ему"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=108465&dur=1332"
+  },
+  {
+   "id": "ru-a1-086",
+   "text": "Я ему позвоню.",
+   "fa": "به او زنگ می‌زنم.",
+   "pronunciation": "ya yi-MÚ paz-va-NYÚ",
+   "pattern": "Я ему <глагол>.",
+   "targetWords": [
+    "ему"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=109797&dur=1202"
+  },
+  {
+   "id": "ru-a1-087",
+   "text": "Я был у них вчера.",
+   "fa": "دیروز پیش آن‌ها بودم.",
+   "pronunciation": "ya byl u nikh fchi-RÁ",
+   "pattern": "Я был у них <время>.",
+   "targetWords": [
+    "них"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=110999&dur=1306"
+  },
+  {
+   "id": "ru-a1-088",
+   "text": "Один из них мой брат.",
+   "fa": "یکی از آن‌ها برادر من است.",
+   "pronunciation": "a-DÍN iz nikh moy brat",
+   "pattern": "Один из них <сущ.>.",
+   "targetWords": [
+    "них"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=112305&dur=1384"
+  },
+  {
+   "id": "ru-a1-089",
+   "text": "Я тоже хочу.",
+   "fa": "من هم می‌خواهم.",
+   "pronunciation": "ya TÓ-zhe kha-CHÚ",
+   "pattern": "Я тоже <глагол>.",
+   "targetWords": [
+    "тоже"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=113689&dur=1071"
+  },
+  {
+   "id": "ru-a1-090",
+   "text": "Она тоже студентка.",
+   "fa": "او هم دانشجوست.",
+   "pronunciation": "a-NÁ TÓ-zhe stu-DYÉNT-ka",
+   "pattern": "<лицо> тоже <сущ.>.",
+   "targetWords": [
+    "тоже"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=114760&dur=1358"
+  },
+  {
+   "id": "ru-a1-091",
+   "text": "Чем больше, тем лучше.",
+   "fa": "هرچه بیشتر، بهتر.",
+   "pronunciation": "chem BÓL'-she, tyem LÚ-chshe",
+   "pattern": "Чем <сравн.>, тем <сравн.>.",
+   "targetWords": [
+    "тем"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=116118&dur=1698"
+  },
+  {
+   "id": "ru-a1-092",
+   "text": "В жизни всё бывает.",
+   "fa": "در زندگی همه‌چیز پیش می‌آید.",
+   "pronunciation": "v ZHÍZ-ni fsyo by-VÁ-yit",
+   "pattern": "В жизни <фраза>.",
+   "targetWords": [
+    "жизни"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=117816&dur=1437"
+  },
+  {
+   "id": "ru-a1-093",
+   "text": "Я им написал.",
+   "fa": "برایشان نوشتم.",
+   "pronunciation": "ya im na-pi-SÁL",
+   "pattern": "Я им <глагол>.",
+   "targetWords": [
+    "им"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=119253&dur=1019"
+  },
+  {
+   "id": "ru-a1-094",
+   "text": "Я всегда пью чай утром.",
+   "fa": "صبح‌ها همیشه چای می‌نوشم.",
+   "pronunciation": "ya fsig-DÁ pyu chay ÚT-ram",
+   "pattern": "Я всегда <глагол> <время>.",
+   "targetWords": [
+    "всегда"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=120272&dur=1724"
+  },
+  {
+   "id": "ru-a1-095",
+   "text": "Он всегда опаздывает.",
+   "fa": "او همیشه دیر می‌کند.",
+   "pronunciation": "on fsig-DÁ a-PÁZ-dy-va-yit",
+   "pattern": "<лицо> всегда <глагол>.",
+   "targetWords": [
+    "всегда"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=121996&dur=1515"
+  },
+  {
+   "id": "ru-a1-096",
+   "text": "Банк между аптекой и кафе.",
+   "fa": "بانک بین داروخانه و کافه است.",
+   "pronunciation": "bank MYÉZH-du ap-TYÉ-kay i ka-FÉ",
+   "pattern": "<сущ.> между <твор.> и <твор.>.",
+   "targetWords": [
+    "между"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=123511&dur=1724"
+  },
+  {
+   "id": "ru-a1-097",
+   "text": "В этой комнате холодно.",
+   "fa": "در این اتاق سرد است.",
+   "pronunciation": "v É-tay KÓM-na-tye KHÓ-lad-na",
+   "pattern": "В этой <предл.> <наречие>.",
+   "targetWords": [
+    "этой"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=125235&dur=1463"
+  },
+  {
+   "id": "ru-a1-098",
+   "text": "Такой красивый город!",
+   "fa": "چه شهر قشنگی!",
+   "pronunciation": "ta-KÓY kra-SÍ-vyy GÓ-rat",
+   "pattern": "Такой <прил.> <сущ.>!",
+   "targetWords": [
+    "такой"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=126698&dur=1489"
+  },
+  {
+   "id": "ru-a1-099",
+   "text": "Кто такой Иван?",
+   "fa": "ایوان کیست؟",
+   "pronunciation": "kto ta-KÓY i-VÁN",
+   "pattern": "Кто такой <имя>?",
+   "targetWords": [
+    "такой"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=128187&dur=1254"
+  },
+  {
+   "id": "ru-a1-100",
+   "text": "Один год — это долго.",
+   "fa": "یک سال زمان زیادی است.",
+   "pronunciation": "a-DÍN got É-ta DÓL-ga",
+   "pattern": "<время> — это долго.",
+   "targetWords": [
+    "год"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=129441&dur=1515"
+  },
+  {
+   "id": "ru-a1-101",
+   "text": "Один год я жил в Москве.",
+   "fa": "یک سال در مسکو زندگی کردم.",
+   "pronunciation": "a-DÍN got ya zhil v mask-VYÉ",
+   "pattern": "<время> я жил в <предл.>.",
+   "targetWords": [
+    "год"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=130956&dur=1620"
+  },
+  {
+   "id": "ru-a1-102",
+   "text": "Здесь много людей.",
+   "fa": "اینجا آدم زیاد است.",
+   "pronunciation": "zdyes' MNÓ-ga lyu-DYÉY",
+   "pattern": "Здесь много людей.",
+   "targetWords": [
+    "людей"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=132576&dur=1384"
+  },
+  {
+   "id": "ru-a1-103",
+   "text": "У него есть машина.",
+   "fa": "او ماشین دارد.",
+   "pronunciation": "u ni-VÓ yest' ma-SHÍ-na",
+   "pattern": "У него есть <сущ.>.",
+   "targetWords": [
+    "него"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=133960&dur=1254"
+  },
+  {
+   "id": "ru-a1-104",
+   "text": "Люди здесь добрые.",
+   "fa": "مردم اینجا مهربان‌اند.",
+   "pronunciation": "LYÚ-di zdyes' DÓB-ry-ye",
+   "pattern": "Люди <место> <прил.>.",
+   "targetWords": [
+    "люди"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=135214&dur=1306"
+  },
+  {
+   "id": "ru-a1-105",
+   "text": "У меня много работы.",
+   "fa": "کار زیادی دارم.",
+   "pronunciation": "u mi-NYÁ MNÓ-ga ra-BÓ-ty",
+   "pattern": "У меня много <род.>.",
+   "targetWords": [
+    "много"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=136520&dur=1358"
+  },
+  {
+   "id": "ru-a1-106",
+   "text": "Здесь много магазинов.",
+   "fa": "اینجا مغازه زیاد است.",
+   "pronunciation": "zdyes' MNÓ-ga ma-ga-ZÍ-naf",
+   "pattern": "Здесь много <род. мн.>.",
+   "targetWords": [
+    "много"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=137878&dur=1437"
+  },
+  {
+   "id": "ru-a1-107",
+   "text": "Тут очень тихо.",
+   "fa": "اینجا خیلی آرام است.",
+   "pronunciation": "tut Ó-chin' TÍ-kha",
+   "pattern": "Тут очень <наречие>.",
+   "targetWords": [
+    "тут"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=139315&dur=1097"
+  },
+  {
+   "id": "ru-a1-108",
+   "text": "Кто тут живёт?",
+   "fa": "کی اینجا زندگی می‌کند؟",
+   "pronunciation": "kto tut zhi-VYÓT",
+   "pattern": "Кто тут <глагол>?",
+   "targetWords": [
+    "тут"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=140412&dur=1202"
+  },
+  {
+   "id": "ru-a1-109",
+   "text": "Жизнь здесь дорогая.",
+   "fa": "زندگی اینجا گران است.",
+   "pronunciation": "zhizn' zdyes' da-ra-GÁ-ya",
+   "pattern": "Жизнь <место> <прил.>.",
+   "targetWords": [
+    "жизнь"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=141614&dur=1437"
+  },
+  {
+   "id": "ru-a1-110",
+   "text": "Нам нужно такси.",
+   "fa": "ما تاکسی لازم داریم.",
+   "pronunciation": "nam NÚZH-na tak-SÍ",
+   "pattern": "Нам нужно <сущ.>.",
+   "targetWords": [
+    "нам"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=143051&dur=1176"
+  },
+  {
+   "id": "ru-a1-111",
+   "text": "Покажите нам дорогу.",
+   "fa": "راه را به ما نشان دهید.",
+   "pronunciation": "pa-ka-ZHÍ-tye nam da-RÓ-gu",
+   "pattern": "Покажите нам <вин.>.",
+   "targetWords": [
+    "нам"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=144227&dur=1384"
+  },
+  {
+   "id": "ru-a1-112",
+   "text": "У меня несколько вопросов.",
+   "fa": "چند سؤال دارم.",
+   "pronunciation": "u mi-NYÁ NYÉ-skal'-ka vap-RÓ-saf",
+   "pattern": "У меня несколько <род. мн.>.",
+   "targetWords": [
+    "несколько"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=145611&dur=1672"
+  },
+  {
+   "id": "ru-a1-113",
+   "text": "Подожди несколько минут.",
+   "fa": "چند دقیقه صبر کن.",
+   "pronunciation": "pa-dazh-DÍ NYÉ-skal'-ka mi-NÚT",
+   "pattern": "Подожди несколько минут.",
+   "targetWords": [
+    "несколько"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=147283&dur=1541"
+  },
+  {
+   "id": "ru-a1-114",
+   "text": "Я иду к своей сестре.",
+   "fa": "پیش خواهرم می‌روم.",
+   "pronunciation": "ya i-DÚ k sva-YÉY sist-RYÉ",
+   "pattern": "Я иду к своей <дат.>.",
+   "targetWords": [
+    "своей"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=148824&dur=1515"
+  },
+  {
+   "id": "ru-a1-115",
+   "text": "Он сказал, что придёт.",
+   "fa": "گفت که می‌آید.",
+   "pronunciation": "on ska-ZÁL, shto pri-DYÓT",
+   "pattern": "<лицо> сказал, что <фраза>.",
+   "targetWords": [
+    "сказал"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=150339&dur=1646"
+  },
+  {
+   "id": "ru-a1-116",
+   "text": "Что ты сказал?",
+   "fa": "چی گفتی؟",
+   "pronunciation": "shto ty ska-ZÁL",
+   "pattern": "Что ты сказал?",
+   "targetWords": [
+    "сказал"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=151985&dur=1045"
+  },
+  {
+   "id": "ru-a1-117",
+   "text": "Тогда до завтра!",
+   "fa": "پس تا فردا!",
+   "pronunciation": "tag-DÁ da ZÁF-tra",
+   "pattern": "Тогда <фраза>!",
+   "targetWords": [
+    "тогда"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=153030&dur=1280"
+  },
+  {
+   "id": "ru-a1-118",
+   "text": "Тогда я был студентом.",
+   "fa": "آن موقع دانشجو بودم.",
+   "pronunciation": "tag-DÁ ya byl stu-DYÉN-tam",
+   "pattern": "Тогда я был <твор.>.",
+   "targetWords": [
+    "тогда"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=154310&dur=1489"
+  },
+  {
+   "id": "ru-a1-119",
+   "text": "Я вам позвоню завтра.",
+   "fa": "فردا به شما زنگ می‌زنم.",
+   "pronunciation": "ya vam paz-va-NYÚ ZÁF-tra",
+   "pattern": "Я вам <глагол> <время>.",
+   "targetWords": [
+    "вам"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=155799&dur=1646"
+  },
+  {
+   "id": "ru-a1-121",
+   "text": "Я не против.",
+   "fa": "مخالف نیستم.",
+   "pronunciation": "ya ni PRÓ-tif",
+   "pattern": "Я не против.",
+   "targetWords": [
+    "против"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=157445&dur=1097"
+  },
+  {
+   "id": "ru-a1-122",
+   "text": "Возьми свои вещи.",
+   "fa": "وسایلت را بردار.",
+   "pronunciation": "vaz'-MÍ sva-Í VYÉ-shi",
+   "pattern": "Возьми свои <мн.>.",
+   "targetWords": [
+    "свои"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=158542&dur=1228"
+  },
+  {
+   "id": "ru-a1-123",
+   "text": "Так будет лучше.",
+   "fa": "این‌طور بهتر می‌شود.",
+   "pronunciation": "tak BÚ-dit LÚ-chshe",
+   "pattern": "Так будет лучше.",
+   "targetWords": [
+    "лучше"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=159770&dur=1202"
+  },
+  {
+   "id": "ru-a1-124",
+   "text": "Лучше поздно, чем никогда.",
+   "fa": "دیر بهتر از هرگز است.",
+   "pronunciation": "LÚ-chshe PÓZ-na, chem ni-kag-DÁ",
+   "pattern": "Лучше <А>, чем <Б>.",
+   "targetWords": [
+    "лучше"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=160972&dur=1933"
+  },
+  {
+   "id": "ru-a1-125",
+   "text": "Как дела? — Дело в том, что я занят.",
+   "fa": "چطوری؟ — راستش سرم شلوغ است.",
+   "pronunciation": "DYÉ-la f tom, shto ya ZÁ-nyat",
+   "pattern": "Дело в том, что <фраза>.",
+   "targetWords": [
+    "дело"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=162905&dur=2586"
+  },
+  {
+   "id": "ru-a1-126",
+   "text": "Это не твоё дело.",
+   "fa": "به تو ربطی ندارد.",
+   "pronunciation": "É-ta ni tva-YÓ DYÉ-la",
+   "pattern": "Это не твоё дело.",
+   "targetWords": [
+    "дело"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=165491&dur=1228"
+  },
+  {
+   "id": "ru-a1-127",
+   "text": "Моя квартира над магазином.",
+   "fa": "آپارتمان من بالای مغازه است.",
+   "pronunciation": "ma-YÁ kvar-TÍ-ra nad ma-ga-ZÍ-nam",
+   "pattern": "<сущ.> над <твор.>.",
+   "targetWords": [
+    "над"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=166719&dur=1593"
+  },
+  {
+   "id": "ru-a1-128",
+   "text": "Мне нужен тот автобус.",
+   "fa": "آن اتوبوس را لازم دارم.",
+   "pronunciation": "mnye NÚ-zhin tot af-TÓ-bus",
+   "pattern": "Мне нужен тот <сущ.>.",
+   "targetWords": [
+    "тот"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=168312&dur=1411"
+  },
+  {
+   "id": "ru-a1-129",
+   "text": "Да, именно так!",
+   "fa": "بله، دقیقاً همین‌طور!",
+   "pronunciation": "da, Í-min-na tak",
+   "pattern": "Да, именно так!",
+   "targetWords": [
+    "именно"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=169723&dur=1254"
+  },
+  {
+   "id": "ru-a1-130",
+   "text": "Встретимся перед кино.",
+   "fa": "جلوی سینما همدیگر را می‌بینیم.",
+   "pronunciation": "FSTRYÉ-tim-sya PYÉ-rit ki-NÓ",
+   "pattern": "Встретимся перед <твор.>.",
+   "targetWords": [
+    "перед"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=170977&dur=1672"
+  },
+  {
+   "id": "ru-a1-131",
+   "text": "Перед сном я читаю.",
+   "fa": "قبل از خواب کتاب می‌خوانم.",
+   "pronunciation": "PYÉ-rit snom ya chi-TÁ-yu",
+   "pattern": "Перед <твор.> я <глагол>.",
+   "targetWords": [
+    "перед"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=172649&dur=1489"
+  },
+  {
+   "id": "ru-a1-132",
+   "text": "Я устал, поэтому иду домой.",
+   "fa": "خسته‌ام، برای همین به خانه می‌روم.",
+   "pronunciation": "ya us-TÁL, pa-É-ta-mu i-DÚ da-MÓY",
+   "pattern": "<фраза>, поэтому <фраза>.",
+   "targetWords": [
+    "поэтому"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=174138&dur=1698"
+  },
+  {
+   "id": "ru-a1-133",
+   "text": "Что мне сделать?",
+   "fa": "چه کار کنم؟",
+   "pronunciation": "shto mnye SDYÉ-lat'",
+   "pattern": "Что мне сделать?",
+   "targetWords": [
+    "сделать"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=175836&dur=1149"
+  },
+  {
+   "id": "ru-a1-134",
+   "text": "Всем привет от меня!",
+   "fa": "به همه از طرف من سلام!",
+   "pronunciation": "fsyem pri-VYÉT at mi-NYÁ",
+   "pattern": "Всем привет от <род.>!",
+   "targetWords": [
+    "всем"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=176985&dur=1593"
+  },
+  {
+   "id": "ru-a1-135",
+   "text": "Спасибо всем за помощь.",
+   "fa": "از همه برای کمک ممنونم.",
+   "pronunciation": "spa-SÍ-ba fsyem za PÓ-mash",
+   "pattern": "Спасибо всем за <вин.>.",
+   "targetWords": [
+    "всем"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=178578&dur=1463"
+  },
+  {
+   "id": "ru-a1-136",
+   "text": "Конечно, это можно.",
+   "fa": "البته، این می‌شود.",
+   "pronunciation": "ka-NYÉSH-na, É-ta MÓZH-na",
+   "pattern": "Конечно, <фраза>.",
+   "targetWords": [
+    "конечно"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=180041&dur=1489"
+  },
+  {
+   "id": "ru-a1-137",
+   "text": "Это мой первый раз в России.",
+   "fa": "این اولین بار من در روسیه است.",
+   "pronunciation": "É-ta moy PYÉR-vyy ras v ras-SÍ-i",
+   "pattern": "Это мой первый раз в <предл.>.",
+   "targetWords": [
+    "первый"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=181530&dur=1698"
+  },
+  {
+   "id": "ru-a1-138",
+   "text": "Первый этаж — здесь.",
+   "fa": "طبقهٔ اول اینجاست.",
+   "pronunciation": "PYÉR-vyy e-TÁSH zdyes'",
+   "pattern": "Первый <сущ.> — здесь.",
+   "targetWords": [
+    "первый"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=183228&dur=1646"
+  },
+  {
+   "id": "ru-a1-139",
+   "text": "Хотя холодно, мы гуляем.",
+   "fa": "گرچه سرد است، قدم می‌زنیم.",
+   "pronunciation": "kha-TYÁ KHÓ-lad-na, my gu-LYÁ-yim",
+   "pattern": "Хотя <фраза>, <фраза>.",
+   "targetWords": [
+    "хотя"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=184874&dur=1698"
+  },
+  {
+   "id": "ru-a1-140",
+   "text": "Чего ты хочешь?",
+   "fa": "چه می‌خواهی؟",
+   "pronunciation": "chi-VÓ ty KHÓ-chish",
+   "pattern": "Чего ты хочешь?",
+   "targetWords": [
+    "чего"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=186572&dur=1202"
+  },
+  {
+   "id": "ru-a1-141",
+   "text": "Я вообще не понимаю.",
+   "fa": "اصلاً نمی‌فهمم.",
+   "pronunciation": "ya va-ap-SHÉ ni pa-ni-MÁ-yu",
+   "pattern": "Я вообще не <глагол>.",
+   "targetWords": [
+    "вообще"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=187774&dur=1489"
+  },
+  {
+   "id": "ru-a1-142",
+   "text": "Завтра будут гости.",
+   "fa": "فردا مهمان داریم.",
+   "pronunciation": "ZÁF-tra BÚ-dut GÓS-ti",
+   "pattern": "<время> будут <мн.>.",
+   "targetWords": [
+    "будут"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=189263&dur=1358"
+  },
+  {
+   "id": "ru-a1-143",
+   "text": "Мы должны идти.",
+   "fa": "باید برویم.",
+   "pronunciation": "my dalzh-NÝ it-TÍ",
+   "pattern": "Мы должны <инф.>.",
+   "targetWords": [
+    "должны"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=190621&dur=1071"
+  },
+  {
+   "id": "ru-a1-144",
+   "text": "Они могут подождать.",
+   "fa": "می‌توانند صبر کنند.",
+   "pronunciation": "a-NÍ MÓ-gut pa-dazh-DÁT'",
+   "pattern": "Они могут <инф.>.",
+   "targetWords": [
+    "могут"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=191692&dur=1280"
+  },
+  {
+   "id": "ru-a1-145",
+   "text": "Я никогда не был в Москве.",
+   "fa": "هیچ‌وقت مسکو نبوده‌ام.",
+   "pronunciation": "ya ni-kag-DÁ ni byl v mask-VYÉ",
+   "pattern": "Я никогда не был в <предл.>.",
+   "targetWords": [
+    "никогда"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=192972&dur=1724"
+  },
+  {
+   "id": "ru-a1-146",
+   "text": "Я сам это сделал.",
+   "fa": "خودم این را انجام دادم.",
+   "pronunciation": "ya sam É-ta SDYÉ-lal",
+   "pattern": "Я сам <глагол>.",
+   "targetWords": [
+    "сам"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=194696&dur=1149"
+  },
+  {
+   "id": "ru-a1-147",
+   "text": "У меня нет денег.",
+   "fa": "پول ندارم.",
+   "pronunciation": "u mi-NYÁ nyet DYÉ-nik",
+   "pattern": "У меня нет денег.",
+   "targetWords": [
+    "денег"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=195845&dur=1280"
+  },
+  {
+   "id": "ru-a1-148",
+   "text": "Где я могу поменять деньги?",
+   "fa": "کجا می‌توانم پول عوض کنم؟",
+   "pronunciation": "gdye ya ma-GÚ pa-mi-NYÁT' DYÉN'-gi",
+   "pattern": "Где я могу <инф.> деньги?",
+   "targetWords": [
+    "деньги"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=197125&dur=1724"
+  },
+  {
+   "id": "ru-a1-149",
+   "text": "У меня нет других вопросов.",
+   "fa": "سؤال دیگری ندارم.",
+   "pronunciation": "u mi-NYÁ nyet dru-GÍKH vap-RÓ-saf",
+   "pattern": "У меня нет других <род. мн.>.",
+   "targetWords": [
+    "других"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=198849&dur=1829"
+  },
+  {
+   "id": "ru-a1-150",
+   "text": "У меня новый телефон.",
+   "fa": "تلفن نو دارم.",
+   "pronunciation": "u mi-NYÁ NÓ-vyy ti-li-FÓN",
+   "pattern": "У меня новый <сущ.>.",
+   "targetWords": [
+    "новый"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=200678&dur=1437"
+  },
+  {
+   "id": "ru-a1-151",
+   "text": "Я живу около метро.",
+   "fa": "نزدیک مترو زندگی می‌کنم.",
+   "pronunciation": "ya zhi-VÚ Ó-ka-la mit-RÓ",
+   "pattern": "Я живу около <род.>.",
+   "targetWords": [
+    "около"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=202115&dur=1384"
+  },
+  {
+   "id": "ru-a1-152",
+   "text": "Сейчас около пяти.",
+   "fa": "الان حدود ساعت پنج است.",
+   "pronunciation": "si-CHÁS Ó-ka-la pya-TÍ",
+   "pattern": "Сейчас около <род.>.",
+   "targetWords": [
+    "около"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=203499&dur=1306"
+  },
+  {
+   "id": "ru-a1-153",
+   "text": "Я почти готов.",
+   "fa": "تقریباً آماده‌ام.",
+   "pronunciation": "ya pach-TÍ ga-TÓF",
+   "pattern": "Я почти <прил.>.",
+   "targetWords": [
+    "почти"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=204805&dur=1202"
+  },
+  {
+   "id": "ru-a1-154",
+   "text": "Дай мне эту книгу.",
+   "fa": "این کتاب را به من بده.",
+   "pronunciation": "day mnye É-tu KNÍ-gu",
+   "pattern": "Дай мне эту <вин.>.",
+   "targetWords": [
+    "эту"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=206007&dur=1254"
+  },
+  {
+   "id": "ru-a1-155",
+   "text": "Я ищу свой телефон.",
+   "fa": "دنبال تلفنم می‌گردم.",
+   "pronunciation": "ya i-SHÚ svoy ti-li-FÓN",
+   "pattern": "Я ищу свой <вин.>.",
+   "targetWords": [
+    "свой"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=207261&dur=1437"
+  },
+  {
+   "id": "ru-a1-156",
+   "text": "Это только часть работы.",
+   "fa": "این فقط بخشی از کار است.",
+   "pronunciation": "É-ta TÓL'-ka chast' ra-BÓ-ty",
+   "pattern": "Это только часть <род.>.",
+   "targetWords": [
+    "часть"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=208698&dur=1541"
+  },
+  {
+   "id": "ru-a1-157",
+   "text": "Я жду уже двух часов.",
+   "fa": "دو ساعت است منتظرم.",
+   "pronunciation": "ya zhdu u-ZHÉ dvukh chi-SÓF",
+   "pattern": "Я жду уже <число> часов.",
+   "targetWords": [
+    "двух"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=210239&dur=1515"
+  },
+  {
+   "id": "ru-a1-158",
+   "text": "Что нам делать сейчас?",
+   "fa": "الان چه کار کنیم؟",
+   "pronunciation": "shto nam DYÉ-lat' si-CHÁS",
+   "pattern": "Что нам делать <время>?",
+   "targetWords": [
+    "делать"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=211754&dur=1463"
+  },
+  {
+   "id": "ru-a1-159",
+   "text": "Я не знаю, что делать.",
+   "fa": "نمی‌دانم چه کار کنم.",
+   "pronunciation": "ya ni ZNÁ-yu, shto DYÉ-lat'",
+   "pattern": "Я не знаю, что <инф.>.",
+   "targetWords": [
+    "делать"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=213217&dur=1620"
+  },
+  {
+   "id": "ru-a1-160",
+   "text": "Я должен работать.",
+   "fa": "باید کار کنم.",
+   "pronunciation": "ya DÓL-zhin ra-BÓ-tat'",
+   "pattern": "Я должен <инф.>.",
+   "targetWords": [
+    "должен"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=214837&dur=1228"
+  },
+  {
+   "id": "ru-a1-161",
+   "text": "Все пришли, кроме Антона.",
+   "fa": "همه آمدند، جز آنتون.",
+   "pronunciation": "fsye prish-LÍ, KRÓ-mye an-TÓ-na",
+   "pattern": "<фраза>, кроме <род.>.",
+   "targetWords": [
+    "кроме"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=216065&dur=1855"
+  },
+  {
+   "id": "ru-a1-162",
+   "text": "Я из маленького города.",
+   "fa": "اهل یک شهر کوچکم.",
+   "pronunciation": "ya iz MÁ-lin'-ka-va GÓ-ra-da",
+   "pattern": "Я из <прил.> города.",
+   "targetWords": [
+    "города"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=217920&dur=1358"
+  },
+  {
+   "id": "ru-a1-163",
+   "text": "Каждый день я гуляю.",
+   "fa": "هر روز پیاده‌روی می‌کنم.",
+   "pronunciation": "KÁZH-dyy dyen' ya gu-LYÁ-yu",
+   "pattern": "Каждый день я <глагол>.",
+   "targetWords": [
+    "каждый"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=219278&dur=1437"
+  },
+  {
+   "id": "ru-a1-164",
+   "text": "Вот и «покупатель».",
+   "fa": "این هم «покупатель».",
+   "pattern": "Вот и <W1>.",
+   "targetWords": [
+    "покупатель"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=220715&dur=1228"
+  },
+  {
+   "id": "ru-a1-165",
+   "text": "У меня есть «здоровье».",
+   "fa": "من «здоровье» را دارم.",
+   "pattern": "У меня есть <W1>.",
+   "targetWords": [
+    "здоровье"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=221943&dur=1620"
+  },
+  {
+   "id": "ru-a1-166",
+   "text": "Я хочу «ухо».",
+   "fa": "من «ухо» را میخواهم.",
+   "pattern": "Я хочу <W1>.",
+   "targetWords": [
+    "ухо"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=223563&dur=1097"
+  },
+  {
+   "id": "ru-a1-167",
+   "text": "Он сказал «внешность».",
+   "fa": "او «внешность» را گفت.",
+   "pattern": "Он сказал <W1>.",
+   "targetWords": [
+    "внешность"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=224660&dur=1463"
+  },
+  {
+   "id": "ru-a1-168",
+   "text": "У меня есть «например».",
+   "fa": "من «например» را دارم.",
+   "pattern": "У меня есть <W1>.",
+   "targetWords": [
+    "например"
+   ],
+   "audio": "milo-segment:ru-A1.mp3?start=226123&dur=1567"
+  }
+ ]
+}

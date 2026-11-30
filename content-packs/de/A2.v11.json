@@ -1,0 +1,4978 @@
+{
+ "schema": 1,
+ "language": "de",
+ "band": "A2",
+ "version": 11,
+ "generatedAt": "2026-11-25",
+ "source": "factory v3 · hand-drafted lines: 10% sample review · generated lines: 100% linguistic review (72 reviewed frames + every line) · automatic gates · human native sign-off unavailable in this environment",
+ "sentences": [
+  {
+   "id": "de-a2-001",
+   "text": "Das ist so einfach.",
+   "fa": "این خیلی ساده است.",
+   "pattern": "Das ist so <Adj.>.",
+   "targetWords": [
+    "so"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=0&dur=1384"
+  },
+  {
+   "id": "de-a2-002",
+   "text": "Warum bist du so müde?",
+   "fa": "چرا این‌قدر خسته‌ای؟",
+   "pattern": "Warum bist du so <Adj.>?",
+   "targetWords": [
+    "so"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1384&dur=1646"
+  },
+  {
+   "id": "de-a2-003",
+   "text": "So machen wir das immer.",
+   "fa": "ما همیشه این‌طوری انجامش می‌دهیم.",
+   "pattern": "So machen wir das <Zeit>.",
+   "targetWords": [
+    "so"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=3030&dur=1411"
+  },
+  {
+   "id": "de-a2-004",
+   "text": "Ich habe das noch nie so gesehen.",
+   "fa": "تا حالا این را این‌طور ندیده بودم.",
+   "pattern": "Ich habe das noch nie so <Partizip>.",
+   "targetWords": [
+    "so"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=4441&dur=1802"
+  },
+  {
+   "id": "de-a2-005",
+   "text": "Ich habe nur zehn Euro.",
+   "fa": "من فقط ده یورو دارم.",
+   "pattern": "Ich habe nur <Menge>.",
+   "targetWords": [
+    "nur"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=6243&dur=1776"
+  },
+  {
+   "id": "de-a2-006",
+   "text": "Wir bleiben nur eine Nacht.",
+   "fa": "ما فقط یک شب می‌مانیم.",
+   "pattern": "Wir bleiben nur <Zeit>.",
+   "targetWords": [
+    "nur"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=8019&dur=1646"
+  },
+  {
+   "id": "de-a2-007",
+   "text": "Nur bei Regen nehmen wir den Bus.",
+   "fa": "فقط وقتی باران می‌بارد اتوبوس می‌گیریم.",
+   "pattern": "Nur bei <Wetter> nehmen wir <Verkehrsmittel>.",
+   "targetWords": [
+    "nur",
+    "bei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=9665&dur=2064"
+  },
+  {
+   "id": "de-a2-008",
+   "text": "Ich wohne noch bei meinen Eltern.",
+   "fa": "من هنوز پیش پدر و مادرم زندگی می‌کنم.",
+   "pattern": "Ich wohne bei <Dat.>.",
+   "targetWords": [
+    "bei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=11729&dur=1750"
+  },
+  {
+   "id": "de-a2-009",
+   "text": "Bei uns gibt es heute Suppe.",
+   "fa": "امروز پیش ما سوپ داریم.",
+   "pattern": "Bei uns gibt es <Essen>.",
+   "targetWords": [
+    "bei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=13479&dur=1855"
+  },
+  {
+   "id": "de-a2-010",
+   "text": "Sie arbeitet bei einer kleinen Firma.",
+   "fa": "او در یک شرکت کوچک کار می‌کند.",
+   "pattern": "Sie arbeitet bei <Firma>.",
+   "targetWords": [
+    "bei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=15334&dur=2116"
+  },
+  {
+   "id": "de-a2-011",
+   "text": "Einer von uns muss fahren.",
+   "fa": "یکی از ما باید رانندگی کند.",
+   "pattern": "Einer von uns muss <Verb>.",
+   "targetWords": [
+    "einer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=17450&dur=1620"
+  },
+  {
+   "id": "de-a2-012",
+   "text": "Ich habe mit einer Freundin telefoniert.",
+   "fa": "با یک دوست تلفنی صحبت کردم.",
+   "pattern": "Ich habe mit einer <Person> telefoniert.",
+   "targetWords": [
+    "einer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=19070&dur=2508"
+  },
+  {
+   "id": "de-a2-013",
+   "text": "Nach einer Stunde war ich fertig.",
+   "fa": "بعد از یک ساعت کارم تمام شد.",
+   "pattern": "Nach einer <Zeit> war ich fertig.",
+   "targetWords": [
+    "einer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=21578&dur=1933"
+  },
+  {
+   "id": "de-a2-014",
+   "text": "Wir sprechen über das Wetter.",
+   "fa": "ما دربارهٔ هوا حرف می‌زنیم.",
+   "pattern": "Wir sprechen über <Akk.>.",
+   "targetWords": [
+    "über"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=23511&dur=1776"
+  },
+  {
+   "id": "de-a2-015",
+   "text": "Der Bus fährt über die Brücke.",
+   "fa": "اتوبوس از روی پل می‌گذرد.",
+   "pattern": "<Subjekt> fährt über <Akk.>.",
+   "targetWords": [
+    "über"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=25287&dur=1829"
+  },
+  {
+   "id": "de-a2-016",
+   "text": "Ich habe über zwei Stunden gewartet.",
+   "fa": "بیش از دو ساعت منتظر ماندم.",
+   "pattern": "Ich habe über <Zeit> gewartet.",
+   "targetWords": [
+    "über"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=27116&dur=2377"
+  },
+  {
+   "id": "de-a2-017",
+   "text": "Was denkst du über den Film?",
+   "fa": "نظرت دربارهٔ فیلم چیست؟",
+   "pattern": "Was denkst du über <Akk.>?",
+   "targetWords": [
+    "über"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=29493&dur=2038"
+  },
+  {
+   "id": "de-a2-018",
+   "text": "Ich möchte nicht mehr essen.",
+   "fa": "دیگر نمی‌خواهم بخورم.",
+   "pattern": "Ich möchte nicht mehr <Verb>.",
+   "targetWords": [
+    "mehr"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=31531&dur=1567"
+  },
+  {
+   "id": "de-a2-019",
+   "text": "Heute habe ich mehr Zeit als gestern.",
+   "fa": "امروز بیشتر از دیروز وقت دارم.",
+   "pattern": "Ich habe mehr <Nomen> als <Vergleich>.",
+   "targetWords": [
+    "mehr"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=33098&dur=2273"
+  },
+  {
+   "id": "de-a2-020",
+   "text": "Es gibt keine Karten mehr.",
+   "fa": "دیگر بلیتی نمانده.",
+   "pattern": "Es gibt keine <Nomen> mehr.",
+   "targetWords": [
+    "mehr"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=35371&dur=1855"
+  },
+  {
+   "id": "de-a2-021",
+   "text": "Wir gehen durch den Park.",
+   "fa": "ما از میان پارک رد می‌شویم.",
+   "pattern": "Wir gehen durch <Akk.>.",
+   "targetWords": [
+    "durch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=37226&dur=1593"
+  },
+  {
+   "id": "de-a2-022",
+   "text": "Ich habe ihn durch meine Schwester kennengelernt.",
+   "fa": "او را از طریق خواهرم شناختم.",
+   "pattern": "Ich habe <Person> durch <Person> kennengelernt.",
+   "targetWords": [
+    "durch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=38819&dur=2456"
+  },
+  {
+   "id": "de-a2-023",
+   "text": "Durch den Regen kamen wir zu spät.",
+   "fa": "به خاطر باران دیر رسیدیم.",
+   "pattern": "Durch <Akk.> kamen wir zu spät.",
+   "targetWords": [
+    "durch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=41275&dur=2142"
+  },
+  {
+   "id": "de-a2-024",
+   "text": "Komm doch mit!",
+   "fa": "خب تو هم بیا!",
+   "pattern": "<Imperativ> doch <Ergänzung>!",
+   "targetWords": [
+    "doch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=43417&dur=1123"
+  },
+  {
+   "id": "de-a2-025",
+   "text": "Das ist doch nicht so schwer.",
+   "fa": "این که آن‌قدر سخت نیست.",
+   "pattern": "Das ist doch nicht so <Adj.>.",
+   "targetWords": [
+    "doch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=44540&dur=1776"
+  },
+  {
+   "id": "de-a2-026",
+   "text": "Hast du keine Zeit? Doch, ich habe Zeit.",
+   "fa": "وقت نداری؟ چرا، وقت دارم.",
+   "pattern": "<Negative Frage>? Doch, <Antwort>.",
+   "targetWords": [
+    "doch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=46316&dur=2900"
+  },
+  {
+   "id": "de-a2-027",
+   "text": "Er kommt immer zu spät.",
+   "fa": "او همیشه دیر می‌آید.",
+   "pattern": "<Subjekt> kommt immer <Zeit>.",
+   "targetWords": [
+    "immer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=49216&dur=1646"
+  },
+  {
+   "id": "de-a2-028",
+   "text": "Es wird immer teurer.",
+   "fa": "دارد همین‌طور گران‌تر می‌شود.",
+   "pattern": "Es wird immer <Komparativ>.",
+   "targetWords": [
+    "immer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=50862&dur=1358"
+  },
+  {
+   "id": "de-a2-029",
+   "text": "Ich habe immer noch Hunger.",
+   "fa": "من هنوز هم گرسنه‌ام.",
+   "pattern": "Ich habe immer noch <Nomen>.",
+   "targetWords": [
+    "immer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=52220&dur=1463"
+  },
+  {
+   "id": "de-a2-030",
+   "text": "Das Haus wurde 1990 gebaut.",
+   "fa": "این خانه در سال ۱۹۹۰ ساخته شد.",
+   "pattern": "<Subjekt> wurde <Jahr> gebaut.",
+   "targetWords": [
+    "wurde"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=53683&dur=3291"
+  },
+  {
+   "id": "de-a2-031",
+   "text": "Gestern wurde ich krank.",
+   "fa": "دیروز مریض شدم.",
+   "pattern": "<Zeit> wurde ich <Adj.>.",
+   "targetWords": [
+    "wurde"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=56974&dur=1489"
+  },
+  {
+   "id": "de-a2-032",
+   "text": "Mein Bruder wurde letzte Woche dreissig.",
+   "fa": "برادرم هفتهٔ پیش سی‌ساله شد.",
+   "pattern": "<Person> wurde <Zeit> <Alter>.",
+   "targetWords": [
+    "wurde"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=58463&dur=2325"
+  },
+  {
+   "id": "de-a2-033",
+   "text": "Alle warten auf den Zug.",
+   "fa": "همه منتظر قطار هستند.",
+   "pattern": "Alle warten auf <Akk.>.",
+   "targetWords": [
+    "alle"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=60788&dur=1698"
+  },
+  {
+   "id": "de-a2-034",
+   "text": "Ich kenne alle in meiner Klasse.",
+   "fa": "همهٔ بچه‌های کلاسم را می‌شناسم.",
+   "pattern": "Ich kenne alle in <Dat.>.",
+   "targetWords": [
+    "alle"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=62486&dur=1646"
+  },
+  {
+   "id": "de-a2-035",
+   "text": "Alle zwei Wochen besuche ich meine Oma.",
+   "fa": "هر دو هفته یک بار به مادربزرگم سر می‌زنم.",
+   "pattern": "Alle <Zeit> <Verb> ich <Akk.>.",
+   "targetWords": [
+    "alle"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=64132&dur=2325"
+  },
+  {
+   "id": "de-a2-036",
+   "text": "Ich bin gegen diese Idee.",
+   "fa": "من با این ایده مخالفم.",
+   "pattern": "Ich bin gegen <Akk.>.",
+   "targetWords": [
+    "gegen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=66457&dur=1646"
+  },
+  {
+   "id": "de-a2-037",
+   "text": "Wir treffen uns gegen acht Uhr.",
+   "fa": "حدود ساعت هشت همدیگر را می‌بینیم.",
+   "pattern": "Wir treffen uns gegen <Uhrzeit>.",
+   "targetWords": [
+    "gegen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=68103&dur=2038"
+  },
+  {
+   "id": "de-a2-038",
+   "text": "Hast du etwas gegen Kopfschmerzen?",
+   "fa": "چیزی برای سردرد داری؟",
+   "pattern": "Hast du etwas gegen <Krankheit>?",
+   "targetWords": [
+    "gegen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=70141&dur=2351"
+  },
+  {
+   "id": "de-a2-039",
+   "text": "Er sucht seine Schlüssel.",
+   "fa": "او دنبال کلیدهایش می‌گردد.",
+   "pattern": "Er sucht seine <Pl.>.",
+   "targetWords": [
+    "seine"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=72492&dur=1489"
+  },
+  {
+   "id": "de-a2-040",
+   "text": "Seine Frau kommt aus Spanien.",
+   "fa": "همسرش اهل اسپانیاست.",
+   "pattern": "Seine <Person> kommt aus <Land>.",
+   "targetWords": [
+    "seine"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=73981&dur=1881"
+  },
+  {
+   "id": "de-a2-041",
+   "text": "Er hat seine Tasche im Zug vergessen.",
+   "fa": "او کیفش را در قطار جا گذاشت.",
+   "pattern": "Er hat seine <Nomen> <Ort> vergessen.",
+   "targetWords": [
+    "seine"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=75862&dur=2220"
+  },
+  {
+   "id": "de-a2-042",
+   "text": "Ich bleibe zu Hause, denn ich bin krank.",
+   "fa": "خانه می‌مانم، چون مریضم.",
+   "pattern": "<Satz>, denn <Grund>.",
+   "targetWords": [
+    "denn"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=78082&dur=2456"
+  },
+  {
+   "id": "de-a2-043",
+   "text": "Was ist denn los?",
+   "fa": "چی شده آخه؟",
+   "pattern": "Was ist denn <Ergänzung>?",
+   "targetWords": [
+    "denn"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=80538&dur=1384"
+  },
+  {
+   "id": "de-a2-044",
+   "text": "Wo wohnst du denn jetzt?",
+   "fa": "حالا کجا زندگی می‌کنی؟",
+   "pattern": "<W-Frage> denn <Ergänzung>?",
+   "targetWords": [
+    "denn"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=81922&dur=1698"
+  },
+  {
+   "id": "de-a2-045",
+   "text": "Ich lerne viel, damit ich die Prüfung bestehe.",
+   "fa": "زیاد درس می‌خوانم تا در امتحان قبول شوم.",
+   "pattern": "<Satz>, damit <Ziel>.",
+   "targetWords": [
+    "damit"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=83620&dur=2691"
+  },
+  {
+   "id": "de-a2-046",
+   "text": "Sprich lauter, damit alle dich hören.",
+   "fa": "بلندتر حرف بزن تا همه صدایت را بشنوند.",
+   "pattern": "<Imperativ>, damit <Ziel>.",
+   "targetWords": [
+    "damit"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=86311&dur=2273"
+  },
+  {
+   "id": "de-a2-047",
+   "text": "Was machst du damit?",
+   "fa": "با آن چه کار می‌کنی؟",
+   "pattern": "Was machst du damit?",
+   "targetWords": [
+    "damit"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=88584&dur=1411"
+  },
+  {
+   "id": "de-a2-048",
+   "text": "Ich will heute früh ins Bett.",
+   "fa": "می‌خواهم امشب زود بخوابم.",
+   "pattern": "Ich will <Zeit> <Ziel>.",
+   "targetWords": [
+    "will"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=89995&dur=1802"
+  },
+  {
+   "id": "de-a2-049",
+   "text": "Sie will Ärztin werden.",
+   "fa": "او می‌خواهد پزشک شود.",
+   "pattern": "<Person> will <Beruf> werden.",
+   "targetWords": [
+    "will"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=91797&dur=1515"
+  },
+  {
+   "id": "de-a2-050",
+   "text": "Er will nicht mit uns kommen.",
+   "fa": "او نمی‌خواهد با ما بیاید.",
+   "pattern": "<Person> will nicht <Verb>.",
+   "targetWords": [
+    "will"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=93312&dur=1724"
+  },
+  {
+   "id": "de-a2-051",
+   "text": "Ich bin gerade beim Arzt.",
+   "fa": "الان پیش دکترم.",
+   "pattern": "Ich bin gerade beim <Dat.>.",
+   "targetWords": [
+    "beim"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=95036&dur=1724"
+  },
+  {
+   "id": "de-a2-052",
+   "text": "Beim Essen reden wir nicht.",
+   "fa": "موقع غذا خوردن حرف نمی‌زنیم.",
+   "pattern": "Beim <Nomen> <Satz>.",
+   "targetWords": [
+    "beim"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=96760&dur=1672"
+  },
+  {
+   "id": "de-a2-053",
+   "text": "Er hat sich beim Sport verletzt.",
+   "fa": "او موقع ورزش آسیب دید.",
+   "pattern": "<Person> hat sich beim <Nomen> verletzt.",
+   "targetWords": [
+    "beim"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=98432&dur=1933"
+  },
+  {
+   "id": "de-a2-054",
+   "text": "Wir waren gestern im Kino.",
+   "fa": "دیروز سینما بودیم.",
+   "pattern": "Wir waren <Zeit> <Ort>.",
+   "targetWords": [
+    "waren"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=100365&dur=1750"
+  },
+  {
+   "id": "de-a2-055",
+   "text": "Wo waren Sie am Wochenende?",
+   "fa": "آخر هفته کجا بودید؟",
+   "pattern": "Wo waren Sie <Zeit>?",
+   "targetWords": [
+    "waren"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=102115&dur=1698"
+  },
+  {
+   "id": "de-a2-056",
+   "text": "Die Kinder waren sehr laut.",
+   "fa": "بچه‌ها خیلی سر و صدا می‌کردند.",
+   "pattern": "<Pl.> waren sehr <Adj.>.",
+   "targetWords": [
+    "waren"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=103813&dur=1698"
+  },
+  {
+   "id": "de-a2-057",
+   "text": "Eines Tages fahre ich nach Berlin.",
+   "fa": "یک روز به برلین می‌روم.",
+   "pattern": "Eines Tages <Satz>.",
+   "targetWords": [
+    "eines"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=105511&dur=2168"
+  },
+  {
+   "id": "de-a2-058",
+   "text": "Das ist das Auto eines Freundes.",
+   "fa": "این ماشین یکی از دوستانم است.",
+   "pattern": "Das ist <Nomen> eines <Gen.>.",
+   "targetWords": [
+    "eines"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=107679&dur=2038"
+  },
+  {
+   "id": "de-a2-059",
+   "text": "Soll ich das Fenster öffnen?",
+   "fa": "پنجره را باز کنم؟",
+   "pattern": "Soll ich <Akk.> <Verb>?",
+   "targetWords": [
+    "soll"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=109717&dur=1672"
+  },
+  {
+   "id": "de-a2-060",
+   "text": "Der Arzt sagt, ich soll mehr schlafen.",
+   "fa": "دکتر می‌گوید باید بیشتر بخوابم.",
+   "pattern": "<Person> sagt, ich soll <Verb>.",
+   "targetWords": [
+    "soll"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=111389&dur=2586"
+  },
+  {
+   "id": "de-a2-061",
+   "text": "Was soll das bedeuten?",
+   "fa": "این یعنی چه؟",
+   "pattern": "Was soll das <Verb>?",
+   "targetWords": [
+    "soll"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=113975&dur=1489"
+  },
+  {
+   "id": "de-a2-062",
+   "text": "Ich habe das Essen selbst gekocht.",
+   "fa": "غذا را خودم پختم.",
+   "pattern": "Ich habe <Akk.> selbst <Partizip>.",
+   "targetWords": [
+    "selbst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=115464&dur=2142"
+  },
+  {
+   "id": "de-a2-063",
+   "text": "Das musst du selbst entscheiden.",
+   "fa": "این را باید خودت تصمیم بگیری.",
+   "pattern": "Das musst du selbst <Verb>.",
+   "targetWords": [
+    "selbst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=117606&dur=1959"
+  },
+  {
+   "id": "de-a2-064",
+   "text": "Viele Menschen warten vor dem Laden.",
+   "fa": "آدم‌های زیادی جلوی مغازه منتظرند.",
+   "pattern": "Viele Menschen <Verb> <Ort>.",
+   "targetWords": [
+    "menschen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=119565&dur=2220"
+  },
+  {
+   "id": "de-a2-065",
+   "text": "In der Stadt leben zwei Millionen Menschen.",
+   "fa": "در این شهر دو میلیون نفر زندگی می‌کنند.",
+   "pattern": "In <Ort> leben <Zahl> Menschen.",
+   "targetWords": [
+    "menschen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=121785&dur=2456"
+  },
+  {
+   "id": "de-a2-066",
+   "text": "Ich hab keine Lust.",
+   "fa": "حوصله ندارم.",
+   "pattern": "Ich hab keine <Nomen>.",
+   "targetWords": [
+    "hab"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=124241&dur=1437"
+  },
+  {
+   "id": "de-a2-067",
+   "text": "Hab keine Angst!",
+   "fa": "نترس!",
+   "pattern": "Hab keine Angst!",
+   "targetWords": [
+    "hab"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=125678&dur=1384"
+  },
+  {
+   "id": "de-a2-068",
+   "text": "Nun bist du dran.",
+   "fa": "حالا نوبت توست.",
+   "pattern": "Nun bist du dran.",
+   "targetWords": [
+    "nun"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=127062&dur=1463"
+  },
+  {
+   "id": "de-a2-069",
+   "text": "Was machen wir nun?",
+   "fa": "حالا چه کار کنیم؟",
+   "pattern": "Was machen wir nun?",
+   "targetWords": [
+    "nun"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=128525&dur=1411"
+  },
+  {
+   "id": "de-a2-070",
+   "text": "Ich würde gern ein Eis essen.",
+   "fa": "دوست دارم یک بستنی بخورم.",
+   "pattern": "Ich würde gern <Akk.> <Verb>.",
+   "targetWords": [
+    "würde"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=129936&dur=1750"
+  },
+  {
+   "id": "de-a2-071",
+   "text": "Würdest du mir bitte helfen?",
+   "fa": "لطفاً کمکم می‌کنی؟",
+   "pattern": "Würdest du mir bitte <Verb>?",
+   "targetWords": [
+    "würde"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=131686&dur=1750"
+  },
+  {
+   "id": "de-a2-072",
+   "text": "An deiner Stelle würde ich warten.",
+   "fa": "اگر جای تو بودم صبر می‌کردم.",
+   "pattern": "An deiner Stelle würde ich <Verb>.",
+   "targetWords": [
+    "würde"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=133436&dur=1829"
+  },
+  {
+   "id": "de-a2-073",
+   "text": "Meine Grosseltern leben auf dem Land.",
+   "fa": "پدربزرگ و مادربزرگم در روستا زندگی می‌کنند.",
+   "pattern": "<Personen> leben <Ort>.",
+   "targetWords": [
+    "leben"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=135265&dur=2168"
+  },
+  {
+   "id": "de-a2-074",
+   "text": "Das Leben in Berlin ist teuer.",
+   "fa": "زندگی در برلین گران است.",
+   "pattern": "Das Leben in <Ort> ist <Adj.>.",
+   "targetWords": [
+    "leben"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=137433&dur=1855"
+  },
+  {
+   "id": "de-a2-076",
+   "text": "Was macht deine Schwester beruflich?",
+   "fa": "خواهرت چه کاره است؟",
+   "pattern": "Was macht <Person> beruflich?",
+   "targetWords": [
+    "macht"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=139288&dur=2064"
+  },
+  {
+   "id": "de-a2-077",
+   "text": "Das macht zusammen zwölf Euro.",
+   "fa": "جمعاً می‌شود دوازده یورو.",
+   "pattern": "Das macht zusammen <Preis>.",
+   "targetWords": [
+    "macht"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=141352&dur=2116"
+  },
+  {
+   "id": "de-a2-078",
+   "text": "Ich weiss nicht, ob er kommt.",
+   "fa": "نمی‌دانم می‌آید یا نه.",
+   "pattern": "Ich weiss nicht, ob <Satz>.",
+   "targetWords": [
+    "ob"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=143468&dur=1907"
+  },
+  {
+   "id": "de-a2-079",
+   "text": "Kannst du fragen, ob der Laden offen ist?",
+   "fa": "می‌توانی بپرسی مغازه باز است یا نه؟",
+   "pattern": "Kannst du fragen, ob <Satz>?",
+   "targetWords": [
+    "ob"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=145375&dur=2586"
+  },
+  {
+   "id": "de-a2-080",
+   "text": "Ich habe ihn lange nicht gesehen.",
+   "fa": "خیلی وقت است او را ندیده‌ام.",
+   "pattern": "Ich habe ihn <Zeit> nicht gesehen.",
+   "targetWords": [
+    "ihn"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=147961&dur=1776"
+  },
+  {
+   "id": "de-a2-081",
+   "text": "Ruf ihn bitte heute Abend an.",
+   "fa": "لطفاً امشب به او زنگ بزن.",
+   "pattern": "Ruf ihn <Zeit> an.",
+   "targetWords": [
+    "ihn"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=149737&dur=2038"
+  },
+  {
+   "id": "de-a2-082",
+   "text": "Kennst du ihn gut?",
+   "fa": "او را خوب می‌شناسی؟",
+   "pattern": "Kennst du ihn <Adv.>?",
+   "targetWords": [
+    "ihn"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=151775&dur=1280"
+  },
+  {
+   "id": "de-a2-083",
+   "text": "Er wohnt bei seiner Tante.",
+   "fa": "او پیش عمه‌اش زندگی می‌کند.",
+   "pattern": "Er wohnt bei seiner <Person>.",
+   "targetWords": [
+    "seiner"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=153055&dur=1593"
+  },
+  {
+   "id": "de-a2-084",
+   "text": "Er spricht oft von seiner Arbeit.",
+   "fa": "او زیاد از کارش حرف می‌زند.",
+   "pattern": "Er spricht von seiner <Nomen>.",
+   "targetWords": [
+    "seiner"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=154648&dur=1959"
+  },
+  {
+   "id": "de-a2-085",
+   "text": "Das Café ist zwischen der Schule und dem Park.",
+   "fa": "کافه بین مدرسه و پارک است.",
+   "pattern": "<Ort> ist zwischen <Dat.> und <Dat.>.",
+   "targetWords": [
+    "zwischen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=156607&dur=2795"
+  },
+  {
+   "id": "de-a2-086",
+   "text": "Zwischen zwei und drei Uhr habe ich Pause.",
+   "fa": "بین ساعت دو و سه استراحت دارم.",
+   "pattern": "Zwischen <Zeit> und <Zeit> <Satz>.",
+   "targetWords": [
+    "zwischen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=159402&dur=2821"
+  },
+  {
+   "id": "de-a2-087",
+   "text": "Die Fenster wurden gestern geputzt.",
+   "fa": "پنجره‌ها دیروز تمیز شدند.",
+   "pattern": "<Pl.> wurden <Zeit> <Partizip>.",
+   "targetWords": [
+    "wurden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=162223&dur=2038"
+  },
+  {
+   "id": "de-a2-088",
+   "text": "Wir wurden zum Essen eingeladen.",
+   "fa": "ما را به شام دعوت کردند.",
+   "pattern": "Wir wurden zu <Dat.> eingeladen.",
+   "targetWords": [
+    "wurden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=164261&dur=2142"
+  },
+  {
+   "id": "de-a2-089",
+   "text": "Hast du deinen Pass dabei?",
+   "fa": "پاسپورتت همراهت هست؟",
+   "pattern": "Hast du <Akk.> dabei?",
+   "targetWords": [
+    "dabei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=166403&dur=1698"
+  },
+  {
+   "id": "de-a2-090",
+   "text": "Ich helfe dir dabei.",
+   "fa": "در این کار کمکت می‌کنم.",
+   "pattern": "Ich helfe dir dabei.",
+   "targetWords": [
+    "dabei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=168101&dur=1463"
+  },
+  {
+   "id": "de-a2-091",
+   "text": "Ich komme nicht morgen, sondern am Freitag.",
+   "fa": "فردا نمی‌آیم، بلکه جمعه می‌آیم.",
+   "pattern": "nicht <A>, sondern <B>.",
+   "targetWords": [
+    "sondern"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=169564&dur=2508"
+  },
+  {
+   "id": "de-a2-092",
+   "text": "Das ist nicht mein Auto, sondern das von Paul.",
+   "fa": "این ماشین من نیست، مال پل است.",
+   "pattern": "Das ist nicht <A>, sondern <B>.",
+   "targetWords": [
+    "sondern"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=172072&dur=2926"
+  },
+  {
+   "id": "de-a2-093",
+   "text": "Der Film beginnt erst um neun.",
+   "fa": "فیلم تازه ساعت نه شروع می‌شود.",
+   "pattern": "<Ereignis> beginnt erst um <Uhrzeit>.",
+   "targetWords": [
+    "erst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=174998&dur=2038"
+  },
+  {
+   "id": "de-a2-094",
+   "text": "Ich bin erst seit einem Monat hier.",
+   "fa": "من تازه یک ماه است که اینجا هستم.",
+   "pattern": "Ich bin erst seit <Zeit> hier.",
+   "targetWords": [
+    "erst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=177036&dur=2142"
+  },
+  {
+   "id": "de-a2-095",
+   "text": "Erst die Arbeit, dann das Vergnügen.",
+   "fa": "اول کار، بعد تفریح.",
+   "pattern": "Erst <A>, dann <B>.",
+   "targetWords": [
+    "erst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=179178&dur=2273"
+  },
+  {
+   "id": "de-a2-096",
+   "text": "Sie wohnt noch bei ihrer Mutter.",
+   "fa": "او هنوز پیش مادرش زندگی می‌کند.",
+   "pattern": "Sie wohnt bei ihrer <Person>.",
+   "targetWords": [
+    "ihrer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=181451&dur=1724"
+  },
+  {
+   "id": "de-a2-097",
+   "text": "Sie ist mit ihrer Arbeit zufrieden.",
+   "fa": "او از کارش راضی است.",
+   "pattern": "Sie ist mit ihrer <Nomen> zufrieden.",
+   "targetWords": [
+    "ihrer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=183175&dur=2220"
+  },
+  {
+   "id": "de-a2-098",
+   "text": "Lass mich bitte in Ruhe.",
+   "fa": "لطفاً راحتم بگذار.",
+   "pattern": "Lass mich <Ergänzung>.",
+   "targetWords": [
+    "lass"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=185395&dur=1411"
+  },
+  {
+   "id": "de-a2-099",
+   "text": "Ich lasse mein Auto zu Hause.",
+   "fa": "ماشینم را خانه می‌گذارم.",
+   "pattern": "Ich lasse <Akk.> <Ort>.",
+   "targetWords": [
+    "lasse"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=186806&dur=1881"
+  },
+  {
+   "id": "de-a2-100",
+   "text": "Wir lassen die Kinder draussen spielen.",
+   "fa": "می‌گذاریم بچه‌ها بیرون بازی کنند.",
+   "pattern": "Wir lassen <Akk.> <Infinitiv>.",
+   "targetWords": [
+    "lassen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=188687&dur=2116"
+  },
+  {
+   "id": "de-a2-101",
+   "text": "Ich weiss es leider nicht.",
+   "fa": "متأسفانه نمی‌دانم.",
+   "pattern": "Ich weiss es nicht.",
+   "targetWords": [
+    "weiss"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=190803&dur=1515"
+  },
+  {
+   "id": "de-a2-102",
+   "text": "Weisst du, wo der Bahnhof ist?",
+   "fa": "می‌دانی ایستگاه قطار کجاست؟",
+   "pattern": "Weisst du, wo <Satz>?",
+   "targetWords": [
+    "weiss"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=192318&dur=2142"
+  },
+  {
+   "id": "de-a2-103",
+   "text": "Geh bitte geradeaus weiter.",
+   "fa": "لطفاً مستقیم ادامه بده.",
+   "pattern": "<Imperativ> weiter.",
+   "targetWords": [
+    "weiter"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=194460&dur=1776"
+  },
+  {
+   "id": "de-a2-104",
+   "text": "Wir müssen weiter üben.",
+   "fa": "باید به تمرین ادامه دهیم.",
+   "pattern": "Wir müssen weiter <Verb>.",
+   "targetWords": [
+    "weiter"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=196236&dur=1541"
+  },
+  {
+   "id": "de-a2-105",
+   "text": "Das war wirklich lecker.",
+   "fa": "واقعاً خوشمزه بود.",
+   "pattern": "Das war wirklich <Adj.>.",
+   "targetWords": [
+    "wirklich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=197777&dur=1437"
+  },
+  {
+   "id": "de-a2-106",
+   "text": "Willst du wirklich schon gehen?",
+   "fa": "واقعاً می‌خواهی همین حالا بروی؟",
+   "pattern": "Willst du wirklich <Verb>?",
+   "targetWords": [
+    "wirklich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=199214&dur=1829"
+  },
+  {
+   "id": "de-a2-107",
+   "text": "Der Mann an der Kasse war sehr nett.",
+   "fa": "آن مرد پشت صندوق خیلی مهربان بود.",
+   "pattern": "Der Mann <Ort> war <Adj.>.",
+   "targetWords": [
+    "mann"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=201043&dur=1985"
+  },
+  {
+   "id": "de-a2-108",
+   "text": "Ihr Mann arbeitet im Krankenhaus.",
+   "fa": "شوهرش در بیمارستان کار می‌کند.",
+   "pattern": "Ihr Mann arbeitet <Ort>.",
+   "targetWords": [
+    "mann"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=203028&dur=2064"
+  },
+  {
+   "id": "de-a2-109",
+   "text": "Ich fühle mich hier sehr wohl.",
+   "fa": "اینجا خیلی احساس راحتی می‌کنم.",
+   "pattern": "Ich fühle mich <Ort> wohl.",
+   "targetWords": [
+    "wohl"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=205092&dur=1829"
+  },
+  {
+   "id": "de-a2-110",
+   "text": "Er ist wohl schon zu Hause.",
+   "fa": "احتمالاً دیگر خانه است.",
+   "pattern": "<Person> ist wohl <Ergänzung>.",
+   "targetWords": [
+    "wohl"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=206921&dur=1907"
+  },
+  {
+   "id": "de-a2-111",
+   "text": "Er hat seinen Termin vergessen.",
+   "fa": "او قرارش را فراموش کرد.",
+   "pattern": "Er hat seinen <Nomen> vergessen.",
+   "targetWords": [
+    "seinen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=208828&dur=1855"
+  },
+  {
+   "id": "de-a2-112",
+   "text": "Er fährt mit seinen Kindern in den Urlaub.",
+   "fa": "او با بچه‌هایش به تعطیلات می‌رود.",
+   "pattern": "Er fährt mit seinen <Pl.> <Ziel>.",
+   "targetWords": [
+    "seinen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=210683&dur=2638"
+  },
+  {
+   "id": "de-a2-113",
+   "text": "Ich habe keine Zeit dazu.",
+   "fa": "برای این وقت ندارم.",
+   "pattern": "Ich habe keine Zeit dazu.",
+   "targetWords": [
+    "dazu"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=213321&dur=1881"
+  },
+  {
+   "id": "de-a2-114",
+   "text": "Möchten Sie Brot dazu?",
+   "fa": "نان هم با آن می‌خواهید؟",
+   "pattern": "Möchten Sie <Nomen> dazu?",
+   "targetWords": [
+    "dazu"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=215202&dur=1646"
+  },
+  {
+   "id": "de-a2-115",
+   "text": "Ich wünsche euch ein schönes Wochenende.",
+   "fa": "برایتان آخر هفتهٔ خوبی آرزو می‌کنم.",
+   "pattern": "Ich wünsche euch <Akk.>.",
+   "targetWords": [
+    "euch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=216848&dur=2064"
+  },
+  {
+   "id": "de-a2-116",
+   "text": "Wie geht es euch?",
+   "fa": "حالتان چطور است؟",
+   "pattern": "Wie geht es euch?",
+   "targetWords": [
+    "euch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=218912&dur=1202"
+  },
+  {
+   "id": "de-a2-117",
+   "text": "Ich habe euch lange nicht gesehen.",
+   "fa": "خیلی وقت است شماها را ندیده‌ام.",
+   "pattern": "Ich habe euch <Zeit> nicht gesehen.",
+   "targetWords": [
+    "euch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=220114&dur=1802"
+  },
+  {
+   "id": "de-a2-118",
+   "text": "Sei bitte pünktlich!",
+   "fa": "لطفاً سر وقت باش!",
+   "pattern": "Sei bitte <Adj.>!",
+   "targetWords": [
+    "sei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=221916&dur=1437"
+  },
+  {
+   "id": "de-a2-119",
+   "text": "Sei nicht traurig, es wird besser.",
+   "fa": "ناراحت نباش، بهتر می‌شود.",
+   "pattern": "Sei nicht <Adj.>, <Satz>.",
+   "targetWords": [
+    "sei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=223353&dur=2220"
+  },
+  {
+   "id": "de-a2-120",
+   "text": "Wir brauchen Brot, Käse sowie etwas Obst.",
+   "fa": "نان، پنیر و همین‌طور کمی میوه لازم داریم.",
+   "pattern": "<A>, <B> sowie <C>.",
+   "targetWords": [
+    "sowie"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=225573&dur=3030"
+  },
+  {
+   "id": "de-a2-121",
+   "text": "Dafür habe ich kein Geld.",
+   "fa": "برای این پول ندارم.",
+   "pattern": "Dafür habe ich kein <Nomen>.",
+   "targetWords": [
+    "dafür"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=228603&dur=1776"
+  },
+  {
+   "id": "de-a2-122",
+   "text": "Vielen Dank dafür!",
+   "fa": "خیلی ممنون بابت این!",
+   "pattern": "Vielen Dank dafür!",
+   "targetWords": [
+    "dafür"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=230379&dur=1489"
+  },
+  {
+   "id": "de-a2-123",
+   "text": "Er ist klein, aber dafür sehr schnell.",
+   "fa": "قدش کوتاه است، ولی در عوض خیلی سریع است.",
+   "pattern": "<A>, aber dafür <B>.",
+   "targetWords": [
+    "dafür"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=231868&dur=2508"
+  },
+  {
+   "id": "de-a2-124",
+   "text": "Kannst du mir sagen, wie spät es ist?",
+   "fa": "می‌توانی بگویی ساعت چند است؟",
+   "pattern": "Kannst du mir sagen, <Frage>?",
+   "targetWords": [
+    "sagen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=234376&dur=2351"
+  },
+  {
+   "id": "de-a2-125",
+   "text": "Was sagst du dazu?",
+   "fa": "نظرت در این مورد چیست؟",
+   "pattern": "Was sagst du dazu?",
+   "targetWords": [
+    "sagst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=236727&dur=1620"
+  },
+  {
+   "id": "de-a2-126",
+   "text": "Sag mir bitte, wann du kommst.",
+   "fa": "لطفاً بگو کی می‌آیی.",
+   "pattern": "Sag mir, <Frage>.",
+   "targetWords": [
+    "sag"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=238347&dur=2090"
+  },
+  {
+   "id": "de-a2-127",
+   "text": "Während des Essens klingelte das Telefon.",
+   "fa": "وسط غذا تلفن زنگ زد.",
+   "pattern": "Während <Gen.> <Satz>.",
+   "targetWords": [
+    "während"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=240437&dur=2560"
+  },
+  {
+   "id": "de-a2-128",
+   "text": "Ich höre Musik, während ich koche.",
+   "fa": "وقتی آشپزی می‌کنم موسیقی گوش می‌دهم.",
+   "pattern": "<Satz>, während <Satz>.",
+   "targetWords": [
+    "während"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=242997&dur=2220"
+  },
+  {
+   "id": "de-a2-129",
+   "text": "Am Ende der Strasse ist eine Apotheke.",
+   "fa": "انتهای خیابان یک داروخانه هست.",
+   "pattern": "Am Ende <Gen.> ist <Nomen>.",
+   "targetWords": [
+    "ende"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=245217&dur=2194"
+  },
+  {
+   "id": "de-a2-130",
+   "text": "Ende Mai fahren wir in Urlaub.",
+   "fa": "اواخر مه به تعطیلات می‌رویم.",
+   "pattern": "Ende <Monat> <Satz>.",
+   "targetWords": [
+    "ende"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=247411&dur=1985"
+  },
+  {
+   "id": "de-a2-131",
+   "text": "Ich war noch nie in Wien.",
+   "fa": "تا حالا وین نرفته‌ام.",
+   "pattern": "Ich war noch nie in <Ort>.",
+   "targetWords": [
+    "nie"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=249396&dur=1593"
+  },
+  {
+   "id": "de-a2-132",
+   "text": "Er sagt nie danke.",
+   "fa": "او هیچ‌وقت تشکر نمی‌کند.",
+   "pattern": "<Person> <Verb> nie <Ergänzung>.",
+   "targetWords": [
+    "nie"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=250989&dur=1411"
+  },
+  {
+   "id": "de-a2-133",
+   "text": "Wegen des Wetters bleiben wir zu Hause.",
+   "fa": "به خاطر هوا خانه می‌مانیم.",
+   "pattern": "Wegen <Gen.> <Satz>.",
+   "targetWords": [
+    "wegen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=252400&dur=2403"
+  },
+  {
+   "id": "de-a2-134",
+   "text": "Ich rufe wegen des Termins an.",
+   "fa": "بابت قرار زنگ می‌زنم.",
+   "pattern": "Ich rufe wegen <Gen.> an.",
+   "targetWords": [
+    "wegen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=254803&dur=1933"
+  },
+  {
+   "id": "de-a2-135",
+   "text": "Ich möchte die Welt sehen.",
+   "fa": "می‌خواهم دنیا را ببینم.",
+   "pattern": "Ich möchte die Welt <Verb>.",
+   "targetWords": [
+    "welt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=256736&dur=1593"
+  },
+  {
+   "id": "de-a2-136",
+   "text": "Das ist der beste Kaffee der Welt.",
+   "fa": "این بهترین قهوهٔ دنیاست.",
+   "pattern": "Das ist <Superlativ> der Welt.",
+   "targetWords": [
+    "welt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=258329&dur=2011"
+  },
+  {
+   "id": "de-a2-137",
+   "text": "Das weiss ich nicht genau.",
+   "fa": "این را دقیق نمی‌دانم.",
+   "pattern": "Das weiss ich nicht genau.",
+   "targetWords": [
+    "genau"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=260340&dur=1593"
+  },
+  {
+   "id": "de-a2-138",
+   "text": "Genau so habe ich es gemeint.",
+   "fa": "دقیقاً منظورم همین بود.",
+   "pattern": "Genau so <Satz>.",
+   "targetWords": [
+    "genau"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=261933&dur=1776"
+  },
+  {
+   "id": "de-a2-139",
+   "text": "Wann genau kommt der Zug?",
+   "fa": "قطار دقیقاً کی می‌رسد؟",
+   "pattern": "<W-Frage> genau <Satz>?",
+   "targetWords": [
+    "genau"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=263709&dur=1724"
+  },
+  {
+   "id": "de-a2-140",
+   "text": "Ich habe gar keine Zeit.",
+   "fa": "اصلاً وقت ندارم.",
+   "pattern": "Ich habe gar kein <Nomen>.",
+   "targetWords": [
+    "gar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=265433&dur=1698"
+  },
+  {
+   "id": "de-a2-141",
+   "text": "Das ist gar nicht schlecht.",
+   "fa": "اصلاً بد نیست.",
+   "pattern": "Das ist gar nicht <Adj.>.",
+   "targetWords": [
+    "gar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=267131&dur=1567"
+  },
+  {
+   "id": "de-a2-142",
+   "text": "Ich konnte gestern nicht schlafen.",
+   "fa": "دیشب نتوانستم بخوابم.",
+   "pattern": "Ich konnte <Zeit> nicht <Verb>.",
+   "targetWords": [
+    "konnte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=268698&dur=1959"
+  },
+  {
+   "id": "de-a2-143",
+   "text": "Er konnte den Weg nicht finden.",
+   "fa": "او نتوانست راه را پیدا کند.",
+   "pattern": "<Person> konnte <Akk.> nicht <Verb>.",
+   "targetWords": [
+    "konnte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=270657&dur=1985"
+  },
+  {
+   "id": "de-a2-144",
+   "text": "Die Leute hier sind sehr freundlich.",
+   "fa": "مردم اینجا خیلی مهربان‌اند.",
+   "pattern": "Die Leute <Ort> sind <Adj.>.",
+   "targetWords": [
+    "leute"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=272642&dur=2116"
+  },
+  {
+   "id": "de-a2-145",
+   "text": "Viele Leute fahren im Sommer weg.",
+   "fa": "خیلی‌ها تابستان به سفر می‌روند.",
+   "pattern": "Viele Leute <Verb> <Zeit> <Ergänzung>.",
+   "targetWords": [
+    "leute"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=274758&dur=2064"
+  },
+  {
+   "id": "de-a2-146",
+   "text": "Ich brauche einen neuen Computer.",
+   "fa": "به یک کامپیوتر نو نیاز دارم.",
+   "pattern": "Ich brauche einen neuen <Nomen>.",
+   "targetWords": [
+    "neuen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=276822&dur=1959"
+  },
+  {
+   "id": "de-a2-147",
+   "text": "Wie gefällt dir die neue Wohnung?",
+   "fa": "خانهٔ جدید را دوست داری؟",
+   "pattern": "Wie gefällt dir <Nomen>?",
+   "targetWords": [
+    "neue"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=278781&dur=1829"
+  },
+  {
+   "id": "de-a2-148",
+   "text": "Er fährt mit seinem Fahrrad zur Arbeit.",
+   "fa": "او با دوچرخه‌اش سر کار می‌رود.",
+   "pattern": "Er fährt mit seinem <Nomen> <Ziel>.",
+   "targetWords": [
+    "seinem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=280610&dur=2664"
+  },
+  {
+   "id": "de-a2-149",
+   "text": "Er wohnt mit seinem Bruder zusammen.",
+   "fa": "او با برادرش هم‌خانه است.",
+   "pattern": "Er wohnt mit seinem <Person> zusammen.",
+   "targetWords": [
+    "seinem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=283274&dur=2273"
+  },
+  {
+   "id": "de-a2-150",
+   "text": "Dies ist mein Lieblingsplatz.",
+   "fa": "اینجا جای مورد علاقهٔ من است.",
+   "pattern": "Dies ist <Nomen>.",
+   "targetWords": [
+    "dies"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=285547&dur=1620"
+  },
+  {
+   "id": "de-a2-151",
+   "text": "Der Weg dauert etwa zwanzig Minuten.",
+   "fa": "راه حدود بیست دقیقه طول می‌کشد.",
+   "pattern": "<Nomen> dauert etwa <Zeit>.",
+   "targetWords": [
+    "etwa"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=287167&dur=2429"
+  },
+  {
+   "id": "de-a2-152",
+   "text": "Hast du etwa vergessen anzurufen?",
+   "fa": "نکند یادت رفته زنگ بزنی؟",
+   "pattern": "Hast du etwa <Partizip>?",
+   "targetWords": [
+    "etwa"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=289596&dur=2194"
+  },
+  {
+   "id": "de-a2-153",
+   "text": "Jeder kann das lernen.",
+   "fa": "هر کسی می‌تواند این را یاد بگیرد.",
+   "pattern": "Jeder kann <Akk.> <Verb>.",
+   "targetWords": [
+    "jeder"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=291790&dur=1384"
+  },
+  {
+   "id": "de-a2-154",
+   "text": "Jeder Tag ist anders.",
+   "fa": "هر روز فرق می‌کند.",
+   "pattern": "Jeder <Nomen> ist <Adj.>.",
+   "targetWords": [
+    "jeder"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=293174&dur=1567"
+  },
+  {
+   "id": "de-a2-155",
+   "text": "Ich komme gleich zurück.",
+   "fa": "الان برمی‌گردم.",
+   "pattern": "Ich komme gleich <Ergänzung>.",
+   "targetWords": [
+    "gleich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=294741&dur=1437"
+  },
+  {
+   "id": "de-a2-156",
+   "text": "Wir haben die gleiche Jacke.",
+   "fa": "ما ژاکت یک‌جور داریم.",
+   "pattern": "Wir haben <Akk.> gleiche <Nomen>.",
+   "targetWords": [
+    "gleich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=296178&dur=1646"
+  },
+  {
+   "id": "de-a2-157",
+   "text": "Wie lange dauert die Fahrt?",
+   "fa": "سفر چقدر طول می‌کشد؟",
+   "pattern": "Wie lange dauert <Nomen>?",
+   "targetWords": [
+    "lange"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=297824&dur=1646"
+  },
+  {
+   "id": "de-a2-158",
+   "text": "Ich habe lange auf dich gewartet.",
+   "fa": "خیلی منتظرت ماندم.",
+   "pattern": "Ich habe lange auf <Akk.> gewartet.",
+   "targetWords": [
+    "lange"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=299470&dur=1855"
+  },
+  {
+   "id": "de-a2-159",
+   "text": "Der erste Teil war besser.",
+   "fa": "قسمت اول بهتر بود.",
+   "pattern": "Der <Ordinalzahl> Teil war <Adj.>.",
+   "targetWords": [
+    "teil"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=301325&dur=1672"
+  },
+  {
+   "id": "de-a2-160",
+   "text": "Nimmst du am Kurs teil?",
+   "fa": "در دوره شرکت می‌کنی؟",
+   "pattern": "Nimmst du an <Dat.> teil?",
+   "targetWords": [
+    "teil"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=302997&dur=1724"
+  },
+  {
+   "id": "de-a2-161",
+   "text": "Vor allem im Winter ist es hier kalt.",
+   "fa": "به‌خصوص در زمستان اینجا سرد است.",
+   "pattern": "Vor allem <Zeit> <Satz>.",
+   "targetWords": [
+    "allem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=304721&dur=2220"
+  },
+  {
+   "id": "de-a2-162",
+   "text": "Ich mag Obst, vor allem Äpfel.",
+   "fa": "میوه دوست دارم، به‌خصوص سیب.",
+   "pattern": "Ich mag <Nomen>, vor allem <Nomen>.",
+   "targetWords": [
+    "allem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=306941&dur=2220"
+  },
+  {
+   "id": "de-a2-163",
+   "text": "Die beiden Kinder spielen im Garten.",
+   "fa": "آن دو بچه در باغ بازی می‌کنند.",
+   "pattern": "Die beiden <Pl.> <Verb> <Ort>.",
+   "targetWords": [
+    "beiden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=309161&dur=2090"
+  },
+  {
+   "id": "de-a2-164",
+   "text": "Ich nehme beide.",
+   "fa": "هر دو را برمی‌دارم.",
+   "pattern": "Ich nehme beide.",
+   "targetWords": [
+    "beide"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=311251&dur=1097"
+  },
+  {
+   "id": "de-a2-165",
+   "text": "Ich habe nichts davon gewusst.",
+   "fa": "من چیزی از آن نمی‌دانستم.",
+   "pattern": "Ich habe nichts davon gewusst.",
+   "targetWords": [
+    "davon"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=312348&dur=1907"
+  },
+  {
+   "id": "de-a2-166",
+   "text": "Möchtest du etwas davon?",
+   "fa": "کمی از آن می‌خواهی؟",
+   "pattern": "Möchtest du etwas davon?",
+   "targetWords": [
+    "davon"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=314255&dur=1776"
+  },
+  {
+   "id": "de-a2-167",
+   "text": "Eigentlich wollte ich früher kommen.",
+   "fa": "راستش می‌خواستم زودتر بیایم.",
+   "pattern": "Eigentlich wollte ich <Verb>.",
+   "targetWords": [
+    "eigentlich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=316031&dur=1933"
+  },
+  {
+   "id": "de-a2-168",
+   "text": "Was machst du eigentlich hier?",
+   "fa": "راستی اینجا چه کار می‌کنی؟",
+   "pattern": "Was machst du eigentlich <Ergänzung>?",
+   "targetWords": [
+    "eigentlich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=317964&dur=1855"
+  },
+  {
+   "id": "de-a2-169",
+   "text": "Ich bin fast fertig.",
+   "fa": "تقریباً کارم تمام است.",
+   "pattern": "Ich bin fast <Adj.>.",
+   "targetWords": [
+    "fast"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=319819&dur=1411"
+  },
+  {
+   "id": "de-a2-170",
+   "text": "Wir haben fast den Bus verpasst.",
+   "fa": "نزدیک بود اتوبوس را از دست بدهیم.",
+   "pattern": "Wir haben fast <Akk.> verpasst.",
+   "targetWords": [
+    "fast"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=321230&dur=2064"
+  },
+  {
+   "id": "de-a2-171",
+   "text": "Ist das der richtige Weg?",
+   "fa": "این راه درست است؟",
+   "pattern": "Ist das <Nomen> richtige <Nomen>?",
+   "targetWords": [
+    "richtig"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=323294&dur=1620"
+  },
+  {
+   "id": "de-a2-172",
+   "text": "Du hast richtig geantwortet.",
+   "fa": "درست جواب دادی.",
+   "pattern": "Du hast richtig <Partizip>.",
+   "targetWords": [
+    "richtig"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=324914&dur=1776"
+  },
+  {
+   "id": "de-a2-173",
+   "text": "Was kann ich für Sie tun?",
+   "fa": "چه کاری می‌توانم برایتان انجام دهم؟",
+   "pattern": "Was kann ich für Sie tun?",
+   "targetWords": [
+    "tun"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=326690&dur=1750"
+  },
+  {
+   "id": "de-a2-174",
+   "text": "Mir tut der Kopf weh.",
+   "fa": "سرم درد می‌کند.",
+   "pattern": "Mir tut <Körperteil> weh.",
+   "targetWords": [
+    "tut"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=328440&dur=1646"
+  },
+  {
+   "id": "de-a2-175",
+   "text": "Es tut mir wirklich leid.",
+   "fa": "واقعاً متأسفم.",
+   "pattern": "Es tut mir leid.",
+   "targetWords": [
+    "tut"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=330086&dur=1646"
+  },
+  {
+   "id": "de-a2-176",
+   "text": "Das sind die Freunde, mit denen ich arbeite.",
+   "fa": "این‌ها دوستانی هستند که با آن‌ها کار می‌کنم.",
+   "pattern": "<Pl.>, mit denen <Satz>.",
+   "targetWords": [
+    "denen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=331732&dur=2508"
+  },
+  {
+   "id": "de-a2-177",
+   "text": "Sie sieht heute müde aus.",
+   "fa": "او امروز خسته به نظر می‌رسد.",
+   "pattern": "<Person> sieht <Adj.> aus.",
+   "targetWords": [
+    "sieht"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=334240&dur=1724"
+  },
+  {
+   "id": "de-a2-178",
+   "text": "Man sieht von hier das Meer.",
+   "fa": "از اینجا دریا دیده می‌شود.",
+   "pattern": "Man sieht von hier <Akk.>.",
+   "targetWords": [
+    "sieht"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=335964&dur=1750"
+  },
+  {
+   "id": "de-a2-179",
+   "text": "Wann kommst du zurück?",
+   "fa": "کی برمی‌گردی؟",
+   "pattern": "Wann kommst du zurück?",
+   "targetWords": [
+    "zurück"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=337714&dur=1541"
+  },
+  {
+   "id": "de-a2-180",
+   "text": "Ich gebe dir das Buch morgen zurück.",
+   "fa": "کتاب را فردا پس می‌دهم.",
+   "pattern": "Ich gebe dir <Akk.> zurück.",
+   "targetWords": [
+    "zurück"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=339255&dur=2090"
+  },
+  {
+   "id": "de-a2-181",
+   "text": "Der Film war lang, jedoch sehr spannend.",
+   "fa": "فیلم طولانی بود، اما خیلی هیجان‌انگیز.",
+   "pattern": "<A>, jedoch <B>.",
+   "targetWords": [
+    "jedoch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=341345&dur=2508"
+  },
+  {
+   "id": "de-a2-182",
+   "text": "Alles klar, bis morgen!",
+   "fa": "باشه، تا فردا!",
+   "pattern": "Alles klar, <Gruss>!",
+   "targetWords": [
+    "klar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=343853&dur=1698"
+  },
+  {
+   "id": "de-a2-183",
+   "text": "Ist das jetzt klar?",
+   "fa": "حالا روشن شد؟",
+   "pattern": "Ist das klar?",
+   "targetWords": [
+    "klar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=345551&dur=1489"
+  },
+  {
+   "id": "de-a2-184",
+   "text": "Ich brauche noch ein paar Minuten.",
+   "fa": "چند دقیقهٔ دیگر لازم دارم.",
+   "pattern": "Ich brauche ein paar <Pl.>.",
+   "targetWords": [
+    "paar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=347040&dur=1933"
+  },
+  {
+   "id": "de-a2-185",
+   "text": "Wir haben ein paar Fotos gemacht.",
+   "fa": "چند تا عکس گرفتیم.",
+   "pattern": "Wir haben ein paar <Pl.> <Partizip>.",
+   "targetWords": [
+    "paar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=348973&dur=2142"
+  },
+  {
+   "id": "de-a2-186",
+   "text": "Wir haben eine grosse Küche.",
+   "fa": "ما آشپزخانهٔ بزرگی داریم.",
+   "pattern": "Wir haben eine grosse <Nomen>.",
+   "targetWords": [
+    "grosse"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=351115&dur=1672"
+  },
+  {
+   "id": "de-a2-187",
+   "text": "Ich wohne in einer grossen Stadt.",
+   "fa": "من در یک شهر بزرگ زندگی می‌کنم.",
+   "pattern": "Ich wohne in einer grossen <Nomen>.",
+   "targetWords": [
+    "grossen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=352787&dur=1750"
+  },
+  {
+   "id": "de-a2-188",
+   "text": "Wissen Sie, wann der Bus kommt?",
+   "fa": "می‌دانید اتوبوس کی می‌آید؟",
+   "pattern": "Wissen Sie, <Frage>?",
+   "targetWords": [
+    "wissen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=354537&dur=2011"
+  },
+  {
+   "id": "de-a2-189",
+   "text": "Das wissen wir noch nicht.",
+   "fa": "این را هنوز نمی‌دانیم.",
+   "pattern": "Das wissen wir noch nicht.",
+   "targetWords": [
+    "wissen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=356548&dur=1567"
+  },
+  {
+   "id": "de-a2-190",
+   "text": "Auf jeden Fall komme ich.",
+   "fa": "در هر صورت می‌آیم.",
+   "pattern": "Auf jeden Fall <Satz>.",
+   "targetWords": [
+    "fall"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=358115&dur=1541"
+  },
+  {
+   "id": "de-a2-191",
+   "text": "Für den Fall nehme ich einen Schirm mit.",
+   "fa": "محض احتیاط چتر برمی‌دارم.",
+   "pattern": "Für den Fall <Satz>.",
+   "targetWords": [
+    "fall"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=359656&dur=2168"
+  },
+  {
+   "id": "de-a2-192",
+   "text": "Es gab gestern ein grosses Fest.",
+   "fa": "دیروز جشن بزرگی بود.",
+   "pattern": "Es gab <Zeit> <Akk.>.",
+   "targetWords": [
+    "gab"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=361824&dur=2011"
+  },
+  {
+   "id": "de-a2-193",
+   "text": "Was gab es zum Mittagessen?",
+   "fa": "ناهار چی بود؟",
+   "pattern": "Was gab es zu <Dat.>?",
+   "targetWords": [
+    "gab"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=363835&dur=1959"
+  },
+  {
+   "id": "de-a2-194",
+   "text": "Bist du sicher?",
+   "fa": "مطمئنی؟",
+   "pattern": "Bist du sicher?",
+   "targetWords": [
+    "sicher"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=365794&dur=1045"
+  },
+  {
+   "id": "de-a2-195",
+   "text": "Hier kannst du sicher parken.",
+   "fa": "اینجا می‌توانی با خیال راحت پارک کنی.",
+   "pattern": "Hier kannst du sicher <Verb>.",
+   "targetWords": [
+    "sicher"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=366839&dur=1724"
+  },
+  {
+   "id": "de-a2-196",
+   "text": "Die Frauen sitzen vor dem Haus.",
+   "fa": "خانم‌ها جلوی خانه نشسته‌اند.",
+   "pattern": "Die Frauen <Verb> <Ort>.",
+   "targetWords": [
+    "frauen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=368563&dur=1985"
+  },
+  {
+   "id": "de-a2-197",
+   "text": "Sie fährt mit ihrem Hund in den Park.",
+   "fa": "او با سگش به پارک می‌رود.",
+   "pattern": "Sie fährt mit ihrem <Nomen> <Ziel>.",
+   "targetWords": [
+    "ihrem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=370548&dur=2429"
+  },
+  {
+   "id": "de-a2-198",
+   "text": "Gestern kam ein Brief für dich.",
+   "fa": "دیروز نامه‌ای برایت آمد.",
+   "pattern": "<Zeit> kam <Nomen> für <Akk.>.",
+   "targetWords": [
+    "kam"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=372977&dur=2064"
+  },
+  {
+   "id": "de-a2-199",
+   "text": "Er kam zu spät zur Arbeit.",
+   "fa": "او دیر سر کار رسید.",
+   "pattern": "<Person> kam zu spät zu <Dat.>.",
+   "targetWords": [
+    "kam"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=375041&dur=2090"
+  },
+  {
+   "id": "de-a2-200",
+   "text": "Ich habe mit allen gesprochen.",
+   "fa": "با همه صحبت کردم.",
+   "pattern": "Ich habe mit allen <Partizip>.",
+   "targetWords": [
+    "allen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=377131&dur=1881"
+  },
+  {
+   "id": "de-a2-201",
+   "text": "Vor allen Dingen brauchen wir Ruhe.",
+   "fa": "بیش از هر چیز به آرامش نیاز داریم.",
+   "pattern": "Vor allen Dingen <Satz>.",
+   "targetWords": [
+    "allen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=379012&dur=1959"
+  },
+  {
+   "id": "de-a2-202",
+   "text": "Ich freue mich schon darauf.",
+   "fa": "از الان برایش هیجان‌زده‌ام.",
+   "pattern": "Ich freue mich darauf.",
+   "targetWords": [
+    "darauf"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=380971&dur=1776"
+  },
+  {
+   "id": "de-a2-203",
+   "text": "Achte bitte darauf.",
+   "fa": "لطفاً حواست به آن باشد.",
+   "pattern": "Achte darauf.",
+   "targetWords": [
+    "darauf"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=382747&dur=1437"
+  },
+  {
+   "id": "de-a2-204",
+   "text": "Er spricht sogar Chinesisch.",
+   "fa": "او حتی چینی هم حرف می‌زند.",
+   "pattern": "<Person> <Verb> sogar <Ergänzung>.",
+   "targetWords": [
+    "sogar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=384184&dur=1802"
+  },
+  {
+   "id": "de-a2-205",
+   "text": "Sogar die Kinder haben mitgeholfen.",
+   "fa": "حتی بچه‌ها هم کمک کردند.",
+   "pattern": "Sogar <Subjekt> <Satz>.",
+   "targetWords": [
+    "sogar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=385986&dur=2220"
+  },
+  {
+   "id": "de-a2-206",
+   "text": "Die Rechnung ist schon bezahlt worden.",
+   "fa": "صورت‌حساب قبلاً پرداخت شده.",
+   "pattern": "<Subjekt> ist <Partizip> worden.",
+   "targetWords": [
+    "worden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=388206&dur=2194"
+  },
+  {
+   "id": "de-a2-207",
+   "text": "Es ist zwar kalt, aber sonnig.",
+   "fa": "درست است که سرد است، اما آفتابی است.",
+   "pattern": "zwar <A>, aber <B>.",
+   "targetWords": [
+    "zwar"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=390400&dur=2090"
+  },
+  {
+   "id": "de-a2-208",
+   "text": "Das Hotel ist schön, allerdings sehr teuer.",
+   "fa": "هتل قشنگ است، البته خیلی گران.",
+   "pattern": "<A>, allerdings <B>.",
+   "targetWords": [
+    "allerdings"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=392490&dur=2664"
+  },
+  {
+   "id": "de-a2-209",
+   "text": "Das ist eine gute Art zu lernen.",
+   "fa": "این روش خوبی برای یادگیری است.",
+   "pattern": "Das ist eine <Adj.> Art zu <Verb>.",
+   "targetWords": [
+    "art"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=395154&dur=2116"
+  },
+  {
+   "id": "de-a2-210",
+   "text": "Komm schnell, der Bus fährt gleich!",
+   "fa": "زود بیا، اتوبوس الان راه می‌افتد!",
+   "pattern": "Komm schnell, <Satz>!",
+   "targetWords": [
+    "schnell"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=397270&dur=2299"
+  },
+  {
+   "id": "de-a2-211",
+   "text": "Er läuft sehr schnell.",
+   "fa": "او خیلی سریع می‌دود.",
+   "pattern": "<Person> <Verb> sehr schnell.",
+   "targetWords": [
+    "schnell"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=399569&dur=1463"
+  },
+  {
+   "id": "de-a2-212",
+   "text": "Sollen wir ein Taxi nehmen?",
+   "fa": "تاکسی بگیریم؟",
+   "pattern": "Sollen wir <Akk.> nehmen?",
+   "targetWords": [
+    "sollen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=401032&dur=1698"
+  },
+  {
+   "id": "de-a2-213",
+   "text": "Sie sollen hier nicht rauchen.",
+   "fa": "اینجا نباید سیگار بکشید.",
+   "pattern": "Sie sollen hier nicht <Verb>.",
+   "targetWords": [
+    "sollen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=402730&dur=1698"
+  },
+  {
+   "id": "de-a2-214",
+   "text": "Ist hier jemand?",
+   "fa": "کسی اینجا هست؟",
+   "pattern": "Ist hier jemand?",
+   "targetWords": [
+    "jemand"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=404428&dur=1228"
+  },
+  {
+   "id": "de-a2-215",
+   "text": "Kennt jemand einen guten Zahnarzt?",
+   "fa": "کسی دندان‌پزشک خوبی می‌شناسد؟",
+   "pattern": "Kennt jemand <Akk.>?",
+   "targetWords": [
+    "jemand"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=405656&dur=2325"
+  },
+  {
+   "id": "de-a2-216",
+   "text": "Ich wollte dich nur kurz fragen.",
+   "fa": "فقط می‌خواستم یک سؤال کوتاه بپرسم.",
+   "pattern": "Ich wollte <Akk.> kurz <Verb>.",
+   "targetWords": [
+    "wollte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=407981&dur=2038"
+  },
+  {
+   "id": "de-a2-217",
+   "text": "Sie wollte gestern anrufen.",
+   "fa": "او می‌خواست دیروز زنگ بزند.",
+   "pattern": "<Person> wollte <Zeit> <Verb>.",
+   "targetWords": [
+    "wollte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=410019&dur=1672"
+  },
+  {
+   "id": "de-a2-218",
+   "text": "Ich habe den ganzen Tag gearbeitet.",
+   "fa": "تمام روز کار کردم.",
+   "pattern": "Ich habe den ganzen <Zeit> <Partizip>.",
+   "targetWords": [
+    "ganzen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=411691&dur=2247"
+  },
+  {
+   "id": "de-a2-219",
+   "text": "Die ganze Familie kommt zu Besuch.",
+   "fa": "کل خانواده به دیدن می‌آیند.",
+   "pattern": "Die ganze <Gruppe> <Satz>.",
+   "targetWords": [
+    "ganze"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=413938&dur=2194"
+  },
+  {
+   "id": "de-a2-220",
+   "text": "Ich trinke gerne Tee.",
+   "fa": "چای را با علاقه می‌نوشم.",
+   "pattern": "Ich <Verb> gerne <Akk.>.",
+   "targetWords": [
+    "gerne"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=416132&dur=1411"
+  },
+  {
+   "id": "de-a2-221",
+   "text": "Gerne, kein Problem.",
+   "fa": "با کمال میل، مشکلی نیست.",
+   "pattern": "Gerne, <Ergänzung>.",
+   "targetWords": [
+    "gerne"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=417543&dur=1724"
+  },
+  {
+   "id": "de-a2-222",
+   "text": "Haben Sie noch weitere Fragen?",
+   "fa": "سؤال دیگری دارید؟",
+   "pattern": "Haben Sie weitere <Pl.>?",
+   "targetWords": [
+    "weitere"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=419267&dur=1933"
+  },
+  {
+   "id": "de-a2-223",
+   "text": "Wie heisst das auf Deutsch?",
+   "fa": "این به آلمانی چه می‌شود؟",
+   "pattern": "Wie heisst das auf <Sprache>?",
+   "targetWords": [
+    "heisst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=421200&dur=1620"
+  },
+  {
+   "id": "de-a2-224",
+   "text": "Das heisst, wir fahren morgen.",
+   "fa": "یعنی فردا می‌رویم.",
+   "pattern": "Das heisst, <Satz>.",
+   "targetWords": [
+    "heisst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=422820&dur=1933"
+  },
+  {
+   "id": "de-a2-225",
+   "text": "Er sagte, er kommt später.",
+   "fa": "گفت دیرتر می‌آید.",
+   "pattern": "<Person> sagte, <Satz>.",
+   "targetWords": [
+    "sagte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=424753&dur=2011"
+  },
+  {
+   "id": "de-a2-226",
+   "text": "Meine Mutter sagte nichts.",
+   "fa": "مادرم چیزی نگفت.",
+   "pattern": "<Person> sagte nichts.",
+   "targetWords": [
+    "sagte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=426764&dur=1698"
+  },
+  {
+   "id": "de-a2-227",
+   "text": "Ich nehme Tee statt Kaffee.",
+   "fa": "به جای قهوه چای می‌گیرم.",
+   "pattern": "Ich nehme <A> statt <B>.",
+   "targetWords": [
+    "statt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=428462&dur=1593"
+  },
+  {
+   "id": "de-a2-228",
+   "text": "Statt zu schlafen hat er gelesen.",
+   "fa": "به جای خوابیدن کتاب خواند.",
+   "pattern": "Statt zu <Verb> <Satz>.",
+   "targetWords": [
+    "statt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=430055&dur=2116"
+  },
+  {
+   "id": "de-a2-229",
+   "text": "Das habe ich noch nie gehört.",
+   "fa": "این را تا حالا نشنیده بودم.",
+   "pattern": "Das habe ich noch nie gehört.",
+   "targetWords": [
+    "gehört"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=432171&dur=1646"
+  },
+  {
+   "id": "de-a2-230",
+   "text": "Wem gehört diese Tasche?",
+   "fa": "این کیف مال کیست؟",
+   "pattern": "Wem gehört <Nomen>?",
+   "targetWords": [
+    "gehört"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=433817&dur=1646"
+  },
+  {
+   "id": "de-a2-231",
+   "text": "Sie lässt die Kinder lange schlafen.",
+   "fa": "او می‌گذارد بچه‌ها تا دیر بخوابند.",
+   "pattern": "<Person> lässt <Akk.> <Infinitiv>.",
+   "targetWords": [
+    "lässt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=435463&dur=1959"
+  },
+  {
+   "id": "de-a2-232",
+   "text": "Das lässt sich leicht erklären.",
+   "fa": "این را راحت می‌شود توضیح داد.",
+   "pattern": "Das lässt sich <Adv.> <Infinitiv>.",
+   "targetWords": [
+    "lässt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=437422&dur=1802"
+  },
+  {
+   "id": "de-a2-233",
+   "text": "Das Essen war besonders gut.",
+   "fa": "غذا به‌خصوص خوب بود.",
+   "pattern": "<Nomen> war besonders <Adj.>.",
+   "targetWords": [
+    "besonders"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=439224&dur=1750"
+  },
+  {
+   "id": "de-a2-234",
+   "text": "Ich mag besonders den Herbst.",
+   "fa": "من به‌خصوص پاییز را دوست دارم.",
+   "pattern": "Ich mag besonders <Akk.>.",
+   "targetWords": [
+    "besonders"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=440974&dur=1881"
+  },
+  {
+   "id": "de-a2-235",
+   "text": "Wir reden später darüber.",
+   "fa": "بعداً دربارهٔ آن حرف می‌زنیم.",
+   "pattern": "Wir reden <Zeit> darüber.",
+   "targetWords": [
+    "darüber"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=442855&dur=1724"
+  },
+  {
+   "id": "de-a2-236",
+   "text": "Ich habe mich sehr darüber gefreut.",
+   "fa": "از این خیلی خوشحال شدم.",
+   "pattern": "Ich habe mich darüber gefreut.",
+   "targetWords": [
+    "darüber"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=444579&dur=2064"
+  },
+  {
+   "id": "de-a2-237",
+   "text": "Das ist meine Freundin, deren Auto kaputt ist.",
+   "fa": "این دوست من است که ماشینش خراب شده.",
+   "pattern": "<Person>, deren <Nomen> <Satz>.",
+   "targetWords": [
+    "deren"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=446643&dur=2926"
+  },
+  {
+   "id": "de-a2-238",
+   "text": "Was hast du gesagt?",
+   "fa": "چی گفتی؟",
+   "pattern": "Was hast du gesagt?",
+   "targetWords": [
+    "gesagt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=449569&dur=1489"
+  },
+  {
+   "id": "de-a2-239",
+   "text": "Ich habe es dir doch gesagt.",
+   "fa": "من که به تو گفته بودم.",
+   "pattern": "Ich habe es dir gesagt.",
+   "targetWords": [
+    "gesagt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=451058&dur=1750"
+  },
+  {
+   "id": "de-a2-240",
+   "text": "Hast du kurz Zeit?",
+   "fa": "یک لحظه وقت داری؟",
+   "pattern": "Hast du kurz Zeit?",
+   "targetWords": [
+    "kurz"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=452808&dur=1489"
+  },
+  {
+   "id": "de-a2-241",
+   "text": "Ich war kurz einkaufen.",
+   "fa": "یک سر رفتم خرید.",
+   "pattern": "Ich war kurz <Infinitiv>.",
+   "targetWords": [
+    "kurz"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=454297&dur=1593"
+  },
+  {
+   "id": "de-a2-242",
+   "text": "Komm schnell, sonst fährt der Zug ohne uns.",
+   "fa": "زود بیا، وگرنه قطار بدون ما می‌رود.",
+   "pattern": "<Imperativ>, sonst <Satz>.",
+   "targetWords": [
+    "sonst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=455890&dur=2900"
+  },
+  {
+   "id": "de-a2-243",
+   "text": "Sonst noch etwas?",
+   "fa": "چیز دیگری هم می‌خواهید؟",
+   "pattern": "Sonst noch etwas?",
+   "targetWords": [
+    "sonst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=458790&dur=1358"
+  },
+  {
+   "id": "de-a2-244",
+   "text": "Gestern ging ich früh ins Bett.",
+   "fa": "دیروز زود رفتم بخوابم.",
+   "pattern": "<Zeit> ging ich <Ziel>.",
+   "targetWords": [
+    "ging"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=460148&dur=1881"
+  },
+  {
+   "id": "de-a2-245",
+   "text": "Wie ging das Spiel aus?",
+   "fa": "بازی چطور تمام شد؟",
+   "pattern": "Wie ging <Nomen> aus?",
+   "targetWords": [
+    "ging"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=462029&dur=1541"
+  },
+  {
+   "id": "de-a2-246",
+   "text": "Das Bild hängt über dem Sofa.",
+   "fa": "تابلو بالای مبل آویزان است.",
+   "pattern": "Das Bild hängt <Ort>.",
+   "targetWords": [
+    "bild"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=463570&dur=2142"
+  },
+  {
+   "id": "de-a2-247",
+   "text": "Schick mir ein Bild davon.",
+   "fa": "یک عکس از آن برایم بفرست.",
+   "pattern": "Schick mir ein Bild von <Dat.>.",
+   "targetWords": [
+    "bild"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=465712&dur=1672"
+  },
+  {
+   "id": "de-a2-248",
+   "text": "Ich habe endlich meine eigene Wohnung.",
+   "fa": "بالاخره خانهٔ خودم را دارم.",
+   "pattern": "Ich habe meine eigene <Nomen>.",
+   "targetWords": [
+    "eigene"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=467384&dur=2090"
+  },
+  {
+   "id": "de-a2-249",
+   "text": "Er hat ein eigenes Geschäft.",
+   "fa": "او مغازهٔ خودش را دارد.",
+   "pattern": "<Person> hat ein eigenes <Nomen>.",
+   "targetWords": [
+    "eigenes"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=469474&dur=1646"
+  },
+  {
+   "id": "de-a2-250",
+   "text": "Das ist das beste Essen, das ich je hatte.",
+   "fa": "این بهترین غذایی است که تا حالا خورده‌ام.",
+   "pattern": "<Superlativ>, <Relativsatz> je <Partizip>.",
+   "targetWords": [
+    "je"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=471120&dur=2403"
+  },
+  {
+   "id": "de-a2-251",
+   "text": "Ich habe eben mit ihm gesprochen.",
+   "fa": "همین الان با او صحبت کردم.",
+   "pattern": "Ich habe eben <Partizip>.",
+   "targetWords": [
+    "eben"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=473523&dur=2064"
+  },
+  {
+   "id": "de-a2-252",
+   "text": "Dann gehen wir eben morgen.",
+   "fa": "پس همان فردا می‌رویم.",
+   "pattern": "Dann <Satz> eben <Ergänzung>.",
+   "targetWords": [
+    "eben"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=475587&dur=1593"
+  },
+  {
+   "id": "de-a2-253",
+   "text": "Wo bist du gewesen?",
+   "fa": "کجا بودی؟",
+   "pattern": "Wo bist du gewesen?",
+   "targetWords": [
+    "gewesen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=477180&dur=1358"
+  },
+  {
+   "id": "de-a2-254",
+   "text": "Es ist ein langer Tag gewesen.",
+   "fa": "روز طولانی‌ای بود.",
+   "pattern": "Es ist <Nomen> gewesen.",
+   "targetWords": [
+    "gewesen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=478538&dur=1829"
+  },
+  {
+   "id": "de-a2-255",
+   "text": "Ich glaube, es regnet bald.",
+   "fa": "فکر کنم به‌زودی باران بیاید.",
+   "pattern": "Ich glaube, <Satz>.",
+   "targetWords": [
+    "glaube"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=480367&dur=1881"
+  },
+  {
+   "id": "de-a2-256",
+   "text": "Das glaube ich nicht.",
+   "fa": "این را باور نمی‌کنم.",
+   "pattern": "Das glaube ich nicht.",
+   "targetWords": [
+    "glaube"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=482248&dur=1280"
+  },
+  {
+   "id": "de-a2-257",
+   "text": "Ruf bitte die Polizei!",
+   "fa": "لطفاً به پلیس زنگ بزن!",
+   "pattern": "Ruf die Polizei!",
+   "targetWords": [
+    "polizei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=483528&dur=1646"
+  },
+  {
+   "id": "de-a2-258",
+   "text": "Die Polizei hat die Strasse gesperrt.",
+   "fa": "پلیس خیابان را بسته است.",
+   "pattern": "Die Polizei hat <Akk.> <Partizip>.",
+   "targetWords": [
+    "polizei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=485174&dur=2142"
+  },
+  {
+   "id": "de-a2-259",
+   "text": "Das Zimmer ist klein, ausserdem ist es laut.",
+   "fa": "اتاق کوچک است، به‌علاوه پر سر و صداست.",
+   "pattern": "<A>, ausserdem <B>.",
+   "targetWords": [
+    "ausserdem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=487316&dur=2769"
+  },
+  {
+   "id": "de-a2-260",
+   "text": "Beide Wege führen zum Bahnhof.",
+   "fa": "هر دو مسیر به ایستگاه می‌رسند.",
+   "pattern": "Beide <Pl.> <Verb> <Ziel>.",
+   "targetWords": [
+    "beide"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=490085&dur=2273"
+  },
+  {
+   "id": "de-a2-261",
+   "text": "Leider habe ich heute keine Zeit.",
+   "fa": "متأسفانه امروز وقت ندارم.",
+   "pattern": "Leider <Satz>.",
+   "targetWords": [
+    "leider"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=492358&dur=2090"
+  },
+  {
+   "id": "de-a2-262",
+   "text": "Der Laden ist leider schon zu.",
+   "fa": "متأسفانه مغازه دیگر بسته است.",
+   "pattern": "<Nomen> ist leider <Adj.>.",
+   "targetWords": [
+    "leider"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=494448&dur=1907"
+  },
+  {
+   "id": "de-a2-263",
+   "text": "Ich habe die Tickets online gekauft.",
+   "fa": "بلیت‌ها را آنلاین خریدم.",
+   "pattern": "Ich habe <Akk.> online gekauft.",
+   "targetWords": [
+    "online"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=496355&dur=2194"
+  },
+  {
+   "id": "de-a2-264",
+   "text": "Der Kurs findet online statt.",
+   "fa": "دوره به‌صورت آنلاین برگزار می‌شود.",
+   "pattern": "<Nomen> findet online statt.",
+   "targetWords": [
+    "online"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=498549&dur=1907"
+  },
+  {
+   "id": "de-a2-265",
+   "text": "Wir bleiben drei Tage in Hamburg.",
+   "fa": "سه روز در هامبورگ می‌مانیم.",
+   "pattern": "Wir bleiben <Zahl> Tage in <Ort>.",
+   "targetWords": [
+    "tage"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=500456&dur=2116"
+  },
+  {
+   "id": "de-a2-266",
+   "text": "In den letzten Tagen war es sehr heiss.",
+   "fa": "این چند روز آخر خیلی گرم بود.",
+   "pattern": "In den letzten Tagen <Satz>.",
+   "targetWords": [
+    "tagen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=502572&dur=2403"
+  },
+  {
+   "id": "de-a2-267",
+   "text": "Sie arbeitet für ein grosses Unternehmen.",
+   "fa": "او برای یک شرکت بزرگ کار می‌کند.",
+   "pattern": "<Person> arbeitet für ein <Adj.> Unternehmen.",
+   "targetWords": [
+    "unternehmen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=504975&dur=2429"
+  },
+  {
+   "id": "de-a2-268",
+   "text": "Was unternehmen wir am Wochenende?",
+   "fa": "آخر هفته چه برنامه‌ای داریم؟",
+   "pattern": "Was unternehmen wir <Zeit>?",
+   "targetWords": [
+    "unternehmen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=507404&dur=2038"
+  },
+  {
+   "id": "de-a2-269",
+   "text": "Würden Sie bitte das Fenster schliessen?",
+   "fa": "لطفاً پنجره را می‌بندید؟",
+   "pattern": "Würden Sie bitte <Akk.> <Verb>?",
+   "targetWords": [
+    "würden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=509442&dur=2142"
+  },
+  {
+   "id": "de-a2-270",
+   "text": "Wir würden gern draussen sitzen.",
+   "fa": "دوست داریم بیرون بنشینیم.",
+   "pattern": "Wir würden gern <Verb>.",
+   "targetWords": [
+    "würden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=511584&dur=1933"
+  },
+  {
+   "id": "de-a2-271",
+   "text": "Es regnet, daher bleiben wir drinnen.",
+   "fa": "باران می‌آید، به همین دلیل داخل می‌مانیم.",
+   "pattern": "<Grund>, daher <Folge>.",
+   "targetWords": [
+    "daher"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=513517&dur=2194"
+  },
+  {
+   "id": "de-a2-272",
+   "text": "Aus diesem Grund kann ich nicht kommen.",
+   "fa": "به همین دلیل نمی‌توانم بیایم.",
+   "pattern": "Aus diesem Grund <Satz>.",
+   "targetWords": [
+    "grund"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=515711&dur=2116"
+  },
+  {
+   "id": "de-a2-273",
+   "text": "Was ist der Grund?",
+   "fa": "دلیلش چیست؟",
+   "pattern": "Was ist der Grund?",
+   "targetWords": [
+    "grund"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=517827&dur=1332"
+  },
+  {
+   "id": "de-a2-274",
+   "text": "Ich habe kaum geschlafen.",
+   "fa": "تقریباً نخوابیدم.",
+   "pattern": "Ich habe kaum <Partizip>.",
+   "targetWords": [
+    "kaum"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=519159&dur=1698"
+  },
+  {
+   "id": "de-a2-275",
+   "text": "Es waren kaum Leute da.",
+   "fa": "تقریباً کسی آنجا نبود.",
+   "pattern": "Es waren kaum <Pl.> da.",
+   "targetWords": [
+    "kaum"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=520857&dur=1750"
+  },
+  {
+   "id": "de-a2-276",
+   "text": "Ich kann mich nicht daran erinnern.",
+   "fa": "نمی‌توانم آن را به یاد بیاورم.",
+   "pattern": "Ich kann mich nicht daran erinnern.",
+   "targetWords": [
+    "daran"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=522607&dur=1802"
+  },
+  {
+   "id": "de-a2-277",
+   "text": "Denk bitte daran!",
+   "fa": "لطفاً یادت نرود!",
+   "pattern": "Denk daran!",
+   "targetWords": [
+    "daran"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=524409&dur=1384"
+  },
+  {
+   "id": "de-a2-278",
+   "text": "Das ist halt so.",
+   "fa": "خب دیگر، همین است.",
+   "pattern": "Das ist halt so.",
+   "targetWords": [
+    "halt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=525793&dur=1384"
+  },
+  {
+   "id": "de-a2-279",
+   "text": "Gute Nacht und schlaf gut!",
+   "fa": "شب بخیر، خوب بخوابی!",
+   "pattern": "Gute Nacht!",
+   "targetWords": [
+    "nacht"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=527177&dur=1959"
+  },
+  {
+   "id": "de-a2-280",
+   "text": "In der Nacht war es sehr kalt.",
+   "fa": "شب خیلی سرد بود.",
+   "pattern": "In der Nacht war es <Adj.>.",
+   "targetWords": [
+    "nacht"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=529136&dur=1881"
+  },
+  {
+   "id": "de-a2-281",
+   "text": "Der Bus stand schon an der Haltestelle.",
+   "fa": "اتوبوس از قبل در ایستگاه ایستاده بود.",
+   "pattern": "<Subjekt> stand <Ort>.",
+   "targetWords": [
+    "stand"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=531017&dur=2247"
+  },
+  {
+   "id": "de-a2-282",
+   "text": "In der Zeitung stand nichts darüber.",
+   "fa": "در روزنامه چیزی درباره‌اش نوشته نبود.",
+   "pattern": "In <Dat.> stand <Ergänzung>.",
+   "targetWords": [
+    "stand"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=533264&dur=2351"
+  },
+  {
+   "id": "de-a2-283",
+   "text": "Die Fahrt dauert zwei Stunden.",
+   "fa": "سفر دو ساعت طول می‌کشد.",
+   "pattern": "<Nomen> dauert <Zahl> Stunden.",
+   "targetWords": [
+    "stunden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=535615&dur=2011"
+  },
+  {
+   "id": "de-a2-284",
+   "text": "Ich habe drei Stunden gewartet.",
+   "fa": "سه ساعت منتظر ماندم.",
+   "pattern": "Ich habe <Zahl> Stunden <Partizip>.",
+   "targetWords": [
+    "stunden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=537626&dur=1933"
+  },
+  {
+   "id": "de-a2-285",
+   "text": "Das ist ein schwieriges Thema.",
+   "fa": "این موضوع سختی است.",
+   "pattern": "Das ist ein <Adj.> Thema.",
+   "targetWords": [
+    "thema"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=539559&dur=1802"
+  },
+  {
+   "id": "de-a2-286",
+   "text": "Können wir das Thema wechseln?",
+   "fa": "می‌شود موضوع را عوض کنیم؟",
+   "pattern": "Können wir <Akk.> wechseln?",
+   "targetWords": [
+    "thema"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=541361&dur=1802"
+  },
+  {
+   "id": "de-a2-287",
+   "text": "Zum Beispiel am Montag oder Dienstag.",
+   "fa": "مثلاً دوشنبه یا سه‌شنبه.",
+   "pattern": "Zum Beispiel <Ergänzung>.",
+   "targetWords": [
+    "beispiel"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=543163&dur=2560"
+  },
+  {
+   "id": "de-a2-288",
+   "text": "Kannst du mir ein Beispiel geben?",
+   "fa": "می‌توانی یک مثال بزنی؟",
+   "pattern": "Kannst du mir ein Beispiel geben?",
+   "targetWords": [
+    "beispiel"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=545723&dur=1933"
+  },
+  {
+   "id": "de-a2-289",
+   "text": "Ich wohne allein.",
+   "fa": "تنها زندگی می‌کنم.",
+   "pattern": "Ich wohne allein.",
+   "targetWords": [
+    "allein"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=547656&dur=1149"
+  },
+  {
+   "id": "de-a2-290",
+   "text": "Sie ist allein nach Berlin gefahren.",
+   "fa": "او تنها به برلین رفت.",
+   "pattern": "<Person> ist allein <Ziel> gefahren.",
+   "targetWords": [
+    "allein"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=548805&dur=2168"
+  },
+  {
+   "id": "de-a2-291",
+   "text": "Das ist mein Freund, dessen Auto kaputt ist.",
+   "fa": "این دوست من است که ماشینش خراب شده.",
+   "pattern": "<Person>, dessen <Nomen> <Satz>.",
+   "targetWords": [
+    "dessen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=550973&dur=2795"
+  },
+  {
+   "id": "de-a2-292",
+   "text": "Das war echt lustig.",
+   "fa": "واقعاً خنده‌دار بود.",
+   "pattern": "Das war echt <Adj.>.",
+   "targetWords": [
+    "echt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=553768&dur=1358"
+  },
+  {
+   "id": "de-a2-293",
+   "text": "Ist das echt wahr?",
+   "fa": "واقعاً راست است؟",
+   "pattern": "Ist das echt <Adj.>?",
+   "targetWords": [
+    "echt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=555126&dur=1384"
+  },
+  {
+   "id": "de-a2-294",
+   "text": "Kannst du das kurz halten?",
+   "fa": "می‌توانی این را یک لحظه نگه داری؟",
+   "pattern": "Kannst du <Akk.> halten?",
+   "targetWords": [
+    "halten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=556510&dur=1724"
+  },
+  {
+   "id": "de-a2-295",
+   "text": "Der Zug hält nicht in jedem Dorf.",
+   "fa": "قطار در هر روستایی توقف نمی‌کند.",
+   "pattern": "<Verkehrsmittel> hält nicht in <Dat.>.",
+   "targetWords": [
+    "hält"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=558234&dur=2247"
+  },
+  {
+   "id": "de-a2-296",
+   "text": "Solche Fehler passieren jedem.",
+   "fa": "این‌جور اشتباه‌ها برای هر کسی پیش می‌آید.",
+   "pattern": "Solche <Pl.> <Satz>.",
+   "targetWords": [
+    "solche"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=560481&dur=1855"
+  },
+  {
+   "id": "de-a2-297",
+   "text": "Zeig mir bitte den Weg.",
+   "fa": "لطفاً راه را به من نشان بده.",
+   "pattern": "Zeig mir <Akk.>.",
+   "targetWords": [
+    "zeig"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=562336&dur=1672"
+  },
+  {
+   "id": "de-a2-298",
+   "text": "Die Karte zeigt alle Haltestellen.",
+   "fa": "نقشه همهٔ ایستگاه‌ها را نشان می‌دهد.",
+   "pattern": "<Subjekt> zeigt <Akk.>.",
+   "targetWords": [
+    "zeigt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=564008&dur=2116"
+  },
+  {
+   "id": "de-a2-299",
+   "text": "Hast du überhaupt Hunger?",
+   "fa": "اصلاً گرسنه هستی؟",
+   "pattern": "Hast du überhaupt <Nomen>?",
+   "targetWords": [
+    "überhaupt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=566124&dur=1672"
+  },
+  {
+   "id": "de-a2-300",
+   "text": "Das ist überhaupt kein Problem.",
+   "fa": "این اصلاً مشکلی نیست.",
+   "pattern": "Das ist überhaupt kein <Nomen>.",
+   "targetWords": [
+    "überhaupt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=567796&dur=2247"
+  },
+  {
+   "id": "de-a2-301",
+   "text": "Der Weg ist lang, aber schön.",
+   "fa": "راه طولانی است، ولی قشنگ.",
+   "pattern": "<Nomen> ist lang, aber <Adj.>.",
+   "targetWords": [
+    "lang"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=570043&dur=2011"
+  },
+  {
+   "id": "de-a2-302",
+   "text": "Ich war eine Woche lang krank.",
+   "fa": "یک هفتهٔ تمام مریض بودم.",
+   "pattern": "Ich war <Zeit> lang <Adj.>.",
+   "targetWords": [
+    "lang"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=572054&dur=1776"
+  },
+  {
+   "id": "de-a2-303",
+   "text": "Schönes Wochenende! Danke, ebenfalls.",
+   "fa": "آخر هفتهٔ خوبی داشته باشی! ممنون، همچنین.",
+   "pattern": "<Wunsch>! Danke, ebenfalls.",
+   "targetWords": [
+    "ebenfalls"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=573830&dur=2743"
+  },
+  {
+   "id": "de-a2-304",
+   "text": "Ich trinke eher Tee als Kaffee.",
+   "fa": "بیشتر چای می‌نوشم تا قهوه.",
+   "pattern": "Ich <Verb> eher <A> als <B>.",
+   "targetWords": [
+    "eher"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=576573&dur=1881"
+  },
+  {
+   "id": "de-a2-305",
+   "text": "Kannst du etwas eher kommen?",
+   "fa": "می‌توانی کمی زودتر بیایی؟",
+   "pattern": "Kannst du eher <Verb>?",
+   "targetWords": [
+    "eher"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=578454&dur=1802"
+  },
+  {
+   "id": "de-a2-306",
+   "text": "Das Zimmer kostet sechzig Euro pro Nacht.",
+   "fa": "اتاق شبی شصت یورو است.",
+   "pattern": "<Nomen> kostet <Preis> pro <Einheit>.",
+   "targetWords": [
+    "pro"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=580256&dur=2508"
+  },
+  {
+   "id": "de-a2-307",
+   "text": "Ich gehe zweimal pro Woche schwimmen.",
+   "fa": "هفته‌ای دو بار شنا می‌روم.",
+   "pattern": "Ich <Verb> <Zahl>mal pro Woche.",
+   "targetWords": [
+    "pro"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=582764&dur=2142"
+  },
+  {
+   "id": "de-a2-308",
+   "text": "Wir wohnen in einem alten Haus.",
+   "fa": "ما در یک خانهٔ قدیمی زندگی می‌کنیم.",
+   "pattern": "Wir wohnen in einem alten <Nomen>.",
+   "targetWords": [
+    "alten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=584906&dur=1933"
+  },
+  {
+   "id": "de-a2-309",
+   "text": "Ich habe meine alten Freunde getroffen.",
+   "fa": "دوستان قدیمی‌ام را دیدم.",
+   "pattern": "Ich habe meine alten <Pl.> getroffen.",
+   "targetWords": [
+    "alten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=586839&dur=2194"
+  },
+  {
+   "id": "de-a2-310",
+   "text": "Haben Sie meine E-Mail erhalten?",
+   "fa": "ایمیل مرا دریافت کردید؟",
+   "pattern": "Haben Sie <Akk.> erhalten?",
+   "targetWords": [
+    "erhalten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=589033&dur=2038"
+  },
+  {
+   "id": "de-a2-311",
+   "text": "Der junge Mann hilft der alten Frau.",
+   "fa": "مرد جوان به زن سالخورده کمک می‌کند.",
+   "pattern": "Der junge <Person> <Verb> <Dat.>.",
+   "targetWords": [
+    "junge"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=591071&dur=2168"
+  },
+  {
+   "id": "de-a2-312",
+   "text": "Ein Junge spielt mit dem Hund.",
+   "fa": "پسری با سگ بازی می‌کند.",
+   "pattern": "Ein Junge <Verb> mit <Dat.>.",
+   "targetWords": [
+    "junge"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=593239&dur=1985"
+  },
+  {
+   "id": "de-a2-313",
+   "text": "Nachdem ich gegessen hatte, ging ich spazieren.",
+   "fa": "بعد از اینکه غذا خوردم، رفتم قدم بزنم.",
+   "pattern": "Nachdem <Satz>, <Satz>.",
+   "targetWords": [
+    "nachdem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=595224&dur=2717"
+  },
+  {
+   "id": "de-a2-314",
+   "text": "Das ist ein schöner Ort zum Lesen.",
+   "fa": "اینجا جای قشنگی برای مطالعه است.",
+   "pattern": "Das ist ein <Adj.> Ort zum <Verb>.",
+   "targetWords": [
+    "ort"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=597941&dur=2194"
+  },
+  {
+   "id": "de-a2-315",
+   "text": "Ich komme sofort.",
+   "fa": "الان می‌آیم.",
+   "pattern": "Ich komme sofort.",
+   "targetWords": [
+    "sofort"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=600135&dur=1176"
+  },
+  {
+   "id": "de-a2-316",
+   "text": "Rufen Sie bitte sofort an.",
+   "fa": "لطفاً فوراً زنگ بزنید.",
+   "pattern": "<Imperativ> sofort <Ergänzung>.",
+   "targetWords": [
+    "sofort"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=601311&dur=1750"
+  },
+  {
+   "id": "de-a2-317",
+   "text": "Vor allem brauchen wir Zeit.",
+   "fa": "بیش از هر چیز به زمان نیاز داریم.",
+   "pattern": "Vor allem <Satz>.",
+   "targetWords": [
+    "allem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=603061&dur=1802"
+  },
+  {
+   "id": "de-a2-318",
+   "text": "Kannst du mir ein Glas Wasser bringen?",
+   "fa": "می‌توانی یک لیوان آب برایم بیاوری؟",
+   "pattern": "Kannst du mir <Akk.> bringen?",
+   "targetWords": [
+    "bringen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=604863&dur=2090"
+  },
+  {
+   "id": "de-a2-319",
+   "text": "Ich bringe dich zum Bahnhof.",
+   "fa": "تو را تا ایستگاه می‌رسانم.",
+   "pattern": "Ich bringe <Akk.> zu <Dat.>.",
+   "targetWords": [
+    "bringe"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=606953&dur=1907"
+  },
+  {
+   "id": "de-a2-320",
+   "text": "Sprich bitte langsam und deutlich.",
+   "fa": "لطفاً آرام و واضح صحبت کن.",
+   "pattern": "Sprich <Adv.> und deutlich.",
+   "targetWords": [
+    "deutlich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=608860&dur=2142"
+  },
+  {
+   "id": "de-a2-321",
+   "text": "Gib mir deine Hand.",
+   "fa": "دستت را به من بده.",
+   "pattern": "Gib mir deine Hand.",
+   "targetWords": [
+    "hand"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=611002&dur=1306"
+  },
+  {
+   "id": "de-a2-322",
+   "text": "Ich habe mir die Hand verletzt.",
+   "fa": "دستم زخمی شد.",
+   "pattern": "Ich habe mir <Körperteil> verletzt.",
+   "targetWords": [
+    "hand"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=612308&dur=1829"
+  },
+  {
+   "id": "de-a2-323",
+   "text": "Jede Woche gehe ich schwimmen.",
+   "fa": "هر هفته شنا می‌روم.",
+   "pattern": "Jede <Zeit> <Satz>.",
+   "targetWords": [
+    "jede"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=614137&dur=1750"
+  },
+  {
+   "id": "de-a2-324",
+   "text": "Ich kenne hier jede Strasse.",
+   "fa": "من اینجا هر خیابانی را می‌شناسم.",
+   "pattern": "Ich kenne jede <Nomen>.",
+   "targetWords": [
+    "jede"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=615887&dur=1672"
+  },
+  {
+   "id": "de-a2-325",
+   "text": "Mein Kopf tut weh.",
+   "fa": "سرم درد می‌کند.",
+   "pattern": "Mein <Körperteil> tut weh.",
+   "targetWords": [
+    "kopf"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=617559&dur=1541"
+  },
+  {
+   "id": "de-a2-326",
+   "text": "Der Kopf tut mir seit gestern weh.",
+   "fa": "از دیروز سرم درد می‌کند.",
+   "pattern": "<Körperteil> tut mir seit <Zeit> weh.",
+   "targetWords": [
+    "kopf"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=619100&dur=2194"
+  },
+  {
+   "id": "de-a2-327",
+   "text": "Zwei Männer arbeiten auf der Strasse.",
+   "fa": "دو مرد در خیابان کار می‌کنند.",
+   "pattern": "<Zahl> Männer <Verb> <Ort>.",
+   "targetWords": [
+    "männer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=621294&dur=2116"
+  },
+  {
+   "id": "de-a2-328",
+   "text": "Damals gab es noch kein Internet.",
+   "fa": "آن موقع هنوز اینترنت نبود.",
+   "pattern": "Damals gab es <Akk.>.",
+   "targetWords": [
+    "damals"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=623410&dur=2194"
+  },
+  {
+   "id": "de-a2-329",
+   "text": "Ich war damals zehn Jahre alt.",
+   "fa": "آن موقع ده سالم بود.",
+   "pattern": "Ich war damals <Alter>.",
+   "targetWords": [
+    "damals"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=625604&dur=2064"
+  },
+  {
+   "id": "de-a2-330",
+   "text": "Endlich ist Wochenende!",
+   "fa": "بالاخره آخر هفته شد!",
+   "pattern": "Endlich <Satz>!",
+   "targetWords": [
+    "endlich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=627668&dur=1515"
+  },
+  {
+   "id": "de-a2-331",
+   "text": "Bist du endlich fertig?",
+   "fa": "بالاخره کارت تمام شد؟",
+   "pattern": "Bist du endlich <Adj.>?",
+   "targetWords": [
+    "endlich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=629183&dur=1541"
+  },
+  {
+   "id": "de-a2-332",
+   "text": "Ich habe meinen Schlüssel gefunden.",
+   "fa": "کلیدم را پیدا کردم.",
+   "pattern": "Ich habe <Akk.> gefunden.",
+   "targetWords": [
+    "gefunden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=630724&dur=1881"
+  },
+  {
+   "id": "de-a2-333",
+   "text": "Hast du eine Wohnung gefunden?",
+   "fa": "خانه پیدا کردی؟",
+   "pattern": "Hast du <Akk.> gefunden?",
+   "targetWords": [
+    "gefunden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=632605&dur=1750"
+  },
+  {
+   "id": "de-a2-334",
+   "text": "Das Ticket gilt nur heute.",
+   "fa": "بلیت فقط امروز اعتبار دارد.",
+   "pattern": "<Nomen> gilt nur <Zeit>.",
+   "targetWords": [
+    "gilt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=634355&dur=1829"
+  },
+  {
+   "id": "de-a2-335",
+   "text": "Das gilt für alle.",
+   "fa": "این برای همه صدق می‌کند.",
+   "pattern": "Das gilt für <Akk.>.",
+   "targetWords": [
+    "gilt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=636184&dur=1384"
+  },
+  {
+   "id": "de-a2-336",
+   "text": "Das ist mir sehr wichtig.",
+   "fa": "این برایم خیلی مهم است.",
+   "pattern": "Das ist mir wichtig.",
+   "targetWords": [
+    "wichtig"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=637568&dur=1567"
+  },
+  {
+   "id": "de-a2-337",
+   "text": "Es ist wichtig, genug zu trinken.",
+   "fa": "مهم است که به‌اندازهٔ کافی آب بنوشیم.",
+   "pattern": "Es ist wichtig, <zu-Infinitiv>.",
+   "targetWords": [
+    "wichtig"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=639135&dur=2325"
+  },
+  {
+   "id": "de-a2-338",
+   "text": "Das ist mir egal.",
+   "fa": "برایم فرقی ندارد.",
+   "pattern": "Das ist mir egal.",
+   "targetWords": [
+    "egal"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=641460&dur=1332"
+  },
+  {
+   "id": "de-a2-339",
+   "text": "Egal was passiert, ich bleibe.",
+   "fa": "هر چه بشود، می‌مانم.",
+   "pattern": "Egal <Frage>, <Satz>.",
+   "targetWords": [
+    "egal"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=642792&dur=2116"
+  },
+  {
+   "id": "de-a2-340",
+   "text": "Ich war in guter Gesellschaft.",
+   "fa": "در جمع خوبی بودم.",
+   "pattern": "Ich war in <Adj.> Gesellschaft.",
+   "targetWords": [
+    "gesellschaft"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=644908&dur=1776"
+  },
+  {
+   "id": "de-a2-341",
+   "text": "Der Berg ist sehr hoch.",
+   "fa": "کوه خیلی بلند است.",
+   "pattern": "<Nomen> ist sehr hoch.",
+   "targetWords": [
+    "hoch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=646684&dur=1541"
+  },
+  {
+   "id": "de-a2-342",
+   "text": "Die Miete ist zu hoch.",
+   "fa": "اجاره خیلی زیاد است.",
+   "pattern": "<Nomen> ist zu hoch.",
+   "targetWords": [
+    "hoch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=648225&dur=1541"
+  },
+  {
+   "id": "de-a2-343",
+   "text": "Der Kaffee ist zu stark.",
+   "fa": "قهوه خیلی غلیظ است.",
+   "pattern": "<Nomen> ist zu stark.",
+   "targetWords": [
+    "stark"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=649766&dur=1620"
+  },
+  {
+   "id": "de-a2-344",
+   "text": "Es regnet stark.",
+   "fa": "باران شدیدی می‌بارد.",
+   "pattern": "Es <Wetterverb> stark.",
+   "targetWords": [
+    "stark"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=651386&dur=1228"
+  },
+  {
+   "id": "de-a2-345",
+   "text": "In meinem Alter lernt man langsamer.",
+   "fa": "در سن من آدم آهسته‌تر یاد می‌گیرد.",
+   "pattern": "In meinem Alter <Satz>.",
+   "targetWords": [
+    "alter"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=652614&dur=1985"
+  },
+  {
+   "id": "de-a2-346",
+   "text": "Am Anfang war alles neu.",
+   "fa": "اول همه‌چیز تازه بود.",
+   "pattern": "Am Anfang <Satz>.",
+   "targetWords": [
+    "anfang"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=654599&dur=1672"
+  },
+  {
+   "id": "de-a2-347",
+   "text": "Anfang Juni ziehen wir um.",
+   "fa": "اوایل ژوئن اسباب‌کشی می‌کنیم.",
+   "pattern": "Anfang <Monat> <Satz>.",
+   "targetWords": [
+    "anfang"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=656271&dur=1750"
+  },
+  {
+   "id": "de-a2-348",
+   "text": "Das Bad ist oben.",
+   "fa": "حمام طبقهٔ بالاست.",
+   "pattern": "<Raum> ist oben.",
+   "targetWords": [
+    "oben"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=658021&dur=1332"
+  },
+  {
+   "id": "de-a2-349",
+   "text": "Die Bücher stehen oben im Regal.",
+   "fa": "کتاب‌ها بالای قفسه‌اند.",
+   "pattern": "<Pl.> stehen oben <Ort>.",
+   "targetWords": [
+    "oben"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=659353&dur=2090"
+  },
+  {
+   "id": "de-a2-350",
+   "text": "Die Strasse ist heute gesperrt.",
+   "fa": "خیابان امروز بسته است.",
+   "pattern": "Die Strasse ist <Adj.>.",
+   "targetWords": [
+    "strasse"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=661443&dur=1855"
+  },
+  {
+   "id": "de-a2-351",
+   "text": "Gehen Sie die Strasse geradeaus bis zum Bahnhof.",
+   "fa": "خیابان را مستقیم تا ایستگاه بروید.",
+   "pattern": "Gehen Sie <Akk.> geradeaus bis zu <Dat.>.",
+   "targetWords": [
+    "strasse"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=663298&dur=2978"
+  },
+  {
+   "id": "de-a2-352",
+   "text": "Kommt dir das bekannt vor?",
+   "fa": "به نظرت آشنا می‌آید؟",
+   "pattern": "Kommt dir das bekannt vor?",
+   "targetWords": [
+    "bekannt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=666276&dur=1672"
+  },
+  {
+   "id": "de-a2-353",
+   "text": "Diese Stadt ist bekannt für ihren Wein.",
+   "fa": "این شهر به شرابش معروف است.",
+   "pattern": "<Ort> ist bekannt für <Akk.>.",
+   "targetWords": [
+    "bekannt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=667948&dur=2403"
+  },
+  {
+   "id": "de-a2-354",
+   "text": "Bisher hat alles geklappt.",
+   "fa": "تا الان همه‌چیز خوب پیش رفته.",
+   "pattern": "Bisher <Satz>.",
+   "targetWords": [
+    "bisher"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=670351&dur=1750"
+  },
+  {
+   "id": "de-a2-355",
+   "text": "Viele Studenten reisen durch Europa.",
+   "fa": "خیلی از دانشجوها در اروپا سفر می‌کنند.",
+   "pattern": "<Pl.> reisen durch <Ort>.",
+   "targetWords": [
+    "europa"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=672101&dur=2325"
+  },
+  {
+   "id": "de-a2-356",
+   "text": "Gott sei Dank ist nichts passiert.",
+   "fa": "خدا را شکر اتفاقی نیفتاد.",
+   "pattern": "Gott sei Dank <Satz>.",
+   "targetWords": [
+    "gott"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=674426&dur=2090"
+  },
+  {
+   "id": "de-a2-357",
+   "text": "Was ist los mit dir?",
+   "fa": "چه‌ات شده؟",
+   "pattern": "Was ist los mit <Dat.>?",
+   "targetWords": [
+    "los"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=676516&dur=1672"
+  },
+  {
+   "id": "de-a2-358",
+   "text": "Los, wir müssen gehen!",
+   "fa": "یالا، باید برویم!",
+   "pattern": "Los, <Satz>!",
+   "targetWords": [
+    "los"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=678188&dur=1698"
+  },
+  {
+   "id": "de-a2-359",
+   "text": "Mach die Augen zu.",
+   "fa": "چشم‌هایت را ببند.",
+   "pattern": "Mach die Augen zu.",
+   "targetWords": [
+    "augen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=679886&dur=1384"
+  },
+  {
+   "id": "de-a2-360",
+   "text": "Sie hat grüne Augen.",
+   "fa": "او چشم‌های سبز دارد.",
+   "pattern": "<Person> hat <Farbe> Augen.",
+   "targetWords": [
+    "augen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=681270&dur=1358"
+  },
+  {
+   "id": "de-a2-361",
+   "text": "Das ist die beste Lösung.",
+   "fa": "این بهترین راه‌حل است.",
+   "pattern": "Das ist die beste <Nomen>.",
+   "targetWords": [
+    "beste"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=682628&dur=1567"
+  },
+  {
+   "id": "de-a2-362",
+   "text": "Alles Gute und das Beste für dich!",
+   "fa": "بهترین‌ها برایت!",
+   "pattern": "Alles Gute und das Beste für <Akk.>!",
+   "targetWords": [
+    "beste"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=684195&dur=2299"
+  },
+  {
+   "id": "de-a2-363",
+   "text": "Ich denke oft an dich.",
+   "fa": "زیاد به تو فکر می‌کنم.",
+   "pattern": "Ich denke an <Akk.>.",
+   "targetWords": [
+    "denke"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=686494&dur=1463"
+  },
+  {
+   "id": "de-a2-364",
+   "text": "Ich denke, das ist eine gute Idee.",
+   "fa": "فکر می‌کنم ایدهٔ خوبی است.",
+   "pattern": "Ich denke, <Satz>.",
+   "targetWords": [
+    "denke"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=687957&dur=2194"
+  },
+  {
+   "id": "de-a2-365",
+   "text": "Wir lernen in einer kleinen Gruppe.",
+   "fa": "در یک گروه کوچک درس می‌خوانیم.",
+   "pattern": "Wir <Verb> in einer <Adj.> Gruppe.",
+   "targetWords": [
+    "gruppe"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=690151&dur=1881"
+  },
+  {
+   "id": "de-a2-366",
+   "text": "Komm bitte her!",
+   "fa": "لطفاً بیا اینجا!",
+   "pattern": "Komm her!",
+   "targetWords": [
+    "her"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=692032&dur=1280"
+  },
+  {
+   "id": "de-a2-367",
+   "text": "Wo kommst du gerade her?",
+   "fa": "همین الان از کجا می‌آیی؟",
+   "pattern": "Wo kommst du her?",
+   "targetWords": [
+    "her"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=693312&dur=1750"
+  },
+  {
+   "id": "de-a2-368",
+   "text": "Die meisten Leute fahren mit dem Bus.",
+   "fa": "بیشتر مردم با اتوبوس می‌روند.",
+   "pattern": "Die meisten <Pl.> <Satz>.",
+   "targetWords": [
+    "meisten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=695062&dur=2351"
+  },
+  {
+   "id": "de-a2-369",
+   "text": "Am meisten mag ich den Sommer.",
+   "fa": "بیشتر از همه تابستان را دوست دارم.",
+   "pattern": "Am meisten mag ich <Akk.>.",
+   "targetWords": [
+    "meisten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=697413&dur=1776"
+  },
+  {
+   "id": "de-a2-370",
+   "text": "Das Haus kostet zwei Millionen Euro.",
+   "fa": "این خانه دو میلیون یورو قیمت دارد.",
+   "pattern": "<Nomen> kostet <Zahl> Millionen.",
+   "targetWords": [
+    "millionen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=699189&dur=2403"
+  },
+  {
+   "id": "de-a2-371",
+   "text": "Es regnet, trotzdem gehen wir raus.",
+   "fa": "باران می‌بارد، با این حال بیرون می‌رویم.",
+   "pattern": "<A>, trotzdem <B>.",
+   "targetWords": [
+    "trotzdem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=701592&dur=2377"
+  },
+  {
+   "id": "de-a2-372",
+   "text": "Ich war müde, bin aber trotzdem gekommen.",
+   "fa": "خسته بودم، ولی با این حال آمدم.",
+   "pattern": "<A>, aber trotzdem <B>.",
+   "targetWords": [
+    "trotzdem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=703969&dur=2534"
+  },
+  {
+   "id": "de-a2-373",
+   "text": "Bevor du gehst, mach das Licht aus.",
+   "fa": "قبل از اینکه بروی، چراغ را خاموش کن.",
+   "pattern": "Bevor <Satz>, <Imperativ>.",
+   "targetWords": [
+    "bevor"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=706503&dur=2247"
+  },
+  {
+   "id": "de-a2-374",
+   "text": "Ich lerne seit einem Jahr Deutsch.",
+   "fa": "یک سال است آلمانی یاد می‌گیرم.",
+   "pattern": "Ich <Verb> seit <Zeit> <Akk.>.",
+   "targetWords": [
+    "seit"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=708750&dur=1802"
+  },
+  {
+   "id": "de-a2-375",
+   "text": "Ich bin spät dran, weil der Zug Verspätung hatte.",
+   "fa": "دیر کرده‌ام، چون قطار تأخیر داشت.",
+   "pattern": "<Satz>, weil <Satz>.",
+   "targetWords": [
+    "weil"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=710552&dur=3213"
+  },
+  {
+   "id": "de-a2-376",
+   "text": "Wenn es regnet, nehme ich den Bus.",
+   "fa": "اگر باران بیاید اتوبوس می‌گیرم.",
+   "pattern": "Wenn <Satz>, <Satz>.",
+   "targetWords": [
+    "wenn"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=713765&dur=2116"
+  },
+  {
+   "id": "de-a2-377",
+   "text": "Als ich klein war, wohnten wir in Köln.",
+   "fa": "وقتی بچه بودم در کلن زندگی می‌کردیم.",
+   "pattern": "Als <Satz>, <Satz>.",
+   "targetWords": [
+    "als"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=715881&dur=2586"
+  },
+  {
+   "id": "de-a2-378",
+   "text": "Obwohl er müde war, hat er geholfen.",
+   "fa": "با اینکه خسته بود، کمک کرد.",
+   "pattern": "Obwohl <Satz>, <Satz>.",
+   "targetWords": [
+    "obwohl"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=718467&dur=2482"
+  },
+  {
+   "id": "de-a2-379",
+   "text": "Ich habe verschlafen, deshalb bin ich spät.",
+   "fa": "خواب ماندم، برای همین دیرم شده.",
+   "pattern": "<Grund>, deshalb <Folge>.",
+   "targetWords": [
+    "deshalb"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=720949&dur=2717"
+  },
+  {
+   "id": "de-a2-380",
+   "text": "Darf ich hier fotografieren?",
+   "fa": "اجازه هست اینجا عکس بگیرم؟",
+   "pattern": "Darf ich hier <Verb>?",
+   "targetWords": [
+    "darf"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=723666&dur=1829"
+  },
+  {
+   "id": "de-a2-381",
+   "text": "Musst du heute noch arbeiten?",
+   "fa": "امروز هنوز باید کار کنی؟",
+   "pattern": "Musst du <Zeit> <Verb>?",
+   "targetWords": [
+    "musst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=725495&dur=1724"
+  },
+  {
+   "id": "de-a2-382",
+   "text": "Könnten Sie das bitte wiederholen?",
+   "fa": "می‌شود لطفاً تکرار کنید؟",
+   "pattern": "Könnten Sie das bitte <Verb>?",
+   "targetWords": [
+    "könnten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=727219&dur=1985"
+  },
+  {
+   "id": "de-a2-383",
+   "text": "Ich hätte gern eine Tasse Kaffee.",
+   "fa": "یک فنجان قهوه می‌خواهم.",
+   "pattern": "Ich hätte gern <Akk.>.",
+   "targetWords": [
+    "hätte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=729204&dur=1802"
+  },
+  {
+   "id": "de-a2-384",
+   "text": "Das wäre super!",
+   "fa": "عالی می‌شد!",
+   "pattern": "Das wäre <Adj.>!",
+   "targetWords": [
+    "wäre"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=731006&dur=1254"
+  },
+  {
+   "id": "de-a2-385",
+   "text": "Hast du schon gegessen?",
+   "fa": "غذا خورده‌ای؟",
+   "pattern": "Hast du schon <Partizip>?",
+   "targetWords": [
+    "schon"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=732260&dur=1463"
+  },
+  {
+   "id": "de-a2-386",
+   "text": "Ich brauche noch einen Moment.",
+   "fa": "یک لحظهٔ دیگر وقت لازم دارم.",
+   "pattern": "Ich brauche noch <Akk.>.",
+   "targetWords": [
+    "noch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=733723&dur=1672"
+  },
+  {
+   "id": "de-a2-387",
+   "text": "Der Lehrer erklärt «mehrere», «niemand» und «politiker» noch einmal.",
+   "fa": "معلم دوباره «mehrere»، «niemand» و «politiker» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "mehrere",
+    "niemand",
+    "niemals",
+    "politik",
+    "politiker",
+    "politische",
+    "politischen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=735395&dur=4206"
+  },
+  {
+   "id": "de-a2-388",
+   "text": "Ich habe «sache», «scheint» und «zunächst» geschrieben.",
+   "fa": "من «sache»، «scheint» و «zunächst» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "sache",
+    "sachen",
+    "scheint",
+    "scheisse",
+    "scheiss",
+    "zunächst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=739601&dur=3396"
+  },
+  {
+   "id": "de-a2-389",
+   "text": "Wir haben «alte», «bayern» und «fand» im Text gelesen.",
+   "fa": "ما «alte»، «bayern» و «fand» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "alte",
+    "bayern",
+    "fand"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=742997&dur=3657"
+  },
+  {
+   "id": "de-a2-390",
+   "text": "Ich kann «regierung», «team» und «geworden» jetzt besser verstehen.",
+   "fa": "اکنون «regierung»، «team» و «geworden» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "regierung",
+    "team",
+    "geworden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=746654&dur=3944"
+  },
+  {
+   "id": "de-a2-391",
+   "text": "Die Wörter «prozent» und «spass» stehen hier.",
+   "fa": "واژههای «prozent» و «spass» اینجا نوشته شدهاند.",
+   "pattern": "Die Wörter <W1> und <W2> stehen hier.",
+   "targetWords": [
+    "prozent",
+    "spass"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=750598&dur=2978"
+  },
+  {
+   "id": "de-a2-392",
+   "text": "Der Lehrer erklärt «ernst» und «mädchen» noch einmal.",
+   "fa": "معلم دوباره «ernst» و «mädchen» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1> und <W2> noch einmal.",
+   "targetWords": [
+    "ernst",
+    "mädchen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=753576&dur=3318"
+  },
+  {
+   "id": "de-a2-393",
+   "text": "Im Text stehen «zukunft» und «all».",
+   "fa": "در متن «zukunft» و «all» آمده است.",
+   "pattern": "Im Text stehen <W1> und <W2>.",
+   "targetWords": [
+    "zukunft",
+    "all"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=756894&dur=2586"
+  },
+  {
+   "id": "de-a2-394",
+   "text": "Wir haben «darum» und «form» hier.",
+   "fa": "ما «darum» و «form» را اینجا داریم.",
+   "pattern": "Wir haben <W1> und <W2> hier.",
+   "targetWords": [
+    "darum",
+    "form"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=759480&dur=2482"
+  },
+  {
+   "id": "de-a2-395",
+   "text": "Das ist «jedes».",
+   "fa": "این «jedes» است.",
+   "pattern": "Das ist <W1>.",
+   "targetWords": [
+    "jedes"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=761962&dur=1254"
+  },
+  {
+   "id": "de-a2-396",
+   "text": "Das Wort «liegen» steht hier.",
+   "fa": "واژهٔ «liegen» اینجا نوشته شده است.",
+   "pattern": "Das Wort <W1> steht hier.",
+   "targetWords": [
+    "liegen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=763216&dur=1985"
+  },
+  {
+   "id": "de-a2-397",
+   "text": "Ich lese «gegeben» heute.",
+   "fa": "امروز «gegeben» را میخوانم.",
+   "pattern": "Ich lese <W1> heute.",
+   "targetWords": [
+    "gegeben"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=765201&dur=1776"
+  },
+  {
+   "id": "de-a2-398",
+   "text": "Ich verstehe «wahl» jetzt besser.",
+   "fa": "اکنون «wahl» را بهتر میفهمم.",
+   "pattern": "Ich verstehe <W1> jetzt besser.",
+   "targetWords": [
+    "wahl"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=766977&dur=2168"
+  },
+  {
+   "id": "de-a2-399",
+   "text": "Der Lehrer erklärt «wert», «einzige» und «entwicklung» noch einmal.",
+   "fa": "معلم دوباره «wert»، «einzige» و «entwicklung» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "wert",
+    "einzige",
+    "entwicklung",
+    "entwickelt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=769145&dur=4258"
+  },
+  {
+   "id": "de-a2-400",
+   "text": "Ich habe «führt», «ziel» und «ziemlich» geschrieben.",
+   "fa": "من «führt»، «ziel» و «ziemlich» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "führt",
+    "ziel",
+    "ziemlich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=773403&dur=3474"
+  },
+  {
+   "id": "de-a2-401",
+   "text": "Wir haben «dadurch», «erfolg» und «krieg» im Text gelesen.",
+   "fa": "ما «dadurch»، «erfolg» و «krieg» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "dadurch",
+    "erfolg",
+    "krieg"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=776877&dur=3892"
+  },
+  {
+   "id": "de-a2-402",
+   "text": "Ich kann «lage», «september» und «voll» jetzt besser verstehen.",
+   "fa": "اکنون «lage»، «september» و «voll» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "lage",
+    "september",
+    "voll"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=780769&dur=3971"
+  },
+  {
+   "id": "de-a2-403",
+   "text": "Die Wörter «wieso» und «aufgrund» stehen hier.",
+   "fa": "واژههای «wieso» و «aufgrund» اینجا نوشته شدهاند.",
+   "pattern": "Die Wörter <W1> und <W2> stehen hier.",
+   "targetWords": [
+    "wieso",
+    "aufgrund"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=784740&dur=3030"
+  },
+  {
+   "id": "de-a2-404",
+   "text": "Der Lehrer erklärt «innerhalb» und «insgesamt» noch einmal.",
+   "fa": "معلم دوباره «innerhalb» و «insgesamt» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1> und <W2> noch einmal.",
+   "targetWords": [
+    "innerhalb",
+    "insgesamt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=787770&dur=3631"
+  },
+  {
+   "id": "de-a2-405",
+   "text": "Im Text stehen «nimmt» und «rein».",
+   "fa": "در متن «nimmt» و «rein» آمده است.",
+   "pattern": "Im Text stehen <W1> und <W2>.",
+   "targetWords": [
+    "nimmt",
+    "rein"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=791401&dur=2429"
+  },
+  {
+   "id": "de-a2-406",
+   "text": "Wir haben «rolle» und «tod» hier.",
+   "fa": "ما «rolle» و «tod» را اینجا داریم.",
+   "pattern": "Wir haben <W1> und <W2> hier.",
+   "targetWords": [
+    "rolle",
+    "tod"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=793830&dur=2351"
+  },
+  {
+   "id": "de-a2-407",
+   "text": "Das ist «völlig».",
+   "fa": "این «völlig» است.",
+   "pattern": "Das ist <W1>.",
+   "targetWords": [
+    "völlig"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=796181&dur=1228"
+  },
+  {
+   "id": "de-a2-408",
+   "text": "Das Wort «zudem» steht hier.",
+   "fa": "واژهٔ «zudem» اینجا نوشته شده است.",
+   "pattern": "Das Wort <W1> steht hier.",
+   "targetWords": [
+    "zudem"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=797409&dur=2194"
+  },
+  {
+   "id": "de-a2-409",
+   "text": "Ich lese «ach» heute.",
+   "fa": "امروز «ach» را میخوانم.",
+   "pattern": "Ich lese <W1> heute.",
+   "targetWords": [
+    "ach"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=799603&dur=1567"
+  },
+  {
+   "id": "de-a2-410",
+   "text": "Ich verstehe «irgendwie» jetzt besser.",
+   "fa": "اکنون «irgendwie» را بهتر میفهمم.",
+   "pattern": "Ich verstehe <W1> jetzt besser.",
+   "targetWords": [
+    "irgendwie"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=801170&dur=2351"
+  },
+  {
+   "id": "de-a2-411",
+   "text": "Der Lehrer erklärt «kirche», «märz» und «na» noch einmal.",
+   "fa": "معلم دوباره «kirche»، «märz» و «na» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "kirche",
+    "märz",
+    "na"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=803521&dur=3814"
+  },
+  {
+   "id": "de-a2-412",
+   "text": "Ich habe «vorbei», «blick» und «dagegen» geschrieben.",
+   "fa": "من «vorbei»، «blick» و «dagegen» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "vorbei",
+    "blick",
+    "dagegen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=807335&dur=3239"
+  },
+  {
+   "id": "de-a2-413",
+   "text": "Wir haben «ebenso», «meinung» und «partei» im Text gelesen.",
+   "fa": "ما «ebenso»، «meinung» و «partei» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "ebenso",
+    "meinung",
+    "partei"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=810574&dur=3997"
+  },
+  {
+   "id": "de-a2-414",
+   "text": "Ich kann «wobei», «video» und «august» jetzt besser verstehen.",
+   "fa": "اکنون «wobei»، «video» و «august» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "wobei",
+    "video",
+    "august"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=814571&dur=4049"
+  },
+  {
+   "id": "de-a2-415",
+   "text": "Die Wörter «bilder» und «dachte» stehen hier.",
+   "fa": "واژههای «bilder» و «dachte» اینجا نوشته شدهاند.",
+   "pattern": "Die Wörter <W1> und <W2> stehen hier.",
+   "targetWords": [
+    "bilder",
+    "dachte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=818620&dur=2743"
+  },
+  {
+   "id": "de-a2-416",
+   "text": "Der Lehrer erklärt «mitte» und «november» noch einmal.",
+   "fa": "معلم دوباره «mitte» و «november» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1> und <W2> noch einmal.",
+   "targetWords": [
+    "mitte",
+    "november"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=821363&dur=3291"
+  },
+  {
+   "id": "de-a2-417",
+   "text": "Im Text stehen «sowohl» und «wahrscheinlich».",
+   "fa": "در متن «sowohl» و «wahrscheinlich» آمده است.",
+   "pattern": "Im Text stehen <W1> und <W2>.",
+   "targetWords": [
+    "sowohl",
+    "wahrscheinlich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=824654&dur=2900"
+  },
+  {
+   "id": "de-a2-418",
+   "text": "Wir haben «april» und «insbesondere» hier.",
+   "fa": "ما «april» و «insbesondere» را اینجا داریم.",
+   "pattern": "Wir haben <W1> und <W2> hier.",
+   "targetWords": [
+    "april",
+    "insbesondere"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=827554&dur=2900"
+  },
+  {
+   "id": "de-a2-419",
+   "text": "Das ist «per».",
+   "fa": "این «per» است.",
+   "pattern": "Das ist <W1>.",
+   "targetWords": [
+    "per"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=830454&dur=1097"
+  },
+  {
+   "id": "de-a2-420",
+   "text": "Das Wort «peter» steht hier.",
+   "fa": "واژهٔ «peter» اینجا نوشته شده است.",
+   "pattern": "Das Wort <W1> steht hier.",
+   "targetWords": [
+    "peter"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=831551&dur=2038"
+  },
+  {
+   "id": "de-a2-421",
+   "text": "Ich lese «raum» heute.",
+   "fa": "امروز «raum» را میخوانم.",
+   "pattern": "Ich lese <W1> heute.",
+   "targetWords": [
+    "raum"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=833589&dur=1698"
+  },
+  {
+   "id": "de-a2-422",
+   "text": "Ich verstehe «system» jetzt besser.",
+   "fa": "اکنون «system» را بهتر میفهمم.",
+   "pattern": "Ich verstehe <W1> jetzt besser.",
+   "targetWords": [
+    "system"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=835287&dur=2299"
+  },
+  {
+   "id": "de-a2-423",
+   "text": "Der Lehrer erklärt «tatsächlich», «erreicht» und «juli» noch einmal.",
+   "fa": "معلم دوباره «tatsächlich»، «erreicht» و «juli» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "tatsächlich",
+    "erreicht",
+    "erreichen",
+    "juli"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=837586&dur=4101"
+  },
+  {
+   "id": "de-a2-424",
+   "text": "Ich habe «nämlich», «oktober» und «schaffen» geschrieben.",
+   "fa": "من «nämlich»، «oktober» و «schaffen» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "nämlich",
+    "oktober",
+    "schaffen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=841687&dur=3474"
+  },
+  {
+   "id": "de-a2-425",
+   "text": "Wir haben «versucht», «einsatz» und «falls» im Text gelesen.",
+   "fa": "ما «versucht»، «einsatz» و «falls» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "versucht",
+    "versuchen",
+    "einsatz",
+    "falls"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=845161&dur=4101"
+  },
+  {
+   "id": "de-a2-426",
+   "text": "Ich kann «gleichzeitig», «habt» und «ihres» jetzt besser verstehen.",
+   "fa": "اکنون «gleichzeitig»، «habt» و «ihres» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "gleichzeitig",
+    "habt",
+    "ihres"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=849262&dur=4127"
+  },
+  {
+   "id": "de-a2-427",
+   "text": "Die Wörter «rahmen» und «fällt» stehen hier.",
+   "fa": "واژههای «rahmen» و «fällt» اینجا نوشته شدهاند.",
+   "pattern": "Die Wörter <W1> und <W2> stehen hier.",
+   "targetWords": [
+    "rahmen",
+    "fällt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=853389&dur=2795"
+  },
+  {
+   "id": "de-a2-428",
+   "text": "Der Lehrer erklärt «genommen» und «höhe» noch einmal.",
+   "fa": "معلم دوباره «genommen» و «höhe» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1> und <W2> noch einmal.",
+   "targetWords": [
+    "genommen",
+    "höhe"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=856184&dur=3109"
+  },
+  {
+   "id": "de-a2-429",
+   "text": "Im Text stehen «job» und «liess».",
+   "fa": "در متن «job» و «liess» آمده است.",
+   "pattern": "Im Text stehen <W1> und <W2>.",
+   "targetWords": [
+    "job",
+    "liess"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=859293&dur=2351"
+  },
+  {
+   "id": "de-a2-430",
+   "text": "Wir haben «michael» und «titel» hier.",
+   "fa": "ما «michael» و «titel» را اینجا داریم.",
+   "pattern": "Wir haben <W1> und <W2> hier.",
+   "targetWords": [
+    "michael",
+    "titel"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=861644&dur=2638"
+  },
+  {
+   "id": "de-a2-431",
+   "text": "Das ist «wären».",
+   "fa": "این «wären» است.",
+   "pattern": "Das ist <W1>.",
+   "targetWords": [
+    "wären"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=864282&dur=1254"
+  },
+  {
+   "id": "de-a2-432",
+   "text": "Das Wort «zahl» steht hier.",
+   "fa": "واژهٔ «zahl» اینجا نوشته شده است.",
+   "pattern": "Das Wort <W1> steht hier.",
+   "targetWords": [
+    "zahl"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=865536&dur=2090"
+  },
+  {
+   "id": "de-a2-433",
+   "text": "Ich lese «handelt» heute.",
+   "fa": "امروز «handelt» را میخوانم.",
+   "pattern": "Ich lese <W1> heute.",
+   "targetWords": [
+    "handelt"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=867626&dur=1829"
+  },
+  {
+   "id": "de-a2-434",
+   "text": "Ich verstehe «kunst» jetzt besser.",
+   "fa": "اکنون «kunst» را بهتر میفهمم.",
+   "pattern": "Ich verstehe <W1> jetzt besser.",
+   "targetWords": [
+    "kunst"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=869455&dur=2194"
+  },
+  {
+   "id": "de-a2-435",
+   "text": "Der Lehrer erklärt «mitarbeiter», «sah» und «sorgen» noch einmal.",
+   "fa": "معلم دوباره «mitarbeiter»، «sah» و «sorgen» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "mitarbeiter",
+    "sah",
+    "sorgen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=871649&dur=4075"
+  },
+  {
+   "id": "de-a2-436",
+   "text": "Ich habe «verloren», «weise» und «zumindest» geschrieben.",
+   "fa": "من «verloren»، «weise» و «zumindest» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "verloren",
+    "weise",
+    "zumindest"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=875724&dur=3631"
+  },
+  {
+   "id": "de-a2-437",
+   "text": "Wir haben «übrigens», «band» und «chance» im Text gelesen.",
+   "fa": "ما «übrigens»، «band» و «chance» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "übrigens",
+    "band",
+    "chance"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=879355&dur=3944"
+  },
+  {
+   "id": "de-a2-438",
+   "text": "Ich kann «gebracht», «hinaus» und «menge» jetzt besser verstehen.",
+   "fa": "اکنون «gebracht»، «hinaus» و «menge» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "gebracht",
+    "hinaus",
+    "menge"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=883299&dur=3814"
+  },
+  {
+   "id": "de-a2-439",
+   "text": "Die Wörter «meter» und «mindestens» stehen hier.",
+   "fa": "واژههای «meter» و «mindestens» اینجا نوشته شدهاند.",
+   "pattern": "Die Wörter <W1> und <W2> stehen hier.",
+   "targetWords": [
+    "meter",
+    "mindestens"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=887113&dur=3030"
+  },
+  {
+   "id": "de-a2-440",
+   "text": "Der Lehrer erklärt «selber» und «sicherheit» noch einmal.",
+   "fa": "معلم دوباره «selber» و «sicherheit» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1> und <W2> noch einmal.",
+   "targetWords": [
+    "selber",
+    "sicherheit"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=890143&dur=3448"
+  },
+  {
+   "id": "de-a2-441",
+   "text": "Im Text stehen «drauf» und «gefühl».",
+   "fa": "در متن «drauf» و «gefühl» آمده است.",
+   "pattern": "Im Text stehen <W1> und <W2>.",
+   "targetWords": [
+    "drauf",
+    "gefühl"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=893591&dur=2508"
+  },
+  {
+   "id": "de-a2-442",
+   "text": "Wir haben «laufen» und «medien» hier.",
+   "fa": "ما «laufen» و «medien» را اینجا داریم.",
+   "pattern": "Wir haben <W1> und <W2> hier.",
+   "targetWords": [
+    "laufen",
+    "medien"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=896099&dur=2560"
+  },
+  {
+   "id": "de-a2-443",
+   "text": "Das ist «saison».",
+   "fa": "این «saison» است.",
+   "pattern": "Das ist <W1>.",
+   "targetWords": [
+    "saison"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=898659&dur=1280"
+  },
+  {
+   "id": "de-a2-444",
+   "text": "Das Wort «überall» steht hier.",
+   "fa": "واژهٔ «überall» اینجا نوشته شده است.",
+   "pattern": "Das Wort <W1> steht hier.",
+   "targetWords": [
+    "überall"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=899939&dur=2090"
+  },
+  {
+   "id": "de-a2-445",
+   "text": "Ich lese «antwort» heute.",
+   "fa": "امروز «antwort» را میخوانم.",
+   "pattern": "Ich lese <W1> heute.",
+   "targetWords": [
+    "antwort"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=902029&dur=1855"
+  },
+  {
+   "id": "de-a2-446",
+   "text": "Ich verstehe «bahn» jetzt besser.",
+   "fa": "اکنون «bahn» را بهتر میفهمم.",
+   "pattern": "Ich verstehe <W1> jetzt besser.",
+   "targetWords": [
+    "bahn"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=903884&dur=2142"
+  },
+  {
+   "id": "de-a2-447",
+   "text": "Der Lehrer erklärt «dennoch», «dezember» und «gesicht» noch einmal.",
+   "fa": "معلم دوباره «dennoch»، «dezember» و «gesicht» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "dennoch",
+    "dezember",
+    "gesicht"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=906026&dur=3918"
+  },
+  {
+   "id": "de-a2-448",
+   "text": "Ich habe «seien», «somit» und «thomas» geschrieben.",
+   "fa": "من «seien»، «somit» و «thomas» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "seien",
+    "somit",
+    "thomas"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=909944&dur=3318"
+  },
+  {
+   "id": "de-a2-449",
+   "text": "Wir haben «toll», «tragen» und «vergleich» im Text gelesen.",
+   "fa": "ما «toll»، «tragen» و «vergleich» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "toll",
+    "tragen",
+    "vergleich"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=913262&dur=3944"
+  },
+  {
+   "id": "de-a2-450",
+   "text": "Ich kann «gedanken», «gutes» und «herz» jetzt besser verstehen.",
+   "fa": "اکنون «gedanken»، «gutes» و «herz» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "gedanken",
+    "gutes",
+    "herz"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=917206&dur=3866"
+  },
+  {
+   "id": "de-a2-451",
+   "text": "Die Wörter «januar» und «jeweils» stehen hier.",
+   "fa": "واژههای «januar» و «jeweils» اینجا نوشته شدهاند.",
+   "pattern": "Die Wörter <W1> und <W2> stehen hier.",
+   "targetWords": [
+    "januar",
+    "jeweils"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=921072&dur=3030"
+  },
+  {
+   "id": "de-a2-452",
+   "text": "Der Lehrer erklärt «nutzen» und «siehe» noch einmal.",
+   "fa": "معلم دوباره «nutzen» و «siehe» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1> und <W2> noch einmal.",
+   "targetWords": [
+    "nutzen",
+    "siehe"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=924102&dur=3161"
+  },
+  {
+   "id": "de-a2-453",
+   "text": "Im Text stehen «sinn» und «stuttgart».",
+   "fa": "در متن «sinn» و «stuttgart» آمده است.",
+   "pattern": "Im Text stehen <W1> und <W2>.",
+   "targetWords": [
+    "sinn",
+    "stuttgart"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=927263&dur=2560"
+  },
+  {
+   "id": "de-a2-454",
+   "text": "Wir haben «vorher» und «daten» hier.",
+   "fa": "ما «vorher» و «daten» را اینجا داریم.",
+   "pattern": "Wir haben <W1> und <W2> hier.",
+   "targetWords": [
+    "vorher",
+    "daten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=929823&dur=2638"
+  },
+  {
+   "id": "de-a2-455",
+   "text": "Das ist «falsch».",
+   "fa": "این «falsch» است.",
+   "pattern": "Das ist <W1>.",
+   "targetWords": [
+    "falsch"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=932461&dur=1228"
+  },
+  {
+   "id": "de-a2-456",
+   "text": "Das Wort «foto» steht hier.",
+   "fa": "واژهٔ «foto» اینجا نوشته شده است.",
+   "pattern": "Das Wort <W1> steht hier.",
+   "targetWords": [
+    "foto"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=933689&dur=2090"
+  },
+  {
+   "id": "de-a2-457",
+   "text": "Ich lese «häufig» heute.",
+   "fa": "امروز «häufig» را میخوانم.",
+   "pattern": "Ich lese <W1> heute.",
+   "targetWords": [
+    "häufig"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=935779&dur=1829"
+  },
+  {
+   "id": "de-a2-458",
+   "text": "Ich verstehe «kultur» jetzt besser.",
+   "fa": "اکنون «kultur» را بهتر میفهمم.",
+   "pattern": "Ich verstehe <W1> jetzt besser.",
+   "targetWords": [
+    "kultur"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=937608&dur=2273"
+  },
+  {
+   "id": "de-a2-459",
+   "text": "Der Lehrer erklärt «könig», «la» und «luft» noch einmal.",
+   "fa": "معلم دوباره «könig»، «la» و «luft» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "könig",
+    "la",
+    "luft"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=939881&dur=3788"
+  },
+  {
+   "id": "de-a2-460",
+   "text": "Ich habe «nen», «reihe» und «boden» geschrieben.",
+   "fa": "من «nen»، «reihe» و «boden» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "nen",
+    "reihe",
+    "boden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=943669&dur=3082"
+  },
+  {
+   "id": "de-a2-461",
+   "text": "Wir haben «februar», «fussball» und «heraus» im Text gelesen.",
+   "fa": "ما «februar»، «fussball» و «heraus» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "februar",
+    "fussball",
+    "heraus"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=946751&dur=4075"
+  },
+  {
+   "id": "de-a2-462",
+   "text": "Ich kann «informationen», «kritik» und «neuer» jetzt besser verstehen.",
+   "fa": "اکنون «informationen»، «kritik» و «neuer» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "informationen",
+    "kritik",
+    "neuer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=950826&dur=4336"
+  },
+  {
+   "id": "de-a2-463",
+   "text": "Die Wörter «nochmal» und «opfer» stehen hier.",
+   "fa": "واژههای «nochmal» و «opfer» اینجا نوشته شدهاند.",
+   "pattern": "Die Wörter <W1> und <W2> stehen hier.",
+   "targetWords": [
+    "nochmal",
+    "opfer"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=955162&dur=2900"
+  },
+  {
+   "id": "de-a2-464",
+   "text": "Der Lehrer erklärt «plötzlich» und «region» noch einmal.",
+   "fa": "معلم دوباره «plötzlich» و «region» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1> und <W2> noch einmal.",
+   "targetWords": [
+    "plötzlich",
+    "region"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=958062&dur=3527"
+  },
+  {
+   "id": "de-a2-465",
+   "text": "Im Text stehen «setzt» und «situation».",
+   "fa": "در متن «setzt» و «situation» آمده است.",
+   "pattern": "Im Text stehen <W1> und <W2>.",
+   "targetWords": [
+    "setzt",
+    "situation"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=961589&dur=2978"
+  },
+  {
+   "id": "de-a2-466",
+   "text": "Wir haben «unten» und «wirtschaft» hier.",
+   "fa": "ما «unten» و «wirtschaft» را اینجا داریم.",
+   "pattern": "Wir haben <W1> und <W2> hier.",
+   "targetWords": [
+    "unten",
+    "wirtschaft"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=964567&dur=2717"
+  },
+  {
+   "id": "de-a2-467",
+   "text": "Das ist «bevölkerung».",
+   "fa": "این «bevölkerung» است.",
+   "pattern": "Das ist <W1>.",
+   "targetWords": [
+    "bevölkerung"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=967284&dur=1515"
+  },
+  {
+   "id": "de-a2-468",
+   "text": "Das Wort «darin» steht hier.",
+   "fa": "واژهٔ «darin» اینجا نوشته شده است.",
+   "pattern": "Das Wort <W1> steht hier.",
+   "targetWords": [
+    "darin"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=968799&dur=2038"
+  },
+  {
+   "id": "de-a2-469",
+   "text": "Ich lese «gedacht» heute.",
+   "fa": "امروز «gedacht» را میخوانم.",
+   "pattern": "Ich lese <W1> heute.",
+   "targetWords": [
+    "gedacht"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=970837&dur=1698"
+  },
+  {
+   "id": "de-a2-470",
+   "text": "Ich verstehe «gewinnen» jetzt besser.",
+   "fa": "اکنون «gewinnen» را بهتر میفهمم.",
+   "pattern": "Ich verstehe <W1> jetzt besser.",
+   "targetWords": [
+    "gewinnen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=972535&dur=2142"
+  },
+  {
+   "id": "de-a2-471",
+   "text": "Der Lehrer erklärt «hohen», «kreis» und «körper» noch einmal.",
+   "fa": "معلم دوباره «hohen»، «kreis» و «körper» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "hohen",
+    "kreis",
+    "körper"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=974677&dur=3918"
+  },
+  {
+   "id": "de-a2-472",
+   "text": "Ich habe «mitglieder», «punkt» und «rede» geschrieben.",
+   "fa": "من «mitglieder»، «punkt» و «rede» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "mitglieder",
+    "punkt",
+    "punkte",
+    "rede"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=978595&dur=3422"
+  },
+  {
+   "id": "de-a2-473",
+   "text": "Wir haben «typ», «verein» und «verwendet» im Text gelesen.",
+   "fa": "ما «typ»، «verein» و «verwendet» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "typ",
+    "verein",
+    "verwendet"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=982017&dur=3997"
+  },
+  {
+   "id": "de-a2-474",
+   "text": "Ich kann «zeiten», «ausbildung» und «beispielsweise» jetzt besser verstehen.",
+   "fa": "اکنون «zeiten»، «ausbildung» و «beispielsweise» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "zeiten",
+    "ausbildung",
+    "beispielsweise"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=986014&dur=4571"
+  },
+  {
+   "id": "de-a2-475",
+   "text": "Die Wörter «deswegen» und «ergebnis» stehen hier.",
+   "fa": "واژههای «deswegen» و «ergebnis» اینجا نوشته شدهاند.",
+   "pattern": "Die Wörter <W1> und <W2> stehen hier.",
+   "targetWords": [
+    "deswegen",
+    "ergebnis"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=990585&dur=3056"
+  },
+  {
+   "id": "de-a2-476",
+   "text": "Der Lehrer erklärt «mittlerweile» und «regel» noch einmal.",
+   "fa": "معلم دوباره «mittlerweile» و «regel» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1> und <W2> noch einmal.",
+   "targetWords": [
+    "mittlerweile",
+    "regel"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=993641&dur=3396"
+  },
+  {
+   "id": "de-a2-477",
+   "text": "Im Text stehen «russland» und «staat».",
+   "fa": "در متن «russland» و «staat» آمده است.",
+   "pattern": "Im Text stehen <W1> und <W2>.",
+   "targetWords": [
+    "russland",
+    "staat",
+    "staaten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=997037&dur=2586"
+  },
+  {
+   "id": "de-a2-478",
+   "text": "Wir haben «teilweise» und «weder» hier.",
+   "fa": "ما «teilweise» و «weder» را اینجا داریم.",
+   "pattern": "Wir haben <W1> und <W2> hier.",
+   "targetWords": [
+    "teilweise",
+    "weder"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=999623&dur=2691"
+  },
+  {
+   "id": "de-a2-479",
+   "text": "Das ist «europäischen».",
+   "fa": "این «europäischen» است.",
+   "pattern": "Das ist <W1>.",
+   "targetWords": [
+    "europäischen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1002314&dur=1515"
+  },
+  {
+   "id": "de-a2-480",
+   "text": "Das Wort «folgenden» steht hier.",
+   "fa": "واژهٔ «folgenden» اینجا نوشته شده است.",
+   "pattern": "Das Wort <W1> steht hier.",
+   "targetWords": [
+    "folgenden"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1003829&dur=2194"
+  },
+  {
+   "id": "de-a2-481",
+   "text": "Ich lese «gefallen» heute.",
+   "fa": "امروز «gefallen» را میخوانم.",
+   "pattern": "Ich lese <W1> heute.",
+   "targetWords": [
+    "gefallen"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1006023&dur=1724"
+  },
+  {
+   "id": "de-a2-482",
+   "text": "Ich verstehe «hälfte» jetzt besser.",
+   "fa": "اکنون «hälfte» را بهتر میفهمم.",
+   "pattern": "Ich verstehe <W1> jetzt besser.",
+   "targetWords": [
+    "hälfte"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1007747&dur=2273"
+  },
+  {
+   "id": "de-a2-483",
+   "text": "Der Lehrer erklärt «lag», «martin» und «programm» noch einmal.",
+   "fa": "معلم دوباره «lag»، «martin» و «programm» را توضیح میدهد.",
+   "pattern": "Der Lehrer erklärt <W1>, <W2> und <W3> noch einmal.",
+   "targetWords": [
+    "lag",
+    "martin",
+    "programm"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1010020&dur=3997"
+  },
+  {
+   "id": "de-a2-484",
+   "text": "Ich habe «reicht», «schüler» und «selten» geschrieben.",
+   "fa": "من «reicht»، «schüler» و «selten» را نوشتم.",
+   "pattern": "Ich habe <W1>, <W2> und <W3> geschrieben.",
+   "targetWords": [
+    "reicht",
+    "reich",
+    "schüler",
+    "selten"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1014017&dur=3291"
+  },
+  {
+   "id": "de-a2-485",
+   "text": "Wir haben «sowas», «unbedingt» und «verbindung» im Text gelesen.",
+   "fa": "ما «sowas»، «unbedingt» و «verbindung» را در متن خواندیم.",
+   "pattern": "Wir haben <W1>, <W2> und <W3> im Text gelesen.",
+   "targetWords": [
+    "sowas",
+    "unbedingt",
+    "verbindung"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1017308&dur=4232"
+  },
+  {
+   "id": "de-a2-486",
+   "text": "Ich kann «wenigstens», «zuvor» und «ahnung» jetzt besser verstehen.",
+   "fa": "اکنون «wenigstens»، «zuvor» و «ahnung» را بهتر میفهمم.",
+   "pattern": "Ich kann <W1>, <W2> und <W3> jetzt besser verstehen.",
+   "targetWords": [
+    "wenigstens",
+    "zuvor",
+    "ahnung"
+   ],
+   "audio": "milo-segment:de-A2.mp3?start=1021540&dur=4180"
+  }
+ ]
+}
