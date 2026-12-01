@@ -7,12 +7,12 @@ const esbuild = require('esbuild');
 const mocks = {
   'react-native': `export const View='View',ScrollView='ScrollView',Pressable='Pressable',ActivityIndicator='ActivityIndicator';export const StyleSheet={create:x=>x};export const Alert={alert:(...args)=>{globalThis.__hubAlert=args}};`,
   'expo-router': `import {useEffect} from 'react';export const useRouter=()=>({push:route=>globalThis.__hubRoutes.push(route)});export const useLocalSearchParams=()=>globalThis.__hubParams;export const useFocusEffect=effect=>useEffect(effect,[effect]);`,
-  'lucide-react-native': `export const ChevronLeft='ChevronLeft',CircleHelp='CircleHelp',Headphones='Headphones',Plus='Plus',Search='Search',Trash2='Trash2',UserRound='UserRound';`,
+  'lucide-react-native': `export const ChevronLeft='ChevronLeft',CircleHelp='CircleHelp',Headphones='Headphones',Plus='Plus',Search='Search',Trash2='Trash2',UserRound='UserRound',BookOpen='BookOpen',ClipboardList='ClipboardList',MessageCircle='MessageCircle',RefreshCw='RefreshCw',Sparkles='Sparkles',Volume2='Volume2';`,
   '@/components/LocalizedText': `export const LocalizedText='Text',LocalizedTextInput='TextInput';`,
   '@/lib/languages/newCourses': `export const NEW_COURSES={de:{language:'de'},fr:{language:'fr'},es:{language:'es'}};`,
   '@/lib/appResume': `export const readResumeSnapshot=async()=>({language:globalThis.__hubResume});`,
   '@/lib/conversations': `export const listRealContacts=async()=>{globalThis.__hubFetches++;if(globalThis.__hubError)throw Error(globalThis.__hubError);return [...globalThis.__hubContacts]};export const syncMyEnglishLevel=async()=>{};export const ensureSupportConversation=async()=>{globalThis.__hubSupport++;return 'support-id'};export const deleteConversationForMe=async id=>{globalThis.__hubDeleted.push(id)};`,
-  '@/lib/sharedLevel': `export const cefrOfLevel=()=> 'Pre-A1',encodeCourseLevels=()=>'',highestLevelOf=()=>null,levelMeta=()=>({color:'#5146E5'}),myAllCompletedLevels=async()=>({}),parseStoredCourseLevels=()=>Object.fromEntries(['en','ru','tr','de','fr','es','ar'].map(l=>[l,{completed:[]}]));`,
+  '@/lib/sharedLevel': `export const cefrOfLevel=()=> 'Pre-A1',encodeCourseLevels=()=>'',highestLevelOf=()=>null,levelMeta=()=>({color:'#5146E5'}),myAllCompletedLevels=async()=>({}),parseStoredCourseLevels=()=>Object.fromEntries(['en','ru','tr','de','fr','es','ar','iq'].map(l=>[l,{completed:[]}]));`,
   '@/lib/errors': `export const readableSupabaseError=error=>error.message;`,
   '@/lib/supabaseConfig': `export const isSupabaseConfigured=()=>globalThis.__hubConfigured;`,
   '@/lib/features': `export const isLanguageEnabled=()=>true,MANAGEMENT_BUILD=false,RUSSIAN_ONLY_BUILD=false;`,
@@ -24,6 +24,7 @@ for (const [file,name] of Object.entries({
   '@/components/arabic/ArabicBottomNav':'ArabicNav',
   '@/components/RussianBottomNav':'RussianNav',
   '@/components/TurkishBottomNav':'TurkishNav',
+  '@/components/iraqi/IraqiBottomNav':'IraqiNav',
   '@/components/StarterBottomNav':'StarterNav',
   '@/components/PageNavigation':'PageNavigation',
   '@/components/SupabaseSetupNotice':'SupabaseSetupNotice',
@@ -45,7 +46,7 @@ async function verify() {
   const text=()=>tree.root.findAllByType('Text').map(n=>n.children.filter(c=>typeof c==='string').join('')).join(' ');
   const mount=async()=>{if(tree)await act(async()=>tree.unmount());await act(async()=>{tree=create(React.createElement(Home))});};
   try {
-    for(const [language,name] of Object.entries({en:'انگلیسی',ru:'روسی',tr:'ترکی استانبولی',de:'آلمانی',fr:'فرانسوی',es:'اسپانیایی',ar:'عربی'})) {
+    for(const [language,name] of Object.entries({en:'انگلیسی',ru:'روسی',tr:'ترکی استانبولی',de:'آلمانی',fr:'فرانسوی',es:'اسپانیایی',ar:'عربی',iq:'عربی عراقی'})) {
       defaults();globalThis.__hubParams={language,lessonId:'stable-id',lessonTitle:'درس فعلی',levelId:'1',situation:'stable-situation'};
       await mount();
       assert.ok(text().includes('تمرین مکالمه')&&text().includes('گفت‌وگوهای من'));
@@ -80,7 +81,7 @@ async function verify() {
     assert.equal(globalThis.__hubFetches,count+1);assert.equal(button('تلاش دوباره برای دریافت مخاطبان'),undefined);
     defaults();globalThis.__hubConfigured=false;await mount();assert.equal(button('پشتیبانی Milo'),undefined);
     assert.ok(tree.root.findByType('SupabaseSetupNotice'));
-    console.log('PASS conversation home: seven course entries, preserved lesson context/navigation, one invite CTA, support, normalized search, confirmed deletion, offline retry and unconfigured state.');
+    console.log('PASS conversation home: eight course entries, preserved lesson context/navigation, one invite CTA, support, normalized search, confirmed deletion, offline retry and unconfigured state.');
   } finally {if(tree)await act(async()=>tree.unmount());fs.rmSync(outfile,{force:true});}
 }
 module.exports={mocks,defaults};

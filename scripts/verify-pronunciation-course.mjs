@@ -50,6 +50,9 @@ for (const language of targetLanguages) {
   verify(units.every(unit => unit.examples.every(example => example.text && example.meaningFa && example.focusFa)), `${language} examples carry text, meaning and listening focus`);
   if (language === 'ar') {
     verify(units.every(unit => unit.examples.every(example => persian.test(example.text) && !persianOnly.test(example.text)) && persian.test(unit.practiceText) && !persianOnly.test(unit.practiceText)), 'ar sample sentences stay in Arabic script without Persian letters');
+  } else if (language === 'iq') {
+    // Iraqi (Baghdadi) is an Arabic-script dialect; printed Iraqi conventionally writes its /g/ and /tʃ/ with گ and چ (as in the course itself), so the Persian-only-letter ban cannot apply.
+    verify(units.every(unit => unit.examples.every(example => persian.test(example.text)) && persian.test(unit.practiceText)), 'iq sample sentences stay in Arabic script');
   } else {
     verify(units.every(unit => unit.examples.every(example => !persian.test(example.text)) && !persian.test(unit.practiceText)), `${language} sample sentences stay in the target language`);
   }
