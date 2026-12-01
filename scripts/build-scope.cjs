@@ -20,6 +20,7 @@ function routeAllowed(relative, p) {
   if (r.startsWith('admin/')) return false;
   if (r.startsWith('learn/ru/')) return p.languages.includes('ru');
   if (r.startsWith('learn/ar/')) return p.languages.includes('ar');
+  if (r.startsWith('learn/iq/')) return p.languages.includes('iq');
   return true;
 }
 function prepare(p = policy()) {
