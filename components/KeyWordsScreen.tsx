@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
-import { BookOpen, ChevronRight, Search, X } from 'lucide-react-native';
+import { ArrowLeft, ChevronDown, ChevronRight, Search, Volume2, X } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { I18nManager, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { ReactNode } from 'react';
-import { KeyWordCard } from '@/components/KeyWordCard';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { KeyWordsCourse, KeyWordsLesson } from '@/lib/keyWords';
+import { toPersianDigits } from '@/lib/format';
 
 const ink = '#191919';
 const muted = '#595959';
@@ -12,13 +13,25 @@ const faint = '#8A857C';
 const line = '#E8E3DA';
 const bg = '#FAF8F4';
 const soft = '#F7F5F0';
+const seenWord = '#6B675C';
 
 const normalize = (s: string): string => s.trim().toLowerCase();
+type Filter = 'all' | 'new' | 'seen';
+
+export interface KeyWordsCoverage {
+  /** Percent of course-unique new words introduced by the lessons the learner has completed (0–100). */
+  percent: number;
+  completedNewWords: number;
+  /** First not-yet-completed Pre-A1 lesson in course order (null when everything is done). */
+  suggestedLessonId: string | null;
+}
 
 interface KeyWordsScreenProps {
   course: KeyWordsCourse;
   accent: string;
   accentSoft: string;
+  /** Real completion data; render the progress strip only when present. */
+  coverage?: KeyWordsCoverage | null;
   /** Speaks one word out loud (device engine or the recorded fallback, per language). */
   onSpeakWord: (word: string) => void;
   /** Speaks the example sentence out loud. */
@@ -27,56 +40,114 @@ interface KeyWordsScreenProps {
   bottomNav: ReactNode;
 }
 
+const FILTERS: ReadonlyArray<{ id: Filter; label: string }> = [
+  { id: 'all', label: 'همه' },
+  { id: 'new', label: 'فقط کلمهٔ جدید' },
+  { id: 'seen', label: 'تکراری‌ها' },
+];
+
 /**
- * «واژه‌های شاخص» — the unique-word structure, one section per Pre-A1 lesson:
- * how many words that lesson teaches, how many of them are new in course order, and the cards themselves.
+ * «واژه‌های شاخص» — the compact professional course map of the unique words each Pre-A1 lesson teaches.
+ * Accordion per lesson: one tap opens the lesson's words; closed lessons cost nothing but a row.
  */
-export function KeyWordsScreen({ course, accent, accentSoft, onSpeakWord, onSpeakExample, lessonHref, bottomNav }: KeyWordsScreenProps) {
+export function KeyWordsScreen({ course, accent, accentSoft, coverage, onSpeakWord, onSpeakExample, lessonHref, bottomNav }: KeyWordsScreenProps) {
   const router = useRouter();
   const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<Filter>('all');
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => {
+    const target = coverage?.suggestedLessonId ?? course.lessons[0]?.id;
+    return target ? new Set([target]) : new Set();
+  });
   const needle = normalize(query);
+  const isRTL = I18nManager.isRTL;
+  const wordFamily = course.language === 'ru' ? 'Times New Roman' : undefined;
+  const exampleDir = course.language === 'ru' ? styles.exLatin : styles.exRtl;
 
   const visible = useMemo<KeyWordsLesson[]>(() => {
-    if (!needle) return course.lessons;
     return course.lessons
       .map(lesson => ({
         ...lesson,
-        words: lesson.words.filter(word => normalize(word.word).includes(needle) || normalize(word.meaning).includes(needle) || (word.exampleFa && normalize(word.exampleFa).includes(needle)) || normalize(word.example).includes(needle)),
+        words: lesson.words.filter(word => {
+          if (filter === 'new' && !word.isNew) return false;
+          if (filter === 'seen' && word.isNew) return false;
+          if (!needle) return true;
+          return normalize(word.word).includes(needle)
+            || normalize(word.meaning).includes(needle)
+            || normalize(word.example).includes(needle)
+            || (word.exampleFa ? normalize(word.exampleFa).includes(needle) : false);
+        }),
       }))
       .filter(lesson => lesson.words.length > 0);
-  }, [course.lessons, needle]);
+  }, [course.lessons, needle, filter]);
 
   const matchCount = useMemo(() => visible.reduce((sum, lesson) => sum + lesson.words.length, 0), [visible]);
-  const isRTL = I18nManager.isRTL;
+  const totalShown = visible.length;
+
+  const toggle = (id: string) => {
+    setExpanded(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
+      {/* ── Top bar ─────────────────────────────────────────── */}
+      <View style={styles.topbar}>
         <Pressable onPress={() => router.back()} hitSlop={12} accessibilityRole="button" accessibilityLabel="بازگشت" style={styles.backButton}>
-          <ChevronRight size={24} color={ink} style={isRTL ? undefined : styles.flip} />
+          <ChevronRight size={20} color={ink} style={isRTL ? undefined : styles.flip} />
         </Pressable>
-        <View style={styles.headerText}>
-          <Text style={styles.kicker}>واژه‌های یکتای هر درس</Text>
+        <View style={styles.topbarText}>
+          <Text style={styles.kicker}>واژگان یکتای هر درس · {course.levelLabel}</Text>
           <Text style={styles.title}>واژه‌های شاخص · {course.languageName}</Text>
         </View>
-        <View style={[styles.levelChip, { backgroundColor: accentSoft, borderColor: accent }]}>
+        <View style={[styles.levelChip, { borderColor: accent, backgroundColor: accentSoft }]}>
           <Text style={[styles.levelChipText, { color: accent }]}>{course.levelLabel}</Text>
         </View>
       </View>
 
-      <View style={styles.summary}>
-        <View style={styles.summaryStats}>
-          <SummaryStat value={course.lessons.length} label="درس" />
-          <View style={styles.summaryDivider} />
-          <SummaryStat value={course.totalUnique} label="واژهٔ یکتا" accent={accent} />
-          <View style={styles.summaryDivider} />
-          <SummaryStat value={course.totalNew} label="کلمهٔ جدید" accent={accent} emphasize />
+      {/* ── Dark hero summary ───────────────────────────────── */}
+      <LinearGradient colors={['#26233B', '#17171F']} start={{ x: 0.9, y: 0 }} end={{ x: 0.1, y: 1 }} style={styles.hero}>
+        <Text style={styles.heroKicker}>دورهٔ {course.levelLabel} · {course.languageName}</Text>
+        <Text style={styles.heroTitle}>هر درس، واژه‌های خودش</Text>
+        <View style={styles.heroStats}>
+          <HeroStat value={toPersianDigits(course.lessons.length)} label="درس" />
+          <View style={styles.heroDivider} />
+          <HeroStat value={toPersianDigits(course.totalUnique)} label="واژهٔ یکتا" />
+          <View style={styles.heroDivider} />
+          <HeroStat value={toPersianDigits(course.totalNew)} label="کلمهٔ جدید" highlight />
         </View>
-        <Text style={styles.summaryNote}>«جدید» یعنی اولین بار در ترتیب همین دوره؛ واژه‌های تکراری در هر درس کم‌رنگ و با برچسب «قبلاً دیده شد» می‌آیند. هیچ واژه‌ای دستی انتخاب نشده است.</Text>
-      </View>
+        {coverage ? (
+          <View style={styles.coverageBlock}>
+            <View style={styles.coverageTrack}>
+              <View style={[styles.coverageFill, { width: `${Math.min(100, Math.max(0, coverage.percent))}%` }]} />
+            </View>
+            <Text style={styles.coverageNote}>
+              {coverage.percent > 0
+                ? <>در درس‌های تکمیل‌شده با <Text style={styles.coverageStrong}>{toPersianDigits(coverage.completedNewWords)}</Text> کلمهٔ جدید ({toPersianDigits(coverage.percent)}٪) آشنا شده‌اید</>
+                : 'هنوز درسی از این دوره تمام نشده — با تکمیل درس‌ها این نوار پر می‌شود'}
+            </Text>
+          </View>
+        ) : (
+          <Text style={styles.coverageNote}>«جدید» یعنی اولین بار در ترتیب همین دوره؛ واژه‌های تکراری کم‌رنگ و «دیده‌شده» می‌آیند.</Text>
+        )}
+      </LinearGradient>
 
+      {/* ── Segmented filter + search ───────────────────────── */}
+      <View style={styles.segment}>
+        {FILTERS.map(item => {
+          const active = filter === item.id;
+          return (
+            <Pressable key={item.id} onPress={() => setFilter(item.id)} style={[styles.seg, active && styles.segOn]} accessibilityRole="tab" accessibilityState={{ selected: active }} accessibilityLabel={`فیلتر: ${item.label}`}>
+              <Text style={[styles.segText, active && styles.segTextOn]}>{item.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
       <View style={styles.searchRow}>
-        <Search size={18} color={faint} />
+        <Search size={17} color={faint} />
         <TextInput
           value={query}
           onChangeText={setQuery}
@@ -88,115 +159,162 @@ export function KeyWordsScreen({ course, accent, accentSoft, onSpeakWord, onSpea
         />
         {query.length > 0 && (
           <Pressable onPress={() => setQuery('')} hitSlop={10} accessibilityRole="button" accessibilityLabel="پاک کردن جستجو">
-            <X size={18} color={muted} />
+            <X size={17} color={muted} />
           </Pressable>
         )}
       </View>
-      {needle ? <Text style={styles.matchNote}>{matchCount} واژه در {visible.length} درس با «{query.trim()}»</Text> : null}
+      {(needle || filter !== 'all') && (
+        <Text style={styles.countNote}>{toPersianDigits(matchCount)} واژه در {toPersianDigits(totalShown)} درس</Text>
+      )}
 
+      {/* ── Lesson accordions ───────────────────────────────── */}
       <ScrollView contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
-        {visible.map(lesson => (
-          <View key={lesson.id} style={styles.lessonPanel}>
-            <View style={styles.lessonHead}>
-              <View style={styles.lessonHeadText}>
-                <Text style={styles.lessonKicker}>درس {lesson.index}</Text>
-                <Text style={styles.lessonTitle}>{lesson.title}</Text>
-                {lesson.situation ? <Text style={styles.lessonSituation} numberOfLines={2}>{lesson.situation}</Text> : null}
-              </View>
-              <View style={[styles.newBadge, { backgroundColor: accentSoft, borderColor: accent }]}>
-                <Text style={[styles.newBadgeValue, { color: accent }]}>{lesson.newCount}</Text>
-                <Text style={[styles.newBadgeLabel, { color: accent }]}>کلمهٔ جدید</Text>
-              </View>
-            </View>
-
-            <View style={styles.panelMeta}>
-              <Text style={styles.panelMetaText}>{lesson.uniqueCount} واژهٔ یکتا</Text>
-              {lesson.repeatCount > 0 ? <Text style={styles.panelMetaMuted}>· {lesson.repeatCount} واژه از درس‌های قبلی</Text> : null}
-              <View style={styles.panelMetaSpacer} />
-              <Pressable onPress={() => router.push(lessonHref(lesson.id) as never)} style={styles.openLesson} accessibilityRole="link" accessibilityLabel={`رفتن به درس ${lesson.index}: ${lesson.title}`} hitSlop={8}>
-                <Text style={[styles.openLessonText, { color: accent }]}>رفتن به این درس</Text>
-                <BookOpen size={15} color={accent} />
+        {visible.map(lesson => {
+          const open = expanded.has(lesson.id);
+          return (
+            <View key={lesson.id} style={styles.lesson}>
+              <Pressable onPress={() => toggle(lesson.id)} style={styles.lhead} accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`درس ${lesson.index}: ${lesson.title} — ${lesson.uniqueCount} واژهٔ یکتا، ${lesson.newCount} کلمهٔ جدید`}>
+                <View style={[styles.lnum, { backgroundColor: accentSoft }]}>
+                  <Text style={[styles.lnumValue, { color: accent }]}>{toPersianDigits(lesson.index)}</Text>
+                  <Text style={[styles.lnumLabel, { color: accent }]}>درس</Text>
+                </View>
+                <View style={styles.lmeta}>
+                  <Text style={styles.ltitle} numberOfLines={1}>{lesson.title}</Text>
+                  <Text style={styles.lsub} numberOfLines={1}>{toPersianDigits(lesson.uniqueCount)} واژهٔ یکتا{lesson.repeatCount > 0 ? ` · ${toPersianDigits(lesson.repeatCount)} تکراری` : ''}</Text>
+                </View>
+                <View style={styles.lbadge}>
+                  <Text style={[styles.lbadgeValue, { color: accent }]}>{toPersianDigits(lesson.newCount)}</Text>
+                  <Text style={styles.lbadgeLabel}>جدید</Text>
+                </View>
+                <ChevronDown size={19} color={faint} style={[styles.chev, open && styles.chevOpen]} />
               </Pressable>
-            </View>
 
-            <View style={styles.wordList}>
-              {lesson.words.map((word, i) => (
-                <KeyWordCard
-                  key={`${word.word}-${i}`}
-                  index={i + 1}
-                  word={word}
-                  accent={accent}
-                  accentSoft={accentSoft}
-                  onSpeakWord={onSpeakWord}
-                  onSpeakExample={onSpeakExample}
-                  accessibilityPrefix={`درس ${lesson.index}: `}
-                />
-              ))}
-              {lesson.words.length === 0 && needle ? <Text style={styles.emptyNote}>هیچ واژه‌ای از این درس با «{query.trim()}» هم‌خوان نشد.</Text> : null}
+              {open && (
+                <View style={styles.words}>
+                  {lesson.words.map((word, i) => (
+                    <View key={`${word.word}-${i}`} style={styles.wordRow}>
+                      <Pressable onPress={() => onSpeakWord(word.word)} style={[styles.sound, { backgroundColor: accentSoft, borderColor: accent }]} hitSlop={8} accessibilityRole="button" accessibilityLabel={`شنیدن واژهٔ ${word.word}`}>
+                        <Volume2 size={16} color={accent} />
+                      </Pressable>
+                      <View style={styles.wbody}>
+                        <View style={styles.wline}>
+                          <Text style={[styles.w, wordFamily ? { fontFamily: wordFamily } : null, !word.isNew && styles.wSeen]} numberOfLines={1}>{word.word}</Text>
+                          <Text style={styles.m} numberOfLines={1}>{word.meaning}</Text>
+                        </View>
+                        {word.example ? (
+                          <Pressable onPress={() => onSpeakExample(word.example)} accessibilityRole="button" accessibilityLabel={`شنیدن مثال: ${word.example}`}>
+                            <Text style={[styles.ex, exampleDir, wordFamily ? { fontFamily: wordFamily } : null, !word.isNew && styles.exSeen]} numberOfLines={1}>{word.example}</Text>
+                          </Pressable>
+                        ) : null}
+                      </View>
+                      <View style={[styles.state, word.isNew ? { backgroundColor: accentSoft, borderColor: accent } : styles.seenChip]}>
+                        <Text style={[styles.stateText, word.isNew ? { color: accent } : styles.seenChipText]}>{word.isNew ? 'جدید' : 'دیده‌شده'}</Text>
+                      </View>
+                    </View>
+                  ))}
+                  <View style={styles.lopen}>
+                    <Text style={styles.lopenNote}>{lesson.repeatCount > 0 ? `${toPersianDigits(lesson.repeatCount)} واژه از درس‌های قبلی` : 'همهٔ واژه‌ها تازه‌اند'}</Text>
+                    <Pressable onPress={() => router.push(lessonHref(lesson.id) as never)} style={styles.lopenLink} accessibilityRole="link" accessibilityLabel={`رفتن به درس ${lesson.index}: ${lesson.title}`} hitSlop={8}>
+                      <Text style={[styles.lopenLinkText, { color: accent }]}>رفتن به این درس</Text>
+                      <ArrowLeft size={14} color={accent} />
+                    </Pressable>
+                  </View>
+                </View>
+              )}
             </View>
-          </View>
-        ))}
-        {visible.length === 0 && needle ? <Text style={styles.noResult}>نتیجه‌ای برای «{query.trim()}» پیدا نشد.</Text> : null}
-        <Text style={styles.footnote}>کل فهرست از خودِ درس‌ها استخراج می‌شود؛ تعداد هر درس دقیقاً همان واژه‌های یکتای آن درس است. پوشش فعلی: Pre‑A1 روسی و Pre‑A1 عربی عراقی.</Text>
+          );
+        })}
+        {visible.length === 0 && <Text style={styles.noResult}>نتیجه‌ای برای «{query.trim()}» پیدا نشد.</Text>}
+        <Text style={styles.footnote}>کل فهرست از خودِ درس‌ها استخراج می‌شود؛ هیچ واژه‌ای دستی انتخاب نشده است. پوشش فعلی: Pre‑A1 روسی و Pre‑A1 عربی عراقی.</Text>
       </ScrollView>
       {bottomNav}
     </View>
   );
 }
 
-function SummaryStat({ value, label, accent, emphasize }: { value: number; label: string; accent?: string; emphasize?: boolean }) {
+function HeroStat({ value, label, highlight }: { value: string; label: string; highlight?: boolean }) {
   return (
-    <View style={styles.summaryStat}>
-      <Text style={[styles.summaryValue, accent ? { color: accent } : null, emphasize ? styles.summaryValueEmphasize : null]}>{value}</Text>
-      <Text style={styles.summaryLabel}>{label}</Text>
+    <View style={styles.heroStat}>
+      <Text style={[styles.heroStatValue, highlight && styles.heroStatValueHighlight]}>{value}</Text>
+      <Text style={styles.heroStatLabel}>{label}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: bg },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingTop: 14, paddingBottom: 12, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: line },
-  backButton: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: soft, borderWidth: 1, borderColor: line },
-  headerText: { flex: 1 },
-  kicker: { fontSize: 10.5, color: muted, fontWeight: '700' },
-  title: { fontSize: 17, fontWeight: '800', color: ink, marginTop: 1 },
-  levelChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
-  levelChipText: { fontSize: 12, fontWeight: '800' },
+
+  topbar: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingTop: 12, paddingBottom: 10, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: line },
+  backButton: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: soft, borderWidth: 1, borderColor: line },
+  topbarText: { flex: 1, minWidth: 0 },
+  kicker: { fontSize: 9.5, color: faint, fontWeight: '800', letterSpacing: 0.3 },
+  title: { fontSize: 15.5, fontWeight: '800', color: ink, marginTop: 1 },
+  levelChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4 },
+  levelChipText: { fontSize: 11, fontWeight: '800' },
   flip: { transform: [{ scaleX: -1 }] },
 
-  summary: { paddingHorizontal: 14, paddingTop: 10, paddingBottom: 12, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: line, gap: 8 },
-  summaryStats: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', backgroundColor: soft, borderWidth: 1, borderColor: line, borderRadius: 14, paddingVertical: 10 },
-  summaryStat: { alignItems: 'center', gap: 1, minWidth: 78 },
-  summaryValue: { fontSize: 22, fontWeight: '800', color: ink },
-  summaryValueEmphasize: { fontSize: 24 },
-  summaryLabel: { fontSize: 10.5, color: muted, fontWeight: '700' },
-  summaryDivider: { width: 1, height: 30, backgroundColor: line },
-  summaryNote: { fontSize: 10.5, color: faint, lineHeight: 15 },
+  hero: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 12 },
+  heroKicker: { fontSize: 9, color: '#A5A0C8', fontWeight: '800', letterSpacing: 0.6 },
+  heroTitle: { fontSize: 15.5, fontWeight: '800', color: '#F5F3FF', marginTop: 2 },
+  heroStats: { flexDirection: 'row', alignItems: 'center', marginTop: 10, backgroundColor: 'rgba(255,255,255,0.06)', borderColor: 'rgba(255,255,255,0.10)', borderWidth: 1, borderRadius: 14, overflow: 'hidden' },
+  heroStat: { flex: 1, alignItems: 'center', paddingVertical: 9 },
+  heroStatValue: { fontSize: 20, fontWeight: '800', color: '#F5F3FF', lineHeight: 24 },
+  heroStatValueHighlight: { color: '#A5B4FC' },
+  heroStatLabel: { fontSize: 9, color: '#BDB8DE', marginTop: 1 },
+  heroDivider: { width: 1, height: 30, backgroundColor: 'rgba(255,255,255,0.10)' },
+  coverageBlock: { marginTop: 10, gap: 5 },
+  coverageTrack: { height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.14)', overflow: 'hidden' },
+  coverageFill: { height: '100%', borderRadius: 3, backgroundColor: '#8B85FF' },
+  coverageNote: { fontSize: 9, color: '#8F8AB8', lineHeight: 13 },
+  coverageStrong: { color: '#C7C5F5', fontWeight: '800' },
 
-  searchRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 12, paddingHorizontal: 12, height: 44, backgroundColor: '#FFFFFF', borderRadius: 13, borderWidth: 1, borderColor: line },
-  searchInput: { flex: 1, fontSize: 13, color: ink, textAlign: 'right' },
-  matchNote: { fontSize: 10.5, color: muted, paddingHorizontal: 16, paddingTop: 6 },
+  segment: { flexDirection: 'row', gap: 6, paddingHorizontal: 12, paddingTop: 10 },
+  seg: { flex: 1, alignItems: 'center', borderRadius: 10, borderWidth: 1, borderColor: line, backgroundColor: soft, paddingVertical: 8 },
+  segOn: { backgroundColor: ink, borderColor: ink },
+  segText: { fontSize: 11, fontWeight: '800', color: muted },
+  segTextOn: { color: bg },
 
-  list: { padding: 12, gap: 14, paddingBottom: 36 },
-  lessonPanel: { backgroundColor: '#FFFFFF', borderRadius: 18, borderWidth: 1, borderColor: line, overflow: 'hidden' },
-  lessonHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingHorizontal: 14, paddingTop: 12, paddingBottom: 8 },
-  lessonHeadText: { flex: 1 },
-  lessonKicker: { fontSize: 10, color: faint, fontWeight: '800', letterSpacing: 0.4 },
-  lessonTitle: { fontSize: 14.5, color: ink, fontWeight: '800', marginTop: 2 },
-  lessonSituation: { fontSize: 10.5, color: muted, marginTop: 3, lineHeight: 15 },
-  newBadge: { alignItems: 'center', borderWidth: 1, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 12, minWidth: 74 },
-  newBadgeValue: { fontSize: 19, fontWeight: '800', lineHeight: 22 },
-  newBadgeLabel: { fontSize: 9, fontWeight: '800' },
+  searchRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 8, paddingHorizontal: 12, height: 42, backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: line },
+  searchInput: { flex: 1, fontSize: 12.5, color: ink, textAlign: 'right', paddingVertical: 0 },
+  countNote: { fontSize: 9.5, color: faint, paddingHorizontal: 17, paddingTop: 5 },
 
-  panelMeta: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: line },
-  panelMetaText: { fontSize: 11, color: ink, fontWeight: '700' },
-  panelMetaMuted: { fontSize: 10.5, color: faint },
-  panelMetaSpacer: { flex: 1 },
-  openLesson: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 4 },
-  openLessonText: { fontSize: 11.5, fontWeight: '800' },
+  list: { padding: 10, gap: 9, paddingBottom: 32 },
+  lesson: { backgroundColor: '#FFFFFF', borderRadius: 15, borderWidth: 1, borderColor: line, overflow: 'hidden' },
+  lhead: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10 },
+  lnum: { width: 38, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  lnumValue: { fontSize: 15, fontWeight: '800', lineHeight: 17 },
+  lnumLabel: { fontSize: 7.5, fontWeight: '800' },
+  lmeta: { flex: 1, minWidth: 0 },
+  ltitle: { fontSize: 12, fontWeight: '800', color: ink },
+  lsub: { fontSize: 9, color: faint, marginTop: 2 },
+  lbadge: { alignItems: 'center', minWidth: 34 },
+  lbadgeValue: { fontSize: 16, fontWeight: '800', lineHeight: 19 },
+  lbadgeLabel: { fontSize: 8, color: faint, fontWeight: '800' },
+  chev: {},
+  chevOpen: { transform: [{ rotate: '180deg' }] },
 
-  wordList: { padding: 12, gap: 10, backgroundColor: '#FFFFFF' },
-  emptyNote: { fontSize: 11.5, color: muted, paddingVertical: 6 },
-  noResult: { textAlign: 'center', color: muted, paddingVertical: 28, fontSize: 13 },
-  footnote: { textAlign: 'center', color: faint, fontSize: 10, paddingHorizontal: 24, paddingTop: 2, lineHeight: 15 },
+  words: { borderTopWidth: 1, borderTopColor: line, backgroundColor: '#FCFCFA' },
+  wordRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingHorizontal: 11, borderBottomWidth: 1, borderBottomColor: '#EFEDE6' },
+  sound: { width: 34, height: 34, borderRadius: 17, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  wbody: { flex: 1, minWidth: 0, gap: 1 },
+  wline: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
+  w: { fontSize: 15.5, fontWeight: '800', color: ink, writingDirection: 'auto' },
+  wSeen: { color: seenWord },
+  m: { fontSize: 10.5, color: muted, flexShrink: 1 },
+  ex: { fontSize: 9.5, color: faint },
+  exLatin: { writingDirection: 'ltr', textAlign: 'left' },
+  exRtl: { writingDirection: 'rtl', textAlign: 'right' },
+  exSeen: { color: '#B4B0A4' },
+  state: { borderWidth: 1, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 3 },
+  stateText: { fontSize: 8, fontWeight: '800' },
+  seenChip: { backgroundColor: soft, borderColor: line },
+  seenChipText: { color: faint },
+
+  lopen: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 8, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: line },
+  lopenNote: { fontSize: 9.5, color: muted },
+  lopenLink: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  lopenLinkText: { fontSize: 10.5, fontWeight: '800' },
+
+  noResult: { textAlign: 'center', color: muted, paddingVertical: 26, fontSize: 12.5 },
+  footnote: { textAlign: 'center', color: faint, fontSize: 9, paddingHorizontal: 22, paddingTop: 4, lineHeight: 14 },
 });

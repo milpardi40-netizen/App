@@ -1,6 +1,6 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useMemo, useCallback } from 'react';
-import { KeyWordsScreen } from '@/components/KeyWordsScreen';
+import { KeyWordsScreen, type KeyWordsCoverage } from '@/components/KeyWordsScreen';
 import { LearningHomeColors } from '@/components/LearningHomeStyles';
 import { buildKeyWordsCourse, type KeyWordsCourse } from '@/lib/keyWords';
 import { RUSSIAN_PRE_A1_LESSONS, RUSSIAN_PRE_A1_SUBTITLES } from '@/lib/languages/russianPreA1';
@@ -11,6 +11,7 @@ import { playRussianSpeech } from '@/lib/russianSpeech';
 import { playIraqiSpeech } from '@/lib/iraqi/speech';
 import { RussianBottomNav } from '@/components/RussianBottomNav';
 import { IraqiBottomNav } from '@/components/iraqi/IraqiBottomNav';
+import { useCourseSnapshot } from '@/hooks/useCourseSnapshot';
 
 /**
  * «واژه‌های شاخص» — Pre-A1 comparison page (scope: Russian Pre-A1 and Iraqi Arabic Pre-A1).
@@ -19,6 +20,7 @@ import { IraqiBottomNav } from '@/components/iraqi/IraqiBottomNav';
  */
 export default function KeyWordsRoute() {
   const { language } = useLocalSearchParams<{ language: string }>();
+  const { data: snapshot } = useCourseSnapshot(language === 'iq' ? 'iq' : 'ru');
 
   const course = useMemo<KeyWordsCourse | null>(() => {
     if (language === 'ru') {
@@ -56,6 +58,18 @@ export default function KeyWordsRoute() {
     [language],
   );
 
+  // Real coverage: how many of the course-unique NEW words the learner has already met in the lessons
+  // they completed. Hidden entirely until the progress snapshot loads — never a made-up 0%.
+  const coverage = useMemo<KeyWordsCoverage | null>(() => {
+    if (!course || !snapshot?.progress?.completedLessonIds) return null;
+    const completed = new Set(snapshot.progress.completedLessonIds);
+    const suggested = course.lessons.find(lesson => !completed.has(lesson.id))?.id ?? null;
+    if (completed.size === 0) return { percent: 0, completedNewWords: 0, suggestedLessonId: suggested };
+    const completedNewWords = course.lessons.reduce((sum, lesson) => (completed.has(lesson.id) ? sum + lesson.newCount : sum), 0);
+    const percent = course.totalNew > 0 ? Math.round((completedNewWords / course.totalNew) * 100) : 0;
+    return { percent, completedNewWords, suggestedLessonId: suggested };
+  }, [course, snapshot]);
+
   if (language !== 'ru' && language !== 'iq') return <Redirect href={'/languages' as never} />;
   if (!course) return <Redirect href={'/languages' as never} />;
 
@@ -67,6 +81,7 @@ export default function KeyWordsRoute() {
       course={course}
       accent={preA1Accent}
       accentSoft={preA1AccentSoft}
+      coverage={coverage}
       onSpeakWord={onSpeakWord}
       onSpeakExample={onSpeakExample}
       lessonHref={lessonId => (language === 'ru' ? `/learn/ru/lesson?id=${encodeURIComponent(lessonId)}` : `/learn/iq/lesson?id=${encodeURIComponent(lessonId)}`)}
