@@ -1,1 +1,1 @@
-all espeak # release-hosted bundles (iq re-render after Pre-A1 standard pass, 2026-12-01)
+all espeak # full re-render: updated iq Pre-A1 text (2026-12-01)
