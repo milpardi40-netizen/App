@@ -24,6 +24,11 @@ const dryRun = argv.includes('--dry-run');
 const arg = (name, fallback) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : fallback; };
 const workers = Number(arg('--workers', Math.max(2, Math.min(8, os.cpus().length))));
 const chunkSize = Number(arg('--chunk-size', 700));
+// `--only=iq` renders and bundles just Iraqi (no re-render of the other languages,
+// and the index is written to a SEPARATE file so a partial run can never clobber the published one).
+const onlyFlag = argv.find(a => a === '--only' || a.startsWith('--only='));
+const onlyRaw = onlyFlag ? (onlyFlag.includes('=') ? onlyFlag.slice(onlyFlag.indexOf('=') + 1) : argv[argv.indexOf(onlyFlag) + 1]) : '';
+const only = (onlyRaw || '').split(',').map(v => v.trim()).filter(Boolean); // `--only iq` or `--only=iq` (never other languages)
 
 const bundled = await build({
   stdin: {
@@ -36,7 +41,8 @@ const bundled = await build({
       import { pronunciationUnits } from './lib/languages/pronunciationCourse';
       import { ARABIC_LESSONS } from './lib/arabic/content';
       import { ARABIC_PRONUNCIATION_UNITS } from './lib/arabic/pronunciation';
-      export { RUSSIAN_LESSONS, TURKISH_LESSONS, NEW_COURSES, SENTENCE_LESSONS, WORD_LAB_WORDS, pronunciationUnits, ARABIC_LESSONS, ARABIC_PRONUNCIATION_UNITS };
+      import { IRAQI_LESSONS } from './lib/iraqi/content';
+      export { RUSSIAN_LESSONS, TURKISH_LESSONS, NEW_COURSES, SENTENCE_LESSONS, WORD_LAB_WORDS, pronunciationUnits, ARABIC_LESSONS, ARABIC_PRONUNCIATION_UNITS, IRAQI_LESSONS };
     `,
     resolveDir: process.cwd(),
     loader: 'ts',
@@ -62,7 +68,9 @@ const bundled = await build({
 
 const mod = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
 
-const LANGUAGES = ['en', 'de', 'fr', 'es', 'ru', 'tr', 'ar'];
+const ALL_LANGUAGES = ['en', 'de', 'fr', 'es', 'ru', 'tr', 'ar', 'iq'];
+const LANGUAGES = only.length ? ALL_LANGUAGES.filter(l => only.includes(l)) : ALL_LANGUAGES;
+if (!LANGUAGES.length) { console.error('--only matched nothing; expected a subset of ' + ALL_LANGUAGES.join(',')); process.exit(2); }
 const norm = text => String(text || '').normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
 const byLang = Object.fromEntries(LANGUAGES.map(l => [l, new Map()]));
 const add = (lang, raw) => {
@@ -109,8 +117,15 @@ for (const unit of mod.ARABIC_PRONUNCIATION_UNITS || []) {
   for (const ex of unit.examples || []) add('ar', ex.text);
   add('ar', unit.practiceText);
 }
+for (const lesson of mod.IRAQI_LESSONS || []) {
+  for (const s of lesson.sentences || []) {
+    add('iq', s.ar);
+    for (const vocab of s.vocabulary || []) add('iq', vocab.word);
+  }
+  for (const d of lesson.dialogue || []) add('iq', d.ar);
+}
 for (const lang of LANGUAGES) {
-  if (lang === 'ar') continue;
+  if (lang === 'ar') continue; // the Arabic workshop units ship with the Arabic voice separately
   for (const unit of mod.pronunciationUnits(lang) || []) {
     for (const ex of unit.examples || []) add(lang, ex.text);
     add(lang, unit.practiceText);
@@ -187,5 +202,12 @@ for (const lang of LANGUAGES) {
   index.languages[lang] = entries;
 }
 
-fs.writeFileSync(path.join(root, 'core-audio-index.json'), JSON.stringify(index));
-console.log(`core-audio-index.json: ${totalBundles} bundles · ${(totalBytes / 1048576).toFixed(1)} MB total`);
+const indexName = only.length ? `core-audio-index.${only.join('-')}.json` : 'core-audio-index.json';
+// Partial (--only) runs write their index inside the gitignored bundle dir so a
+// local verification pass never leaves an untracked near-duplicate of the published index.
+const indexPath = only.length ? path.join(bundleDir, indexName) : path.join(root, indexName);
+fs.writeFileSync(indexPath, JSON.stringify(index));
+console.log(`${indexPath}: ${totalBundles} bundles · ${(totalBytes / 1048576).toFixed(1)} MB total`);
+if (only.length) {
+  console.log('NOTE: partial index only — the published core-audio-index.json must be merged/rebuilt on the full CI render, this file is NOT a drop-in replacement.');
+}
