@@ -3,7 +3,7 @@ import { useMemo, useCallback } from 'react';
 import { KeyWordsScreen, type KeyWordsCoverage } from '@/components/KeyWordsScreen';
 import { LearningHomeColors } from '@/components/LearningHomeStyles';
 import { buildKeyWordsCourse, type KeyWordsCourse } from '@/lib/keyWords';
-import { RUSSIAN_PRE_A1_LESSONS, RUSSIAN_PRE_A1_SUBTITLES } from '@/lib/languages/russianPreA1';
+import { RUSSIAN_PRE_A1_LESSONS, RUSSIAN_PRE_A1_SUBTITLES, russianPreA1ModuleForLesson } from '@/lib/languages/russianPreA1';
 import { IRAQI_PRE_A1_LESSONS } from '@/lib/iraqi/preA1';
 import { stripIraqiDiacritics } from '@/lib/iraqi/text';
 import { IRAQI_LEVELS } from '@/lib/iraqi/content';
@@ -28,6 +28,7 @@ export default function KeyWordsRoute() {
         id: lesson.id,
         title: lesson.title,
         situation: RUSSIAN_PRE_A1_SUBTITLES[lesson.id] ?? lesson.situation,
+        kicker: russianPreA1ModuleForLesson(lesson.id),
         sentences: lesson.sentences.map(sentence => ({ text: sentence.text, fa: sentence.fa, vocabulary: sentence.vocabulary })),
       })), 'روسی');
     }
@@ -37,6 +38,7 @@ export default function KeyWordsRoute() {
         id: lesson.id,
         title: lesson.title,
         situation: lesson.subtitle ?? lesson.situation,
+        kicker: lesson.unitTitle,
         sentences: lesson.sentences.map(sentence => ({ text: sentence.ar, fa: sentence.fa, vocabulary: sentence.vocabulary })),
       })), 'عربی عراقی', w => stripIraqiDiacritics(w).trim().toLowerCase());
     }
@@ -50,14 +52,6 @@ export default function KeyWordsRoute() {
     },
     [language],
   );
-  const onSpeakExample = useCallback(
-    (sentence: string) => {
-      if (language === 'ru') playRussianSpeech(sentence, 0.85);
-      else if (language === 'iq') playIraqiSpeech(sentence, { rate: 0.9 });
-    },
-    [language],
-  );
-
   // Real coverage: how many of the course-unique NEW words the learner has already met in the lessons
   // they completed. Hidden entirely until the progress snapshot loads — never a made-up 0%.
   const coverage = useMemo<KeyWordsCoverage | null>(() => {
@@ -83,7 +77,6 @@ export default function KeyWordsRoute() {
       accentSoft={preA1AccentSoft}
       coverage={coverage}
       onSpeakWord={onSpeakWord}
-      onSpeakExample={onSpeakExample}
       lessonHref={lessonId => (language === 'ru' ? `/learn/ru/lesson?id=${encodeURIComponent(lessonId)}` : `/learn/iq/lesson?id=${encodeURIComponent(lessonId)}`)}
       bottomNav={language === 'ru' ? <RussianBottomNav /> : <IraqiBottomNav />}
     />

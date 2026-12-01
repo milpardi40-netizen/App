@@ -33,6 +33,8 @@ export interface KeyWordsLesson {
   index: number;
   title: string;
   situation: string;
+  /** Optional kicker printed above the masthead of the issue (e.g. the unit/section the lesson belongs to). */
+  kicker?: string;
   words: KeyWord[];
   newCount: number;
   uniqueCount: number;
@@ -58,6 +60,7 @@ export interface NormalizableLesson {
   id: string;
   title: string;
   situation: string;
+  kicker?: string;
   sentences: ReadonlyArray<NormalizableSentence>;
 }
 
@@ -108,6 +111,7 @@ export function buildKeyWordsCourse(
       index: lessons.length + 1,
       title: lesson.title,
       situation: lesson.situation,
+      kicker: lesson.kicker,
       words,
       newCount,
       uniqueCount: words.length,
