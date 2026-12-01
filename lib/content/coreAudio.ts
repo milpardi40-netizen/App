@@ -95,8 +95,8 @@ export function ensureRecordedAudio(language: AudioLanguage): Promise<void> {
   if (existing) return existing;
   const task = Promise.all([
     loadCoreAudio(language).catch(() => undefined),
-    // Arabic has core recordings but no band packs yet.
-    language === 'ar' ? Promise.resolve() : loadPacks(language).catch(() => undefined),
+    // Arabic has core recordings but no band packs yet. Iraqi has neither — don't probe for a pack.
+    (language === 'ar' || language === 'iq') ? Promise.resolve() : loadPacks(language).catch(() => undefined),
   ]).then(() => undefined);
   prepared.set(language, task);
   void task.then(() => {

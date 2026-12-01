@@ -61,6 +61,18 @@ async function sourceFor(id: LanguageId): Promise<Source> {
       positions: async () => ({ sessions: (await loadArabicStudy()).sessions, unreadable: false }),
     };
   }
+  if (id === 'iq') {
+    const [{ IRAQI_LESSONS, IRAQI_LEVELS }, { IRAQI_ENGINE_STEPS, iraqiLessonToLearningLesson }, { getIraqiProgress }, { loadIraqiStudy }] = await Promise.all([
+      import('./iraqi/content'), import('./iraqi/engine'), import('./iraqi/progress'), import('./iraqi/studyState'),
+    ]);
+    return {
+      lessons: IRAQI_LESSONS.map(l => ({ ...iraqiLessonToLearningLesson(l), levelId: l.levelId, order: l.order })),
+      levels: IRAQI_LEVELS,
+      read: getIraqiProgress,
+      stages: IRAQI_ENGINE_STEPS.length,
+      positions: async () => ({ sessions: (await loadIraqiStudy()).sessions, unreadable: false }),
+    };
+  }
   const [{ NEW_COURSES }, { ENGLISH_ENGINE_STEPS }] = await Promise.all([import('./languages/newCourses'), import('./englishLearningEngine')]);
   const c = NEW_COURSES[id];
   const { starterDisplayChecks } = await import('./languages/starterEditorial');

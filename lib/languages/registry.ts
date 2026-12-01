@@ -128,7 +128,7 @@ export const ADMIN_SCOPE_IDS: readonly string[] = ['en', 'tr'];
 export const STARTS_FROM_ZERO: ReadonlySet<string> = new Set(['de', 'fr', 'es', 'iq']);
 
 /** Languages that have hand-written route files under app/learn/<id>. */
-export const DEDICATED_LANGUAGE_PAGES: ReadonlySet<string> = new Set(['ru', 'ar']);
+export const DEDICATED_LANGUAGE_PAGES: ReadonlySet<string> = new Set(['ru', 'ar', 'iq']);
 
 export const NATIVE_DEFAULT_SCOPE: readonly LanguageId[] =
   LANGUAGE_IDS.filter(id => !NATIVE_SCOPE_EXCLUSIONS.has(id));

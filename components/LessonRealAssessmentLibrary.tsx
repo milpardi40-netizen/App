@@ -21,8 +21,8 @@ export interface RealAssessmentLibraryLesson { id: string; title: string; levelI
 export interface RealAssessmentLibraryLevel { id: number; title: string; cefr: string; color?: string }
 
 interface Props {
-  /** Language slug used in the per-lesson route, e.g. 'en' | 'ru' | 'ar'. */
-  language: 'en' | 'ru' | 'ar';
+  /** Language slug used in the per-lesson route, e.g. 'en' | 'ru' | 'ar' | 'iq'. */
+  language: 'en' | 'ru' | 'ar' | 'iq';
   /** Persian course name used in headings, e.g. 'انگلیسی'. */
   courseNameFa: string;
   levels: readonly RealAssessmentLibraryLevel[];

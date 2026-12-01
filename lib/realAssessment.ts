@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const REAL_ASSESSMENT_KEY = 'lesson_real_assessment_v1';
 
-export type RealAssessmentLanguage = 'en' | 'ru' | 'ar';
+export type RealAssessmentLanguage = 'en' | 'ru' | 'ar' | 'iq';
 export type RealAssessmentSection = 'درک معنی' | 'بازیابی فعال' | 'ترتیب واژه‌ها' | 'واژگان' | 'شنیدن' | 'درک گفت‌وگو' | 'نگارش'
   | 'جاخالی جمله' | 'دیکته' | 'ساختار جمله' | 'تبدیل جمله' | 'گفتار' | 'غلط‌یابی' | 'تطبیق واژگان';
 export type RealAssessmentFocus =
@@ -386,7 +386,7 @@ export function buildRealAssessment(lesson: NormalizedAssessmentLesson, seed?: n
 
 
 /** Classify a lesson sentence as خبری / پرسشی / منفی using orthographic markers only (no NLP). */
-export function sentenceTypeOf(text: string, language: 'en' | 'ru' | 'ar'): 'خبری' | 'پرسشی' | 'منفی' {
+export function sentenceTypeOf(text: string, language: RealAssessmentLanguage): 'خبری' | 'پرسشی' | 'منفی' {
   const t = text.trim();
   if (/[?؟]\s*$/.test(t)) return 'پرسشی';
   if (language === 'en') {
@@ -423,7 +423,7 @@ const ruFirstToken = (text: string) => text.split(/\s+/).filter(Boolean)[0] ?? '
 const ruRest = (text: string) => text.split(/\s+/).filter(Boolean).slice(1).join(' ');
 const stripFinalPeriod = (text: string) => text.replace(/[.!]+\s*$/, '');
 const stripFinalQuestionMark = (text: string) => text.replace(/[?؟]+\s*$/, '');
-const makeTransformMcq = (language: 'en' | 'ru' | 'ar', sentence: NormalizedSentence, promptFa: string, correct: string, distractors: string[], explanationFa: string, rng: () => number, id: string): RealAssessmentQuestion | null => {
+const makeTransformMcq = (language: RealAssessmentLanguage, sentence: NormalizedSentence, promptFa: string, correct: string, distractors: string[], explanationFa: string, rng: () => number, id: string): RealAssessmentQuestion | null => {
   // Plain-string dedupe on purpose: punctuation differences ARE the tested concept here («?» vs «.» vs «!»), so keyOf folding must not collapse them.
   const seen = new Set<string>();
   const raw = [correct, ...distractors].filter(item => {
@@ -466,7 +466,7 @@ export function russianTransformQuestion(sentence: NormalizedSentence, rng: () =
     rng, `transform-ru-neg-${sentence.id}`);
 }
 
-/** Arabic safe pattern: polar questions prepend «هل» to the same declarative and end with «؟» — no word-order change, no tense guessing. */
+/** Arabic safe pattern (also used for Iraqi): polar questions prepend «هل» to the same declarative and end with «؟» — no word-order change, no tense guessing. */
 export function arabicTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
   if (sentenceTypeOf(sentence.text, 'ar') !== 'خبری') return null;
   const raw = sentence.text.trim();
@@ -482,7 +482,7 @@ export function arabicTransformQuestion(sentence: NormalizedSentence, rng: () =>
 }
 
 /** Same-kind transformation for every language — only rules that always produce grammatical output. */
-export function transformQuestionFor(language: 'en' | 'ru' | 'ar', sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+export function transformQuestionFor(language: RealAssessmentLanguage, sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
   if (language === 'en') return englishTransformQuestion(sentence, rng);
   if (language === 'ru') return russianTransformQuestion(sentence, rng);
   return arabicTransformQuestion(sentence, rng);

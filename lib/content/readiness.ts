@@ -22,7 +22,7 @@ import { familyKey, sameFamily } from '@/lib/content/morphology';
  */
 
 export type CourseLanguage = 'en' | 'de' | 'fr' | 'es' | 'ru' | 'tr';
-export type AudioLanguage = CourseLanguage | 'ar';
+export type AudioLanguage = CourseLanguage | 'ar' | 'iq';
 
 export interface AuditSentence { text: string; pattern?: string | null }
 export interface AuditLesson {
