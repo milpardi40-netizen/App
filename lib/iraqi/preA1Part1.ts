@@ -1161,7 +1161,7 @@ export const IRAQI_PRE_A1_PART1: IraqiLesson[] = [
       {
         id: 'iq-prea1-09-s6',
         ar: 'هسة نبدي',
-        fa: 'الان شروع می‌کنیم',
+        fa: 'اکنون شروع می‌کنیم',
         pronunciation: 'HES-sa N-ib-di',
         pattern: 'هسة + مضارع',
         vocabulary: [
@@ -1193,11 +1193,11 @@ export const IRAQI_PRE_A1_PART1: IraqiLesson[] = [
       { speaker: 'partner', ar: 'وين تروح؟', fa: 'کجا می‌روی؟', pronunciation: 'WEIN T-rooḥ?' },
       { speaker: 'learner', ar: 'اني أروح السوق.', fa: 'من می‌روم بازار.', pronunciation: 'A-ni A-rooḥ is-SOOQ' },
       { speaker: 'partner', ar: 'بكرة آجي وياك', fa: 'فردا با تو می‌آیم.', pronunciation: 'BUK-ra Ā-ji W-yāk' },
-      { speaker: 'learner', ar: 'مرحبا، هسه نبدي.', fa: 'به روی چشم، الان شروع می‌کنیم.', pronunciation: 'MAR-ḥa-ba, h-sa NB-DI' },
+      { speaker: 'learner', ar: 'مرحبا، هسه نبدي.', fa: 'به روی چشم، اکنون شروع می‌کنیم.', pronunciation: 'MAR-ḥa-ba, h-sa NB-DI' },
     ],
     checks: [
       { id: 'iq-prea1-09-c1', skill: 'grammar', prompt: '«می‌آیم» به عراقی چطور می‌شود؟', options: ['آجي', 'تروح', 'أگعد', 'نبدي'], answers: ['آجي'], explanation: '«آجي» = می‌آیم.' },
-      { id: 'iq-prea1-09-c2', skill: 'listening', prompt: '«هسة نبدي» یعنی؟', options: ['الان شروع می‌کنیم', 'فردا می‌رویم', 'اینجا خوشمزه است', 'آنجا بازار است'], answers: ['الان شروع می‌کنیم'], explanation: '«هسة» = الان؛ «نبدي» = شروع می‌کنیم.' },
+      { id: 'iq-prea1-09-c2', skill: 'listening', prompt: '«هسة نبدي» یعنی؟', options: ['اکنون شروع می‌کنیم', 'فردا می‌رویم', 'اینجا خوشمزه است', 'آنجا بازار است'], answers: ['اکنون شروع می‌کنیم'], explanation: '«هسة» = الان؛ «نبدي» = شروع می‌کنیم.' },
       { id: 'iq-prea1-09-c3', skill: 'reading', prompt: '«بكرة باكير» یعنی چه وقت؟', options: ['فردا صبح زود', 'امشب دیر', 'دیروز صبح', 'فردا شب'], answers: ['فردا صبح زود'], explanation: '«بكرة» = فردا؛ «باكير» = صبح زود.' },
       { id: 'iq-prea1-09-c4', skill: 'writing', prompt: '«ما فردا می‌رویم» به عراقی بنویسید:', options: ['احنه نروح باچر', 'انا نروح باچر', 'احنه نروح هسه', 'انته تروح باچر'], answers: ['احنه نروح باچر'], explanation: '«احنه» = ما؛ «باچر» = فردا/صبح؛ ترتیب: فاعل + فعل.' },
       { id: 'iq-prea1-09-c5', skill: 'reading', prompt: '«هون الأكل لذيذ» یعنی؟', options: ['اینجا غذا خوشمزه است', 'آنجا غذا خوشمزه است', 'اینجا غذا گرانه', 'اینجا غذا آماده است'], answers: ['اینجا غذا خوشمزه است'], explanation: '«هون» = اینجا؛ «هناك» = آنجا؛ «لذيذ» = خوشمزه.' },

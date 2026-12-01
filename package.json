@@ -54,6 +54,7 @@
     "validate:backup": "node scripts/verify-english-backup.mjs",
     "validate:a11y": "node scripts/verify-accessibility-static.mjs",
     "validate:pronunciation": "node scripts/verify-pronunciation-course.mjs",
+    "validate:iq-prea1": "node scripts/verify-iraqi-prea1.mjs",
     "validate:pre-a1": "node scripts/run-pre-a1-audit.mjs",
     "validate:word-lab": "node scripts/verify-word-lab-core.mjs && node scripts/verify-german-word-lab-repair.cjs && node scripts/verify-russian-english-word-lab-repair.cjs",
     "validate:german-word-lab": "node scripts/verify-german-word-lab-repair.cjs",
