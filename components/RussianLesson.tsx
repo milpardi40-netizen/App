@@ -20,7 +20,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useIsFocused } from '@react-navigation/native';
 import * as Speech from '@/lib/courseSpeech';
-import { ArrowRight, ChevronLeft, Headphones, Mic2, RefreshCw, RotateCcw, Sparkles, Volume2 } from 'lucide-react-native';
+import { ArrowRight, ChevronLeft, Headphones, KeyRound, Mic2, RefreshCw, RotateCcw, Sparkles, Volume2 } from 'lucide-react-native';
 import ReadingFirstBlock from '@/components/ReadingFirstBlock';
 import ProductionTask from '@/components/ProductionTask';
 import LessonDialogueRoom from '@/components/LessonDialogueRoom';
@@ -48,6 +48,8 @@ import { playRussianSpeech, stopRussianSpeech, warmRussianSpeech } from '@/lib/r
 import { ensureRecordedAudio } from '@/lib/content/coreAudio';
 import { narrationRate, type NarrationPace } from '@/lib/narration';
 import { Typography } from '@/lib/theme';
+import { buildKeyWordsCourse, keyWordsForLesson, type KeyWordsCourse, type KeyWordsLesson } from '@/lib/keyWords';
+import { KeyWordCard } from '@/components/KeyWordCard';
 import { shuffleChecks } from '@/lib/shuffleChecks';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import BlindListeningList from '@/components/BlindListeningList';
@@ -62,6 +64,22 @@ import { nextLessonInOrder, previousSentenceIndex } from '@/lib/englishLessonNav
 const stages = RUSSIAN_LESSON_STAGES;
 
 /** سرعت‌ها از قرارداد مشترک روایت می‌آیند: یک صدا برای درس، سطح و واژه‌ها. */
+
+// The «واژه‌های شاخص» structure is computed once per app session from the shipped course — it is a
+// pure function of the lesson data, so the words, the counts and the «کلمهٔ جدید» badges in the lesson
+// can never drift from what the lesson actually teaches. Module-level cache keeps re-renders free.
+let keyWordsCourseCache: KeyWordsCourse | null = null;
+function russianCourseKeyWords(): KeyWordsCourse {
+  if (!keyWordsCourseCache) {
+    keyWordsCourseCache = buildKeyWordsCourse('ru', RUSSIAN_LESSONS.map(item => ({
+      id: item.id,
+      title: item.title,
+      situation: item.situation,
+      sentences: item.sentences.map(sentence => ({ text: sentence.text, fa: sentence.fa, vocabulary: sentence.vocabulary })),
+    })), 'روسی');
+  }
+  return keyWordsCourseCache;
+}
 
 export default function RussianLesson({ lesson, fromStart = false }: { lesson: RussianCourseLesson; fromStart?: boolean }) {
   const router = useRouter();
@@ -152,13 +170,9 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
 
   const stageLabel = stages[stage].labelFa;
   const progressPercent = Math.round(((stage + 1) / stages.length) * 100);
-  const vocabulary = useMemo(() => {
-    const byWord = new Map<string, { word: LearningLessonVocabulary; sentence: RussianCourseLesson['sentences'][number] }>();
-    lesson.sentences.forEach(sentence => sentence.vocabulary.forEach(word => {
-      if (!byWord.has(word.word)) byWord.set(word.word, { word, sentence });
-    }));
-    return [...byWord.values()];
-  }, [lesson]);
+  const lessonKeyWords = useMemo<KeyWordsLesson | undefined>(() => keyWordsForLesson(russianCourseKeyWords(), lesson.id), [lesson.id]);
+  // Unique words of this lesson (first occurrence wins), in the order the lesson introduces them.
+  const vocabulary = useMemo(() => lessonKeyWords?.words ?? [], [lessonKeyWords]);
   const grammarPatterns = lesson.sentences.flatMap(sentence => sentence.pattern ? [{ sentence, pattern: sentence.pattern }] : []);
   const bridgeRules = bridgeRulesForLesson(lesson.sentences, lesson.levelId === 0);
 
@@ -285,7 +299,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
     }
     if (stage === 5 && vocabulary.length) {
       const first = vocabulary[0];
-      speakForTarget(first.word.word, pace('normal'), `5:0:${first.word.word}`);
+      speakForTarget(first.word, pace('normal'), `5:0:${first.word}`);
       return;
     }
     clearNarratorFallback();
@@ -609,47 +623,73 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
         })()}
 
         {stage === 5 && <View style={styles.centerStage}>
-          <View style={styles.bigIcon}><Sparkles size={34} color={Palette.warning} /></View>
-          <Text style={styles.stageTitle}>واژگان از دل جمله‌ها</Text>
-          {showHint && <Text style={styles.stageDesc}>هر واژه را با معنی، جنسیت و جمله‌اش مرور کنید.</Text>}
-          <View style={styles.vocabList} onLayout={event => { vocabListOffsetRef.current = event.nativeEvent.layout.y; }}>{vocabulary.map(({ word, sentence }, vocabIndex) => {
-            const badge = lesson.levelId === 0 ? preA1GenderBadge(word.meaning) : null;
-            return <View key={`${word.word}-${sentence.id}`} onLayout={event => { vocabCardYsRef.current[vocabIndex] = event.nativeEvent.layout.y; }} style={styles.vocabCard}>
-            <View style={styles.vocabTop}>
-              <View style={styles.vocabWordGroup}>
-                <Text style={styles.vocabWord}>{word.word}</Text>
-                {badge ? <View style={[styles.genderPill, { backgroundColor: badge.bg, borderColor: badge.border }]}><Text style={[styles.genderPillText, { color: badge.text }]}>{badge.label}</Text></View> : null}
+          <View style={styles.bigIcon}><KeyRound size={34} color={Palette.warning} /></View>
+          <Text style={styles.stageTitle}>واژه‌های شاخص</Text>
+          {showHint && <Text style={styles.stageDesc}>فقط واژه‌های یکتای این درس — هر واژه یک بار؛ معنی، جنسیت، جملهٔ مثال و شمارهٔ «کلمهٔ جدیدِ دوره».</Text>}
+          {lessonKeyWords ? (
+            <View style={styles.vocabSummary}>
+              <View style={styles.vocabSummaryCell}>
+                <Text style={styles.vocabSummaryValue}>{fa(lessonKeyWords.uniqueCount)}</Text>
+                <Text style={styles.vocabSummaryLabel}>واژهٔ یکتا</Text>
               </View>
-              <Text style={styles.vocabMeaning}>{word.meaning}</Text>
+              <View style={styles.vocabSummaryRule} />
+              <View style={styles.vocabSummaryCell}>
+                <Text style={[styles.vocabSummaryValue, { color: Palette.success }]}>{fa(lessonKeyWords.newCount)}</Text>
+                <Text style={styles.vocabSummaryLabel}>کلمهٔ جدید</Text>
+              </View>
+              {lessonKeyWords.repeatCount > 0 ? <>
+                <View style={styles.vocabSummaryRule} />
+                <View style={styles.vocabSummaryCell}>
+                  <Text style={[styles.vocabSummaryValue, styles.vocabSummaryValueMuted]}>{fa(lessonKeyWords.repeatCount)}</Text>
+                  <Text style={styles.vocabSummaryLabel}>از درس قبلی</Text>
+                </View>
+              </> : null}
             </View>
-            <Text style={styles.vocabExample}>{sentence.text}</Text><Text keepColor style={styles.vocabExampleFa}>{sentence.fa}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={`شنیدن مثال: ${sentence.text}`} style={styles.bubbleSound} onPress={() => speakForTarget(sentence.text, pace('normal'), `5:${vocabIndex}:${word.word}`)}><Volume2 size={16} color={Palette.primary} /></Pressable>
-            <SpeakCheck
-              compact
-              text={word.word}
-              locale="ru-RU"
-              accent={Palette.success}
-              autoStart={micReadyKey === `5:${vocabIndex}:${word.word}`}
-              onSkip={() => {
-                cancelSpeakingAdvance();
-                setMicReadyKey('');
-                if (vocabIndex < vocabulary.length - 1) {
-                  const nextVocab = vocabulary[vocabIndex + 1];
-                  scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
-                  speakForTarget(nextVocab.word.word, pace('normal'), `5:${vocabIndex + 1}:${nextVocab.word.word}`);
-                } else { void next(); }
-              }}
-              onResult={result => {
-                if (vocabIndex < vocabulary.length - 1) {
-                  const nextVocab = vocabulary[vocabIndex + 1];
-                  scheduleOnPass(result, () => {
-                    scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
-                    speakForTarget(nextVocab.word.word, pace('normal'), `5:${vocabIndex + 1}:${nextVocab.word.word}`);
-                  });
-                }
-              }}
-            />
-          </View>;
+          ) : null}
+          <View style={styles.vocabList} onLayout={event => { vocabListOffsetRef.current = event.nativeEvent.layout.y; }}>{vocabulary.map((word, vocabIndex) => {
+            const badge = lesson.levelId === 0 ? preA1GenderBadge(word.meaning) : null;
+            const genderNode = badge ? <View style={[styles.genderPill, { backgroundColor: badge.bg, borderColor: badge.border }]}><Text style={[styles.genderPillText, { color: badge.text }]}>{badge.label}</Text></View> : null;
+            return (
+              <View key={`${word.word}-${vocabIndex}`} onLayout={event => { vocabCardYsRef.current[vocabIndex] = event.nativeEvent.layout.y; }}>
+                <KeyWordCard
+                  index={vocabIndex + 1}
+                  word={word}
+                  accent={Palette.primary}
+                  accentSoft={Palette.primarySoft}
+                  badge={genderNode}
+                  onSpeakWord={text => speakForTarget(text, pace('normal'), `5:${vocabIndex}:${word.word}`)}
+                  onSpeakExample={text => speakForTarget(text, pace('normal'), null)}
+                  accessibilityPrefix={`واژهٔ ${vocabIndex + 1}: `}
+                  micSlot={
+                    <SpeakCheck
+                      compact
+                      text={word.word}
+                      locale="ru-RU"
+                      accent={Palette.success}
+                      autoStart={micReadyKey === `5:${vocabIndex}:${word.word}`}
+                      onSkip={() => {
+                        cancelSpeakingAdvance();
+                        setMicReadyKey('');
+                        if (vocabIndex < vocabulary.length - 1) {
+                          const nextWord = vocabulary[vocabIndex + 1];
+                          scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
+                          speakForTarget(nextWord.word, pace('normal'), `5:${vocabIndex + 1}:${nextWord.word}`);
+                        } else { void next(); }
+                      }}
+                      onResult={result => {
+                        if (vocabIndex < vocabulary.length - 1) {
+                          const nextWord = vocabulary[vocabIndex + 1];
+                          scheduleOnPass(result, () => {
+                            scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
+                            speakForTarget(nextWord.word, pace('normal'), `5:${vocabIndex + 1}:${nextWord.word}`);
+                          });
+                        }
+                      }}
+                    />
+                  }
+                />
+              </View>
+            );
           })}</View>
           {lesson.levelId === 0 ? <RussianPreA1Everyday key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} /> : null}
         </View>}
@@ -785,8 +825,6 @@ function preA1GenderBadge(meaning: string): GenderBadge | null {
   return null;
 }
 
-type LearningLessonVocabulary = RussianCourseLesson['sentences'][number]['vocabulary'][number];
-
 // The «سنجش کوتاه» block below shares one centred, equal-card layout with every other language.
 const styles = { ...StyleSheet.create({
   root: { flex: 1, backgroundColor: Palette.canvas },
@@ -886,19 +924,17 @@ const styles = { ...StyleSheet.create({
   dots: { flexDirection: 'row', gap: 8, marginTop: 18 },
   dot: { width: 9, height: 9, borderRadius: 5, backgroundColor: Palette.border },
   dotActive: { width: 24, backgroundColor: Palette.primary },
-  vocabList: { width: '100%', gap: 9, marginTop: 18 },
+  vocabList: { width: '100%', gap: 10, marginTop: 14 },
+  vocabSummary: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 14, width: '100%', backgroundColor: Palette.surfaceMuted, borderWidth: 1, borderColor: Palette.border, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 14, marginTop: 12 },
+  vocabSummaryCell: { alignItems: 'center', minWidth: 64 },
+  vocabSummaryValue: { fontFamily: Typography.boldFontFamily, fontSize: 20, fontWeight: '800', color: Palette.ink },
+  vocabSummaryValueMuted: { color: Palette.muted },
+  vocabSummaryLabel: { fontFamily: Typography.fontFamily, fontSize: 10, color: Palette.muted, marginTop: 1 },
+  vocabSummaryRule: { width: 1, height: 28, backgroundColor: Palette.border },
   preGenderWrap: { width: '100%', marginTop: 14 },
-  vocabCard: { width: '100%', borderRadius: 16, backgroundColor: Palette.surface, borderWidth: 1, borderColor: Palette.border, padding: 14, gap: 7 },
-  vocabTop: { flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
-  vocabWordGroup: { flexDirection: 'row-reverse', alignItems: 'center', flexWrap: 'wrap', gap: 6 },
   sentenceGenderRow: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', gap: 6, marginTop: 10 },
   genderPill: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, borderWidth: 1 },
   genderPillText: { fontFamily: Typography.boldFontFamily, fontSize: 10, writingDirection: 'rtl' },
-  vocabWord: { fontFamily: 'Times New Roman', fontSize: 16, fontWeight: '800', color: Palette.ink, textAlign: 'right', writingDirection: 'ltr' },
-  vocabMeaning: { fontFamily: Typography.fontFamily, fontSize: 12, color: Palette.primaryDark, textAlign: 'right', writingDirection: 'rtl' },
-  vocabExample: { fontFamily: 'Times New Roman', fontSize: 13, fontWeight: '800', lineHeight: 22, color: Palette.text, textAlign: 'right', writingDirection: 'ltr' },
-  vocabExampleFa: { fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 19, color: PERSIAN_TRANSLATION_COLOR, textAlign: 'right', writingDirection: 'rtl' },
-  bubbleSound: { alignSelf: 'flex-end', marginTop: 4, padding: 5 },
   evidenceCard: { width: '100%', marginTop: 20, borderRadius: 20, padding: 17, backgroundColor: Palette.surface, borderWidth: 1, borderColor: Palette.border, gap: 12 },
   evidenceTitle: { fontFamily: Typography.fontFamily, fontSize: 17, fontWeight: '400', color: Palette.ink, textAlign: 'right', writingDirection: 'rtl' },
   evidenceIntro: { fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 19, color: Palette.text, textAlign: 'right', writingDirection: 'rtl' },

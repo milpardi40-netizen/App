@@ -23,6 +23,7 @@ import {
   Volume2,
   MessagesSquare,
   ClipboardCheck,
+  BookMarked,
 } from 'lucide-react-native';
 import { IraqiBottomNav } from './IraqiBottomNav';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -394,6 +395,16 @@ export default function IraqiHomeScreen() {
                             description="ببین، یک بار بشنو، بعد از فارسی بگو"
                             accessibilityLabel="باز کردن واژه‌خانهٔ عراقی"
                             onPress={() => router.push('/learn/iq/vocabulary' as never)}
+                          />
+              <HomeQuickAction
+                            icon={BookMarked}
+                            iconColor="#B45309"
+                            backgroundColor="#FEF3C7"
+                            title="واژه‌های شاخص (Pre-A1)"
+                            description="هر درس، واژه‌های یکتای خودش و تعداد کلمهٔ جدید"
+                            accessibilityLabel="باز کردن واژه‌های شاخص سطح Pre-A1 عراقی"
+                            accessibilityHint="فهرست واژه‌های هر درس Pre-A1 عراقی به تفکیک درس"
+                            onPress={() => router.push('/learn/iq/key-words' as never)}
                           />
               <HomeQuickAction
                             icon={Volume2}

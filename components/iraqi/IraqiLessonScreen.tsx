@@ -10,12 +10,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Dimensions, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import { Check, ChevronLeft, Headphones, Mic2, RotateCcw, Sparkles, Volume2 } from 'lucide-react-native';
+import { Check, ChevronLeft, Headphones, KeyRound, Mic2, RotateCcw, Sparkles, Volume2 } from 'lucide-react-native';
 import { IRAQI_LESSONS, IRAQI_LEVELS, getIraqiLesson } from '@/lib/iraqi/content';
+import { stripIraqiDiacritics } from '@/lib/iraqi/text';
+import { buildKeyWordsCourse, keyWordsForLesson, type KeyWordsCourse, type KeyWordsLesson } from '@/lib/keyWords';
+import { KeyWordCard } from '@/components/KeyWordCard';
 import {
   IRAQI_ENGINE_STEPS,
   getIraqiLessonPatterns,
-  getIraqiLessonVocabulary,
 } from '@/lib/iraqi/engine';
 import {
   addIraqiSentenceToReview,
@@ -67,6 +69,22 @@ import { IraqiLessonEvidence } from './IraqiLessonEvidence';
 import { IraqiSentenceBuilder } from './IraqiSentenceBuilder';
 
 const stages = IRAQI_ENGINE_STEPS;
+
+// «واژه‌های شاخص» is computed once per app session from the shipped course data; it is a pure function
+// of the lessons, so the words and counts in the lesson stage can never drift from what the lesson taught.
+let iraqiKeyWordsCache: KeyWordsCourse | null = null;
+function iraqiCourseKeyWords(): KeyWordsCourse {
+  if (!iraqiKeyWordsCache) {
+    const ordered = [...IRAQI_LESSONS].sort((a, b) => ((a.levelId ?? 0) - (b.levelId ?? 0)) || (a.order ?? 0) - (b.order ?? 0));
+    iraqiKeyWordsCache = buildKeyWordsCourse('iq', ordered.map(item => ({
+      id: item.id,
+      title: item.title,
+      situation: item.situation,
+      sentences: item.sentences.map(sentence => ({ text: sentence.ar, fa: sentence.fa, vocabulary: sentence.vocabulary })),
+    })), 'عربی عراقی', word => stripIraqiDiacritics(word).trim().toLowerCase());
+  }
+  return iraqiKeyWordsCache;
+}
 
 export default function IraqiLessonScreen() {
   const router = useRouter();
@@ -314,7 +332,13 @@ export default function IraqiLessonScreen() {
       : Math.max(0, (lesson?.sentences.length ?? 1) - 1);
   const current = lesson?.sentences[Math.min(sentenceIndex, Math.max(0, (lesson?.sentences.length ?? 1) - 1))];
 
-  const vocabulary = useMemo(() => (lesson ? getIraqiLessonVocabulary(lesson) : []), [lesson]);
+  const lessonKeyWords = useMemo<KeyWordsLesson | undefined>(() => (lesson ? keyWordsForLesson(iraqiCourseKeyWords(), lesson.id) : undefined), [lesson]);
+  // Unique words of this lesson (first occurrence wins), in the order the lesson introduces them.
+  const vocabulary = useMemo(() => lessonKeyWords?.words ?? [], [lessonKeyWords]);
+  const iraqiAccent = useMemo(() => {
+    const level = IRAQI_LEVELS.find(item => item.id === (lesson?.levelId ?? 0));
+    return level ? { accent: level.accent, accentSoft: level.accentSoft } : { accent: '#0F766E', accentSoft: '#CCFBF1' };
+  }, [lesson?.levelId]);
   const patterns = useMemo(() => (lesson ? getIraqiLessonPatterns(lesson) : []), [lesson]);
 
   const speakForTarget = useCallback(
@@ -892,71 +916,94 @@ export default function IraqiLessonScreen() {
           {stage === 5 && (
             <View style={styles.centerStage}>
               <View style={styles.bigIcon}>
-                <Sparkles size={34} color={Colors.warning[400]} />
+                <KeyRound size={34} color={Colors.warning[400]} />
               </View>
-              <Text style={styles.stageTitle}>واژگان از دل جمله‌ها</Text>
+              <Text style={styles.stageTitle}>واژه‌های شاخص</Text>
               {showHint && (
-                <Text style={styles.stageDesc}>هر واژه را با معنی، ریشه و جمله‌اش مرور کنید.</Text>
+                <Text style={styles.stageDesc}>فقط واژه‌های یکتای این درس — هر واژه یک بار؛ معنی، ریشه، جملهٔ مثال و شمارهٔ «کلمهٔ جدیدِ دوره».</Text>
               )}
+              {lessonKeyWords ? (
+                <View style={styles.vocabSummary}>
+                  <View style={styles.vocabSummaryCell}>
+                    <Text style={styles.vocabSummaryValue}>{toPersianDigits(lessonKeyWords.uniqueCount)}</Text>
+                    <Text style={styles.vocabSummaryLabel}>واژهٔ یکتا</Text>
+                  </View>
+                  <View style={styles.vocabSummaryRule} />
+                  <View style={styles.vocabSummaryCell}>
+                    <Text style={[styles.vocabSummaryValue, { color: Colors.success[600] }]}>{toPersianDigits(lessonKeyWords.newCount)}</Text>
+                    <Text style={styles.vocabSummaryLabel}>کلمهٔ جدید</Text>
+                  </View>
+                  {lessonKeyWords.repeatCount > 0 ? (
+                    <>
+                      <View style={styles.vocabSummaryRule} />
+                      <View style={styles.vocabSummaryCell}>
+                        <Text style={[styles.vocabSummaryValue, styles.vocabSummaryValueMuted]}>{toPersianDigits(lessonKeyWords.repeatCount)}</Text>
+                        <Text style={styles.vocabSummaryLabel}>از درس قبلی</Text>
+                      </View>
+                    </>
+                  ) : null}
+                </View>
+              ) : null}
               <View
                 style={styles.vocabList}
                 onLayout={event => {
                   vocabListOffsetRef.current = event.nativeEvent.layout.y;
                 }}
               >
-                {vocabulary.map((item, vocabIndex) => (
+                {vocabulary.map((word, vocabIndex) => (
                   <View
-                    key={`${item.plain}-${vocabIndex}`}
+                    key={`${word.word}-${vocabIndex}`}
                     onLayout={event => {
                       vocabCardYsRef.current[vocabIndex] = event.nativeEvent.layout.y;
                     }}
-                    style={styles.vocabCard}
                   >
-                    <View style={styles.vocabTop}>
-                      <Text style={styles.vocabWord}>{item.word}</Text>
-                      <Text style={styles.vocabMeaning}>{item.meaning}</Text>
-                    </View>
-                    {item.root ? <Text style={styles.vocabRoot}>ریشه: {item.root}</Text> : null}
-                    <Text style={styles.vocabExample}>{item.sentenceAr}</Text>
-                    <Text keepColor style={styles.bubbleFa}>
-                      {item.sentenceFa}
-                    </Text>
-                    <SpeakCheck
-                      compact
-                      text={item.word}
-                      locale="ar-IQ"
-                      accent={Colors.success[400]}
-                      autoStart={micReadyKey === `5:${vocabIndex}:${item.word}`}
-                      onSkip={() => {
-                        cancelSpeakingAdvance();
-                        setMicReadyKey('');
-                        if (vocabIndex < vocabulary.length - 1) {
-                          const nextVocab = vocabulary[vocabIndex + 1];
-                          scrollToContentY(
-                          vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0),
-                          );
-                          speakForTarget(
-                          nextVocab.word,
-                          IRAQI_NORMAL_SPEECH_RATE,
-                          `5:${vocabIndex + 1}:${nextVocab.word}`,
-                          );
-                        } else { void next(); }
-                      }}
-                      onResult={result => {
-                        if (vocabIndex < vocabulary.length - 1) {
-                          const nextVocab = vocabulary[vocabIndex + 1];
-                          scheduleOnPass(result, () => {
-                            scrollToContentY(
+                    <KeyWordCard
+                      index={vocabIndex + 1}
+                      word={word}
+                      accent={iraqiAccent.accent}
+                      accentSoft={iraqiAccent.accentSoft}
+                      onSpeakWord={text => speakForTarget(text, IRAQI_NORMAL_SPEECH_RATE, `5:${vocabIndex}:${word.word}`)}
+                      onSpeakExample={text => speakForTarget(text, IRAQI_NORMAL_SPEECH_RATE, null)}
+                      accessibilityPrefix={`واژهٔ ${vocabIndex + 1}: `}
+                      micSlot={
+                        <SpeakCheck
+                          compact
+                          text={word.word}
+                          locale="ar-IQ"
+                          accent={Colors.success[400]}
+                          autoStart={micReadyKey === `5:${vocabIndex}:${word.word}`}
+                          onSkip={() => {
+                            cancelSpeakingAdvance();
+                            setMicReadyKey('');
+                            if (vocabIndex < vocabulary.length - 1) {
+                              const nextWord = vocabulary[vocabIndex + 1];
+                              scrollToContentY(
                               vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0),
-                            );
-                            speakForTarget(
-                              nextVocab.word,
+                              );
+                              speakForTarget(
+                              nextWord.word,
                               IRAQI_NORMAL_SPEECH_RATE,
-                              `5:${vocabIndex + 1}:${nextVocab.word}`,
-                            );
-                          });
-                        }
-                      }}
+                              `5:${vocabIndex + 1}:${nextWord.word}`,
+                              );
+                            } else { void next(); }
+                          }}
+                          onResult={result => {
+                            if (vocabIndex < vocabulary.length - 1) {
+                              const nextWord = vocabulary[vocabIndex + 1];
+                              scheduleOnPass(result, () => {
+                                scrollToContentY(
+                                  vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0),
+                                );
+                                speakForTarget(
+                                  nextWord.word,
+                                  IRAQI_NORMAL_SPEECH_RATE,
+                                  `5:${vocabIndex + 1}:${nextWord.word}`,
+                                );
+                              });
+                            }
+                          }}
+                        />
+                      }
                     />
                   </View>
                 ))}
@@ -1563,14 +1610,13 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 8, marginTop: Spacing.lg },
   dot: { width: 9, height: 9, borderRadius: 5, backgroundColor: Palette.border },
   dotActive: { width: 24, backgroundColor: Palette.primary },
-  vocabList: { width: '100%', gap: Spacing.sm, marginTop: Spacing.xl },
-  vocabCard: { borderRadius: Radius.lg, backgroundColor: Palette.surface, borderWidth: 1, borderColor: Palette.border, padding: Spacing.md },
-  vocabTop: { flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  vocabWord: { fontFamily: Typography.boldFontFamily, fontSize: 19, color: Palette.ink, textAlign: 'right', writingDirection: 'rtl' },
-  vocabMeaning: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm + 2, fontWeight: '400', color: Palette.primaryDark, textAlign: 'left', writingDirection: 'rtl' },
-  vocabRoot: { fontFamily: Typography.fontFamily, fontSize: 12, color: Palette.warning, textAlign: 'right', writingDirection: 'rtl', marginTop: 4 },
-  vocabExample: { fontFamily: Typography.boldFontFamily, fontSize: 15, lineHeight: 26, color: Palette.text, textAlign: 'right', writingDirection: 'rtl', marginTop: 8 },
-  bubbleFa: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs + 2, fontWeight: '400', color: PERSIAN_TRANSLATION_COLOR, textAlign: 'right', writingDirection: 'rtl', marginTop: 5 },
+  vocabList: { width: '100%', gap: 10, marginTop: Spacing.md },
+  vocabSummary: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 14, width: '100%', backgroundColor: Palette.surfaceMuted, borderWidth: 1, borderColor: Palette.border, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 14, marginTop: Spacing.md },
+  vocabSummaryCell: { alignItems: 'center', minWidth: 64 },
+  vocabSummaryValue: { fontFamily: Typography.boldFontFamily, fontSize: 20, fontWeight: '800', color: Palette.ink },
+  vocabSummaryValueMuted: { color: Palette.muted },
+  vocabSummaryLabel: { fontFamily: Typography.fontFamily, fontSize: 10, color: Palette.muted, marginTop: 1 },
+  vocabSummaryRule: { width: 1, height: 28, backgroundColor: Palette.border },
   footer: {
     width: '100%',
     maxWidth: 900,
