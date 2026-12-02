@@ -1,0 +1,1001 @@
+{
+  "revision": "ar-b1-gulf-iq-cefr-v1",
+  "generatedAt": "2026-12-02",
+  "alignmentType": "internal-alignment",
+  "certification": "none",
+  "descriptorBasis": "CEFR (2020) B1 illustrative descriptors and Companion Volume interaction/mediation/phonology/sociolinguistic scales; descriptor texts here are Persian paraphrases for curriculum design, not official quotes.",
+  "metricTool": "scripts/helpers/arabic-a1-cefr.cjs",
+  "claimFa": "این سند هم‌ترازی درونی برنامهٔ درسی B1 با توصیف‌گرهای CEFR است؛ گواهی، مدرک رسمی یا معادل آزمون نیست.",
+  "tracks": [
+    {
+      "id": "ar-b1-gulf",
+      "language": "ar",
+      "variety": "Emirati (Gulf) Arabic, Abu Dhabi/Dubai spoken register",
+      "level": "B1",
+      "contentRoot": "lib/arabic/b1.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 58,
+        "authoredChecks": 43,
+        "checksBySkill": {
+          "listening": 14,
+          "grammar": 10,
+          "writing": 14,
+          "reading": 5
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 239,
+        "avgSentenceTokens": 8.41,
+        "maxSentenceTokens": 13,
+        "targetExposureInSentences": 1.29,
+        "targetExposureInInput": 1.84,
+        "targetsNeverInSentences": 0,
+        "totalMinutes": 128
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-5",
+          "maxSentenceTokens": 13,
+          "noteFa": "موصولی، نقل قول، هدف، شرط و بودجه؛ جمله تا ۱۳ واژه."
+        },
+        {
+          "band": "lessons 6-10",
+          "maxSentenceTokens": 13,
+          "noteFa": "سلامت، رسانه، فناوری، محیط و سفر؛ جملهٔ مرکب با پیوند."
+        },
+        {
+          "band": "lessons 11-14",
+          "maxSentenceTokens": 13,
+          "noteFa": "شهر و هنر، مخالفت محترمانه، تثبیت دستور و جمع‌بندی روایت."
+        }
+      ],
+      "coverage": {
+        "covered": 11,
+        "partial": 4,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.B1.1",
+          "area": "listening",
+          "descriptorFa": "فهم نکتهٔ اصلی گفتار شمرده و روشن دربارهٔ موضوع‌های آشنا (کار، تحصیل، سلامت، رسانه) و برداشتن اطلاع مشخص از آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              4,
+              6,
+              7,
+              10
+            ],
+            "lessonIds": [
+              "ar-b1-01-personality-relationships-emotions",
+              "ar-b1-04-career-job-interview-workplace",
+              "ar-b1-06-health-lifestyle-stress-management",
+              "ar-b1-07-media-communications-news-literacy",
+              "ar-b1-10-travel-culture-migration-experiences"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.B1.2",
+          "area": "listening",
+          "descriptorFa": "دنبال کردن بحث نسبتاً طولانی و تشخیص استدلال گوینده، حتی وقتی چند نکته پشت سر هم می‌آید.",
+          "status": "partial",
+          "noteFa": "متن‌های شنیداری authored و کوتاه‌اند؛ بحث طبیعی و چندگوینده در دسترس نیست.",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-b1-12-opinions-disagreements-conflict-resolution",
+              "ar-b1-13-grammar-b1-passive-participles-connectors",
+              "ar-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.B1.1",
+          "area": "reading",
+          "descriptorFa": "خواندن متن واقعی دربارهٔ موضوع آشنا و یافتن اطلاعات، ترتیب رویداد و استدلال اصلی.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              5,
+              7,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "ar-b1-03-education-university-learning-strategies",
+              "ar-b1-05-economy-everyday-finance-budget",
+              "ar-b1-07-media-communications-news-literacy",
+              "ar-b1-09-environment-nature-civic-responsibility",
+              "ar-b1-10-travel-culture-migration-experiences"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.B1.2",
+          "area": "reading",
+          "descriptorFa": "فهم پیام و ایمیل شخصی شامل احساس، خواسته و پیشنهاد، و تشخیص لحن آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              11,
+              12
+            ],
+            "lessonIds": [
+              "ar-b1-07-media-communications-news-literacy",
+              "ar-b1-11-urban-life-arts-literature-events",
+              "ar-b1-12-opinions-disagreements-conflict-resolution"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B1.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "کنار آمدن با بیشتر موقعیت‌هایی که در سفر و اقامت پیش می‌آید و طرح پرسش و پیگیری پاسخ.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "ar-b1-04-career-job-interview-workplace",
+              "ar-b1-09-environment-nature-civic-responsibility",
+              "ar-b1-10-travel-culture-migration-experiences"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B1.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "ورود بی‌مقدمه به گفت‌وگو دربارهٔ موضوع آشنا، ادامه دادن آن و بازگرداندن موضوع به مسیر.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              8,
+              11
+            ],
+            "lessonIds": [
+              "ar-b1-01-personality-relationships-emotions",
+              "ar-b1-02-family-society-customs-traditions",
+              "ar-b1-08-technology-internet-digital-life",
+              "ar-b1-11-urban-life-arts-literature-events"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B1.3",
+          "area": "spoken-interaction",
+          "descriptorFa": "بیان نظر با دلیل، مخالفت محترمانه، پرسیدن دلیل و پیشنهاد راه‌حل برای اختلاف.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-b1-12-opinions-disagreements-conflict-resolution",
+              "ar-b1-13-grammar-b1-passive-participles-connectors",
+              "ar-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar",
+              "writing"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.B1.1",
+          "area": "spoken-production",
+          "descriptorFa": "توصیف پیوستهٔ تجربه و رویداد با ترتیب زمانی روشن و اشاره به احساس و نتیجه.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              10,
+              14
+            ],
+            "lessonIds": [
+              "ar-b1-02-family-society-customs-traditions",
+              "ar-b1-10-travel-culture-migration-experiences",
+              "ar-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.B1.2",
+          "area": "spoken-production",
+          "descriptorFa": "توضیح برنامه، تصمیم و دلیل آن، و پاسخ به پرسش دربارهٔ گزینه‌های جایگزین.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              4,
+              5,
+              13
+            ],
+            "lessonIds": [
+              "ar-b1-03-education-university-learning-strategies",
+              "ar-b1-04-career-job-interview-workplace",
+              "ar-b1-05-economy-everyday-finance-budget",
+              "ar-b1-13-grammar-b1-passive-participles-connectors"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.B1.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن متن پیوستهٔ ساده دربارهٔ موضوع آشنا با پیوند جمله‌ها و ترتیب منطقی.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              5,
+              8,
+              9
+            ],
+            "lessonIds": [
+              "ar-b1-01-personality-relationships-emotions",
+              "ar-b1-05-economy-everyday-finance-budget",
+              "ar-b1-08-technology-internet-digital-life",
+              "ar-b1-09-environment-nature-civic-responsibility"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.B1.2",
+          "area": "written-production",
+          "descriptorFa": "نوشتن ایمیل یا پیام شخصی دربارهٔ تجربه، نظر و پیشنهاد با آغاز و پایان مناسب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              12,
+              14
+            ],
+            "lessonIds": [
+              "ar-b1-07-media-communications-news-literacy",
+              "ar-b1-12-opinions-disagreements-conflict-resolution",
+              "ar-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.B1.1",
+          "area": "written-interaction",
+          "descriptorFa": "پاسخ نوشتاری به پیام و ادامهٔ یک تبادل چندنوبتی با پرسش و پاسخ.",
+          "status": "partial",
+          "noteFa": "پیام authored هست، اما تبادل نوشتاری دوطرفه با همتا سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              11,
+              12,
+              14
+            ],
+            "lessonIds": [
+              "ar-b1-11-urban-life-arts-literature-events",
+              "ar-b1-12-opinions-disagreements-conflict-resolution",
+              "ar-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.B1.1",
+          "area": "mediation",
+          "descriptorFa": "رساندن نکتهٔ اصلی یک متن یا گفتار به شخص سوم و خلاصه کردن آن به زبان ساده.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری سنجیده‌شده در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              14
+            ],
+            "lessonIds": [
+              "ar-b1-07-media-communications-news-literacy",
+              "ar-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "teacher-led summary prompt"
+            ]
+          }
+        },
+        {
+          "id": "PHON.B1.1",
+          "area": "phonology",
+          "descriptorFa": "تلفظ قابل فهم با تکیهٔ درست واژه و آهنگ پرسش، شرط و نقل قول در گفتار پیوسته.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "SOC.B1.1",
+          "area": "sociolinguistic",
+          "descriptorFa": "انتخاب لحن رسمی یا دوستانه بر اساس مخاطب و موقعیت (محل کار، خانواده، بازار).",
+          "status": "partial",
+          "noteFa": "تفاوت لحن در متن‌ها هست، اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              12
+            ],
+            "lessonIds": [
+              "ar-b1-04-career-job-interview-workplace",
+              "ar-b1-12-opinions-disagreements-conflict-resolution"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "LING.B1.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد زمان‌های گذشته/حال/آینده، شرط واقعی و خیالی، نقل قول، جملهٔ موصولی، مجهول‌نما و پیوندهای تضاد و علت.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              6,
+              12,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-b1-01-personality-relationships-emotions",
+              "ar-b1-06-health-lifestyle-stress-management",
+              "ar-b1-12-opinions-disagreements-conflict-resolution",
+              "ar-b1-13-grammar-b1-passive-participles-connectors",
+              "ar-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "ویژگی‌های شخصیتی، اعتماد و روابط انسانی",
+        "خانواده، آداب و تفاوت نسل‌ها",
+        "تحصیل، دوره و راهبردهای یادگیری",
+        "کار، مصاحبهٔ شغلی و محیط کار",
+        "پول، حقوق و بودجهٔ خانه",
+        "سلامتی، فشار کار و مدیریت استرس",
+        "رسانه، اخبار و تشخیص خبر درست",
+        "فناوری، شبکه‌های اجتماعی و زندگی دیجیتال",
+        "محیط زیست، طبیعت و مسئولیت شهری",
+        "سفر، فرهنگ و تجربهٔ زندگی در جای دیگر",
+        "شهر، هنر و رویدادهای فرهنگی",
+        "بیان نظر، مخالفت محترمانه و حل اختلاف",
+        "تثبیت دستور B1: پیوندها، مجهول‌نما، شرط و نقل قول",
+        "جمع‌بندی B1: روایت، نظر و برنامه"
+      ]
+    },
+    {
+      "id": "iq-b1",
+      "language": "iq",
+      "variety": "Iraqi (Baghdadi) Arabic",
+      "level": "B1",
+      "contentRoot": "lib/iraqi/b1.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 58,
+        "authoredChecks": 43,
+        "checksBySkill": {
+          "reading": 14,
+          "listening": 13,
+          "grammar": 13,
+          "writing": 3
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 240,
+        "avgSentenceTokens": 8.15,
+        "maxSentenceTokens": 13,
+        "targetExposureInSentences": 1.32,
+        "targetExposureInInput": 1.9,
+        "targetsNeverInSentences": 0,
+        "totalMinutes": 128
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-5",
+          "maxSentenceTokens": 13,
+          "noteFa": "اللي، چان + مضارع، هدف، شرط و بودجه؛ جمله تا ۱۳ واژه."
+        },
+        {
+          "band": "lessons 6-10",
+          "maxSentenceTokens": 13,
+          "noteFa": "صحة، إعلام، تكنولوجيا، بيئة وسفر بلهجة بغدادية."
+        },
+        {
+          "band": "lessons 11-14",
+          "maxSentenceTokens": 13,
+          "noteFa": "مدينة وفن، اعتراض مهذب، تثبيت گرامر وجمع‌بندی."
+        }
+      ],
+      "coverage": {
+        "covered": 11,
+        "partial": 4,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.B1.1",
+          "area": "listening",
+          "descriptorFa": "فهم نکتهٔ اصلی گفتار شمرده و روشن دربارهٔ موضوع‌های آشنا (کار، تحصیل، سلامت، رسانه) و برداشتن اطلاع مشخص از آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              4,
+              6,
+              7,
+              10
+            ],
+            "lessonIds": [
+              "iq-b1-01-personality-relationships-emotions",
+              "iq-b1-04-career-job-interview-workplace",
+              "iq-b1-06-health-lifestyle-stress-management",
+              "iq-b1-07-media-communications-news-literacy",
+              "iq-b1-10-travel-culture-migration-experiences"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.B1.2",
+          "area": "listening",
+          "descriptorFa": "دنبال کردن بحث نسبتاً طولانی و تشخیص استدلال گوینده، حتی وقتی چند نکته پشت سر هم می‌آید.",
+          "status": "partial",
+          "noteFa": "متن‌های شنیداری authored و کوتاه‌اند؛ بحث طبیعی و چندگوینده در دسترس نیست.",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-b1-12-opinions-disagreements-conflict-resolution",
+              "iq-b1-13-grammar-b1-passive-participles-connectors",
+              "iq-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.B1.1",
+          "area": "reading",
+          "descriptorFa": "خواندن متن واقعی دربارهٔ موضوع آشنا و یافتن اطلاعات، ترتیب رویداد و استدلال اصلی.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              5,
+              7,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "iq-b1-03-education-university-learning-strategies",
+              "iq-b1-05-economy-everyday-finance-budget",
+              "iq-b1-07-media-communications-news-literacy",
+              "iq-b1-09-environment-nature-civic-responsibility",
+              "iq-b1-10-travel-culture-migration-experiences"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.B1.2",
+          "area": "reading",
+          "descriptorFa": "فهم پیام و ایمیل شخصی شامل احساس، خواسته و پیشنهاد، و تشخیص لحن آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              11,
+              12
+            ],
+            "lessonIds": [
+              "iq-b1-07-media-communications-news-literacy",
+              "iq-b1-11-urban-life-arts-literature-events",
+              "iq-b1-12-opinions-disagreements-conflict-resolution"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B1.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "کنار آمدن با بیشتر موقعیت‌هایی که در سفر و اقامت پیش می‌آید و طرح پرسش و پیگیری پاسخ.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "iq-b1-04-career-job-interview-workplace",
+              "iq-b1-09-environment-nature-civic-responsibility",
+              "iq-b1-10-travel-culture-migration-experiences"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B1.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "ورود بی‌مقدمه به گفت‌وگو دربارهٔ موضوع آشنا، ادامه دادن آن و بازگرداندن موضوع به مسیر.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              8,
+              11
+            ],
+            "lessonIds": [
+              "iq-b1-01-personality-relationships-emotions",
+              "iq-b1-02-family-society-customs-traditions",
+              "iq-b1-08-technology-internet-digital-life",
+              "iq-b1-11-urban-life-arts-literature-events"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B1.3",
+          "area": "spoken-interaction",
+          "descriptorFa": "بیان نظر با دلیل، مخالفت محترمانه، پرسیدن دلیل و پیشنهاد راه‌حل برای اختلاف.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-b1-12-opinions-disagreements-conflict-resolution",
+              "iq-b1-13-grammar-b1-passive-participles-connectors",
+              "iq-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar",
+              "writing"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.B1.1",
+          "area": "spoken-production",
+          "descriptorFa": "توصیف پیوستهٔ تجربه و رویداد با ترتیب زمانی روشن و اشاره به احساس و نتیجه.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              10,
+              14
+            ],
+            "lessonIds": [
+              "iq-b1-02-family-society-customs-traditions",
+              "iq-b1-10-travel-culture-migration-experiences",
+              "iq-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.B1.2",
+          "area": "spoken-production",
+          "descriptorFa": "توضیح برنامه، تصمیم و دلیل آن، و پاسخ به پرسش دربارهٔ گزینه‌های جایگزین.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              4,
+              5,
+              13
+            ],
+            "lessonIds": [
+              "iq-b1-03-education-university-learning-strategies",
+              "iq-b1-04-career-job-interview-workplace",
+              "iq-b1-05-economy-everyday-finance-budget",
+              "iq-b1-13-grammar-b1-passive-participles-connectors"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.B1.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن متن پیوستهٔ ساده دربارهٔ موضوع آشنا با پیوند جمله‌ها و ترتیب منطقی.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              5,
+              8,
+              9
+            ],
+            "lessonIds": [
+              "iq-b1-01-personality-relationships-emotions",
+              "iq-b1-05-economy-everyday-finance-budget",
+              "iq-b1-08-technology-internet-digital-life",
+              "iq-b1-09-environment-nature-civic-responsibility"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.B1.2",
+          "area": "written-production",
+          "descriptorFa": "نوشتن ایمیل یا پیام شخصی دربارهٔ تجربه، نظر و پیشنهاد با آغاز و پایان مناسب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              12,
+              14
+            ],
+            "lessonIds": [
+              "iq-b1-07-media-communications-news-literacy",
+              "iq-b1-12-opinions-disagreements-conflict-resolution",
+              "iq-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.B1.1",
+          "area": "written-interaction",
+          "descriptorFa": "پاسخ نوشتاری به پیام و ادامهٔ یک تبادل چندنوبتی با پرسش و پاسخ.",
+          "status": "partial",
+          "noteFa": "پیام authored هست، اما تبادل نوشتاری دوطرفه با همتا سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              11,
+              12,
+              14
+            ],
+            "lessonIds": [
+              "iq-b1-11-urban-life-arts-literature-events",
+              "iq-b1-12-opinions-disagreements-conflict-resolution",
+              "iq-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.B1.1",
+          "area": "mediation",
+          "descriptorFa": "رساندن نکتهٔ اصلی یک متن یا گفتار به شخص سوم و خلاصه کردن آن به زبان ساده.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری سنجیده‌شده در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              14
+            ],
+            "lessonIds": [
+              "iq-b1-07-media-communications-news-literacy",
+              "iq-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "teacher-led summary prompt"
+            ]
+          }
+        },
+        {
+          "id": "PHON.B1.1",
+          "area": "phonology",
+          "descriptorFa": "تلفظ قابل فهم با تکیهٔ درست واژه و آهنگ پرسش، شرط و نقل قول در گفتار پیوسته.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "SOC.B1.1",
+          "area": "sociolinguistic",
+          "descriptorFa": "انتخاب لحن رسمی یا دوستانه بر اساس مخاطب و موقعیت (محل کار، خانواده، بازار).",
+          "status": "partial",
+          "noteFa": "تفاوت لحن در متن‌ها هست، اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              12
+            ],
+            "lessonIds": [
+              "iq-b1-04-career-job-interview-workplace",
+              "iq-b1-12-opinions-disagreements-conflict-resolution"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "LING.B1.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد زمان‌های گذشته/حال/آینده، شرط واقعی و خیالی، نقل قول، جملهٔ موصولی، مجهول‌نما و پیوندهای تضاد و علت.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              6,
+              12,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-b1-01-personality-relationships-emotions",
+              "iq-b1-06-health-lifestyle-stress-management",
+              "iq-b1-12-opinions-disagreements-conflict-resolution",
+              "iq-b1-13-grammar-b1-passive-participles-connectors",
+              "iq-b1-14-b1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "طبع عراقی، اعتماد و روابط انسانی",
+        "خانواده، آداب و تفاوت نسل‌ها",
+        "تحصیل، دوره و راهبردهای یادگیری",
+        "کار، مصاحبهٔ شغلی و محیط کار",
+        "پول، حقوق و بودجهٔ خانه",
+        "سلامتی، فشار کار و مدیریت استرس",
+        "رسانه، اخبار و تشخیص خبر درست",
+        "فناوری، شبکه‌های اجتماعی و زندگی دیجیتال",
+        "محیط زیست، طبیعت و مسئولیت شهری",
+        "سفر، فرهنگ و تجربهٔ زندگی در جای دیگر",
+        "شهر، هنر و رویدادهای فرهنگی",
+        "بیان نظر، مخالفت محترمانه و حل اختلاف",
+        "تثبیت دستور B1: پیوندها، مجهول‌نما و شرط",
+        "جمع‌بندی B1: روایت، نظر و برنامه"
+      ]
+    }
+  ],
+  "sharedOpenGaps": [
+    {
+      "id": "GAP-RECYCLE",
+      "fa": "میانگین رویارویی هدف‌های واژگانی در جمله‌های هر مسیر ۱٫۲۹ (اماراتی) و ۱٫۳۲ (عراقی) است؛ در همهٔ ورودی بالاتر می‌رود اما به ۲ نمی‌رسد.",
+      "targetFa": "رساندن میانگین رویارویی در جمله‌ها به ۲٫۰ در بازبینی بعد، بدون افزودن جملهٔ تازه."
+    },
+    {
+      "id": "GAP-AUDIO",
+      "fa": "صوت انسانی ضبط‌شده برای هیچ‌کدام از دو مسیر وجود ندارد؛ شنیدن با TTS و آوانویسی تمرین می‌شود.",
+      "targetFa": "افزودن دست‌کم یک نمونهٔ صوتی انسانی برای هر درس."
+    },
+    {
+      "id": "GAP-WRITE-IQ",
+      "fa": "در مسیر عراقی تنها ۳ بررسی نوشتاری از ۴۳ بررسی هست (شنیداری ۱۳، گرامر ۱۳، خواندن ۱۴)؛ توزیع با مسیر اماراتی (۱۴ نوشتاری) برابر نیست.",
+      "targetFa": "برابر کردن توزیع بدون تغییر شناسه‌های ثابت بررسی‌ها."
+    },
+    {
+      "id": "GAP-DISCUSS",
+      "fa": "بحث چندگوینده و گفتار طبیعی برای توصیف‌گر «دنبال کردن بحث طولانی» ساخته نشده است؛ متن‌ها authored و کوتاه‌اند.",
+      "targetFa": "افزودن دو فایل گفت‌وگوی چندنفره با پرسش استدلالی."
+    },
+    {
+      "id": "GAP-MED",
+      "fa": "میانجی‌گری (خلاصه کردن متن برای شخص سوم) طراحی و سنجیده نشده است.",
+      "targetFa": "افزودن یک تکلیف میانجی‌گری در درس ۱۴."
+    },
+    {
+      "id": "GAP-REGISTER",
+      "fa": "لحن رسمی/دوستانه آموزش داده می‌شود اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+      "targetFa": "افزودن یک بررسی انتخاب لحن برای هر مسیر."
+    }
+  ],
+  "trackNotes": [
+    {
+      "track": "ar-b1-gulf",
+      "fa": "درس‌های ۱ تا ۱۴ از فصیح به گویش اماراتی بازنویسی شدند: ۱۱۲ جمله، ۵۸ نوبت صحنه، ۴۳ بررسی، ۲۸ تکلیف مهارت، ۱۴ خواستهٔ تولید و ۲۳۹ هدف واژگانی."
+    },
+    {
+      "track": "iq-b1",
+      "fa": "متن بغدادی موجود پایه بود؛ همهٔ جمله‌ها، صحنه‌ها و بررسی‌ها بازنویسی و تکلیف مهارت و تولید افزوده شد: ۲۴۰ هدف واژگانی."
+    }
+  ],
+  "closedGaps": [
+    {
+      "id": "CLOSED-CORE-AR-B1",
+      "fa": "B1 عربی از فصیح به گویش اماراتی بازنویسی شد و همهٔ دارایی‌های تولیدشده دوباره ساخته شدند."
+    },
+    {
+      "id": "CLOSED-CORE-IQ-B1",
+      "fa": "مسیر عراقی B1 تکلیف مهارت، تولید و بررسی ساخت‌یافته نداشت؛ اکنون ۲۸ تکلیف و ۱۴ خواستهٔ تولید دارد."
+    },
+    {
+      "id": "CLOSED-PRODUCTION-UI",
+      "fa": "مرحلهٔ تولید و اتاق گفت‌وگو در هر دو صفحهٔ درس، سطح B1 را از روی levelId تشخیص می‌دهند."
+    }
+  ]
+}

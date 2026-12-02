@@ -1,6 +1,8 @@
 import {arabicLessonRoomPairs, arabicA1RoomScene, arabicA1Production, arabicA1Skills} from '@/lib/arabic/a1Practice';
 import {isArabicA1Core, arabicA1SentenceRevision, ARABIC_A1_ASSESSMENT_REVISION, ARABIC_A1_ROOM_REVISION} from '@/lib/arabic/a1Scope';
 import {arabicA2LessonRoomPairs, arabicA2RoomScene, arabicA2Production, arabicA2Skills} from '@/lib/arabic/a2Practice';
+import {arabicB1LessonRoomPairs, arabicB1RoomScene, arabicB1Production, arabicB1Skills} from '@/lib/arabic/b1Practice';
+import {isArabicB1Core, arabicB1SentenceRevision, ARABIC_B1_ASSESSMENT_REVISION, ARABIC_B1_ROOM_REVISION} from '@/lib/arabic/b1Scope';
 import {isArabicA2Core, arabicA2SentenceRevision, ARABIC_A2_ASSESSMENT_REVISION, ARABIC_A2_ROOM_REVISION} from '@/lib/arabic/a2Scope';
 import StarterA1Skill from '@/components/StarterA1Skill';
 import ProductionTask from '@/components/ProductionTask';
@@ -75,15 +77,16 @@ export default function ArabicLessonScreen() {
   const { id, fromStart } = useLocalSearchParams<{ id?: string; fromStart?: string }>();
   const resolvedLesson = getArabicLesson(id);
   const lesson = resolvedLesson ?? ARABIC_LESSONS[0];
-  const isA2 = lesson.levelId === 2 && isArabicA2Core(lesson.id);
-  const isCoreLesson = !isA2 && isArabicA1Core(lesson.id);
-  const levelSkills = isA2 ? arabicA2Skills(lesson.id) : arabicA1Skills(lesson.id);
-  const levelSentenceRevision = isA2 ? arabicA2SentenceRevision(lesson.id) : arabicA1SentenceRevision(lesson.id);
-  const levelAssessmentRevision = isA2 ? ARABIC_A2_ASSESSMENT_REVISION : ARABIC_A1_ASSESSMENT_REVISION;
-  const levelRoomRevision = isA2 ? ARABIC_A2_ROOM_REVISION : isCoreLesson ? ARABIC_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined;
-  const levelProduction = isA2 ? arabicA2Production(lesson.id) : arabicA1Production(lesson.id);
-  const levelRoomScene = isA2 ? arabicA2RoomScene(lesson) : arabicA1RoomScene(lesson);
-  const levelRoomPairs = isA2 ? arabicA2LessonRoomPairs(lesson) : arabicLessonRoomPairs(lesson);
+  const isB1 = lesson.levelId === 3 && isArabicB1Core(lesson.id);
+  const isA2 = !isB1 && lesson.levelId === 2 && isArabicA2Core(lesson.id);
+  const isCoreLesson = !isB1 && !isA2 && isArabicA1Core(lesson.id);
+  const levelSkills = isB1 ? arabicB1Skills(lesson.id) : isA2 ? arabicA2Skills(lesson.id) : arabicA1Skills(lesson.id);
+  const levelSentenceRevision = isB1 ? arabicB1SentenceRevision(lesson.id) : isA2 ? arabicA2SentenceRevision(lesson.id) : arabicA1SentenceRevision(lesson.id);
+  const levelAssessmentRevision = isB1 ? ARABIC_B1_ASSESSMENT_REVISION : isA2 ? ARABIC_A2_ASSESSMENT_REVISION : ARABIC_A1_ASSESSMENT_REVISION;
+  const levelRoomRevision = isB1 ? ARABIC_B1_ROOM_REVISION : isA2 ? ARABIC_A2_ROOM_REVISION : isCoreLesson ? ARABIC_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined;
+  const levelProduction = isB1 ? arabicB1Production(lesson.id) : isA2 ? arabicA2Production(lesson.id) : arabicA1Production(lesson.id);
+  const levelRoomScene = isB1 ? arabicB1RoomScene(lesson) : isA2 ? arabicA2RoomScene(lesson) : arabicA1RoomScene(lesson);
+  const levelRoomPairs = isB1 ? arabicB1LessonRoomPairs(lesson) : isA2 ? arabicA2LessonRoomPairs(lesson) : arabicLessonRoomPairs(lesson);
   const levelInfo = ARABIC_LEVELS.find(item => item.id === lesson?.levelId) ?? ARABIC_LEVELS[0];
 
   const [stage, setStage] = useState(0);
@@ -277,7 +280,7 @@ export default function ArabicLessonScreen() {
       !sessionError
     ) {
       void saveArabicLessonSession(lesson.id, {
-        ...(isArabicA2Core(lesson.id) ? {sampleRevision:arabicA2SentenceRevision(lesson.id),checksRevision:ARABIC_A2_ASSESSMENT_REVISION} : isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),
+        ...(isArabicB1Core(lesson.id) ? {sampleRevision:arabicB1SentenceRevision(lesson.id),checksRevision:ARABIC_B1_ASSESSMENT_REVISION} : isArabicA2Core(lesson.id) ? {sampleRevision:arabicA2SentenceRevision(lesson.id),checksRevision:ARABIC_A2_ASSESSMENT_REVISION} : isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),
         stageVersion: LESSON_STAGE_VERSION,
         stage,
         sentenceIndex,
@@ -499,7 +502,7 @@ export default function ArabicLessonScreen() {
       for (const sId of weak) await addArabicSentenceToReview(sId, lesson.id).catch(() => undefined);
 
       await saveArabicLessonSession(lesson.id, {
-        ...(isArabicA2Core(lesson.id) ? {sampleRevision:arabicA2SentenceRevision(lesson.id),checksRevision:ARABIC_A2_ASSESSMENT_REVISION} : isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),
+        ...(isArabicB1Core(lesson.id) ? {sampleRevision:arabicB1SentenceRevision(lesson.id),checksRevision:ARABIC_B1_ASSESSMENT_REVISION} : isArabicA2Core(lesson.id) ? {sampleRevision:arabicA2SentenceRevision(lesson.id),checksRevision:ARABIC_A2_ASSESSMENT_REVISION} : isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),
         stageVersion: LESSON_STAGE_VERSION,
         stage,
         sentenceIndex,
@@ -1057,7 +1060,7 @@ export default function ArabicLessonScreen() {
           )}
 
 
-          {stage === 8 && (isArabicA2Core(lesson.id) || isArabicA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 2 ? arabicA2Production(lesson.id) : arabicA1Production(lesson.id)} contentRevision={lesson.levelId === 2 ? arabicA2SentenceRevision(lesson.id) : arabicA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 2 ? 'A2' : isArabicA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenArabic} /> : null}
+          {stage === 8 && (isArabicB1Core(lesson.id) || isArabicA2Core(lesson.id) || isArabicA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 3 ? arabicB1Production(lesson.id) : lesson.levelId === 2 ? arabicA2Production(lesson.id) : arabicA1Production(lesson.id)} contentRevision={lesson.levelId === 3 ? arabicB1SentenceRevision(lesson.id) : lesson.levelId === 2 ? arabicA2SentenceRevision(lesson.id) : arabicA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 3 ? 'B1' : lesson.levelId === 2 ? 'A2' : isArabicA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenArabic} /> : null}
 
           {stage === 9 && (
             <LessonDialogueRoom
@@ -1067,9 +1070,9 @@ export default function ArabicLessonScreen() {
               lessonTitle={lesson.title}
               levelId={lesson.levelId}
               situation={lesson.situation}
-              contentRevision={lesson.levelId === 2 ? ARABIC_A2_ROOM_REVISION : isArabicA1Core(lesson.id) ? ARABIC_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined}
-              scene={lesson.levelId === 2 ? arabicA2RoomScene(lesson) : arabicA1RoomScene(lesson)}
-          pairs={lesson.levelId === 2 ? arabicA2LessonRoomPairs(lesson) : arabicLessonRoomPairs(lesson)}
+              contentRevision={lesson.levelId === 3 ? ARABIC_B1_ROOM_REVISION : lesson.levelId === 2 ? ARABIC_A2_ROOM_REVISION : isArabicA1Core(lesson.id) ? ARABIC_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined}
+              scene={lesson.levelId === 3 ? arabicB1RoomScene(lesson) : lesson.levelId === 2 ? arabicA2RoomScene(lesson) : arabicA1RoomScene(lesson)}
+          pairs={lesson.levelId === 3 ? arabicB1LessonRoomPairs(lesson) : lesson.levelId === 2 ? arabicA2LessonRoomPairs(lesson) : arabicLessonRoomPairs(lesson)}
               locale="ar-AE"
               onSpeak={(text, onDone) => playArabicSpeech(text, { rate: ARABIC_NORMAL_SPEECH_RATE, onDone, onError: onDone })}
               onSpeakOperator={(text, onDone) => speakOperator(text, 'ar-AE', 'ar', onDone)}
