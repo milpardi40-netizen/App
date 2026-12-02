@@ -96,7 +96,7 @@ npm run build:arabic-b1-cefr
 npm run validate:arabic-b1
 npm run validate:arabic-b1-cefr
 npx tsc --noEmit
-node scripts/run-expo.mjs export --platform web --output-dir dist-gulf-preview --clear
+node scripts/run-expo.mjs export --platform web --output-dir preview/gulf --clear
 ```
 
 ## ۷. آنچه عمداً انجام نشد
