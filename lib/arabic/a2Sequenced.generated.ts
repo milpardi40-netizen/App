@@ -140,27 +140,32 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "كِلْ يَوْمْ تْرُوحْ النَّادِي؟",
-        "fa": "هر روز می‌روی باشگاه؟"
+        "fa": "هر روز می‌روی باشگاه؟",
+        "pronunciation": "kil yōm trūḥ in-nādi?"
       },
       {
         "speaker": "learner",
         "ar": "لَا، مَرَّتَيْنْ فِي الْأُسْبُوعْ، وَأَحْيَانًا أِمْشِي فِي الْحَدِيقَةْ.",
-        "fa": "نه، هفته‌ای دو بار، و گاهی در پارک پیاده‌روی می‌کنم."
+        "fa": "نه، هفته‌ای دو بار، و گاهی در پارک پیاده‌روی می‌کنم.",
+        "pronunciation": "lā, marratayn fil-usbūʿ, wa-aḥyānan imshī fil-ḥadīga"
       },
       {
         "speaker": "partner",
         "ar": "وَتَاكِلْ سُكَّرْ؟",
-        "fa": "و شکر می‌خوری؟"
+        "fa": "و شکر می‌خوری؟",
+        "pronunciation": "wa-tākil sukkar?"
       },
       {
         "speaker": "learner",
         "ar": "مَا آكِلْ سُكَّرْ أَبَدًا.",
-        "fa": "هرگز شکر نمی‌خورم."
+        "fa": "هرگز شکر نمی‌خورم.",
+        "pronunciation": "mā ākil sukkar abadan"
       },
       {
         "speaker": "partner",
         "ar": "الْجُمُعَةْ أَسْوِي غَدَا لِلْعَايْلَةْ وَأَرْتَاحْ شْوَيْ.",
-        "fa": "جمعه برای خانواده ناهار درست می‌کنم و کمی استراحت می‌کنم."
+        "fa": "جمعه برای خانواده ناهار درست می‌کنم و کمی استراحت می‌کنم.",
+        "pronunciation": "il-jumʿa aswī ghada lil-ʿāyla wa-artāḥ shway"
       }
     ],
     "checks": [
@@ -341,27 +346,32 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شُو سَوِّيتْ أَمْسْ؟",
-        "fa": "دیروز چه کردی؟"
+        "fa": "دیروز چه کردی؟",
+        "pronunciation": "shū sawwīt ams?"
       },
       {
         "speaker": "learner",
         "ar": "رُحْتْ السُّوقْ وَشِرِيتْ هَدِيَّةْ.",
-        "fa": "رفتم بازار و کادو خریدم."
+        "fa": "رفتم بازار و کادو خریدم.",
+        "pronunciation": "ruḥt is-sūq w shirīt hadiyya"
       },
       {
         "speaker": "partner",
         "ar": "وَبَعْدَهَا؟",
-        "fa": "و بعدش؟"
+        "fa": "و بعدش؟",
+        "pronunciation": "wa-baʿdahā?"
       },
       {
         "speaker": "learner",
         "ar": "شُفْتْ صَاحِبِي، قَعَدْنَا سَاعَةْ، وَفَجْأَةْ نِزِلْ الْمَطَرْ.",
-        "fa": "دوستم را دیدم، یک ساعت نشستیم و ناگهان باران آمد."
+        "fa": "دوستم را دیدم، یک ساعت نشستیم و ناگهان باران آمد.",
+        "pronunciation": "shuft ṣāḥibi, gaʿadnā sāʿa, wa-fajʾa nizil il-maṭar"
       },
       {
         "speaker": "partner",
         "ar": "إِيهْ، رَجَعْنَا بِسُرْعَةْ، بَسْ كَانْ يَوْمْ حِلْوْ.",
-        "fa": "آره، سریع برگشتیم، ولی روز قشنگی بود."
+        "fa": "آره، سریع برگشتیم، ولی روز قشنگی بود.",
+        "pronunciation": "ēh, rajaʿnā b-surʿa, bas kān yōm ḥilw"
       }
     ],
     "checks": [
@@ -542,27 +552,32 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شُو بْتِسَوِّي بَاجِرْ؟",
-        "fa": "فردا چه می‌کنی؟"
+        "fa": "فردا چه می‌کنی؟",
+        "pronunciation": "shū btisawwī bājir?"
       },
       {
         "speaker": "learner",
         "ar": "بَسِیرْ الْبَحَرْ مَعْ أَصْحَابِي، تِبَا تْجِي؟",
-        "fa": "با دوستانم می‌روم دریا، می‌خواهی بیایی؟"
+        "fa": "با دوستانم می‌روم دریا، می‌خواهی بیایی؟",
+        "pronunciation": "basīr il-baḥar maʿ aṣḥābi, tibā tjī?"
       },
       {
         "speaker": "partner",
         "ar": "إِيهْ، بِنْتِلَاقَى وَيْنْ؟",
-        "fa": "آره، کجا همدیگر را می‌بینیم؟"
+        "fa": "آره، کجا همدیگر را می‌بینیم؟",
+        "pronunciation": "ēh, bintilāga wēn?"
       },
       {
         "speaker": "learner",
         "ar": "عِنْدَ الْقَهْوَةْ السَّاعَةْ عَشَرَةْ. مَوْعِدْنَا ثَابِتْ.",
-        "fa": "ساعت ده در کافه. قرارمان ثابت است."
+        "fa": "ساعت ده در کافه. قرارمان ثابت است.",
+        "pronunciation": "ʿind il-gahwa is-sāʿa ʿashara. mawʿidna thābit"
       },
       {
         "speaker": "partner",
         "ar": "زَيْنْ، إِذَا كَانْ الْجَوْ زَيْنْ، بِنْرُوحْ الْجَبَلْ بَعْدْ.",
-        "fa": "خوب، اگر هوا خوب باشد، بعدش می‌رویم کوه."
+        "fa": "خوب، اگر هوا خوب باشد، بعدش می‌رویم کوه.",
+        "pronunciation": "zēn, idhā kān il-jō zēn, binrūḥ il-jabal baʿd"
       }
     ],
     "checks": [
@@ -743,27 +758,32 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "مَسَاءْ الْخَيْرْ، حَجَزْتْ غُرْفَةْ.",
-        "fa": "عصر بخیر، اتاق رزرو کرده‌ام."
+        "fa": "عصر بخیر، اتاق رزرو کرده‌ام.",
+        "pronunciation": "masāʾ il-khēr, ḥajazt ghurfa"
       },
       {
         "speaker": "learner",
         "ar": "أَهْلًا، كَمْ اللَّيْلَةْ؟",
-        "fa": "خوش آمدید، هر شب چند است؟"
+        "fa": "خوش آمدید، هر شب چند است؟",
+        "pronunciation": "ahlan, kam il-layla?"
       },
       {
         "speaker": "partner",
         "ar": "مِئَتَيْنْ دَرْهَمْ، وَالْفَطُورْ مَعَ الْغُرْفَةْ.",
-        "fa": "دویست درهم، و صبحانه با اتاق."
+        "fa": "دویست درهم، و صبحانه با اتاق.",
+        "pronunciation": "miʾatayn dirham, wil-fiṭūr maʿ il-ghurfa"
       },
       {
         "speaker": "learner",
         "ar": "أَبَا غُرْفَةْ هَادْيَةْ بَعِيدَةْ عَنْ الشَّارِعْ، وَأْجَدِّدْ لَيْلَتَيْنْ.",
-        "fa": "اتاق آرام دور از خیابان می‌خواهم و دو شب تمدید می‌کنم."
+        "fa": "اتاق آرام دور از خیابان می‌خواهم و دو شب تمدید می‌کنم.",
+        "pronunciation": "abā ghurfa hādya baʿīda ʿan ish-shāriʿ, wa-ajaddid laylatayn"
       },
       {
         "speaker": "partner",
         "ar": "مَتَى الْفَطُورْ يِبْدَأْ؟ وَالْمَوْقِفْ وَيْنْ؟",
-        "fa": "صبحانه کِی شروع می‌شود؟ و پارکینگ کجاست؟"
+        "fa": "صبحانه کِی شروع می‌شود؟ و پارکینگ کجاست؟",
+        "pronunciation": "mata il-fiṭūr yibdaʾ? wil-mawgif wēn?"
       }
     ],
     "checks": [
@@ -945,22 +965,26 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "كَيْفْ أَرُوحْ الْمَرْكَزْ؟",
-        "fa": "چطور به مرکز بروم؟"
+        "fa": "چطور به مرکز بروم؟",
+        "pronunciation": "kēf arūḥ il-markaz?"
       },
       {
         "speaker": "learner",
         "ar": "خُذْ الْمِتْرُو، بَعْدْ مَحَطَّتَيْنْ تِنْزِلْ، وَبَعْدْ الْمَحَطَّةْ لِفْ يَسَارْ.",
-        "fa": "مترو بگیر، بعد از دو ایستگاه پیاده شو و بعد از ایستگاه بپیچ چپ."
+        "fa": "مترو بگیر، بعد از دو ایستگاه پیاده شو و بعد از ایستگاه بپیچ چپ.",
+        "pronunciation": "khudh il-mitrū, baʿd maḥaṭṭatayn tinzil, wa-baʿd il-maḥaṭṭa lif yasār"
       },
       {
         "speaker": "partner",
         "ar": "بَعِيدْ؟",
-        "fa": "دور است؟"
+        "fa": "دور است؟",
+        "pronunciation": "baʿīd?"
       },
       {
         "speaker": "learner",
         "ar": "لَا، عَشَرَةْ دَقَايِقْ مَشْي، الْمَبْنَى الْأَبْيَضْ جُدَّامْ الْحَدِيقَةْ.",
-        "fa": "نه، ده دقیقه پیاده، ساختمان سفید جلوی پارک است."
+        "fa": "نه، ده دقیقه پیاده، ساختمان سفید جلوی پارک است.",
+        "pronunciation": "lā, ʿashara dagāyig mashy, il-mabna il-abyaḍ juddām il-ḥadīga"
       }
     ],
     "checks": [
@@ -1141,27 +1165,32 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "أَهْلًا، شُو عِنْدَكْ؟",
-        "fa": "خوش آمدید، چه داری؟"
+        "fa": "خوش آمدید، چه داری؟",
+        "pronunciation": "ahlan, shū ʿindak?"
       },
       {
         "speaker": "learner",
         "ar": "عِنْدِي صُدَاعْ مِنْ أَمْسْ وَأَحِسْ بِحَرَارَةْ.",
-        "fa": "از دیروز سردرد دارم و تب حس می‌کنم."
+        "fa": "از دیروز سردرد دارم و تب حس می‌کنم.",
+        "pronunciation": "ʿindī ṣudāʿ min ams wa-aḥiss bi-ḥarāra"
       },
       {
         "speaker": "partner",
         "ar": "عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
-        "fa": "به چیزی حساسیت داری؟"
+        "fa": "به چیزی حساسیت داری؟",
+        "pronunciation": "ʿindak ḥassāsiyya min shay"
       },
       {
         "speaker": "learner",
         "ar": "لَا، مَا عِنْدِي.",
-        "fa": "نه، ندارم."
+        "fa": "نه، ندارم.",
+        "pronunciation": "lā, mā ʿindī"
       },
       {
         "speaker": "partner",
         "ar": "خُذْ هَذَا الدَّوَاءْ مَرَّتَيْنْ، وَلَا تْرُوحْ الشُّغْلْ بَاجِرْ.",
-        "fa": "این دارو را دو بار بخور و فردا نرو سر کار."
+        "fa": "این دارو را دو بار بخور و فردا نرو سر کار.",
+        "pronunciation": "khudh hādha id-dawā marratayn, wa-lā trūḥ ish-shughl bājir"
       }
     ],
     "checks": [
@@ -1343,22 +1372,26 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شُو عِنْدَكْ الْيَوْمْ؟",
-        "fa": "امروز چه داری؟"
+        "fa": "امروز چه داری؟",
+        "pronunciation": "shū ʿindak il-yōm?"
       },
       {
         "speaker": "learner",
         "ar": "عِنْدِي اِجْتِمَاعْ السَّاعَةْ عَشَرَةْ، وَأَرُدْ عَلَى الْإِيمَيْلَاتْ.",
-        "fa": "ساعت ده جلسه دارم و به ایمیل‌ها جواب می‌دهم."
+        "fa": "ساعت ده جلسه دارم و به ایمیل‌ها جواب می‌دهم.",
+        "pronunciation": "ʿindī ijtimāʿ is-sāʿa ʿashara, wa-arudd ʿala il-īmēlāt"
       },
       {
         "speaker": "partner",
         "ar": "وَالْمَشْرُوعْ؟",
-        "fa": "و پروژه؟"
+        "fa": "و پروژه؟",
+        "pronunciation": "wil-mashrūʿ?"
       },
       {
         "speaker": "learner",
         "ar": "يِخْلَصْ الْأُسْبُوعْ الْجَايْ، وَزَمِيلِي يِسَاعِدْنِي فِي التَّقْرِيرْ.",
-        "fa": "هفتهٔ آینده تمام می‌شود و همکارم در گزارش کمکم می‌کند."
+        "fa": "هفتهٔ آینده تمام می‌شود و همکارم در گزارش کمکم می‌کند.",
+        "pronunciation": "yikhlaṣ il-usbūʿ il-jāy, wa-zamīli ysāʿidni fit-tagrīr"
       }
     ],
     "checks": [
@@ -1539,22 +1572,26 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شُو تِدْرُسْ الْحِينْ؟",
-        "fa": "الان چه می‌خوانی؟"
+        "fa": "الان چه می‌خوانی؟",
+        "pronunciation": "shū tidrus il-ḥīn?"
       },
       {
         "speaker": "learner",
         "ar": "سَجَّلْتْ فِي دَوْرَةْ عَرَبِي، تِبْدَأْ الْأُسْبُوعْ الْجَايْ.",
-        "fa": "در دورهٔ عربی ثبت‌نام کردم، هفتهٔ آینده شروع می‌شود."
+        "fa": "در دورهٔ عربی ثبت‌نام کردم، هفتهٔ آینده شروع می‌شود.",
+        "pronunciation": "sajjalt fi dawrat ʿarabi, tibdaʾ il-usbūʿ il-jāy"
       },
       {
         "speaker": "partner",
         "ar": "وَمُسْتَوَاكْ؟",
-        "fa": "و سطحت؟"
+        "fa": "و سطحت؟",
+        "pronunciation": "wa-mustawāk?"
       },
       {
         "speaker": "learner",
         "ar": "مُسْتَوَايْ مُب عَالِي، أَبَا أْحَسِّنْ النُّطْقْ.",
-        "fa": "سطحم بالا نیست، می‌خواهم تلفظ را بهتر کنم."
+        "fa": "سطحم بالا نیست، می‌خواهم تلفظ را بهتر کنم.",
+        "pronunciation": "mustawāy mub ʿāli, abā aḥassin in-nuṭg"
       }
     ],
     "checks": [
@@ -1735,22 +1772,26 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "أَهْلًا، شُو تِبَا؟",
-        "fa": "خوش آمدید، چه می‌خواهی؟"
+        "fa": "خوش آمدید، چه می‌خواهی؟",
+        "pronunciation": "ahlan, shū tibā?"
       },
       {
         "speaker": "learner",
         "ar": "شِرِيتْ جُوتِي بَسْ مَا نَاسَبْنِي، أَبَا أْبَدِّلْ بِمَقَاسْ أَكْبَرْ.",
-        "fa": "کفشی خریدم ولی اندازه نشد، می‌خواهم با سایز بزرگ‌تر عوض کنم."
+        "fa": "کفشی خریدم ولی اندازه نشد، می‌خواهم با سایز بزرگ‌تر عوض کنم.",
+        "pronunciation": "shirīt jūti bas mā nāsabni, abā abdil bi-magās akbar"
       },
       {
         "speaker": "partner",
         "ar": "عِنْدَكْ فَاتُورَةْ؟",
-        "fa": "فاکتور داری؟"
+        "fa": "فاکتور داری؟",
+        "pronunciation": "ʿindak fātūra"
       },
       {
         "speaker": "learner",
         "ar": "إِيهْ، هَذَا أَرْخَصْ مِنْ الْأَوَّلْ، أَبَا نَفْسْ اللَّوْنْ.",
-        "fa": "آره، این از اولی ارزان‌تر است، همان رنگ را می‌خواهم."
+        "fa": "آره، این از اولی ارزان‌تر است، همان رنگ را می‌خواهم.",
+        "pronunciation": "ēh, hādha arkhaṣ min il-awwal, abā nafs il-lōn"
       }
     ],
     "checks": [
@@ -1931,22 +1972,26 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "وَيْنْ بِنْرُوحْ بَاجِرْ؟",
-        "fa": "فردا کجا می‌رویم؟"
+        "fa": "فردا کجا می‌رویم؟",
+        "pronunciation": "wēn binrūḥ bājir?"
       },
       {
         "speaker": "learner",
         "ar": "بِنْرُوحْ الْوَادِي إِذَا مَا نِزِلْ مَطَرْ.",
-        "fa": "اگر باران نیاید به دره می‌رویم."
+        "fa": "اگر باران نیاید به دره می‌رویم.",
+        "pronunciation": "binrūḥ il-wādi idhā mā nizil maṭar"
       },
       {
         "speaker": "partner",
         "ar": "وَالْجَوْ؟",
-        "fa": "و هوا؟"
+        "fa": "و هوا؟",
+        "pronunciation": "wil-jō?"
       },
       {
         "speaker": "learner",
         "ar": "بَارِدْ فِي الْجَبَلْ، بِنْقَعُدْ فِي الْخَيْمَةْ وَنِحْتَاجْ مَايْ كِثِيرْ.",
-        "fa": "در کوه سرد است، در چادر می‌نشینیم و آب زیاد لازم داریم."
+        "fa": "در کوه سرد است، در چادر می‌نشینیم و آب زیاد لازم داریم.",
+        "pronunciation": "bārid fil-jabal, binqʿud fil-khēma wa-niḥtāj māy kithīr"
       }
     ],
     "checks": [
@@ -2128,22 +2173,26 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "تِبَا نْرُوحْ السِّينِمَا بَاجِرْ؟",
-        "fa": "می‌خواهی فردا برویم سینما؟"
+        "fa": "می‌خواهی فردا برویم سینما؟",
+        "pronunciation": "tibā nrūḥ is-sīnimā bājir?"
       },
       {
         "speaker": "learner",
         "ar": "الْفِيلْمْ يِبْدَأْ السَّاعَةْ ثَمَانْ، نِلْتَقِي جُدَّامْ الْبَابْ.",
-        "fa": "فیلم ساعت هشت شروع می‌شود، جلوی در همدیگر را می‌بینیم."
+        "fa": "فیلم ساعت هشت شروع می‌شود، جلوی در همدیگر را می‌بینیم.",
+        "pronunciation": "il-fīlm yibdaʾ is-sāʿa thamān, niltaqi juddām il-bāb"
       },
       {
         "speaker": "partner",
         "ar": "زَيْنْ، أَنَا أُحِبْ أَلْعَبْ كُورَةْ بَسْ مَا أُحِبْ أَتْفَرَّجْ.",
-        "fa": "خوب، من دوست دارم فوتبال بازی کنم ولی دوست ندارم تماشا کنم."
+        "fa": "خوب، من دوست دارم فوتبال بازی کنم ولی دوست ندارم تماشا کنم.",
+        "pronunciation": "zēn, ana uḥibb alʿab kūra bas mā uḥibb atfarraj"
       },
       {
         "speaker": "learner",
         "ar": "وَبَعْدْ الْفِيلْمْ؟ بَنْرُوحْ الْعَشَا.",
-        "fa": "و بعد از فیلم؟ شام می‌رویم."
+        "fa": "و بعد از فیلم؟ شام می‌رویم.",
+        "pronunciation": "wa-baʿd il-fīlm? banrūḥ il-ʿasha"
       }
     ],
     "checks": [
@@ -2325,22 +2374,26 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "الْإِنْتَرْنِتْ بَطِيءْ الْيَوْمْ، وَمَا يِوْصَلْنِي الْإِيمَيْلْ.",
-        "fa": "اینترنت امروز کند است و ایمیل به من نمی‌رسد."
+        "fa": "اینترنت امروز کند است و ایمیل به من نمی‌رسد.",
+        "pronunciation": "il-intarnit baṭīʾ il-yōm, wa-mā yiwṣalni il-īmēl"
       },
       {
         "speaker": "learner",
         "ar": "أَرْفَعْ الصُّورَةْ عَلَى الْجِهَازْ، مُمْكِنْ تْصَوِّرْ الشَّاشَةْ؟",
-        "fa": "عکس را روی دستگاه بارگذاری می‌کنم، می‌شود از صفحه عکس بگیری؟"
+        "fa": "عکس را روی دستگاه بارگذاری می‌کنم، می‌شود از صفحه عکس بگیری؟",
+        "pronunciation": "arfaʿ iṣ-ṣūra ʿala il-jihāz, mumkin tṣawwir ish-shāsha?"
       },
       {
         "speaker": "partner",
         "ar": "الْبَطَّارِيَةْ خَلَصْ، أَرْسَلْ لَكْ رِسَالَةْ بَعْدْ مَا أَشْحِنْ.",
-        "fa": "باتری تمام شد، بعد از شارژ برایت پیام می‌فرستم."
+        "fa": "باتری تمام شد، بعد از شارژ برایت پیام می‌فرستم.",
+        "pronunciation": "il-baṭṭāriya khalaṣ, arsil lak risāla baʿd mā ashḥin"
       },
       {
         "speaker": "learner",
         "ar": "زَيْنْ، رَقْمِي فِي الْمِلَفْ، اتَّصِلْ بِي.",
-        "fa": "خوب، شماره‌ام در فایل است، با من تماس بگیر."
+        "fa": "خوب، شماره‌ام در فایل است، با من تماس بگیر.",
+        "pronunciation": "zēn, ragmi fil-milaff, ittaṣil bī"
       }
     ],
     "checks": [
@@ -2522,22 +2575,26 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "لَيْشْ مَا رُحْتْ أَمْسْ؟",
-        "fa": "چرا دیروز نرفتی؟"
+        "fa": "چرا دیروز نرفتی؟",
+        "pronunciation": "lēsh mā ruḥt ams?"
       },
       {
         "speaker": "learner",
         "ar": "مَا رُحْتْ لِأَنَّنِي كُنْتْ تَعْبَانْ، وَالْقَهْوَةْ حَارَّةْ بَسْ حِلْوَةْ.",
-        "fa": "نرفتم چون خسته بودم، و قهوه داغ است ولی خوشمزه."
+        "fa": "نرفتم چون خسته بودم، و قهوه داغ است ولی خوشمزه.",
+        "pronunciation": "mā ruḥt liʾannani kunt taʿbān, wil-gahwa ḥārra bas ḥilwa"
       },
       {
         "speaker": "partner",
         "ar": "وَغَدًا؟",
-        "fa": "و فردا؟"
+        "fa": "و فردا؟",
+        "pronunciation": "wa-ghadan?"
       },
       {
         "speaker": "learner",
         "ar": "مَا بَسِيرْ عَشَانْ عِنْدِي اِمْتِحَانْ، كِلْمَا تِتْكَلَّمْ كِثِيرْ تِتْعَلَّمْ أَكْثَرْ.",
-        "fa": "نمی‌روم چون امتحان دارم، هرچه بیشتر حرف بزنی بیشتر یاد می‌گیری."
+        "fa": "نمی‌روم چون امتحان دارم، هرچه بیشتر حرف بزنی بیشتر یاد می‌گیری.",
+        "pronunciation": "mā basīr ʿashān ʿindī imtiḥān, kilmā titkallam kithīr titʿallam akthar"
       }
     ],
     "checks": [
@@ -2718,32 +2775,38 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "السَّلَامُ عَلَيْكُمْ.",
-        "fa": "سلام بر شما."
+        "fa": "سلام بر شما.",
+        "pronunciation": "as-salāmu ʿalaykum"
       },
       {
         "speaker": "learner",
         "ar": "وَعَلَيْكُمُ السَّلَامْ، أَنَا سَعِيدْ، أَشْتَغِلْ فِي شَرِكَةْ، وَإِنْتَ؟",
-        "fa": "و بر شما سلام، من سعیدم، در شرکت کار می‌کنم، و تو؟"
+        "fa": "و بر شما سلام، من سعیدم، در شرکت کار می‌کنم، و تو؟",
+        "pronunciation": "wa-ʿalaykum is-salām, ana Saʿīd, ashtaghil fi sharika, wa-inta?"
       },
       {
         "speaker": "partner",
         "ar": "أَنَا مُحَمَّدْ، أَدْرُسْ الْعَرَبِي، وَشُو سَوِّيتْ فِي الْعُطْلَةْ؟",
-        "fa": "من محمد هستم، عربی می‌خوانم، و تو در تعطیلات چه کردی؟"
+        "fa": "من محمد هستم، عربی می‌خوانم، و تو در تعطیلات چه کردی؟",
+        "pronunciation": "ana Muḥammad, adrus il-ʿarabi, wa-shū sawwīt fil-ʿuṭla?"
       },
       {
         "speaker": "learner",
         "ar": "رُحْتْ الْجَبَلْ مَعْ الْعَايْلَةْ، وَكَانْ الْجَوْ زَيْنْ.",
-        "fa": "با خانواده رفتم کوه و هوا خوب بود."
+        "fa": "با خانواده رفتم کوه و هوا خوب بود.",
+        "pronunciation": "ruḥt il-jabal maʿ il-ʿāyla, w kān il-jō zēn"
       },
       {
         "speaker": "partner",
         "ar": "زَيْنْ، بَاجِرْ عِنْدِي اِجْتِمَاعْ، بَسْ بَعْدْ بُكْرَةْ فَاضِي، بِنْتِلَاقَى الْجُمُعَةْ السَّاعَةْ سِتَّةْ فِي الْقَهْوَةْ.",
-        "fa": "خوب، فردا جلسه دارم ولی پس‌فردا آزادم، جمعه ساعت شش در کافه می‌بینیم."
+        "fa": "خوب، فردا جلسه دارم ولی پس‌فردا آزادم، جمعه ساعت شش در کافه می‌بینیم.",
+        "pronunciation": "zēn, bājir ʿindī ijtimāʿ, bas baʿd bukra fāḍi, bintilāga il-jumʿa is-sāʿa sitta fil-gahwa"
       },
       {
         "speaker": "learner",
         "ar": "مَوْعِدْنَا ثَابِتْ، بَخْبِرْكْ إِذَا تَغَيَّرْ شَيْ.",
-        "fa": "قرارمان ثابت است، اگر چیزی عوض شد خبرت می‌کنم."
+        "fa": "قرارمان ثابت است، اگر چیزی عوض شد خبرت می‌کنم.",
+        "pronunciation": "mawʿidna thābit, bakhbirk idhā taghayyar shay"
       }
     ],
     "checks": [

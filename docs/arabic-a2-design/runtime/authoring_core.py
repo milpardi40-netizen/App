@@ -11,7 +11,7 @@ def add(number, module, goal, grammar, caution, production, rows, scene, listen,
     bank = [r.split(' | ') for r in rows.strip().splitlines()]
     turns = [r.split(' | ') for r in scene.strip().splitlines()]
     assert len(bank) == 8 and all(len(r) == 5 for r in bank), number
-    assert len(turns) == old['dialogueLength'] and all(len(r) == 2 for r in turns), number
+    assert len(turns) == old['dialogueLength'] and all(len(r) == 3 for r in turns), number
     LESSONS.append(dict(id=old['id'], number=number, module=module, title=old['title'],
                         unitId=old['unitId'], unitTitle=old['unitTitle'], unitTitleAr=old['unitTitleAr'],
                         sentenceIds=old['sentenceIds'], checks=old['checks'],

@@ -102,7 +102,7 @@ for index, p in enumerate(LESSONS):
         unitId=p['unitId'], unitTitle=p['unitTitle'], unitTitleAr=p['unitTitleAr'],
         subtitle=p['outcomeFa'], goal=p['outcomeFa'], situation='هدف: ' + p['outcomeFa'],
         teachingFa=teaching, sentences=rows,
-        dialogue=[dict(speaker='partner' if i % 2 == 0 else 'learner', ar=ar, fa=fa) for i, (ar, fa) in enumerate(p['scene'])],
+        dialogue=[dict(speaker='partner' if i % 2 == 0 else 'learner', ar=ar, fa=fa, pronunciation=pron) for i, (ar, fa, pron) in enumerate(p['scene'])],
         checks=checks,
     )
     SKILLS[p['id']] = skills
