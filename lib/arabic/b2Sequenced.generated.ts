@@ -220,22 +220,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "تَعْتَقِدْ الْعَوْلَمَةْ تِمْسَحْ هِوِيَّتْنَا؟",
-        "fa": "فکر می‌کنی جهانی‌شدن هویت ما را پاک می‌کند؟"
+        "fa": "فکر می‌کنی جهانی‌شدن هویت ما را پاک می‌کند؟",
+        "pronunciation": "tiʿtagid il-ʿawlama timsaḥ huwiyyatna?"
       },
       {
         "speaker": "learner",
         "ar": "لَا، بَسْ إِذَا مَا عَرَفْنَا أَصْلْنَا، يِمْكِنْ نِتْلَخْبَطْ.",
-        "fa": "نه، اما اگر اصل‌مان را نشناسیم، ممکن است سردرگم شویم."
+        "fa": "نه، اما اگر اصل‌مان را نشناسیم، ممکن است سردرگم شویم.",
+        "pronunciation": "lā, bas idhā mā ʿarafnā aṣlna, yimkin nitlakhbaṭ"
       },
       {
         "speaker": "partner",
         "ar": "وَكِيفْ نِحَافِظْ عَلَى التَّقَالِيدْ وَنِتْقَدِّمْ؟",
-        "fa": "و چطور سنت‌ها را نگه داریم و پیش برویم؟"
+        "fa": "و چطور سنت‌ها را نگه داریم و پیش برویم؟",
+        "pronunciation": "wa-kēf niḥāfiẓ ʿala it-tagālīd wa-nitgaddim?"
       },
       {
         "speaker": "learner",
         "ar": "نِحْتَرِمْ الْقَدِيمْ وَنِفْتَحْ الْبَابْ لِلْجَدِيدْ، بَدُونْ مَا نِلْغِي وِلَا وَاحِدْ مِنْهُمْ.",
-        "fa": "قدیم را محترم می‌شماریم و در را به روی تازه باز می‌کنیم، بدون اینکه هیچ‌کدام را لغو کنیم."
+        "fa": "قدیم را محترم می‌شماریم و در را به روی تازه باز می‌کنیم، بدون اینکه هیچ‌کدام را لغو کنیم.",
+        "pronunciation": "niḥtarim il-gadīm wa-niftaḥ il-bāb lil-jadīd, bidūn mā nilghī wala wāḥid minhum"
       }
     ],
     "checks": [
@@ -489,22 +493,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شِفْتْ الْخَبَرْ عَنْ الْمَشْرُوعْ الْجَدِيدْ؟",
-        "fa": "خبر پروژهٔ جدید را دیدی؟"
+        "fa": "خبر پروژهٔ جدید را دیدی؟",
+        "pronunciation": "shift il-khabar ʿan il-mashrūʿ il-jadīd?"
       },
       {
         "speaker": "learner",
         "ar": "شِفْتُهْ، بَسْ مَا شِفْتْ مَصْدَرْ مَوْثُوقْ لِسَّهْ.",
-        "fa": "دیدم، اما هنوز منبع معتبری ندیده‌ام."
+        "fa": "دیدم، اما هنوز منبع معتبری ندیده‌ام.",
+        "pronunciation": "shiftuh, bas mā shift maṣdar mawthūg lissah"
       },
       {
         "speaker": "partner",
         "ar": "مِنْ وَيْنْ تِعْرِفْ إِنْ الْخَبَرْ صَحِيحْ؟",
-        "fa": "از کجا می‌فهمی خبر درست است؟"
+        "fa": "از کجا می‌فهمی خبر درست است؟",
+        "pronunciation": "min wēn tiʿrif in il-khabar ṣaḥīḥ?"
       },
       {
         "speaker": "learner",
         "ar": "أَدَوَّرْ نَفْسْ الْخَبَرْ فِي مَوْقِعْ ثَانِي، وَإِذَا مَا لِقِيتْ، أَنْتَظِرْ بَيَانْ رَسْمِي.",
-        "fa": "همان خبر را در جای دیگری می‌جویم و اگر پیدا نکردم، منتظر بیانیهٔ رسمی می‌مانم."
+        "fa": "همان خبر را در جای دیگری می‌جویم و اگر پیدا نکردم، منتظر بیانیهٔ رسمی می‌مانم.",
+        "pronunciation": "adawwar nafs il-khabar fi mōgiʿ thāni, wa-idhā mā ligīt, antazir bayān rasmi"
       }
     ],
     "checks": [
@@ -759,22 +767,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "تَثِقْ فِي الذَّكَاءْ الِاصْطِنَاعِي فِي التَّشْخِيصْ الطِّبِّي؟",
-        "fa": "به هوش مصنوعی در تشخیص پزشکی اعتماد می‌کنی؟"
+        "fa": "به هوش مصنوعی در تشخیص پزشکی اعتماد می‌کنی؟",
+        "pronunciation": "tithig fidh-dhakāʾ il-iṣṭināʿi fit-tashkhīṣ iṭ-ṭibbi?"
       },
       {
         "speaker": "learner",
         "ar": "أَثِقْ فِيهْ كَأَدَاةْ، بَسْ الْقَرَارْ النِّهَائِي لَازِمْ يِكُونْ لِلدِّكْتُورْ.",
-        "fa": "به آن به‌عنوان ابزار اعتماد دارم، اما تصمیم نهایی باید برای پزشک باشد."
+        "fa": "به آن به‌عنوان ابزار اعتماد دارم، اما تصمیم نهایی باید برای پزشک باشد.",
+        "pronunciation": "athig fīh ka-adāt, bas il-garār in-nihāʾi lāzim yikūn lid-diktōr"
       },
       {
         "speaker": "partner",
         "ar": "وَمِنْ يِتَحَمَّلْ الْخَطَأْ؟",
-        "fa": "و چه کسی خطا را می‌پذیرد؟"
+        "fa": "و چه کسی خطا را می‌پذیرد؟",
+        "pronunciation": "wa-min yitḥammal il-khaṭaʾ?"
       },
       {
         "speaker": "learner",
         "ar": "الشَّرْكَةْ وَالْمُسْتَشْفَى، وَهَذَا لَازِمْ يِكُونْ مَكْتُوبْ فِي الْعَقْدْ.",
-        "fa": "شرکت و بیمارستان، و این باید در قرارداد نوشته شود."
+        "fa": "شرکت و بیمارستان، و این باید در قرارداد نوشته شود.",
+        "pronunciation": "ish-sharika wil-mustashfa, wa-hādha lāzim yikūn maktūb fil-ʿagd"
       }
     ],
     "checks": [
@@ -1035,22 +1047,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شُفْتْ تَقْرِيرْ الْمِيزَانِيَّةْ؟",
-        "fa": "گزارش بودجه را دیدی؟"
+        "fa": "گزارش بودجه را دیدی؟",
+        "pronunciation": "shift tagrīr il-mīzāniyya?"
       },
       {
         "speaker": "learner",
         "ar": "شِفْتُهْ: الْإِيرَادَاتْ زَادَتْ، بَسْ الْمَصَارِيفْ زَادَتْ أَكْثَرْ، فَالْمَكْسَبْ قِلِّ.",
-        "fa": "دیدم: درآمد بیشتر شد، اما هزینه بیشتر شد، پس سود کم شد."
+        "fa": "دیدم: درآمد بیشتر شد، اما هزینه بیشتر شد، پس سود کم شد.",
+        "pronunciation": "shiftuh: il-īrādāt zādat, bas il-maṣārīf zādat akthar, fal-maksab gill"
       },
       {
         "speaker": "partner",
         "ar": "شُو تِقْتَرِحْ؟",
-        "fa": "چه پیشنهاد می‌کنی؟"
+        "fa": "چه پیشنهاد می‌کنی؟",
+        "pronunciation": "shū tigtariḥ?"
       },
       {
         "speaker": "learner",
         "ar": "نِخَفِّضْ مَصَارِيفْ الشَّرَا بِنِسْبَةْ عَشَرَةْ بِالْمِئَةْ، وَنِحَافِظْ عَلَى التَّدْرِيبْ.",
-        "fa": "هزینه‌های خرید را ده درصد کم کنیم و آموزش را نگه داریم."
+        "fa": "هزینه‌های خرید را ده درصد کم کنیم و آموزش را نگه داریم.",
+        "pronunciation": "nikhaffiḍ maṣārīf ish-shara bi-nisbat ʿashara bil-miʾa, wa-niḥāfiẓ ʿala it-tadrīb"
       }
     ],
     "checks": [
@@ -1311,22 +1327,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شُو رَأْيِكْ فِي مَنْعْ الْبْلَاسْتِيكْ؟",
-        "fa": "نظرت دربارهٔ ممنوعیت پلاستیک چیست؟"
+        "fa": "نظرت دربارهٔ ممنوعیت پلاستیک چیست؟",
+        "pronunciation": "shū raʾyik fi manʿ il-blastīk?"
       },
       {
         "speaker": "learner",
         "ar": "أِؤَيِّدْهْ، بَسْ لَازِمْ بَدِيلْ رَخِيصْ، وِلَّا النَّاسْ تِتْعَذَّبْ.",
-        "fa": "حمایت می‌کنم، اما جایگزین ارزان لازم است، وگرنه مردم سختی می‌کشند."
+        "fa": "حمایت می‌کنم، اما جایگزین ارزان لازم است، وگرنه مردم سختی می‌کشند.",
+        "pronunciation": "aʾayyidh, bas lāzim badīl rakhīṣ, walla in-nās titʿadhdhab"
       },
       {
         "speaker": "partner",
         "ar": "وَالْمَصَانِعْ؟",
-        "fa": "و کارخانه‌ها؟"
+        "fa": "و کارخانه‌ها؟",
+        "pronunciation": "wil-maṣāniʿ?"
       },
       {
         "speaker": "learner",
         "ar": "لَازِمْ تِلْتَزِمْ بِحُدُودْ الِانْبِعَاثَاتْ، وَالْغَرَامَةْ تِكُونْ بِحَسَبْ الضَّرَرْ.",
-        "fa": "باید به سقف انتشارها پایبند باشند و جریمه به اندازهٔ خسارت باشد."
+        "fa": "باید به سقف انتشارها پایبند باشند و جریمه به اندازهٔ خسارت باشد.",
+        "pronunciation": "lāzim tiltazim biḥudūd il-inbiʿāthāt, wil-gharāma tikūn biḥasab iḍ-ḍarar"
       }
     ],
     "checks": [
@@ -1581,22 +1601,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "لِيشْ وَافَقْتْ عَلَى الْعَرْضْ بِسُرْعَةْ؟",
-        "fa": "چرا سریع با پیشنهاد موافقت کردی؟"
+        "fa": "چرا سریع با پیشنهاد موافقت کردی؟",
+        "pronunciation": "lēsh wāfagt ʿal il-ʿarḍ b-surʿa?"
       },
       {
         "speaker": "learner",
         "ar": "كُنْتْ تَعْبَانْ، وَالتَّعَبْ يْأَثِّرْ عَلَى الْقَرَارْ.",
-        "fa": "خسته بودم، و خستگی بر تصمیم اثر می‌گذارد."
+        "fa": "خسته بودم، و خستگی بر تصمیم اثر می‌گذارد.",
+        "pronunciation": "kunt taʿbān, wit-taʿab yʾaththir ʿal il-garār"
       },
       {
         "speaker": "partner",
         "ar": "شُو كُنْتْ تِسَوِّي لَوْ رْجِعْتْ؟",
-        "fa": "اگر برمی‌گشتی چه می‌کردی؟"
+        "fa": "اگر برمی‌گشتی چه می‌کردی؟",
+        "pronunciation": "shū kunt tisawwī law rjiʿt?"
       },
       {
         "speaker": "learner",
         "ar": "كَانْ لَازِمْ أَكْتَبْ الْخِيَارَاتْ عَلَى وَرَقْ وَأَسْأَلْ وَاحِدْ خَبِيرْ.",
-        "fa": "باید انتخاب‌ها را روی کاغذ می‌نوشتم و از یک آدم باتجربه می‌پرسیدم."
+        "fa": "باید انتخاب‌ها را روی کاغذ می‌نوشتم و از یک آدم باتجربه می‌پرسیدم.",
+        "pronunciation": "kān lāzim aktib il-khiyārāt ʿala warag wa-asʾal wāḥid khabīr"
       }
     ],
     "checks": [
@@ -1851,22 +1875,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "خَلَّصْتْ الْبَحْثْ؟",
-        "fa": "پژوهش را تمام کردی؟"
+        "fa": "پژوهش را تمام کردی؟",
+        "pronunciation": "khallaṣt il-baḥth?"
       },
       {
         "speaker": "learner",
         "ar": "خَلَّصْتْ الْجُزْءْ الْأَوَّلْ، بَسْ الْعَيِّنَةْ صَغِيرَةْ، فَمَا نِعُمِّمْ.",
-        "fa": "بخش اول را تمام کردم، اما نمونه کوچک است، پس تعمیم نمی‌دهیم."
+        "fa": "بخش اول را تمام کردم، اما نمونه کوچک است، پس تعمیم نمی‌دهیم.",
+        "pronunciation": "khallaṣt il-juzʾ il-awwal, bas il-ʿayyina ṣaghīra, famā niʿammim"
       },
       {
         "speaker": "partner",
         "ar": "شُو بْتِسَوِّي؟",
-        "fa": "چه می‌کنی؟"
+        "fa": "چه می‌کنی؟",
+        "pronunciation": "shū btisawwī?"
       },
       {
         "speaker": "learner",
         "ar": "أِزِيدْ الْعَيِّنَةْ وَأِقَارِنْ مَعَ دِرَاسَةْ ثَانْيَةْ قَبْلْ مَا أَنْشُرْ.",
-        "fa": "نمونه را بزرگ‌تر می‌کنم و پیش از انتشار با مطالعهٔ دیگری مقایسه می‌کنم."
+        "fa": "نمونه را بزرگ‌تر می‌کنم و پیش از انتشار با مطالعهٔ دیگری مقایسه می‌کنم.",
+        "pronunciation": "azīd il-ʿayyina wa-agārin maʿ dirāsat thānya gabl mā anshur"
       }
     ],
     "checks": [
@@ -2120,22 +2148,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "سِمِعْتْ عَنْ قَرَارْ نَقْلْ السُّوقْ؟",
-        "fa": "خبر تصمیم جابه‌جایی بازار را شنیدی؟"
+        "fa": "خبر تصمیم جابه‌جایی بازار را شنیدی؟",
+        "pronunciation": "simʿt ʿan garār nagl is-sūg?"
       },
       {
         "speaker": "learner",
         "ar": "سِمِعْتْ، بَسْ الْقَرَارْ اتَّخَذُوهْ بَدُونْ مَا يِسْأَلُوا أَهْلْ الْمِنْطَقَةْ.",
-        "fa": "شنیدم، اما تصمیم را بدون پرسیدن از اهالی محله گرفتند."
+        "fa": "شنیدم، اما تصمیم را بدون پرسیدن از اهالی محله گرفتند.",
+        "pronunciation": "simʿt, bas il-garār ittakhadhūh bidūn mā yisʾalū ahl il-minṭaga"
       },
       {
         "speaker": "partner",
         "ar": "شُو الْمَطْلُوبْ الْحِينْ؟",
-        "fa": "الان چه چیزی لازم است؟"
+        "fa": "الان چه چیزی لازم است؟",
+        "pronunciation": "shū il-maṭlūb il-ḥīn?"
       },
       {
         "speaker": "learner",
         "ar": "مُرَاجَعَةْ عِلْنِيَّةْ، وَمُحَاسَبَةْ لِلِّلِي وَقَّعُوا.",
-        "fa": "بازبینی علنی و پاسخ‌گویی کسانی که امضا کردند."
+        "fa": "بازبینی علنی و پاسخ‌گویی کسانی که امضا کردند.",
+        "pronunciation": "murājaʿa ʿilniyya, wa-muḥāsaba lillī waggaʿū"
       }
     ],
     "checks": [
@@ -2378,22 +2410,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شُو رَأْيِكْ فِي الْمَعْرَضْ الْجَدِيدْ؟",
-        "fa": "نظرت دربارهٔ نمایشگاه جدید چیست؟"
+        "fa": "نظرت دربارهٔ نمایشگاه جدید چیست؟",
+        "pronunciation": "shū raʾyik fil-maʿraḍ il-jadīd?"
       },
       {
         "speaker": "learner",
         "ar": "أِحْتَرِمْ الْجُهْدْ، بَسْ مَا كِلْ لَوْحَةْ تِحْكِي شَيْ.",
-        "fa": "تلاش را محترم می‌شمارم، اما هر تابلویی حرفی ندارد."
+        "fa": "تلاش را محترم می‌شمارم، اما هر تابلویی حرفی ندارد.",
+        "pronunciation": "aḥtarim il-juhd, bas mā kill lōḥa tiḥkī shay"
       },
       {
         "speaker": "partner",
         "ar": "وِلِيشْ؟",
-        "fa": "و چرا؟"
+        "fa": "و چرا؟",
+        "pronunciation": "wa-lēsh?"
       },
       {
         "speaker": "learner",
         "ar": "بَعْضْ اللَّوْحَاتْ تِحْتَاجْ شَرْحْ، وَالشَّرْحْ الْكَثِيرْ يِخَبِّي الْعَمَلْ.",
-        "fa": "برخی تابلوها به توضیح نیاز دارند، و توضیح زیاد خود اثر را پنهان می‌کند."
+        "fa": "برخی تابلوها به توضیح نیاز دارند، و توضیح زیاد خود اثر را پنهان می‌کند.",
+        "pronunciation": "baʿaḍ il-lōḥāt tiḥtāj sharḥ, wish-sharḥ il-kathīr yikhabbī il-ʿamal"
       }
     ],
     "checks": [
@@ -2641,22 +2677,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "مَا نِتَّفِقْ عَلَى الْمِيزَانِيَّةْ.",
-        "fa": "روی بودجه توافق نمی‌کنیم."
+        "fa": "روی بودجه توافق نمی‌کنیم.",
+        "pronunciation": "mā nittafig ʿal il-mīzāniyya"
       },
       {
         "speaker": "learner",
         "ar": "أِوَافِقْ عَلَى الزِّيَادَةْ، بَسْ بِشَرْطْ إِنْ نْبْدَأْ بِمَرْحَلَةْ وَاحْدَةْ.",
-        "fa": "با افزایش موافقم، اما به شرط اینکه با یک مرحله آغاز کنیم."
+        "fa": "با افزایش موافقم، اما به شرط اینکه با یک مرحله آغاز کنیم.",
+        "pronunciation": "awāfig ʿaz-ziyāda, bas bisharṭ in nidbaʾ bi-marḥalat wāḥda"
       },
       {
         "speaker": "partner",
         "ar": "وَمِنْ يِتْحَمَّلْ الْمَخَاطِرْ؟",
-        "fa": "و چه کسی ریسک‌ها را می‌پذیرد؟"
+        "fa": "و چه کسی ریسک‌ها را می‌پذیرد؟",
+        "pronunciation": "wa-min yitḥammal il-makhāṭir?"
       },
       {
         "speaker": "learner",
         "ar": "نِتْحَامَلْهَا مَعَ بَعْضْ، وَنِكْتَبْ كِلْ شَرْطْ فِي الِاتِّفَاقْ.",
-        "fa": "با هم می‌پذیریم و هر شرط را در توافق می‌نویسیم."
+        "fa": "با هم می‌پذیریم و هر شرط را در توافق می‌نویسیم.",
+        "pronunciation": "nitḥāmalha maʿ baʿaḍ, wa-niktib kill sharṭ fil-ittifāg"
       }
     ],
     "checks": [
@@ -2910,22 +2950,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "خَلَّصْتْ التَّقْرِيرْ؟",
-        "fa": "گزارش را تمام کردی؟"
+        "fa": "گزارش را تمام کردی؟",
+        "pronunciation": "khallaṣt it-tagrīr?"
       },
       {
         "speaker": "learner",
         "ar": "خَلَّصْتْ الْبَيَانَاتْ، بَسْ الِاسْتِنْتَاجْ يِحْتَاجْ مُرَاجَعَةْ.",
-        "fa": "داده‌ها را تمام کردم، اما استنتاج به بازبینی نیاز دارد."
+        "fa": "داده‌ها را تمام کردم، اما استنتاج به بازبینی نیاز دارد.",
+        "pronunciation": "khallaṣt il-bayānāt, bas il-istintāj yiḥtāj murājaʿa"
       },
       {
         "speaker": "partner",
         "ar": "لِيشْ؟",
-        "fa": "چرا؟"
+        "fa": "چرا؟",
+        "pronunciation": "lēsh?"
       },
       {
         "speaker": "learner",
         "ar": "لِأَنِّ الْعَيِّنَةْ صَغِيرَةْ، وَالِاسْتِنْتَاجْ الْقَوِي يِحْتَاجْ مَصْدَرْ ثَانِي.",
-        "fa": "چون نمونه کوچک است، و استنتاج قوی به منبع دومی نیاز دارد."
+        "fa": "چون نمونه کوچک است، و استنتاج قوی به منبع دومی نیاز دارد.",
+        "pronunciation": "li-ann il-ʿayyina ṣaghīra, wil-istintāj il-gawi yiḥtāj maṣdar thāni"
       }
     ],
     "checks": [
@@ -3173,22 +3217,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "وَصَلْتْ رِسَالَةْ مِنْ الْجِهَةْ؟",
-        "fa": "نامه‌ای از سازمان رسید؟"
+        "fa": "نامه‌ای از سازمان رسید؟",
+        "pronunciation": "waṣlat risāla min il-jiha?"
       },
       {
         "speaker": "learner",
         "ar": "وَصْلَتْ. يِطْلُبُوا مُسْتَنَدَاتْ إِضَافِيَّةْ خِلَالْ خَمْسَةْ أَيَّامْ.",
-        "fa": "رسید. مدارک اضافی ظرف پنج روز می‌خواهند."
+        "fa": "رسید. مدارک اضافی ظرف پنج روز می‌خواهند.",
+        "pronunciation": "waṣlat. yiṭlubū mustanadāt iḍāfiyya khilāl khamsat ayyām"
       },
       {
         "speaker": "partner",
         "ar": "نِرُدْ الْحِينْ؟",
-        "fa": "همین حالا پاسخ دهیم؟"
+        "fa": "همین حالا پاسخ دهیم؟",
+        "pronunciation": "nirudd il-ḥīn?"
       },
       {
         "speaker": "learner",
         "ar": "نُرْفِقْ الْمُسْتَنَدَاتْ وَنُؤَكِّدْ الِاسْتِلَامْ، وَنَكْتُبْ التَّارِيخْ وَرَقْمْ الْمَلَفْ.",
-        "fa": "مدارک را پیوست می‌کنیم، دریافت را تأیید می‌کنیم و تاریخ و شمارهٔ پرونده را می‌نویسیم."
+        "fa": "مدارک را پیوست می‌کنیم، دریافت را تأیید می‌کنیم و تاریخ و شمارهٔ پرونده را می‌نویسیم.",
+        "pronunciation": "nurfig il-mustanadāt wa-nuʾakkid il-istilām, wa-naktib it-tārīkh wa-ragm il-malaff"
       }
     ],
     "checks": [
@@ -3436,22 +3484,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "شُو تِعْرِفْ عَنْ الْأَفْعَالْ الْمُشْتَقَّةْ؟",
-        "fa": "از فعل‌های مشتق چه می‌دانی؟"
+        "fa": "از فعل‌های مشتق چه می‌دانی؟",
+        "pronunciation": "shū tiʿrif ʿan il-afʿāl il-mushtagga?"
       },
       {
         "speaker": "learner",
         "ar": "فِيهْ أَفْعَالْ بِزِيَادَةْ حَرْفْ، مِثْلْ انْفَتَحْ وَاتْنُوقِشْ، وَكِلْ وَاحِدْ يْغَيِّرْ الْمَعْنَى.",
-        "fa": "فعل‌هایی با افزودن حرف هست، مثل «انْفَتَحْ» و «اتْنُوقِشْ»، و هر کدام معنا را عوض می‌کند."
+        "fa": "فعل‌هایی با افزودن حرف هست، مثل «انْفَتَحْ» و «اتْنُوقِشْ»، و هر کدام معنا را عوض می‌کند.",
+        "pronunciation": "fīh afʿāl bi-ziyādat ḥarf, mithl infataḥ wa-itnūgish, wa-kill wāḥid yghayyir il-maʿna"
       },
       {
         "speaker": "partner",
         "ar": "أَعْطِينِي مِثَالْ مِنْ الْحَيَاةْ.",
-        "fa": "یک مثال از زندگی بده."
+        "fa": "یک مثال از زندگی بده.",
+        "pronunciation": "aʿṭīni mithāl min il-ḥayāt"
       },
       {
         "speaker": "learner",
         "ar": "الْمَشْرُوعْ اتْنُوقِشْ، بَعْدِينْ اتِّخِذْ قَرَارْ، وَالْقَرَارْ انْتَنْفَذْ.",
-        "fa": "پروژه بحث شد، بعد تصمیم گرفته شد، و تصمیم اجرا شد."
+        "fa": "پروژه بحث شد، بعد تصمیم گرفته شد، و تصمیم اجرا شد.",
+        "pronunciation": "il-mashrūʿ itnūgish, baʿdēn ittakhidh garār, wil-garār intanfadh"
       }
     ],
     "checks": [
@@ -3699,22 +3751,26 @@ export const ARABIC_B2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
       {
         "speaker": "partner",
         "ar": "نِبْدَأْ الْمُنَاظَرَةْ: الْمَبْنَى أَوْ الْمُعَلِّمْ؟",
-        "fa": "مناظره را شروع کنیم: ساختمان یا معلم؟"
+        "fa": "مناظره را شروع کنیم: ساختمان یا معلم؟",
+        "pronunciation": "nidbaʾ il-munāẓara: il-mabna aw il-muʿallim?"
       },
       {
         "speaker": "learner",
         "ar": "مِنْ وِجْهَةْ نَظَرِي الْمُعَلِّمْ أَهَمْ، بَسْ الْمَبْنَى يِسَاعِدْ إِذَا كَانْ مُجَهَّزْ.",
-        "fa": "از دیدگاه من معلم مهم‌تر است، اما ساختمان اگر مجهز باشد کمک می‌کند."
+        "fa": "از دیدگاه من معلم مهم‌تر است، اما ساختمان اگر مجهز باشد کمک می‌کند.",
+        "pronunciation": "min wijhat naẓari il-muʿallim ahamm, bas il-mabna ysāʿid idhā kān mujahhaz"
       },
       {
         "speaker": "partner",
         "ar": "وَالْخِلَافْ عَلَى التَّكْلِفَةْ؟",
-        "fa": "و اختلاف بر سر هزینه؟"
+        "fa": "و اختلاف بر سر هزینه؟",
+        "pronunciation": "wil-khilāf ʿalat-taklifa?"
       },
       {
         "speaker": "learner",
         "ar": "صَحِيحْ إِنَّهَا عَالْيَةْ، بَسْ نِقِيسْهَا عَلَى الْمَدَى الْبَعِيدْ، وَنِبْدَأْ بِمَرْحَلَةْ.",
-        "fa": "درست است که بالاست، اما آن را در بلندمدت می‌سنجیم و با یک مرحله شروع می‌کنیم."
+        "fa": "درست است که بالاست، اما آن را در بلندمدت می‌سنجیم و با یک مرحله شروع می‌کنیم.",
+        "pronunciation": "ṣaḥīḥ innaha ʿālya, bas nigīsha ʿalal-mada il-baʿīd, wa-nidbaʾ bi-marḥala"
       }
     ],
     "checks": [

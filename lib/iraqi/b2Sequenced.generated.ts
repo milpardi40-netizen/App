@@ -211,22 +211,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "تعتقد العولمة تمسح هويتنا؟",
-        "fa": "فکر می‌کنی جهانی‌شدن هویت ما را پاک می‌کند؟"
+        "fa": "فکر می‌کنی جهانی‌شدن هویت ما را پاک می‌کند؟",
+        "pronunciation": "TIT-ʿi-gid il-ʿaw-LA-ma TIM-saḥ hu-wiy-YIT-na?"
       },
       {
         "speaker": "learner",
         "ar": "لا، بس إذا ما عرفنا أصلنا، يمكن نتلخبط.",
-        "fa": "نه، اما اگر اصل‌مان را نشناسیم، ممکن است سردرگم شویم."
+        "fa": "نه، اما اگر اصل‌مان را نشناسیم، ممکن است سردرگم شویم.",
+        "pronunciation": "LĀ, bas I-dha mā ʿA-rif-na AṢ-il-na, YIM-kin nit-LAKH-baṭ"
       },
       {
         "speaker": "partner",
         "ar": "وشلون نحافظ على التقاليد ونتقدم؟",
-        "fa": "و چطور سنت‌ها را نگه داریم و پیش برویم؟"
+        "fa": "و چطور سنت‌ها را نگه داریم و پیش برویم؟",
+        "pronunciation": "w SHLŌN ni-ḤĀ-fiẓ ʿa-la it-ta-GĀ-līd w nit-GAD-dim?"
       },
       {
         "speaker": "learner",
         "ar": "نحترم القديم ونفتح الباب للجديد، بلا ما نلغي ولا واحد منهم.",
-        "fa": "قدیم را محترم می‌شماریم و در را به روی تازه باز می‌کنیم، بدون اینکه هیچ‌کدام را لغو کنیم."
+        "fa": "قدیم را محترم می‌شماریم و در را به روی تازه باز می‌کنیم، بدون اینکه هیچ‌کدام را لغو کنیم.",
+        "pronunciation": "niḤ-ti-rim il-ga-DĪM w NIF-taḥ il-BĀB lil-ja-DĪD, BLA mā NIL-ghi WA-la WĀ-ḥid MIN-hum"
       }
     ],
     "checks": [
@@ -486,22 +490,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شفت الخبر عن المشروع الجديد؟",
-        "fa": "خبر پروژهٔ جدید را دیدی؟"
+        "fa": "خبر پروژهٔ جدید را دیدی؟",
+        "pronunciation": "SHIFT il-KHA-bar ʿan il-MASH-rūʿ il-ja-DĪD?"
       },
       {
         "speaker": "learner",
         "ar": "شفتة، بس ما شفت مصدر موثوق لسه.",
-        "fa": "دیدم، اما هنوز منبع معتبری ندیده‌ام."
+        "fa": "دیدم، اما هنوز منبع معتبری ندیده‌ام.",
+        "pronunciation": "SHIF-ta, bas mā SHIFT MAṢ-dar maw-THŪG LIS-sa"
       },
       {
         "speaker": "partner",
         "ar": "من وين تعرف إن الخبر صحيح؟",
-        "fa": "از کجا می‌فهمی خبر درست است؟"
+        "fa": "از کجا می‌فهمی خبر درست است؟",
+        "pronunciation": "min WEIN TIT-ʿirf in il-KHA-bar ṢA-ḥīḥ?"
       },
       {
         "speaker": "learner",
         "ar": "أدوّر نفس الخبر بموقع ثاني، وإذا ما لگيت، أنتظر بيان رسمي.",
-        "fa": "همان خبر را در جای دیگری می‌جویم و اگر پیدا نکردم، منتظر بیانیهٔ رسمی می‌مانم."
+        "fa": "همان خبر را در جای دیگری می‌جویم و اگر پیدا نکردم، منتظر بیانیهٔ رسمی می‌مانم.",
+        "pronunciation": "a-DAW-wir nafs il-KHA-bar bi-MAW-giʿ THĀ-ni, w I-dha mā LIG-īt, AN-ta-ẓir ba-YĀN RAS-mi"
       }
     ],
     "checks": [
@@ -762,22 +770,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "تثق بالذكاء الاصطناعي بالتشخيص الطبي؟",
-        "fa": "به هوش مصنوعی در تشخیص پزشکی اعتماد می‌کنی؟"
+        "fa": "به هوش مصنوعی در تشخیص پزشکی اعتماد می‌کنی؟",
+        "pronunciation": "TITH-ig bidh-dha-KĀ il-iṣ-ṭi-NĀ-ʿi bit-tash-KHĪṢ iṭ-ṬIB-bi?"
       },
       {
         "speaker": "learner",
         "ar": "أثق بيه كأداة، بس القرار النهائي لازم يكون للدكتور.",
-        "fa": "به آن به‌عنوان ابزار اعتماد دارم، اما تصمیم نهایی باید برای پزشک باشد."
+        "fa": "به آن به‌عنوان ابزار اعتماد دارم، اما تصمیم نهایی باید برای پزشک باشد.",
+        "pronunciation": "Ā-thig BĪH ka-a-DĀ, bas il-ga-RĀR in-ni-HĀ-yi LĀ-zim yi-KŪN lid-DIK-tōr"
       },
       {
         "speaker": "partner",
         "ar": "ومنو يتحمل الخطأ؟",
-        "fa": "و چه کسی خطا را می‌پذیرد؟"
+        "fa": "و چه کسی خطا را می‌پذیرد؟",
+        "pronunciation": "w MAN-nu yit-ḤAM-mal il-KHA-ṭa?"
       },
       {
         "speaker": "learner",
         "ar": "الشركة والمستشفى، وهذا لازم يكون مكتوب بالعقد.",
-        "fa": "شرکت و بیمارستان، و این باید در قرارداد نوشته شود."
+        "fa": "شرکت و بیمارستان، و این باید در قرارداد نوشته شود.",
+        "pronunciation": "ish-SHAR-ka wil-mus-TASH-fa, w HA-tha LĀ-zim yi-KŪN mak-TŪB bil-ʿAGD"
       }
     ],
     "checks": [
@@ -1038,22 +1050,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شفت تقرير الميزانية؟",
-        "fa": "گزارش بودجه را دیدی؟"
+        "fa": "گزارش بودجه را دیدی؟",
+        "pronunciation": "SHIFT tag-RĪR il-mī-za-NĪ-ya?"
       },
       {
         "speaker": "learner",
         "ar": "شفتة: الإيرادات زادت، بس المصاريف زادت أكثر، فالمكسب قلّ.",
-        "fa": "دیدم: درآمد بیشتر شد، اما هزینه بیشتر شد، پس سود کم شد."
+        "fa": "دیدم: درآمد بیشتر شد، اما هزینه بیشتر شد، پس سود کم شد.",
+        "pronunciation": "SHIF-ta: il-ī-rā-DĀT ZĀ-dat, bas il-ma-ṣĀ-rīf ZĀ-dat AK-thar, fal-MAK-sab GALL"
       },
       {
         "speaker": "partner",
         "ar": "شنو تقترح؟",
-        "fa": "چه پیشنهاد می‌کنی؟"
+        "fa": "چه پیشنهاد می‌کنی؟",
+        "pronunciation": "SHI-nu TIG-ta-riḥ?"
       },
       {
         "speaker": "learner",
         "ar": "نخفّض مصاريف الشراء بنسبة عشرة بالمئة، ونحافظ على التدريب.",
-        "fa": "هزینه‌های خرید را ده درصد کم کنیم و آموزش را نگه داریم."
+        "fa": "هزینه‌های خرید را ده درصد کم کنیم و آموزش را نگه داریم.",
+        "pronunciation": "nKHAF-fiḍ ma-ṣĀ-rīf ish-SHAR-a bi-NIS-bat ʿASH-ra bil-MĪ-ya, w ni-ḤĀ-fiẓ ʿa-la it-tad-RĪB"
       }
     ],
     "checks": [
@@ -1308,22 +1324,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو رأيك بمنع البلاستيك؟",
-        "fa": "نظرت دربارهٔ ممنوعیت پلاستیک چیست؟"
+        "fa": "نظرت دربارهٔ ممنوعیت پلاستیک چیست؟",
+        "pronunciation": "SHI-nu RAʾ-yak bi-MANʿ il-blas-TĪK?"
       },
       {
         "speaker": "learner",
         "ar": "أأيده، بس لازم بديل رخيص، وإلا الناس تتعذب.",
-        "fa": "حمایت می‌کنم، اما جایگزین ارزان لازم است، وگرنه مردم سختی می‌کشند."
+        "fa": "حمایت می‌کنم، اما جایگزین ارزان لازم است، وگرنه مردم سختی می‌کشند.",
+        "pronunciation": "a-AY-yi-da, bas LĀ-zim ba-DĪL ra-KHĪṢ, w IL-la in-NĀS tit-ʿADH-dhab"
       },
       {
         "speaker": "partner",
         "ar": "والمصانع؟",
-        "fa": "و کارخانه‌ها؟"
+        "fa": "و کارخانه‌ها؟",
+        "pronunciation": "wil-ma-ṢĀ-niʿ?"
       },
       {
         "speaker": "learner",
         "ar": "لازم تلتزم بحدود الانبعاثات، والغرامة تكون بحسب الضرر.",
-        "fa": "باید به سقف انتشارها پایبند باشند و جریمه به اندازهٔ خسارت باشد."
+        "fa": "باید به سقف انتشارها پایبند باشند و جریمه به اندازهٔ خسارت باشد.",
+        "pronunciation": "LĀ-zim TIL-ta-zim bi-ḥu-DŪD il-in-bi-ʿĀ-THĀT, wil-gha-RĀ-ma ti-KŪN bi-ḤA-sab iḍ-ḌA-rar"
       }
     ],
     "checks": [
@@ -1578,22 +1598,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "ليش وافقت على العرض بسرعة؟",
-        "fa": "چرا سریع با پیشنهاد موافقت کردی؟"
+        "fa": "چرا سریع با پیشنهاد موافقت کردی؟",
+        "pronunciation": "LĒSH WĀ-fagt ʿa-la il-ʿARḍ bi-SUR-ʿa?"
       },
       {
         "speaker": "learner",
         "ar": "چنت تعبان، والتعب يأثر على القرار.",
-        "fa": "خسته بودم، و خستگی بر تصمیم اثر می‌گذارد."
+        "fa": "خسته بودم، و خستگی بر تصمیم اثر می‌گذارد.",
+        "pronunciation": "CHINT TAʿ-bān, wit-TA-ʿab YĀ-thir ʿa-la il-ga-RĀR"
       },
       {
         "speaker": "partner",
         "ar": "شنو چنت تسوي لو رجعت؟",
-        "fa": "اگر برمی‌گشتی چه می‌کردی؟"
+        "fa": "اگر برمی‌گشتی چه می‌کردی؟",
+        "pronunciation": "SHI-nu CHINT TIS-wi LAW RJIʿT?"
       },
       {
         "speaker": "learner",
         "ar": "چان لازم أكتب الخيارات على ورقة وأسأل واحد خبير.",
-        "fa": "باید انتخاب‌ها را روی کاغذ می‌نوشتم و از یک آدم باتجربه می‌پرسیدم."
+        "fa": "باید انتخاب‌ها را روی کاغذ می‌نوشتم و از یک آدم باتجربه می‌پرسیدم.",
+        "pronunciation": "CHĀN LĀ-zim AK-tib il-khi-yā-RĀT ʿa-la WA-ra-ga w AS-ʾal WĀ-ḥid kha-BĪR"
       }
     ],
     "checks": [
@@ -1848,22 +1872,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "خلّصت البحث؟",
-        "fa": "پژوهش را تمام کردی؟"
+        "fa": "پژوهش را تمام کردی؟",
+        "pronunciation": "KHAL-laṣt il-BA-ḥith?"
       },
       {
         "speaker": "learner",
         "ar": "خلّصت الجزء الأول، بس العينة صغيرة، فما نعمم.",
-        "fa": "بخش اول را تمام کردم، اما نمونه کوچک است، پس تعمیم نمی‌دهیم."
+        "fa": "بخش اول را تمام کردم، اما نمونه کوچک است، پس تعمیم نمی‌دهیم.",
+        "pronunciation": "KHAL-laṣt il-JUZ il-AW-wal, bas il-ʿAY-yi-na ṢGHĪ-ra, fa-mā ni-ʿAM-mim"
       },
       {
         "speaker": "partner",
         "ar": "شنو راح تسوي؟",
-        "fa": "چه می‌کنی؟"
+        "fa": "چه می‌کنی؟",
+        "pronunciation": "SHI-nu RĀḥ TIS-wi?"
       },
       {
         "speaker": "learner",
         "ar": "أزيد العينة وأقارن مع دراسة ثانية گبل ما أنشر.",
-        "fa": "نمونه را بزرگ‌تر می‌کنم و پیش از انتشار با مطالعهٔ دیگری مقایسه می‌کنم."
+        "fa": "نمونه را بزرگ‌تر می‌کنم و پیش از انتشار با مطالعهٔ دیگری مقایسه می‌کنم.",
+        "pronunciation": "a-ZĪD il-ʿAY-yi-na w a-GĀ-rin maʿ di-RĀ-sit THĀ-nya GIB-il mā AN-shur"
       }
     ],
     "checks": [
@@ -2117,22 +2145,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "سمعت عن قرار نقل السوق؟",
-        "fa": "خبر تصمیم جابه‌جایی بازار را شنیدی؟"
+        "fa": "خبر تصمیم جابه‌جایی بازار را شنیدی؟",
+        "pronunciation": "SIM-ʿit ʿan ga-RĀR NAG-il is-SŪG?"
       },
       {
         "speaker": "learner",
         "ar": "سمعت، بس القرار اتخذوه بلا ما يسألون أهل المنطقة.",
-        "fa": "شنیدم، اما تصمیم را بدون پرسیدن از اهالی محله گرفتند."
+        "fa": "شنیدم، اما تصمیم را بدون پرسیدن از اهالی محله گرفتند.",
+        "pronunciation": "SIM-ʿit, bas il-ga-RĀR it-TA-kha-thūh BLA mā YIS-ʾa-lūn AHL il-min-ṬA-ga"
       },
       {
         "speaker": "partner",
         "ar": "شنو المطلوب هسه؟",
-        "fa": "الان چه چیزی لازم است؟"
+        "fa": "الان چه چیزی لازم است؟",
+        "pronunciation": "SHI-nu il-MAT-lūb HIS-sa?"
       },
       {
         "speaker": "learner",
         "ar": "مراجعة علنية، ومحاسبة للي وقّعوا.",
-        "fa": "بازبینی علنی و پاسخ‌گویی کسانی که امضا کردند."
+        "fa": "بازبینی علنی و پاسخ‌گویی کسانی که امضا کردند.",
+        "pronunciation": "mu-RĀ-ja-ʿa ʿAL-ni-ya, w mu-ḤĀ-sa-ba LIL-li WAG-ga-ʿū"
       }
     ],
     "checks": [
@@ -2381,22 +2413,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو رأيك بالمعرض الجديد؟",
-        "fa": "نظرت دربارهٔ نمایشگاه جدید چیست؟"
+        "fa": "نظرت دربارهٔ نمایشگاه جدید چیست؟",
+        "pronunciation": "SHI-nu RAʾ-yak bil-MAʿ-raḍ il-ja-DĪD?"
       },
       {
         "speaker": "learner",
         "ar": "أحترم الجهد، بس مو كل لوحة تحچي شي.",
-        "fa": "تلاش را محترم می‌شمارم، اما هر تابلویی حرفی ندارد."
+        "fa": "تلاش را محترم می‌شمارم، اما هر تابلویی حرفی ندارد.",
+        "pronunciation": "AḤ-ti-rim il-JUHD, bas mū kull LŌ-ḥa TIT-ḥi-chi SHI"
       },
       {
         "speaker": "partner",
         "ar": "وليش؟",
-        "fa": "و چرا؟"
+        "fa": "و چرا؟",
+        "pronunciation": "w LĒSH?"
       },
       {
         "speaker": "learner",
         "ar": "بعض اللوحات تحتاج شرح، والشرح الكثير يخبي العمل.",
-        "fa": "برخی تابلوها به توضیح نیاز دارند، و توضیح زیاد خود اثر را پنهان می‌کند."
+        "fa": "برخی تابلوها به توضیح نیاز دارند، و توضیح زیاد خود اثر را پنهان می‌کند.",
+        "pronunciation": "BA-ʿaḍ il-LŌ-ḥāt TIT-ḥāj SHARḥ, wish-SHARḥ il-ka-THĪR YIKH-bi il-ʿA-mal"
       }
     ],
     "checks": [
@@ -2644,22 +2680,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "ما نتفق على الميزانية.",
-        "fa": "روی بودجه توافق نمی‌کنیم."
+        "fa": "روی بودجه توافق نمی‌کنیم.",
+        "pronunciation": "mā NIT-ti-fig ʿa-la il-mī-za-NĪ-ya"
       },
       {
         "speaker": "learner",
         "ar": "أوافق على الزيادة، بس بشرط إن نبدي بمرحلة وحدة.",
-        "fa": "با افزایش موافقم، اما به شرط اینکه با یک مرحله آغاز کنیم."
+        "fa": "با افزایش موافقم، اما به شرط اینکه با یک مرحله آغاز کنیم.",
+        "pronunciation": "awā-FIG ʿaz-zi-YĀ-da, bas bi-SHARṭ in NIB-di bi-MAR-ḥa-la WĀḥ-da"
       },
       {
         "speaker": "partner",
         "ar": "ومنو يتحمل المخاطر؟",
-        "fa": "و چه کسی ریسک‌ها را می‌پذیرد؟"
+        "fa": "و چه کسی ریسک‌ها را می‌پذیرد؟",
+        "pronunciation": "w MAN-nu yit-ḤAM-mal il-ma-KHĀ-ṭir?"
       },
       {
         "speaker": "learner",
         "ar": "نتحملها مع بعض، ونكتب كل شرط بالاتفاق.",
-        "fa": "با هم می‌پذیریم و هر شرط را در توافق می‌نویسیم."
+        "fa": "با هم می‌پذیریم و هر شرط را در توافق می‌نویسیم.",
+        "pronunciation": "nit-ḤAM-mal-ha maʿ BA-ʿaḍ, w NIK-tib kull SHARṭ bil-it-ti-FĀG"
       }
     ],
     "checks": [
@@ -2913,22 +2953,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "خلّصت التقرير؟",
-        "fa": "گزارش را تمام کردی؟"
+        "fa": "گزارش را تمام کردی؟",
+        "pronunciation": "KHAL-laṣt it-tag-RĪR?"
       },
       {
         "speaker": "learner",
         "ar": "خلّصت البيانات، بس الاستنتاج يحتاج مراجعة.",
-        "fa": "داده‌ها را تمام کردم، اما استنتاج به بازبینی نیاز دارد."
+        "fa": "داده‌ها را تمام کردم، اما استنتاج به بازبینی نیاز دارد.",
+        "pronunciation": "KHAL-laṣt il-ba-yā-NĀT, bas il-is-tin-TĀJ yi-ḤTĀJ mu-RĀ-ja-ʿa"
       },
       {
         "speaker": "partner",
         "ar": "ليش؟",
-        "fa": "چرا؟"
+        "fa": "چرا؟",
+        "pronunciation": "LĒSH?"
       },
       {
         "speaker": "learner",
         "ar": "لأن العينة صغيرة، والاستنتاج القوي يحتاج مصدر ثاني.",
-        "fa": "چون نمونه کوچک است، و استنتاج قوی به منبع دومی نیاز دارد."
+        "fa": "چون نمونه کوچک است، و استنتاج قوی به منبع دومی نیاز دارد.",
+        "pronunciation": "li-AN il-ʿAY-yi-na ṢGHĪ-ra, wil-is-tin-TĀJ il-GA-wi yi-ḤTĀJ MAṢ-dar THĀ-ni"
       }
     ],
     "checks": [
@@ -3170,22 +3214,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "وصلت رسالة من الجهة؟",
-        "fa": "نامه‌ای از سازمان رسید؟"
+        "fa": "نامه‌ای از سازمان رسید؟",
+        "pronunciation": "WAṢ-lat ri-SĀ-la min il-JI-ha?"
       },
       {
         "speaker": "learner",
         "ar": "وصلت. يطلبون مستندات إضافية خلال خمسة أيام.",
-        "fa": "رسید. مدارک اضافی ظرف پنج روز می‌خواهند."
+        "fa": "رسید. مدارک اضافی ظرف پنج روز می‌خواهند.",
+        "pronunciation": "WAṢ-lat. yiṭ-lu-BŪN mus-tan-DĀT i-ḍĀ-FI-ya khi-LĀL KHAM-sit ay-YĀM"
       },
       {
         "speaker": "partner",
         "ar": "نرد هسه؟",
-        "fa": "همین حالا پاسخ دهیم؟"
+        "fa": "همین حالا پاسخ دهیم؟",
+        "pronunciation": "NIR-id HIS-sa?"
       },
       {
         "speaker": "learner",
         "ar": "نرفق المستندات ونؤكد الاستلام، ونكتب التاريخ ورقم الملف.",
-        "fa": "مدارک را پیوست می‌کنیم، دریافت را تأیید می‌کنیم و تاریخ و شمارهٔ پرونده را می‌نویسیم."
+        "fa": "مدارک را پیوست می‌کنیم، دریافت را تأیید می‌کنیم و تاریخ و شمارهٔ پرونده را می‌نویسیم.",
+        "pronunciation": "NIR-fig il-mus-tan-DĀT w nu-AK-kid il-is-ti-LĀM, w NIK-tib it-tā-RĪKH w RAG-im il-MA-laf"
       }
     ],
     "checks": [
@@ -3427,22 +3475,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو تعرف عن الأفعال المشتقة؟",
-        "fa": "از فعل‌های مشتق چه می‌دانی؟"
+        "fa": "از فعل‌های مشتق چه می‌دانی؟",
+        "pronunciation": "SHI-nu TIT-ʿirf ʿan il-af-ʿĀL il-MUSH-tag-ga?"
       },
       {
         "speaker": "learner",
         "ar": "بيه أفعال بزيادة حرف، مثل انفتح وانتاقش، وكل واحد يغيّر المعنى.",
-        "fa": "فعل‌هایی با افزودن حرف هست، مثل «انفتح» و «انتاقش»، و هر کدام معنا را عوض می‌کند."
+        "fa": "فعل‌هایی با افزودن حرف هست، مثل «انفتح» و «انتاقش»، و هر کدام معنا را عوض می‌کند.",
+        "pronunciation": "BĪH af-ʿĀL bi-zi-YĀ-dit ḤARF, mithl in-FA-taḥ w in-TĀ-gash, w kull WĀ-ḥid YGHĀY-yir il-MAʿ-na"
       },
       {
         "speaker": "partner",
         "ar": "أعطيني مثال من الحياة.",
-        "fa": "یک مثال از زندگی بده."
+        "fa": "یک مثال از زندگی بده.",
+        "pronunciation": "aʿ-ṬĪ-ni MITH-āl min il-ḥa-YĀ"
       },
       {
         "speaker": "learner",
         "ar": "المشروع انتاقش، بعدين اتخذ قرار، والقرار انتنفذ.",
-        "fa": "پروژه بحث شد، بعد تصمیم گرفته شد، و تصمیم اجرا شد."
+        "fa": "پروژه بحث شد، بعد تصمیم گرفته شد، و تصمیم اجرا شد.",
+        "pronunciation": "il-MASH-rūʿ in-TĀ-gash, baʿ-DĒN it-TA-khidh ga-RĀR, wil-ga-RĀR in-TAN-fadh"
       }
     ],
     "checks": [
@@ -3689,22 +3741,26 @@ export const IRAQI_B2_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "نبدي المناظرة: المبنى أو المعلم؟",
-        "fa": "مناظره را شروع کنیم: ساختمان یا معلم؟"
+        "fa": "مناظره را شروع کنیم: ساختمان یا معلم؟",
+        "pronunciation": "NIB-di il-mu-NĀ-ẓa-ra: il-MAB-na AW il-MU-ʿal-lim?"
       },
       {
         "speaker": "learner",
         "ar": "من وجهة نظري المعلم أهم، بس المبنى يساعد إذا چان مجهز.",
-        "fa": "از دیدگاه من معلم مهم‌تر است، اما ساختمان اگر مجهز باشد کمک می‌کند."
+        "fa": "از دیدگاه من معلم مهم‌تر است، اما ساختمان اگر مجهز باشد کمک می‌کند.",
+        "pronunciation": "min WIJ-hit NA-ẓa-ri il-MU-ʿal-lim AH-amm, bas il-MAB-na YSĀ-ʿid I-dha CHĀN MU-jah-hiz"
       },
       {
         "speaker": "partner",
         "ar": "والخلاف على التكلفة؟",
-        "fa": "و اختلاف بر سر هزینه؟"
+        "fa": "و اختلاف بر سر هزینه؟",
+        "pronunciation": "wil-khi-LĀF ʿa-lat-tak-LI-fa?"
       },
       {
         "speaker": "learner",
         "ar": "صحيح إنها عالية، بس نقيسها على المدى البعيد، ونبدي بمرحلة.",
-        "fa": "درست است که بالاست، اما آن را در بلندمدت می‌سنجیم و با یک مرحله شروع می‌کنیم."
+        "fa": "درست است که بالاست، اما آن را در بلندمدت می‌سنجیم و با یک مرحله شروع می‌کنیم.",
+        "pronunciation": "ṢA-ḥīḥ IN-ha ʿĀL-ya, bas ni-GĪ-sha ʿa-lal-MA-da il-ba-ʿĪD, w NIB-di bi-MAR-ḥa-la"
       }
     ],
     "checks": [
