@@ -110,6 +110,11 @@
     "validate:arabic-b2": "node scripts/verify-arabic-b2.cjs",
     "build:arabic-b2-cefr": "node scripts/build-arabic-b2-cefr.cjs",
     "validate:arabic-b2-cefr": "node scripts/verify-arabic-b2-cefr.cjs",
+    "build:iraqi-c1": "python3 docs/iraqi-c1-design/runtime/generate.py",
+    "build:arabic-c1-practice": "node scripts/build-arabic-c1-practice.cjs",
+    "build:arabic-c1-cefr": "node scripts/build-arabic-c1-cefr.cjs",
+    "validate:arabic-c1": "node scripts/verify-arabic-c1.cjs",
+    "validate:arabic-c1-cefr": "node scripts/verify-arabic-c1-cefr.cjs",
     "validate:chat-media": "node scripts/verify-chat-media.cjs"
   },
   "dependencies": {

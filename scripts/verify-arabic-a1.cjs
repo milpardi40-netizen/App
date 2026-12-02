@@ -24,6 +24,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
  export * from './lib/arabic/a2Scope'; export * from './lib/arabic/a2Practice';
  export * from './lib/arabic/b1Scope'; export * from './lib/arabic/b1Practice';
  export * from './lib/arabic/b2Scope'; export * from './lib/arabic/b2Practice';
+ export * from './lib/arabic/c1Scope'; export * from './lib/arabic/c1Practice';
  export * from './lib/lessonAssessment'; export * from './lib/lessonEvidenceBank';
  export * from './lib/createCourseProgressStore'; export * as outcomes from './lib/lessonOutcomes';
  export * from './lib/reviewHistory'; export * from './lib/lessonDialoguePairs';
@@ -50,7 +51,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
   }
   ts.forEachChild(n,visit);
  }visit(ast);assert.equal(saves.length,2);assert.deepEqual(skills,['t','t']);
- assert.ok(screen.includes("const levelSkills = isB2 ? arabicB2Skills(lesson.id) : isB1 ? arabicB1Skills(lesson.id) : isA2 ? arabicA2Skills(lesson.id) : arabicA1Skills(lesson.id)"),'level-aware skills source');
+ assert.ok(screen.includes("const levelSkills = isC1 ? arabicC1Skills(lesson.id) : isB2 ? arabicB2Skills(lesson.id) : isB1 ? arabicB1Skills(lesson.id) : isA2 ? arabicA2Skills(lesson.id) : arabicA1Skills(lesson.id)"),'level-aware skills source');
  assert.ok(screen.includes("{levelSkills?.filter(t=>t.kind==='listening')")&&screen.includes("{levelSkills?.filter(t=>t.kind==='reading')"),'one skill renderer per kind, level aware');
  const uiSaves=saves.map(expression=>new Function('lesson','stage','sentenceIndex','revealed','evidencePassed','attempt','attemptEvidence','LESSON_STAGE_VERSION',...Object.keys(api),`return (${expression});`));
  const words=s=>s.replace(/[\u064b-\u065f\u0670ـ]/g,'').match(/[ء-ي]+/g)??[];
