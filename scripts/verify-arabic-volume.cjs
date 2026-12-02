@@ -42,7 +42,12 @@ for (const track of TRACKS) {
     let turns = 0;
     let passages = 0;
     let passageWords = 0;
-    const add = (text) => { for (const word of tokens(text)) { own.add(word); cumulative.add(word); } };
+    const blocks = [];
+    const add = (text) => {
+      const words = tokens(text);
+      blocks.push(new Set(words));
+      for (const word of words) { own.add(word); cumulative.add(word); }
+    };
 
     for (const lesson of bank) {
       for (const sentence of lesson.sentences || []) {
@@ -72,12 +77,17 @@ for (const track of TRACKS) {
       }
     }
 
+    // Recycling: how many times the input introduces each level target. The audit measured under
+    // two meets per target, so this is tracked next to the volume itself.
+    const meets = [...targets.keys()].map((word) => blocks.filter((block) => block.has(word)).length);
+    const recycling = meets.length ? Number((meets.reduce((sum, count) => sum + count, 0) / meets.length).toFixed(2)) : 0;
+    const metTwice = meets.filter((count) => count >= 2).length;
     const targetEntries = [...targets.values()].reduce((sum, count) => sum + count, 0);
     report.push({
       track: track.label, level: LEVEL_NAMES[levelId], lessons: bank.length, sentences, turns,
       passages, passageWords,
       uniqueWords: own.size, cumulativeWords: cumulative.size,
-      targets: targets.size, targetEntries,
+      targets: targets.size, targetEntries, recycling, metTwice,
     });
   }
 }
@@ -95,7 +105,7 @@ if (process.argv.includes('--write-baseline')) {
 for (const row of report) {
   const base = (BASELINE.rows || []).find((item) => item.track === row.track && item.level === row.level);
   assert.ok(base, `${row.track} ${row.level}: add the level to docs/arabic-volume-baseline.json`);
-  for (const field of ['lessons', 'sentences', 'turns', 'passages', 'uniqueWords', 'cumulativeWords', 'targets', 'targetEntries']) {
+  for (const field of ['lessons', 'sentences', 'turns', 'passages', 'uniqueWords', 'cumulativeWords', 'targets', 'targetEntries', 'recycling', 'metTwice']) {
     assert.ok(row[field] >= base[field], `${row.track} ${row.level}: ${field} fell from ${base[field]} to ${row[field]}`);
   }
 }
@@ -124,8 +134,8 @@ assert.ok(doc.includes('CEFR'), 'the volume document must compare against the CE
 
 // --- 4. Print the table so a regression is visible in CI logs.
 const pad = (value, width) => String(value).padEnd(width);
-console.log(`${pad('track', 8)}${pad('level', 8)}${pad('lessons', 8)}${pad('sents', 7)}${pad('turns', 7)}${pad('passages', 10)}${pad('unique', 8)}${pad('cumulative', 12)}${pad('targets', 9)}entries`);
+console.log(`${pad('track', 8)}${pad('level', 8)}${pad('lessons', 8)}${pad('sents', 7)}${pad('turns', 7)}${pad('passages', 10)}${pad('unique', 8)}${pad('cumulative', 12)}${pad('targets', 9)}${pad('entries', 9)}${pad('recycle', 9)}met>=2`);
 for (const row of report) {
-  console.log(`${pad(row.track, 8)}${pad(row.level, 8)}${pad(row.lessons, 8)}${pad(row.sentences, 7)}${pad(row.turns, 7)}${pad(row.passages, 10)}${pad(row.uniqueWords, 8)}${pad(row.cumulativeWords, 12)}${pad(row.targets, 9)}${row.targetEntries}`);
+  console.log(`${pad(row.track, 8)}${pad(row.level, 8)}${pad(row.lessons, 8)}${pad(row.sentences, 7)}${pad(row.turns, 7)}${pad(row.passages, 10)}${pad(row.uniqueWords, 8)}${pad(row.cumulativeWords, 12)}${pad(row.targets, 9)}${pad(row.targetEntries, 9)}${pad(row.recycling, 9)}${row.metTwice}`);
 }
 console.log(`Arabic volume measured: ${report.length} level tracks match or exceed docs/arabic-volume-baseline.json and every level adds new input.`);

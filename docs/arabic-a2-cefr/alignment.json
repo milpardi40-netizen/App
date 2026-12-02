@@ -36,7 +36,7 @@
         "avgSentenceTokens": 4.21,
         "maxSentenceTokens": 8,
         "targetExposureInSentences": 1.53,
-        "targetExposureInInput": 2.91,
+        "targetExposureInInput": 3.09,
         "targetsNeverInSentences": 0,
         "totalMinutes": 128
       },

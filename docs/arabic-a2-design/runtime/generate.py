@@ -4,6 +4,7 @@ from pathlib import Path
 from authoring import LESSONS
 from supplement import GLOSS, NOTES
 from extra import EXTRA
+from passages import EXTENDED
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
@@ -25,6 +26,10 @@ taught.update(w for s in B['taughtBefore']['a1'] for w in words(s))
 
 for index, p in enumerate(LESSONS):
     assert len(p['rows']) == 8
+    # Audit item 7: the two skill messages are the only place a level can grow text without
+    # touching the eight authored rows, so each lesson carries a longer authored version.
+    if p['id'] in EXTENDED:
+        p = {**p, **EXTENDED[p['id']]}
     old = next(l for l in B['lessons'] if l['id'] == p['id'])
     assert len(old['sentenceIds']) == 8
     rows = []
