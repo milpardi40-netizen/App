@@ -105,6 +105,9 @@ jobs:
           npm run validate:a11y
           npm run validate:requested-updates
 
+      - name: Verify the Arabic courses (Pre-A1 to C1, both varieties)
+        run: npm run validate:arabic
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:

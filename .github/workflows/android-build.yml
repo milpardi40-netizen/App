@@ -118,6 +118,9 @@ jobs:
           echo 'EXPO_PUBLIC_LANGUAGE_SCOPE=ru' >> "$GITHUB_ENV"
           echo 'MILO_ANDROID_ABIS=armeabi-v7a,arm64-v8a,x86,x86_64' >> "$GITHUB_ENV"
 
+      - name: Verify the Arabic courses (Pre-A1 to C1, both varieties)
+        run: npm run validate:arabic
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
