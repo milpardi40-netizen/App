@@ -8,10 +8,10 @@ import { englishA1Scaffold } from '@/lib/englishA1Scaffolding';
 import {englishLessonRoomPairs, englishA1Production, englishA1ProductionLabel, englishA1Skills} from '@/lib/englishA1Practice';
 import {isEnglishA1Core, ENGLISH_A1_ROOM_REVISION, englishA1SentenceRevision, englishA1ProductionRevision} from '@/lib/englishA1Scope';
 import StarterA1Skill from './StarterA1Skill';
+import { prepareLessonRestart } from '@/lib/lessonRestart';
+import { resetLessonChunks } from '@/lib/lessonChunks';
 import { speakOperator } from '@/lib/operatorSpeech';
 import { practicalRoomRevision } from '@/lib/languages/preA1Practical/balanceRevision';
-import { resetLessonChunks } from '@/lib/lessonChunks';
-import { prepareLessonRestart } from '@/lib/lessonRestart';
 import {LessonGenderCard, SentenceGenderLabel} from './LessonGenderCard';
 import { addPracticeActivity } from '@/lib/practiceActivity';
 import { localDay } from '@/lib/reviewHistory';
@@ -32,13 +32,6 @@ import { FitScrollView, lessonScrollOffset } from '@/components/FitScrollView';
 import { useFirstTimeHint } from '@/lib/useFirstTimeHint';
 import { GrammarNoteCard, GrammarPatternCard, GrammarStageHeader } from '@/components/GrammarUsage';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
-import {
-  RecordingPresets,
-  requestRecordingPermissionsAsync,
-  setAudioModeAsync,
-  useAudioRecorder,
-  useAudioRecorderState,
-} from 'expo-audio';
 import { Headphones, MessageCircle, Mic2, RefreshCw, RotateCcw, Sparkles, Square, Volume2 } from 'lucide-react-native';
 import ReadingFirstBlock from '@/components/ReadingFirstBlock';
 import ProductionTask from '@/components/ProductionTask';
@@ -48,7 +41,7 @@ import { bandReadinessForLevel } from '@/lib/content/readiness';
 
 import { addSentenceToReview, completeSentenceLesson, getDueReviewCards } from '@/lib/courseProgress';
 import { useSpeakAutoAdvance } from '@/lib/useSpeakAutoAdvance';
-import { evaluateSpokenSentence, type SpeechEvaluation } from '@/lib/speechPractice';
+import type { SpeechEvaluation } from '@/lib/speechPractice';
 import { Colors } from '@/lib/theme';
 import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { toPersianDigits } from '@/lib/format';
@@ -71,7 +64,6 @@ import { loadStudy, saveLessonSession, resetLessonSession, freshSession, withStu
 import { loadSupplement } from '@/lib/englishSupplement/progress';
 import { englishEvidenceFor, currentEnglishEvidenceComplete } from '@/lib/lessonEvidenceBank';
 import { useEnglishStudyTimer } from '@/components/useEnglishStudyTimer';
-import { PAID_AI_ENABLED, PAID_AI_DISABLED_MESSAGE } from '@/lib/paidAI';
 import { ENGLISH_NATURAL_SPEECH_RATE, ENGLISH_NORMAL_SPEECH_RATE, ENGLISH_SLOW_SPEECH_RATE, playResponsiveSpeech, stopResponsiveSpeech, warmSpeech } from '@/lib/responsiveSpeech';
 import { ensureRecordedAudio } from '@/lib/content/coreAudio';
 import { nextLessonInOrder, previousSentenceIndex } from '@/lib/englishLessonNavigation';
@@ -144,14 +136,17 @@ export default function SentenceLessonScreen() {
   const [sessionReady,setSessionReady]=useState(false);
   const [invalidLesson,setInvalidLesson]=useState(false);
   const [sessionError,setSessionError]=useState('');
-  const [resetting, setResetting] = useState(false);
   const [reload, setReload] = useState(0);
+  const [resetting, setResetting] = useState(false);
   const [attemptEvidence, setAttemptEvidence] = useState<Record<string, boolean> | undefined>();
   const completing=useRef(false);
   const loadedLesson=useRef<string|null>(null);
   const attempt = useRef<LessonAttempt | undefined>(undefined);
   const resettingRef = useRef(false);
   const screenRun = useRef(0);
+  /** Failed session writes are retried before they are ever shown, so one bad write cannot lock the lesson. */
+  const saveRetries = useRef(0);
+  const [saveRetry, setSaveRetry] = useState(0);
   const [audioNotice, setAudioNotice] = useState('');
   const [micReadyKey, setMicReadyKey] = useState<string | null>(null);
   const narratorTokenRef = useRef(0);
@@ -174,9 +169,10 @@ export default function SentenceLessonScreen() {
     assessmentResult.current = null;
     loadedLesson.current = null;
     resettingRef.current = false;
+    setResetting(false);
+    saveRetries.current = 0;
     setAudioNotice('');
     setSessionError('');
-    setResetting(false);
     setSessionReady(false);
     setInvalidLesson(!!id && !getSentenceLesson(id));
     if (id && !getSentenceLesson(id)) return;
@@ -217,13 +213,21 @@ export default function SentenceLessonScreen() {
     const run = screenRun.current;
     if (sessionReady && loadedLesson.current === lesson.id && !completing.current && !resettingRef.current && !sessionError) {
       void saveLessonSession(lesson.id, { stageVersion: LESSON_STAGE_VERSION, stage, sentenceIndex, revealed, evidencePassed, attempt: attempt.current, attemptEvidence })
-        .then(() => { if (currentSave && screenRun.current === run) setSessionError(''); })
-        .catch(() => { if (currentSave && screenRun.current === run) setSessionError('جلسه ذخیره نشد؛ درس را دوباره باز کنید.'); });
+        .then(() => { saveRetries.current = 0; if (currentSave && screenRun.current === run) setSessionError(''); })
+        // A single failed write used to disable every button for the rest of the lesson:
+        // nothing retried, so «جلسه ذخیره نشد» could only be cleared by leaving the screen.
+        .catch(() => {
+          if (!currentSave || screenRun.current !== run) return;
+          if (saveRetries.current < 3) {
+            saveRetries.current += 1;
+            setTimeout(() => { if (currentSave) setSaveRetry(value => value + 1); }, 1200 * saveRetries.current);
+            return;
+          }
+          setSessionError('جلسه ذخیره نشد؛ درس را دوباره باز کنید.');
+        });
     }
     return () => { currentSave = false; };
-  }, [lesson.id, sessionReady, stage, sentenceIndex, revealed, evidencePassed, attemptEvidence, resetting, sessionError]);
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
-  const recorderState = useAudioRecorderState(recorder, 250);
+  }, [lesson.id, sessionReady, stage, sentenceIndex, revealed, evidencePassed, attemptEvidence, sessionError, saveRetry]);
   const [evaluatingSpeech, setEvaluatingSpeech] = useState(false);
   const [speechResult, setSpeechResult] = useState<SpeechEvaluation | null>(null);
   const [speechError, setSpeechError] = useState<string | null>(null);
@@ -331,10 +335,6 @@ export default function SentenceLessonScreen() {
     const run = ++screenRun.current;
     void stopResponsiveSpeech();
     try {
-      if (recorderState.isRecording) {
-        await recorder.stop();
-        await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-      }
       await resetLessonChunks(lesson.id);
       setDoneChunks([]);
       const state = await resetLessonSession(lesson.id);
@@ -362,56 +362,9 @@ export default function SentenceLessonScreen() {
       }
     }
   };
-  const startSpeechPractice = async () => {
-    if (resettingRef.current || !PAID_AI_ENABLED) { if (!resettingRef.current) setSpeechError(PAID_AI_DISABLED_MESSAGE); return; }
-    const run = screenRun.current;
-    try {
-      setSpeechError(null);
-      setSpeechResult(null);
-      await stopResponsiveSpeech();
-      const permission = await requestRecordingPermissionsAsync();
-      if (screenRun.current !== run) return;
-      if (!permission.granted) {
-        setSpeechError('برای تمرین گفتاری، اجازه استفاده از میکروفن را فعال کنید.');
-        return;
-      }
-      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
-      await recorder.prepareToRecordAsync();
-      if (screenRun.current !== run) {
-        await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-        return;
-      }
-      recorder.record();
-    } catch {
-      if (screenRun.current === run) setSpeechError('ضبط صدا شروع نشد. دوباره تلاش کنید.');
-    }
-  };
-
-  const stopAndEvaluateSpeech = async () => {
-    if (!PAID_AI_ENABLED) { setSpeechError(PAID_AI_DISABLED_MESSAGE); return; }
-    if (!recorderState.isRecording || evaluatingSpeech || resettingRef.current) return;
-    const run = screenRun.current;
-    try {
-      await recorder.stop();
-      await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-      if (screenRun.current !== run) return;
-      if (!recorder.uri) throw new Error('Recording URI is missing');
-      setEvaluatingSpeech(true);
-      setSpeechError(null);
-      const result = await evaluateSpokenSentence(recorder.uri, current.en);
-      if (screenRun.current === run) {
-        setSpeechResult(result);
-        if (result.recognized.trim()) void addPracticeActivity('en', localDay(), { spoken: 1, scoreSum: result.score }).catch(() => undefined);
-      }
-    } catch (cause) {
-      if (screenRun.current === run) setSpeechError(cause instanceof Error && cause.message !== 'Recording URI is missing' ? cause.message : 'صدای شما بررسی نشد. دوباره تلاش کنید.');
-    } finally {
-      if (screenRun.current === run) setEvaluatingSpeech(false);
-    }
-  };
 
   const selectListeningSentence = (index: number) => {
-    if (recorderState.isRecording || evaluatingSpeech) return;
+    if (evaluatingSpeech) return;
     setSentenceIndex(index);
     setSpeechResult(null);
     setSpeechError(null);
@@ -441,7 +394,7 @@ export default function SentenceLessonScreen() {
     return autoRead(
       lesson.sentences.length,
       index => new Promise<void>(resolve => {
-        if (recorderState.isRecording || evaluatingSpeech) { resolve(); return; }
+        if (evaluatingSpeech) { resolve(); return; }
         let settled = false;
         const done = () => { if (!settled) { settled = true; resolve(); } };
         setSentenceIndex(index);
@@ -466,7 +419,7 @@ export default function SentenceLessonScreen() {
   }, [stage, lesson.id, listenRun]);
 
   const restartListening = () => {
-    if (recorderState.isRecording || evaluatingSpeech) return;
+    if (evaluatingSpeech) return;
     void stopResponsiveSpeech();
     setSentenceIndex(0);
     setSpeechResult(null);
@@ -554,7 +507,7 @@ export default function SentenceLessonScreen() {
   return (
     <View style={styles.root} onTouchStart={timer.interact}>
       {resetting && <Text accessibilityLiveRegion="polite" style={styles.stageDesc}>در حال ذخیرهٔ شروع مجدد…</Text>}
-      <FitScrollView ref={lessonScrollRef} variant={stage === 6 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} pointerEvents={resetting ? 'none' : 'auto'} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <FitScrollView ref={lessonScrollRef} variant={stage === 6 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <View onLayout={event => { const h = event.nativeEvent.layout.height; contentOffsetRef.current = h; setHeaderSpacer(Math.round(h)); }}>
       <CourseLessonHeader title={lesson.title} stage={stage} progress={progressPercent} steps={stages} colors={ENGLISH_LEVEL_GRADIENTS[courseLevel.id]} backFallback="/lang">
         {chunks.chunked ? <View style={styles.chunkBar}>
@@ -564,6 +517,7 @@ export default function SentenceLessonScreen() {
       </CourseLessonHeader>
 
       {!!(sessionError || timer.error) && <Text style={styles.speechError}>{sessionError || timer.error}</Text>}
+      {!!sessionError && <Pressable accessibilityRole="button" onPress={() => { saveRetries.current = 0; setSessionError(''); setSaveRetry(value => value + 1); }}><Text style={styles.stageTitle}>تلاش دوباره برای ذخیره</Text></Pressable>}
       </View>
       <View style={styles.content} onLayout={event => setStageHeight(Math.round(event.nativeEvent.layout.height))}>
         {stage === 0 && (
@@ -638,7 +592,7 @@ export default function SentenceLessonScreen() {
             <View style={styles.speechPractice}>
               <Text style={styles.speechTitle}>جملهٔ انتخاب‌شده</Text>
               <Text style={styles.speechSentence}>{current.en}</Text>
-              <EnglishSpeechRateControls onPlay={rate => speak(current.en, rate)} disabled={recorderState.isRecording || evaluatingSpeech} />
+              <EnglishSpeechRateControls onPlay={rate => speak(current.en, rate)} disabled={evaluatingSpeech} />
               {!!audioNotice && <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.speechError}>{audioNotice}</Text>}
 
               <SpeakCheck

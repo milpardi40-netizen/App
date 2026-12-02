@@ -80,7 +80,10 @@ const lesson = read('components/EnglishLessonRoute.tsx');
 const emmaRoute = read('app/conversations/emma.tsx');
 const human = read('features/chat/screens/HumanConversation.tsx');
 const voiceAnswer = read('components/VoiceAnswerInput.tsx');
-check(/if\s*\([^)]*!\s*PAID_AI_ENABLED[^)]*\)[\s\S]*?return;[\s\S]*?requestRecordingPermissionsAsync\(\)/.test(lesson), 'English lesson blocks before requesting the microphone permission');
+// 2026-12-02: the lesson screen no longer builds an audio recorder for the disabled paid-AI
+// path, so the rule is now the strongest form of itself: this screen never asks for the mic
+// for that path at all (device speech recognition lives in SpeakCheck, not here).
+check(!/requestRecordingPermissionsAsync\s*\(/.test(lesson), 'English lesson never requests microphone permission for the disabled paid-AI path');
 check(/SpeakDrill/.test(lesson) && /SpeakCheck/.test(read('components/SpeakDrill.tsx')) && /ExpoSpeechRecognitionModule/.test(read('components/SpeakCheck.tsx')), 'the lesson speaking checkpoint scores on-device recognition instead of paid AI');
 check(voiceAnswer.indexOf('requireOnlineAudioEnabled()') !== -1
   && voiceAnswer.indexOf('requireOnlineAudioEnabled()') < voiceAnswer.indexOf('requestPermissionsAsync'),
