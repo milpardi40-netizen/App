@@ -17,13 +17,8 @@ export default function DailyPlanCard({ steps, onOpen, accent = '#4338CA' }: {
   onOpen: (step: DailyPlanStep) => void;
   accent?: string;
 }) {
-  const doneCount = steps.filter(step => step.done).length;
   return (
     <View style={styles.card}>
-      <View style={styles.head}>
-        <Text style={styles.title}>برنامهٔ امروز</Text>
-        <View style={styles.counter}><Text style={styles.counterText}>{doneCount} از {steps.length}</Text></View>
-      </View>
       {steps.map(step => {
         const Icon = ICONS[step.id] ?? BookOpen;
         return (
@@ -49,17 +44,13 @@ export default function DailyPlanCard({ steps, onOpen, accent = '#4338CA' }: {
 }
 
 const styles = StyleSheet.create({
-  card: { width: '100%', borderRadius: 20, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0', padding: 14, gap: 8 },
-  head: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontFamily: Typography.fontFamily, fontSize: 15, color: '#0F172A', writingDirection: 'rtl' },
-  counter: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, backgroundColor: '#EEF2FF' },
-  counterText: { fontFamily: Typography.fontFamily, fontSize: 11, color: '#3730A3', writingDirection: 'rtl' },
-  row: { flexDirection: 'row-reverse', alignItems: 'center', gap: 10, paddingVertical: 9, paddingHorizontal: 8, borderRadius: 14, backgroundColor: '#F8FAFC' },
+  card: { width: '100%', borderRadius: 20, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8E3DA', padding: 10, gap: 6 },
+  row: { flexDirection: 'row-reverse', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 10, borderRadius: 14, backgroundColor: '#FAF9F6', borderWidth: 1, borderColor: '#F0EDE6' },
   pressed: { opacity: 0.85 },
   icon: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#EEF2FF', alignItems: 'center', justifyContent: 'center' },
   iconDone: { backgroundColor: '#DCFCE7' },
   copy: { flex: 1, alignItems: 'flex-end', gap: 1 },
-  rowTitle: { fontFamily: Typography.fontFamily, fontSize: 13, color: '#0F172A', writingDirection: 'rtl' },
+  rowTitle: { fontFamily: Typography.boldFontFamily, fontSize: 12.5, color: '#191919', writingDirection: 'rtl' },
   rowTitleDone: { color: '#64748B', textDecorationLine: 'line-through' },
-  rowDetail: { fontFamily: Typography.fontFamily, fontSize: 10, color: '#64748B', textAlign: 'right', writingDirection: 'rtl' },
+  rowDetail: { fontFamily: Typography.fontFamily, fontSize: 10.5, color: '#595959', textAlign: 'right', writingDirection: 'rtl' },
 });

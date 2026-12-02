@@ -96,11 +96,34 @@ export function buildLevelSupplement(pool: ReturnType<typeof levelPool>, levelId
 }
 
 /**
- * «گرم‌کردن کامل سطح» — one warm-up item from EVERY lesson of the level (not a random sample),
- * so the round walks through the whole level in order; a fresh paper each day.
+ * «مرور کامل سطح» — the level-end consolidation station. Every lesson of the level contributes
+ * LEVEL_REVIEW_ITEMS_PER_LESSON hits, in the registry order of the level, so the pass covers
+ * the whole level instead of a sample; a fresh paper each attempt. Not a test: no pass mark,
+ * retries allowed, and the result names the lessons that deserve another look.
  */
-export function buildLevelWarmUp(allLessons: readonly LevelLesson[], levelId: LevelId): PracticeItem[] {
+export const LEVEL_REVIEW_ITEMS_PER_LESSON = 2;
+const reviewKeyFor = (courseId: string) => `milo.${courseId}.levelReview.v1`;
+export interface LevelReviewRecord { bestPercent: number; lastPercent: number; attempts: number; lastAt: string; completedAt?: string; weakLessonIds: string[] }
+export type LevelReviewState = Partial<Record<LevelId, LevelReviewRecord>>;
+
+export async function loadLevelReviews(courseId: string): Promise<LevelReviewState> {
+  try { const raw = await AsyncStorage.getItem(reviewKeyFor(courseId)); return raw ? JSON.parse(raw) as LevelReviewState : {}; } catch { return {}; }
+}
+export async function saveLevelReview(courseId: string, levelId: LevelId, percent: number, weakLessonIds: readonly string[]): Promise<LevelReviewRecord> {
+  const state = await loadLevelReviews(courseId);
+  const previous = state[levelId];
+  const now = new Date().toISOString();
+  const record: LevelReviewRecord = {
+    bestPercent: Math.max(previous?.bestPercent ?? 0, percent), lastPercent: percent, attempts: (previous?.attempts ?? 0) + 1, lastAt: now,
+    completedAt: previous?.completedAt ?? now,
+    weakLessonIds: [...weakLessonIds],
+  };
+  try { await AsyncStorage.setItem(reviewKeyFor(courseId), JSON.stringify({ ...state, [levelId]: record })); notifyLearningChange(); } catch { /* local only */ }
+  return record;
+}
+
+export function buildLevelReview(allLessons: readonly LevelLesson[], levelId: LevelId, attempt: number): PracticeItem[] {
   const lessons = allLessons.filter(lesson => lesson.levelId === levelId);
-  const salt = `level-warmup-${dayKey()}`;
-  return lessons.flatMap((lesson, index) => buildLessonPractice(lesson, { count: 1, kinds: index % 4 === 3 ? ['match'] : WARM_UP_KINDS, seedSalt: salt }));
+  const salt = `level-review-${attempt}`;
+  return lessons.flatMap((lesson, index) => buildLessonPractice(lesson, { count: LEVEL_REVIEW_ITEMS_PER_LESSON, kinds: index % 4 === 3 ? ['match'] : WARM_UP_KINDS, seedSalt: salt }));
 }

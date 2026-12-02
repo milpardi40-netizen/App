@@ -5,11 +5,14 @@ const ts = require('typescript');
 const esbuild = require('esbuild');
 const React = require('react');
 const digest = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
+// 2026-11-29: the level-end celebration CTA now opens «مرور کامل سطح» (mode: 'review') instead of the
+// removed warm-up; no speech, microphone or navigation control flow changed — the pinned digest rolls
+// forward for that one route string only (Russian, Turkish, Starter, English). Arabic untouched.
 const handlerHashes = {
-  'components/RussianLesson.tsx': '5e919c92cfd9281fac5ed3efb72d544b2c55f53d05907ba5051643e48b657414',
-  'components/TurkishLesson.tsx': 'a61032187bbe049925306cfe04a571686f38066f6fed0cadcfcfeceb47898993',
-  'components/StarterLesson.tsx': 'e271f14a0d07fb79e7014faf1628c469289492a69b733cb87387f389dca80e4f',
-  'components/EnglishLessonRoute.tsx': '874449d95c054bcf922b96c8ac2bb2d5531a7bd331d49db92f91b94953814a3a',
+  'components/RussianLesson.tsx': '9f372da865e89d9ba09741ca041b5964509797cafd32bf9d962a87942ae62976',
+  'components/TurkishLesson.tsx': '9579c019fdc5766b44d96906e33d89657153bddbf4d2881e28b6a952740b6c2f',
+  'components/StarterLesson.tsx': '6477814c4a6c9e3922a8dabaffd8df3064c3b35c9a72109c4af07c9084e49481',
+  'components/EnglishLessonRoute.tsx': 'b5a5d735ac06d7e9abfb43d48b70dbe246775729b03e3c93547382f7abd97243',
   'components/arabic/ArabicLessonScreen.tsx': 'e85544ddf2316dcf6e8e8c00f678f9b9a55ca687be73f975cb182d821427163d',
 };
 (async () => {

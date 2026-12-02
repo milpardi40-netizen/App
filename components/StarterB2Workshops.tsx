@@ -2,7 +2,7 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import {useEffect,useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
 import {b2Workshops,type B2Workshop} from '@/lib/languages/b2Workshops';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {playStarterSpeech,stopStarterSpeech} from '@/lib/starterSpeech';
 import { narrationRate } from '@/lib/narration';
 import {Typography} from '@/lib/theme';
@@ -12,7 +12,7 @@ import StarterOralSelfReview from '@/components/StarterOralSelfReview';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
 
 type Request={id:string;serial:number};
-function Exercise({task,locale,language,level}:{task:B2Workshop;locale:string;language:NewLanguageId;level:'b1'|'b2'}){
+function Exercise({task,locale,language,level}:{task:B2Workshop;locale:string;language:EuropeanLanguageId;level:'b1'|'b2'}){
  const [answers,setAnswers]=useState<Record<number,number>>({}),[showText,setShowText]=useState(task.mode==='reading'),[showModel,setShowModel]=useState(false),[showSpoken,setShowSpoken]=useState(false),[error,setError]=useState('');
  const speak=(text:string)=>{setError('');void playStarterSpeech(locale, text, narrationRate(locale, 'listen'),()=>setError('پخش صدا در دسترس نیست؛ تنظیمات دستگاه را بررسی کنید.'),()=>setError('صدای منطقه‌ای تأیید نشد؛ تلفظ ممکن است متفاوت باشد.'));};
  return <View style={s.detail}><Text style={s.heading}>{task.title} · {task.mode==='reading'?'خواندن':'شنیدن'}</Text>
@@ -31,7 +31,7 @@ function Exercise({task,locale,language,level}:{task:B2Workshop;locale:string;la
   {showModel&&<View style={s.model}><Text style={s.note}>ابتدا پاسخ خود را تهیه کنید؛ سپس نمونه را ببینید.</Text><Text style={s.target}>{task.model}</Text><Pressable accessibilityRole="button" accessibilityLabel={`شنیدن نمونهٔ نوشتار ${task.title}`} onPress={()=>speak(task.model)} style={s.action}><Text style={s.actionText}>شنیدن نمونهٔ نوشتار</Text></Pressable></View>}
  </View>;
 }
-export default function StarterB2Workshops({language,locale,request,items:provided,level='b2'}:{language:NewLanguageId;locale:string;request:Request|null;items?:readonly B2Workshop[];level?:'b1'|'b2'}){
+export default function StarterB2Workshops({language,locale,request,items:provided,level='b2'}:{language:EuropeanLanguageId;locale:string;request:Request|null;items?:readonly B2Workshop[];level?:'b1'|'b2'}){
  const [open,setOpen]=useState(false),[active,setActive]=useState<string|null>(null);const items=provided??b2Workshops(language);
  useEffect(()=>{if(request&&items.some(item=>item.id===request.id)){setOpen(true);setActive(request.id);void stopStarterSpeech();}},[request,language]);
  useEffect(()=>()=>{void stopStarterSpeech();},[language]);

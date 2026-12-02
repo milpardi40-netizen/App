@@ -4,12 +4,12 @@ import {Pressable,StyleSheet,View} from 'react-native';
 import {playStarterSpeech,stopStarterSpeech} from '@/lib/starterSpeech';
 import { narrationRate } from '@/lib/narration';
 import {b1Scenarios,type B1Scenario} from '@/lib/languages/b1Scenarios';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {Typography} from '@/lib/theme';
 import {toPersianDigits as fa} from '@/lib/format';
 import StarterPracticeDraft from '@/components/StarterPracticeDraft';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
-function Scenario({task,locale,language}:{task:B1Scenario;locale:string;language:NewLanguageId}){
+function Scenario({task,locale,language}:{task:B1Scenario;locale:string;language:EuropeanLanguageId}){
  const [answers,setAnswers]=useState<Record<number,number>>({});const [showText,setShowText]=useState(task.mode==='reading');const [error,setError]=useState('');
  const speak=()=>{setError('');void playStarterSpeech(locale, task.text, narrationRate(locale, 'listen'),()=>setError('پخش صدا در دسترس نیست؛ تنظیمات دستگاه را بررسی کنید.'),()=>setError('صدای منطقه‌ای تأیید نشد؛ تلفظ ممکن است متفاوت باشد.'));};
  return <View style={s.scenario}><Text style={s.heading}>{task.title} · {task.mode==='reading'?'خواندن':'شنیدن'}</Text>
@@ -19,7 +19,7 @@ function Scenario({task,locale,language}:{task:B1Scenario;locale:string;language
   <Text style={s.heading}>تولید آزاد</Text><Text style={s.body}>{task.production}</Text><StarterPracticeDraft label={`پاسخ آزاد ${task.title}`} storageKey={practiceDraftKey(language,'b1','workshop',`legacy-${task.id}`)}/>
  </View>;
 }
-export default function StarterB1Scenarios({language,locale}:{language:NewLanguageId;locale:string}){
+export default function StarterB1Scenarios({language,locale}:{language:EuropeanLanguageId;locale:string}){
  const [open,setOpen]=useState(false);useEffect(()=>()=>{void stopStarterSpeech();},[language]);
  return <View style={s.card}><Pressable accessibilityRole="button" accessibilityState={{expanded:open}} style={s.toggle} onPress={()=>{if(open)void stopStarterSpeech();setOpen(v=>!v);}}><Text style={s.title}>کارگاه موقعیت‌های مستقل B1</Text><Text style={s.symbol}>{open?'−':'+'}</Text></Pressable>
  {open&&<View style={s.content}><Text style={s.body}>سه موقعیت طولانی‌تر با پرسش‌های درک مطلب و تمرین نوشتن آزاد. این کارگاه اختیاری و غیررسمی است؛ گزینه‌ها ذخیره نمی‌شوند؛ نوشتار خودکار تصحیح یا نمره‌دهی نمی‌شود و فقط با انتخاب شما روی دستگاه ذخیره می‌شود.</Text>{b1Scenarios(language).map(task=><Scenario key={task.id} task={task} locale={locale} language={language}/>)}</View>}</View>;

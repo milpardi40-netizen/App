@@ -20,10 +20,12 @@ import { narrationRate } from '@/lib/narration';
 const RUSSIAN: LevelStudioConfig = {
   courseId: 'ru', nameFa: 'روسی', levels: RUSSIAN_LEVELS, lessons: RUSSIAN_LESSONS, progress: russianProgress,
   speak: text => { void playRussianSpeech(text, narrationRate('ru-RU', 'listen'), () => undefined); }, stopSpeech: () => { void stopRussianSpeech(); }, BottomNav: RussianBottomNav,
+  lessonHref: id => `/learn/ru/lesson?id=${encodeURIComponent(id)}`,
 };
 const TURKISH: LevelStudioConfig = {
   courseId: 'tr', nameFa: 'ترکی', levels: TURKISH_LEVELS, lessons: TURKISH_LESSONS, progress: turkishProgress,
   speak: text => { void playTurkishSpeech(text, narrationRate('tr-TR', 'listen'), () => undefined); }, stopSpeech: () => { void stopTurkishSpeech(); }, BottomNav: TurkishBottomNav,
+  lessonHref: id => `/learn/tr/lesson?id=${encodeURIComponent(id)}`,
 };
 
 /** English sentences use `en` instead of `text`; adapt once so the shared studio can read them. */
@@ -31,6 +33,7 @@ const ENGLISH_LESSONS = SENTENCE_LESSONS.map(lesson => ({ id: lesson.id, title: 
 const ENGLISH: LevelStudioConfig = {
   courseId: 'en', nameFa: 'انگلیسی', levels: COURSE_LEVELS, lessons: ENGLISH_LESSONS, progress: { getCourseProgress },
   speak: text => { playResponsiveSpeech({ text, locale: 'en-US', onError: () => undefined }); }, stopSpeech: () => { stopResponsiveSpeech(); }, BottomNav: AppBottomNav,
+  lessonHref: id => `/course/lesson?id=${encodeURIComponent(id)}`,
 };
 
 export function EnglishLevelStudio() { return <LanguageLevelStudio config={ENGLISH} />; }
@@ -41,6 +44,7 @@ export function StarterLevelStudio({ course }: { course: StarterCourse }) {
     courseId: course.id, nameFa: course.name, levels: course.levels, lessons: course.lessons, progress: course.progress,
     speak: text => { void playStarterSpeech(course.locale, text, narrationRate(course.locale, 'listen'), () => undefined); }, stopSpeech: () => { void stopStarterSpeech(); },
     BottomNav: () => <StarterBottomNav course={course} />,
+    lessonHref: id => `${course.home}/lesson?id=${encodeURIComponent(id)}`,
   }), [course]);
   return <LanguageLevelStudio config={config} />;
 }

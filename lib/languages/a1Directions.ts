@@ -1,7 +1,7 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
-export const A1_DIRECTIONS: Record<NewLanguageId,A1Seed> = {
+export const A1_DIRECTIONS: Record<EuropeanLanguageId,A1Seed> = {
   fr:{slug:'directions',title:'پرسیدن آدرس و مسیریابی',subtitle:'مسیر کوتاه تا کتابخانه',situation:'از یک رهگذر مسیر کتابخانه را با خطاب رسمی می‌پرسید.',
     teachingFa:'Où est … ? مکان را می‌پرسد. Allez، tournez و traversez در این مثال‌ها راهنمایی با خطاب رسمی یا جمع‌اند. برای تمرین، مسیر را روی نقشه دنبال کنید؛ آوانویسی تقریبی است.',
     rows:[

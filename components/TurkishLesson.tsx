@@ -415,7 +415,7 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
         dueReviews,
         review: () => router.replace('/learn/tr/review' as never),
         newAchievements: rewards.medals,
-        levelFinished: (!nextLesson || nextLesson.levelId !== lesson.levelId) ? { readiness: bandReadinessForLevel(courseReadiness('tr', auditLessonsFromLearning(TURKISH_LESSONS as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>)), lesson.levelId)?.readiness, title: TURKISH_LEVELS.find(item => item.id === lesson.levelId)?.title ?? '', lessons: TURKISH_LESSONS.filter(item => item.levelId === lesson.levelId).length, onStart: () => router.replace({ pathname: '/learn/tr/studio', params: { level: String(lesson.levelId), mode: 'warmup' } } as never) } : undefined,
+        levelFinished: (!nextLesson || nextLesson.levelId !== lesson.levelId) ? { readiness: bandReadinessForLevel(courseReadiness('tr', auditLessonsFromLearning(TURKISH_LESSONS as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>)), lesson.levelId)?.readiness, title: TURKISH_LEVELS.find(item => item.id === lesson.levelId)?.title ?? '', lessons: TURKISH_LESSONS.filter(item => item.levelId === lesson.levelId).length, onStart: () => router.replace({ pathname: '/learn/tr/studio', params: { level: String(lesson.levelId), mode: 'review' } } as never) } : undefined,
       });
     } catch {
       completing.current = false;

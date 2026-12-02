@@ -1,4 +1,4 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 /** Prompts invite genuinely new language; existing examples are only scaffolds. */
 export type B1ProductionPrompt={speaking:string;writing:string;checklist:readonly string[]};
 const entries:Record<string,readonly [string,string,readonly string[]]>={
@@ -31,7 +31,7 @@ const entries:Record<string,readonly [string,string,readonly string[]]>={
  'emotions-reactions':['احساس خود را پیش و پس از یک تغییر فرضی با دلیل بیان کنید.','دربارهٔ تغییری بنویسید: احساس اولیه، اتفاق و واکنش بعدی.',['احساس و دلیل مشخص‌اند؟','زمان‌بندی تغییر روشن است؟']],
  'advice-rules':['برای یک رویداد فرضی الزام، اجازه و یک توصیه را جداگانه توضیح دهید.','دستورهای شرکت در برنامه‌ای را بنویسید و الزام را از پیشنهاد متمایز کنید.',['اجازه، الزام و توصیه را یکی نگرفته‌اید؟','شرایط شرکت روشن است؟']],
 };
-export function b1Production(language:NewLanguageId,lessonId:string):B1ProductionPrompt|undefined{
+export function b1Production(language:EuropeanLanguageId,lessonId:string):B1ProductionPrompt|undefined{
  const prefix=`${language}-b1-`; if(!lessonId.startsWith(prefix))return undefined;
  const item=entries[lessonId.slice(prefix.length)];return item?{speaking:item[0],writing:item[1],checklist:item[2]}:undefined;
 }

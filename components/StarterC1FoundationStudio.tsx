@@ -2,7 +2,7 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import {useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
 import type {C1FoundationStudio} from '@/lib/languages/c1FoundationStudio';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {c1FoundationDiagnostics} from '@/lib/languages/c1FoundationDiagnostics';
 import {c1FoundationRoleReview} from '@/lib/languages/c1FoundationRoleReview';
 import {c1FoundationRoleModels} from '@/lib/languages/c1FoundationRoleModels';
@@ -10,7 +10,7 @@ import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
 import StarterPracticeDraft from '@/components/StarterPracticeDraft';
 import {Typography} from '@/lib/theme';
 
-type Props={item:C1FoundationStudio;language:NewLanguageId;lessonId:string;onSpeak:(text:string,rate?:number)=>void};
+type Props={item:C1FoundationStudio;language:EuropeanLanguageId;lessonId:string;onSpeak:(text:string,rate?:number)=>void};
 /** Supplemental practice; no speech recording, grading of open responses, or completion credit. */
 export default function StarterC1FoundationStudio({item,language,lessonId,onSpeak}:Props){
  const [showTranscript,setShowTranscript]=useState(false),[listeningAnswer,setListeningAnswer]=useState<number|null>(null),[formAnswer,setFormAnswer]=useState<'right'|'wrong'|null>(null),[diagnosticAnswer,setDiagnosticAnswer]=useState<number|null>(null),[showExample,setShowExample]=useState(false),[showRoleModel,setShowRoleModel]=useState(false);

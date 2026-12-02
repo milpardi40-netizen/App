@@ -1,8 +1,8 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 import {B2_MORE_WORKSHOPS} from './b2MoreWorkshops';
 import {b2SpokenModel} from './b2SpokenModels';
 
-type LocalText = Record<NewLanguageId, string>;
+type LocalText = Record<EuropeanLanguageId, string>;
 export type B2WorkshopQuestion = {prompt:string; choices:readonly [string,string,string]; correctIndex:0|1|2; explanation:string; evidence:LocalText};
 export type B2Workshop = {id:string; title:string; mode:'listening'|'reading'; text:string; questions:readonly B2WorkshopQuestion[]; speaking:string; spokenModel:string; writing:string; model:string; checklist:readonly string[]};
 export type SourceWorkshop = Omit<B2Workshop,'text'|'model'|'spokenModel'> & {texts:LocalText; models:LocalText};
@@ -89,4 +89,4 @@ const workshops:readonly SourceWorkshop[] = [
  es:'La presentación es clara, pero aún debemos comprobar la fuente del gráfico. Para que los lectores puedan verificar las cifras, propongo preguntar a nuestra compañera por su origen antes del viernes. Si no está disponible, retiraremos el gráfico temporalmente. Después podríamos preparar una lista y presentarla al equipo antes de adoptarla. ¿Qué opinan?'}}
 ];
 
-export function b2Workshops(id:NewLanguageId):readonly B2Workshop[] {return [...workshops,...B2_MORE_WORKSHOPS].map(({texts,models,...rest})=>({...rest,text:texts[id],model:models[id],spokenModel:b2SpokenModel(id,rest.id)??''}));}
+export function b2Workshops(id:EuropeanLanguageId):readonly B2Workshop[] {return [...workshops,...B2_MORE_WORKSHOPS].map(({texts,models,...rest})=>({...rest,text:texts[id],model:models[id],spokenModel:b2SpokenModel(id,rest.id)??''}));}

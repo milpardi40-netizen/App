@@ -4,11 +4,11 @@ import {Pressable,StyleSheet,View} from 'react-native';
 import type {SurvivalListening} from '@/lib/languages/c1SurvivalListening';
 import {c1SurvivalDecisions} from '@/lib/languages/c1SurvivalDecisions';
 import {c1SurvivalConversations,c1SurvivalPartnerLines} from '@/lib/languages/c1SurvivalConversation';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
 import StarterPracticeDraft from '@/components/StarterPracticeDraft';
 import {Typography} from '@/lib/theme';
-export default function StarterC1SurvivalListening({item,language,lessonId,onSpeak}:{item:SurvivalListening;language:NewLanguageId;lessonId:string;onSpeak:(text:string,rate?:number)=>void}){
+export default function StarterC1SurvivalListening({item,language,lessonId,onSpeak}:{item:SurvivalListening;language:EuropeanLanguageId;lessonId:string;onSpeak:(text:string,rate?:number)=>void}){
  const [transcript,setTranscript]=useState(false),[answer,setAnswer]=useState<number|null>(null),[model,setModel]=useState(false),[decisions,setDecisions]=useState<Record<number,boolean|undefined>>({});
  const correctPosition=item.number%3,options=[...item.choices.slice(1)];options.splice(correctPosition,0,item.choices[0]);
  const label=`تمرین موقعیتی Survival ${item.number}`;

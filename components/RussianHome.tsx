@@ -1,11 +1,11 @@
 import { LessonRestartActions } from '@/components/LessonRestartActions';
+import { CourseContinueCard } from '@/components/CourseContinueCard';
 import { GrammarLink } from '@/components/RussianWorkshopUI';
 import { useCourseHome } from '@/hooks/useCourseHome';
 import { progressLabel, formatPercent } from '@/lib/levelProgress';
-import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useMemo, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import OpeningOverlay from '@/components/OpeningOverlay';
@@ -20,14 +20,16 @@ import {
   Compass,
   Flame,
   MessageCircle,
-  Play,
+  ClipboardCheck,
+  MessagesSquare,
+  BookMarked,
   RefreshCw,
   Sparkles,
   RotateCcw,
-  Volume2, Award,
+  Award,
 } from 'lucide-react-native';
-import { PageNavigation } from '@/components/PageNavigation';
 import { RussianBottomNav } from '@/components/RussianBottomNav';
+import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
 import { LearningHomeColors as HomeColors, learningHomeStyles as styles } from '@/components/LearningHomeStyles';
 import { EnglishLevelRail, EnglishProgressTrack, displayEnglishModuleLabel } from '@/components/EnglishUI';
 import { RUSSIAN_LEVELS, RUSSIAN_LESSONS, type RussianLevelId } from '@/lib/languages/russian';
@@ -40,14 +42,6 @@ import { toPersianDigits as fa } from '@/lib/format';
 import { Typography } from '@/lib/theme';
 
 const russianOnlyStyles = StyleSheet.create({
-  sentencePronunciation: {
-    fontFamily: Typography.fontFamily,
-    color: HomeColors.muted,
-    fontSize: 10,
-    lineHeight: 18,
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
   errorCard: {
     flexDirection: 'row-reverse',
     alignItems: 'center',
@@ -113,60 +107,24 @@ export default function RussianHome() {
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.page}>
-          <Pressable accessibilityRole="button" accessibilityLabel="روسی در سفر؛ آموزش و مرجع مستقل" style={styles.quickCard} onPress={() => router.push('/learn/ru/travel' as never)}>
+          <Pressable accessibilityRole="button" accessibilityLabel="روسی در سفر؛ آموزش و مرجع مستقل" style={styles.quickCardRow} onPress={() => router.push('/learn/ru/travel' as never)}>
             <Compass size={24} color={HomeColors.accent} />
             <View style={styles.brandCopy}>
               <Text style={styles.headerTitle}>روسی در سفر</Text>
               <Text style={styles.welcomeDescription}>آموزش و مرجع آزاد؛ پیشرفت جدا از دوره</Text>
             </View>
           </Pressable>
-          <View style={styles.header}>
-            <View style={styles.brandLockup}>
-              <View style={styles.brandMark}>
-                <MiloGlobeHeadphoneMark size={48} />
-              </View>
-              <View style={styles.brandCopy}>
-                <Text style={styles.headerTitle}>مسیر یادگیری روسی</Text>
-              </View>
-            </View>
-            <PageNavigation backFallback="/languages" />
-          </View>
+          <HomeHeader title="مسیر یادگیری روسی" />
 
-          <LinearGradient
-            colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']}
-            start={{ x: .95, y: .08 }}
-            end={{ x: .04, y: 1 }}
-            style={[styles.welcomeBlock, compact && styles.welcomeBlockCompact]}
-          >
-            <View pointerEvents="none" style={styles.welcomeGlowOne} />
-            <View pointerEvents="none" style={styles.welcomeGlowTwo} />
-            <View style={styles.welcomeCopy}>
-              <View style={styles.welcomeEyebrowRow}>
-                <Sparkles size={13} color={HomeColors.gold} />
-              </View>
-              <Text style={styles.welcomeTitle}>روسی؛ از خط سیریلیک تا گفت‌وگوی روزمره</Text>
-              <Text style={styles.welcomeDescription}>زبان بیش از ۲۵۰ میلیون نفر، با جمله‌هایی که از روز اول به کار می‌آیند.</Text>
-              <View style={styles.welcomeTags}>
-                <View style={styles.welcomeTag}>
-                  <BookOpen size={12} color={HomeColors.gold} />
-                  <Text style={styles.welcomeTagText}>یادگیری جمله‌محور</Text>
-                </View>
-                <View style={styles.welcomeTag}>
-                  <Sparkles size={12} color="#07886A" />
-                  <Text style={styles.welcomeTagText}>تلفظ و تکیهٔ روسی</Text>
-                </View>
-              </View>
-            </View>
-            <View style={[styles.welcomeVisual, compact && styles.welcomeVisualCompact]}>
-              <Image source={require('../assets/language-learning-hero.jpg')} resizeMode="cover" style={styles.welcomeImage} />
-              <LinearGradient colors={['rgba(16,42,86,0.02)', 'rgba(16,42,86,0.36)']} style={styles.welcomeImageShade} />
-              <View style={styles.welcomeImageStamp}>
-                <Text style={styles.welcomeImageStampMain}>РУ</Text>
-                <View style={styles.welcomeImageStampLine} />
-                <Text style={styles.welcomeImageStampSub}>RUSSIAN</Text>
-              </View>
-            </View>
-          </LinearGradient>
+          <HomeHero
+            compact={compact}
+            title="روسی؛ از خط سیریلیک تا گفت‌وگوی روزمره"
+            description="زبان بیش از ۲۵۰ میلیون نفر، با جمله‌هایی که از روز اول به کار می‌آیند."
+            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تلفظ و تکیهٔ روسی', color: '#7EE0C2' }]}
+            stampMain="РУ"
+            stampSub="RUSSIAN"
+            artwork={require('../assets/language-learning-hero.jpg')}
+          />
 
           <View style={styles.pathPanel}>
             <View style={styles.panelHeadingRow}>
@@ -185,7 +143,7 @@ export default function RussianHome() {
             </View>
 
             <View style={styles.currentLevelCard}>
-              <View style={[styles.levelNumber, { backgroundColor: `${activeLevel.color}14` }]}>
+              <View style={[styles.levelNumber, { backgroundColor: `${activeLevel.color}1F` }]}>
                 <Text style={[styles.levelNumberText, { color: activeLevel.color }]}>{fa(activeLevel.id)}</Text>
               </View>
               <View style={styles.currentLevelCopy}>
@@ -220,7 +178,7 @@ export default function RussianHome() {
                       style={({ pressed }) => [styles.levelCard, level.id === activeLevel.id && styles.levelCardActive, pressed && styles.buttonPressed]}
                       onPress={() => openLevel(level.id)}
                     >
-                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}14` }]}>
+                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}1F` }]}>
                         {passed ? <Check size={17} color={level.color} strokeWidth={2.6} /> : <Text style={[styles.levelNumberText, { color: level.color }]}>{fa(level.id)}</Text>}
                       </View>
                       <View style={styles.levelText}>
@@ -251,85 +209,47 @@ export default function RussianHome() {
           )}
 
           <PlacementCard courseId={'ru'} href={'/learn/ru/placement'} hasProgress={hasStartedCourse} />
-          <View style={styles.lessonCard}>
-            <LinearGradient colors={['#4D9AF2', '#20C49A', '#4D9AF2']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 0 }} style={styles.lessonCardAccent} />
-            <View style={styles.lessonMetaRow}>
+          <CourseContinueCard
+            tag={(
               <View style={styles.levelTag}>
                 <View style={[styles.levelTagDot, { backgroundColor: activeLevel.color }]} />
                 <Text style={[styles.levelTagName, { color: activeLevel.color }]}>{activeLevel.title}</Text>
                 <Text style={styles.levelTagDivider}>·</Text>
                 <Text style={[styles.levelTagText, { fontFamily: 'Times New Roman', color: activeLevel.color, writingDirection: 'ltr' }]}>{activeLevel.cefr}</Text>
               </View>
-              <Text style={styles.lessonOrder}>{fa(heroLessonOrder)} از {fa(RUSSIAN_LESSONS.length)}</Text>
-            </View>
-
-            <View style={styles.lessonHeading}>
-              <Text style={styles.lessonEyebrow}>ادامهٔ یادگیری روسی</Text>
-              <Text style={styles.lessonTitle}>{nextLesson ? heroLesson.title : 'مسیر آغازین تکمیل شد'}</Text>
-              {nextLesson ? <Text style={styles.lessonSubtitle}>{heroLesson.subtitle}</Text> : null}
-            </View>
-
-            <View style={styles.sentenceCard}>
-              <View style={styles.sentenceTopRow}>
-                <View style={styles.sentenceIcon}><BookOpen size={15} color={HomeColors.accent} /></View>
-                <Text style={styles.sentenceLabel}>جملهٔ منتخب این درس</Text>
-                <Text style={styles.sentenceNumber}>{fa(1)} / {fa(heroLesson.sentences.length)}</Text>
-              </View>
-              <Text style={styles.sentenceEnglish}>{firstSentence.text}</Text>
-              <Text style={styles.sentencePersian}>{firstSentence.fa}</Text>
-              <Text style={russianOnlyStyles.sentencePronunciation}>{firstSentence.pronunciation}</Text>
-              {!!firstSentence.vocabulary.length && (
-                <View style={styles.wordChipRow}>
-                  {firstSentence.vocabulary.map(item => (
-                    <View key={`${firstSentence.id}-${item.word}`} style={styles.wordChip}>
-                      <Text style={styles.wordChipEn}>{item.word}</Text>
-                      <Text style={styles.wordChipDivider}>·</Text>
-                      <Text style={styles.wordChipFa}>{item.meaning}</Text>
-                    </View>
-                  ))}
-                </View>
-              )}
-            </View>
-
-            <View style={styles.levelProgressBlock}>
-              <View style={styles.levelProgressMeta}>
-                <Text style={styles.levelProgressLabel}>پیشرفت در {activeLevel.title}</Text>
-                <Text style={styles.levelProgressValue}>{progressLabel(snapshot?.levels[activeLevel.id])}</Text>
-              </View>
-              <EnglishProgressTrack value={levelProgress} color={activeLevel.color} height={7} />
-            </View>
-
-            <View style={styles.lessonFooter}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش روسی' : 'شروع اولین درس روسی'}
-                style={({ pressed }) => [styles.continueButton, pressed && styles.buttonPressed]}
-                onPress={openNextLesson}
-              >
-                <LinearGradient colors={['#635BFF', '#4338CA']} start={{ x: .96, y: 0 }} end={{ x: .04, y: 1 }} style={styles.continueButtonGradient}>
-                  <Play size={16} color="#F5E7BC" fill="#F5E7BC" />
-                  <Text style={styles.continueButtonText}>{resumeLesson ? hasStartedCourse ? 'ادامهٔ آموزش' : 'شروع اولین درس' : 'مشاهدهٔ سطح‌های بعدی'}</Text>
-                  <ChevronLeft size={17} color="#FFFFFF" />
-                </LinearGradient>
-              </Pressable>
-              <View style={styles.lessonCountPill}>
-                <Text style={styles.lessonCountValue}>{fa(heroLesson.sentences.length)}</Text>
-                <Text style={styles.lessonCountLabel}>جمله</Text>
-              </View>
-            </View>
+            )}
+            order={heroLessonOrder}
+            total={RUSSIAN_LESSONS.length}
+            title={nextLesson ? heroLesson.title : 'مسیر آغازین تکمیل شد'}
+            subtitle={nextLesson ? heroLesson.subtitle : undefined}
+            eyebrow="ادامهٔ یادگیری روسی"
+            sentence={{ id: firstSentence.id, text: firstSentence.text, fa: firstSentence.fa, pronunciation: firstSentence.pronunciation, vocabulary: firstSentence.vocabulary }}
+            sentenceCount={heroLesson.sentences.length}
+            accentColors={['#4D9AF2', '#20C49A', '#4D9AF2']}
+            progressTitle={activeLevel.title}
+            progressLabel={progressLabel(snapshot?.levels[activeLevel.id])}
+            progress={levelProgress}
+            accent={activeLevel.color}
+            started={hasStartedCourse}
+            done={!resumeLesson}
+            accessibilityLabel={!resumeLesson ? 'مشاهدهٔ سطح‌های بعدی' : hasStartedCourse ? 'ادامهٔ آموزش روسی' : 'شروع اولین درس روسی'}
+            onOpen={openNextLesson}
+          >
             <LessonRestartActions lessonPath="/learn/ru/lesson" firstLessonId={levelLessons[0]?.id} lessonId={heroLesson.id} />
-          </View>
+          </CourseContinueCard>
 
-          <View style={styles.sectionHeader}>
-            <View style={styles.sectionTitleBlock}>
-              <Text style={styles.sectionTitle}>برنامهٔ امروز</Text>
-            </View>
-            <View style={styles.dailyGoalPill}>
-              <Flame size={14} color={HomeColors.amber} />
-              <Text style={styles.dailyGoalText}>{fa(dueCount)} جمله برای مرور</Text>
-            </View>
-            {streak > 0 ? <View style={[styles.dailyGoalPill, { marginTop: 6 }]}><Flame size={14} color="#D97706" /><Text style={styles.dailyGoalText}>{fa(streak)} روز پیاپی</Text></View> : null}
-          </View>
+          <HomeSectionTitle
+            title="برنامهٔ امروز"
+            aside={(
+              <>
+                <View style={styles.dailyGoalPill}>
+                  <Flame size={14} color={HomeColors.amber} />
+                  <Text style={styles.dailyGoalText}>{fa(dueCount)} جمله برای مرور</Text>
+                </View>
+                {streak > 0 ? <View style={[styles.dailyGoalPill, { marginTop: 6 }]}><Flame size={14} color="#D97706" /><Text style={styles.dailyGoalText}>{fa(streak)} روز پیاپی</Text></View> : null}
+              </>
+            )}
+          />
 
           <LinearGradient colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']} start={{ x: .95, y: .05 }} end={{ x: .04, y: 1 }} style={styles.todayCard}>
             <View pointerEvents="none" style={styles.todayGlow} />
@@ -360,51 +280,19 @@ export default function RussianHome() {
           </View> : null}
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
-            </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => router.push('/learn/ru/review' as never)}>
-                <View style={[styles.quickIcon, { backgroundColor: HomeColors.sageSoft }]}><RefreshCw size={18} color={HomeColors.sage} /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>مرور جمله‌های روسی</Text>
-                  <Text style={styles.quickDesc}>کارت‌های زمان‌بندی‌شدهٔ روسی</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => router.push('/learn/ru/vocabulary' as never)}>
-                <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><Sparkles size={18} color={HomeColors.accent} /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>واژهخانهٔ روسی</Text>
-                  <Text style={styles.quickDesc}>ببین، یک بار بشنو، بعد از فارسی بگو</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => router.push('/learn/ru/studio' as never)}>
-                <View style={[styles.quickIcon, { backgroundColor: '#FEF3C7' }]}><Award size={18} color="#D97706" /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>آزمون و مسیر تکمیلی</Text>
-                  <Text style={styles.quickDesc}>آزمون پایان سطح و تمرین روزانهٔ هر سطح</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => router.push('/learn/ru/library' as never)}>
-                <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><MessageCircle size={18} color={HomeColors.accent} /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>کتابخانهٔ درس‌های روسی</Text>
-                  <Text style={styles.quickDesc}>سطح و درس روسی را انتخاب کن</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
+              <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌های روسی" description="کارت‌های زمان‌بندی‌شدهٔ روسی" onPress={() => router.push('/learn/ru/review' as never)} />
+              <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژهخانهٔ روسی" description="ببین، یک بار بشنو، بعد از فارسی بگو" onPress={() => router.push('/learn/ru/vocabulary' as never)} />
+              <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => router.push('/learn/ru/studio' as never)} />
+              <HomeQuickAction icon={MessagesSquare} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="گفت‌وگوهای پایان درس" description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود" accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های روسی" accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند" onPress={() => router.push('/learn/ru/dialogues' as never)} />
+              <HomeQuickAction icon={ClipboardCheck} iconColor="#D97706" backgroundColor="#FEF3C7" title="سنجش واقعی" description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش" accessibilityLabel="باز کردن سنجش واقعی درس‌های روسی" accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود" onPress={() => router.push('/learn/ru/assessments' as never)} />
+              <HomeQuickAction icon={BookMarked} iconColor="#B45309" backgroundColor="#FEF3C7" title="واژه‌های شاخص (Pre-A1)" description="هر درس، واژه‌های یکتای خودش و تعداد کلمهٔ جدید" accessibilityLabel="باز کردن واژه‌های شاخص سطح Pre-A1 روسی" accessibilityHint="فهرست واژه‌های هر درس Pre-A1 روسی به تفکیک درس" onPress={() => router.push('/learn/ru/key-words' as never)} />
+              <HomeQuickAction icon={MessageCircle} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="کتابخانهٔ درس‌های روسی" description="سطح و درس روسی را انتخاب کن" onPress={() => router.push('/learn/ru/library' as never)} />
             </View>
           </View>
 
-          <View style={styles.noteCard}>
-            <Sparkles size={16} color={HomeColors.accent} />
-            <Text style={styles.noteText}>هر روز، یک قدم کوچک.</Text>
-          </View>
+          <HomeNoteCard text="هر روز، یک قدم کوچک." />
           <View style={styles.pathPanel}>
             <Text style={styles.panelTitle}>اتاق‌های تمرین روسی</Text>
             <GrammarLink onPress={() => open('/learn/ru/verbs')} />

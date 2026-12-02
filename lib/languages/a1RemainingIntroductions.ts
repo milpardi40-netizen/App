@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { TopicIntro } from './a1TopicIntroductions';
 
 /** Topic-specific introductions for the remaining Survival headings. */
-export const A1_REMAINING_INTROS: Record<NewLanguageId,TopicIntro[]> = {
+export const A1_REMAINING_INTROS: Record<EuropeanLanguageId,TopicIntro[]> = {
   fr:[
     {slug:'instructions',title:'دستورها و راهنمایی‌های ساده',subtitle:'راهنمایی در کلاس',situation:'معلم چند راهنمایی کوتاه به شما می‌دهد.',teachingFa:'در این نمونه‌ها شکل امریِ vous برای راهنمایی رسمی یا جمع به کار رفته است: ouvrez، écoutez و regardez. لحن و لطفاً به مؤدبانه‌تر شدن درخواست کمک می‌کنند. آوانویسی تقریبی است.',rows:[
       ['Ouvrez votre livre, s’il vous plaît.','لطفاً کتابتان را باز کنید.','وووغه ووتر لیوْغ، سیل وو پله','Ouvrez','باز کنید'],['D’accord, j’ouvre mon livre.','باشه، کتابم را باز می‌کنم.','داکور، ژووْغ مون لیوْغ','j’ouvre','باز می‌کنم'],

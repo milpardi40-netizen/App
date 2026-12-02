@@ -40,13 +40,14 @@ import { GERMAN_PRE_A1 } from './germanPreA1';
 import { FRENCH_PRE_A1 } from './frenchPreA1';
 import { SPANISH_PRE_A1 } from './spanishPreA1';
 
-import { isNewLanguage, type NewLanguageId } from './newLanguageIds';
+import { isNewLanguage, type NewLanguageId, type EuropeanLanguageId } from './newLanguageIds';
+import { IRAQI_COURSE } from './iraqiCourse';
 export { isNewLanguage };
-export type { NewLanguageId };
+export type { NewLanguageId, EuropeanLanguageId };
 export type StarterLesson = LearningLesson & { levelId: CourseLevelId; order: number; subtitle: string; learningMode?: FoundationMode };
 export type SentenceSeed = [string, string, string, string, string, string?];
 export type LessonSeed = { title: string; subtitle: string; situation: string; teachingFa: string; sentences: SentenceSeed[]; check: [string, number, string]; dialogue?: number[] };
-const seeds: Record<NewLanguageId, LessonSeed[]> = {
+const seeds: Record<EuropeanLanguageId, LessonSeed[]> = {
   de: [
     { title:'سلام و خداحافظی', subtitle:'نخستین برخورد', situation:'با کسی سلام می‌کنید و هنگام رفتن خداحافظی می‌کنید.', teachingFa:'Hallo دوستانه و عمومی است؛ Guten Tag در موقعیت رسمی‌تر به کار می‌رود. آوانویسی فارسی تنها راهنمای تقریبی است.', sentences:[
       ['Hallo!','سلام!','هالو','Hallo','سلام'], ['Guten Morgen!','صبح بخیر!','گوتِن مورگِن','Morgen','صبح'], ['Guten Tag!','روز بخیر!','گوتِن تاک','Tag','روز'], ['Guten Abend!','عصر بخیر!','گوتِن آبِنت','Abend','عصر'], ['Tschüss!','خداحافظ! (دوستانه)','چوس','Tschüss','خداحافظ'], ['Auf Wiedersehen!','خداحافظ! (رسمی)','آوف ویدِرزِهِن','Auf Wiedersehen','خداحافظ رسمی']
@@ -75,7 +76,7 @@ const seeds: Record<NewLanguageId, LessonSeed[]> = {
 
 // Two extra pilot sentences for the first two French/Spanish lessons; German teaches the same ideas
 // inside the authored `germanPreA1.ts` instead.
-const pilotExtras: Partial<Record<NewLanguageId, SentenceSeed[][]>> = {
+const pilotExtras: Partial<Record<EuropeanLanguageId, SentenceSeed[][]>> = {
   fr: [
     [['Bonne soirée !','عصر خوبی داشته باشید!','بُن سواره','soirée','عصر'], ['À demain !','فردا می‌بینمت!','آ دُمَن','demain','فردا']],
     [['Et toi ?','و تو؟','اِ توا','toi','تو'], ['Bien, merci.','خوبم، ممنون.','بیَن، مِرسی','merci','ممنون']],
@@ -119,7 +120,7 @@ const levelSeeds: Array<[CourseLevelId,string,string,string,string]> = [
  *     questions and answers those lessons actually need.
  * IDs and sentence indexes stay identical, so saved progress and review cards remain valid.
  */
-function buildFoundation(id: NewLanguageId, seed: FoundationSeed): StarterLesson {
+function buildFoundation(id: EuropeanLanguageId, seed: FoundationSeed): StarterLesson {
   const lessonId = `${id}-foundation-${seed.id}`;
   const sentences = seed.rows.map(([text, fa, pronunciation], index) => ({
     id: `${lessonId}-s${index + 1}`, text, fa, pronunciation,
@@ -146,7 +147,7 @@ function buildFoundation(id: NewLanguageId, seed: FoundationSeed): StarterLesson
   };
 }
 
-function buildA1(id: NewLanguageId, seed: A1Seed, level: 1 | 2 | 3 | 4 = 1): StarterLesson {
+function buildA1(id: EuropeanLanguageId, seed: A1Seed, level: 1 | 2 | 3 | 4 = 1): StarterLesson {
   const lessonId = `${id}-${level === 4 ? 'b2' : level === 3 ? 'b1' : `a${level}`}-${seed.slug}`;
   const sentences = seed.rows.map(([text, fa, pronunciation, word, meaning, pattern], index) => ({
     id: `${lessonId}-s${index + 1}`, text, fa, pronunciation,
@@ -166,9 +167,9 @@ function buildA1(id: NewLanguageId, seed: A1Seed, level: 1 | 2 | 3 | 4 = 1): Sta
  * no single-word row inside a lesson the engine plays as a sentence lesson. The seed batches below
  * still build French and Spanish, and German's own A1 band is untouched.
  */
-function arrangeSequencedA1IfNeeded(id: NewLanguageId, lessons: StarterLesson[]) { return id === 'de' ? arrangeGermanA1(lessons) : id === 'fr' ? arrangeFrenchA1(lessons) : id === 'es' ? arrangeSpanishA1(lessons) : lessons; }
+function arrangeSequencedA1IfNeeded(id: EuropeanLanguageId, lessons: StarterLesson[]) { return id === 'de' ? arrangeGermanA1(lessons) : id === 'fr' ? arrangeFrenchA1(lessons) : id === 'es' ? arrangeSpanishA1(lessons) : lessons; }
 
-function buildCourse(id: NewLanguageId) {
+function buildCourse(id: EuropeanLanguageId) {
   const allSeeds = [...seeds[id], ...(PRE_A1_EXPANSION[id] ?? []), ...(PRE_A1_MORE[id] ?? [])];
   const legacy: StarterLesson[] = allSeeds.map((seed, n) => {
     const sentenceSeeds = n < 2 ? [...seed.sentences, ...(pilotExtras[id]?.[n] ?? [])] : seed.sentences;
@@ -195,7 +196,7 @@ function buildCourse(id: NewLanguageId) {
   const legacyOrder = [11, 1, 3, 4, 5, 2, 7, 6, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
   // German, French and Spanish are authored as one whole Pre-A1 ladder each; the seed batches below
   // stay as the fallback and keep every published ID reachable.
-  const authoredPreA1: Partial<Record<NewLanguageId, readonly StarterLesson[]>> = {
+  const authoredPreA1: Partial<Record<EuropeanLanguageId, readonly StarterLesson[]>> = {
     de: GERMAN_PRE_A1,
     fr: FRENCH_PRE_A1,
     es: SPANISH_PRE_A1,
@@ -243,14 +244,33 @@ function buildCourse(id: NewLanguageId) {
     ...lessons.filter(lesson => lesson.levelId === 4),
     ...lessons.filter(lesson => lesson.levelId === 5),
   ].map((lesson, index) => ({...enrichEuropeanPreA1(lesson), order: index + 1})));
-  const b1Title: Record<NewLanguageId, string> = {fr:'B1 · Communication autonome', de:'B1 · Selbstständige Kommunikation', es:'B1 · Comunicación independiente'};
-  const b2Title: Record<NewLanguageId, string> = {fr:'B2 · Communication avancée', de:'B2 · Selbstständige und differenzierte Kommunikation', es:'B2 · Comunicación avanzada'};
-  const c1Title: Record<NewLanguageId, string> = {fr:'C1 · Communication avancée', de:'C1 · Fortgeschrittene Kommunikation', es:'C1 · Comunicación avanzada'};
+  const b1Title: Record<EuropeanLanguageId, string> = {fr:'B1 · Communication autonome', de:'B1 · Selbstständige Kommunikation', es:'B1 · Comunicación independiente'};
+  const b2Title: Record<EuropeanLanguageId, string> = {fr:'B2 · Communication avancée', de:'B2 · Selbstständige und differenzierte Kommunikation', es:'B2 · Comunicación avanzada'};
+  const c1Title: Record<EuropeanLanguageId, string> = {fr:'C1 · Communication avancée', de:'C1 · Fortgeschrittene Kommunikation', es:'C1 · Comunicación avanzada'};
   const levels = levelSeeds.map(([levelId,title,cefr,description,color])=>({ id:levelId,title: levelId === 5 ? c1Title[id] : levelId === 4 ? b2Title[id] : levelId === 3 ? b1Title[id] : title,cefr,description,color,modules:orderedLessons.filter(l=>l.levelId===levelId).map(l=>l.title),status:(levelId === 0 || levelId === 1 || levelId === 2 || levelId === 3 || levelId === 4 || levelId === 5 ? 'available' : 'planned') as 'available'|'planned' }));
   const progress = createCourseProgressStore({key:`sentence_course_progress_${id}_starter_v1`,lessons:orderedLessons,cloudSync:false,recordEstimatedTime:false,markVocabularyOnCompletion:false});
   return { id,...labels[id], lessons:orderedLessons,levels,progress,sessions:createStarterSessions(id,orderedLessons), home:`/learn/${id}` };
 }
-export type StarterCourse = ReturnType<typeof buildCourse>;
+export type StarterCourse = {
+  id: NewLanguageId;
+  name: string;
+  native: string;
+  locale: string;
+  brand: string;
+  lessons: StarterLesson[];
+  levels: {
+    id: CourseLevelId;
+    title: string;
+    cefr: string;
+    description: string;
+    color: string;
+    modules: string[];
+    status: 'available' | 'planned';
+  }[];
+  progress: ReturnType<typeof createCourseProgressStore>;
+  sessions: ReturnType<typeof createStarterSessions>;
+  home: string;
+};
 
 /**
  * A course is built the first time it is opened, not when this module loads.
@@ -264,11 +284,13 @@ const builtCourses: Partial<Record<NewLanguageId, StarterCourse>> = {};
 function courseFor(id: NewLanguageId): StarterCourse {
   const cached = builtCourses[id];
   if (cached) return cached;
-  const course = buildCourse(id);
+  // The Iraqi dialect is its own course module authored for travel and زیارت;
+  // it never passes through the European A1 pipeline.
+  const course = id === 'iq' ? IRAQI_COURSE : buildCourse(id);
   builtCourses[id] = course;
   return course;
 }
 export const NEW_COURSES = {} as Record<NewLanguageId, StarterCourse>;
-for (const id of ['de', 'fr', 'es'] as const) {
+for (const id of ['de', 'fr', 'es', 'iq'] as const) {
   Object.defineProperty(NEW_COURSES, id, { get: () => courseFor(id), enumerable: true });
 }

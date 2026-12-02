@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Modal, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LocalizedText as Text } from '@/components/LocalizedText';
-import { ArrowLeft, CheckCircle2, Flame, RefreshCw, Trophy } from 'lucide-react-native';
+import { ArrowLeft, BookOpenCheck, CheckCircle2, Flame, RefreshCw, Trophy } from 'lucide-react-native';
 import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { Typography } from '@/lib/theme';
 import { toPersianDigits as fa } from '@/lib/format';
@@ -34,7 +34,7 @@ interface Props {
   /** Spaced-repetition cards that are due right now; shows a short review suggestion when > 0. */
   dueReviews?: number;
   onReview?: () => void;
-  /** Set when this lesson was the last one of its level: offers the full level warm-up. */
+  /** Set when this lesson was the last one of its level: offers the full level review. */
   levelFinished?: { title: string; lessons: number; onStart?: () => void; /** Content readiness (0–100) of the level's CEFR band; keeps the message honest. */ readiness?: number };
   /** Medals unlocked by this specific lesson; shown right here instead of hiding them in the profile. */
   newAchievements?: ReadonlyArray<{ id: string; title: string; description: string }>;
@@ -100,8 +100,8 @@ export default function LessonCelebration({ visible, lessonTitle, stats, hasNext
           </View> : null}
           {levelFinished ? <View style={styles.levelBox}>
             <View style={styles.levelHead}><Trophy size={18} color="#B45309" /><Text style={styles.levelTitle}>{levelFinished.readiness !== undefined && levelFinished.readiness < 100 ? `درس‌های آمادهٔ سطح «${levelFinished.title}» تمام شد (${fa(levelFinished.readiness)}٪ محتوا)` : `سطح «${levelFinished.title}» تمام شد!`}</Text></View>
-            <Text style={styles.levelText}>قبل از رفتن به سطح بعد، یک گرم‌کردن کامل با جمله‌های همین سطح داشته باش.</Text>
-            {levelFinished.onStart ? <Pressable accessibilityRole="button" onPress={levelFinished.onStart} style={styles.levelButton}><Flame size={16} color="#FFFFFF" /><Text style={styles.levelButtonText}>گرم‌کردن کامل سطح</Text></Pressable> : null}
+            <Text style={styles.levelText}>قبل از رفتن به سطح بعد، یک مرور کامل با جمله‌های همین سطح داشته باش.</Text>
+            {levelFinished.onStart ? <Pressable accessibilityRole="button" onPress={levelFinished.onStart} style={styles.levelButton}><BookOpenCheck size={16} color="#FFFFFF" /><Text style={styles.levelButtonText}>مرور کامل سطح</Text></Pressable> : null}
           </View> : null}
           {dueReviews > 0 && onReview ? <Pressable accessibilityRole="button" onPress={onReview} style={styles.reviewButton}>
             <RefreshCw size={16} color={Palette.primaryDark} />

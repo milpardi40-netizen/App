@@ -1,11 +1,11 @@
-import type { NewLanguageId, SentenceSeed } from './newCourses';
+import type { EuropeanLanguageId, SentenceSeed } from './newCourses';
 import type { TopicIntro } from './a1TopicIntroductions';
 import type { A1SkillTask } from './a1Skills';
 
 type Local = readonly [text:string, pronunciation:string, word:string];
 type Line = readonly [fa:string, meaning:string, fr:Local, de:Local, es:Local];
 type Message = readonly [question:string, answer:string, wrong1:string, wrong2:string, fr:string, de:string, es:string];
-type Unit = {slug:string; title:string; situation:string; notes:Record<NewLanguageId,string>; rows:readonly Line[]; messages:readonly [Message,Message]};
+type Unit = {slug:string; title:string; situation:string; notes:Record<EuropeanLanguageId,string>; rows:readonly Line[]; messages:readonly [Message,Message]};
 
 /** Authored introductory A2 units. Shared Persian is used only for equivalent
  * meanings; tense and language-specific explanations are authored separately. */
@@ -220,14 +220,14 @@ const units: readonly Unit[] = [
  ]},
 ];
 
-const index: Record<NewLanguageId,2|3|4>={fr:2,de:3,es:4};
-const messageIndex: Record<NewLanguageId,4|5|6>={fr:4,de:5,es:6};
-export function a2Units(id:NewLanguageId): TopicIntro[] {
+const index: Record<EuropeanLanguageId,2|3|4>={fr:2,de:3,es:4};
+const messageIndex: Record<EuropeanLanguageId,4|5|6>={fr:4,de:5,es:6};
+export function a2Units(id:EuropeanLanguageId): TopicIntro[] {
  return units.map(unit=>({slug:unit.slug,title:unit.title,subtitle:'درس مقدماتی A2',situation:unit.situation,teachingFa:`${unit.notes[id]} آوانویسی فارسی تقریبی است.`,rows:unit.rows.map(line=>{
   const [text,pronunciation,word]=line[index[id]];
   return [text,line[0],pronunciation,word,line[1]] as SentenceSeed;
  })}));
 }
-export function a2UnitSkills(id:NewLanguageId): Record<string, readonly A1SkillTask[]> {
+export function a2UnitSkills(id:EuropeanLanguageId): Record<string, readonly A1SkillTask[]> {
  return Object.fromEntries(units.map(unit=>[`${id}-a2-${unit.slug}`,unit.messages.map((message,i)=>{const choices=[message[2],message[3]]; choices.splice(i+1,0,message[1]); return {kind:i===0?'listening':'reading',passage:message[messageIndex[id]],promptFa:message[0],choices,correctIndex:i+1,explanationFa:`بر اساس پیام، پاسخ «${message[1]}» است.`};})]));
 }

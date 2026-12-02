@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { TopicIntro } from './a1TopicIntroductions';
 
 /** Beginner introductions: examples are authored, not a comprehensive grammar reference. */
-export const A1_GRAMMAR_INTROS: Record<NewLanguageId,TopicIntro[]> = {
+export const A1_GRAMMAR_INTROS: Record<EuropeanLanguageId,TopicIntro[]> = {
   fr:[
     {slug:'simple-verbs',title:'جمله‌های فعلی ساده',subtitle:'فاعل و فعل در گفت‌وگوی کوتاه',situation:'در کلاس دربارهٔ کاری که انجام می‌دهید صحبت می‌کنید.',teachingFa:'یک جملهٔ خبری ساده معمولاً با فاعل و سپس فعل صرف‌شده ساخته می‌شود: Je lis. برای شخص دیگر شکل فعل می‌تواند تغییر کند. تلفظ فارسی تقریبی است.',rows:[
       ['Tu lis ?','آیا تو می‌خوانی؟','تو لی','lis','می‌خوانی'],['Oui, je lis.','بله، من می‌خوانم.','وی، ژُ لی','je lis','من می‌خوانم'],

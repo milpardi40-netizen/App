@@ -37,7 +37,7 @@ export default function EnglishPodcastEntry() {
         <View style={s.badge}><Podcast size={15} color={C.accent} /><Text style={s.badgeText}>پادکست انگلیسی</Text></View>
         <Text style={s.eyebrow}>MILO ENGLISH PODCAST</Text>
       </View>
-      <Text style={s.description}>هر درس یک اپیزود شنیداری: جمله‌ها با سرعت عادی و تکرار آهسته، همراه با متن انگلیسی و ترجمهٔ هم‌زمان؛ در پایان، سؤالات درک مطلب.</Text>
+      <Text style={s.description} numberOfLines={2}>هر درس یک اپیزود شنیداری: جمله‌ها با سرعت عادی و تکرار آهسته، همراه با متن انگلیسی و ترجمهٔ هم‌زمان؛ در پایان، سؤالات درک مطلب.</Text>
 
       {episode ? (
         <Pressable accessibilityRole="button" accessibilityLabel={`${started ? 'ادامهٔ' : 'پخش'} اپیزود ${fa(episode.number)}: ${episode.title}`} style={({ pressed }) => [s.player, pressed && s.pressed]} onPress={openEpisode}>
@@ -52,27 +52,28 @@ export default function EnglishPodcastEntry() {
         </Pressable>
       ) : null}
 
-      <View style={s.statsRow}>
-        <View style={s.stat}><Headphones size={13} color={C.accent} /><Text style={s.statText}>{fa(PODCAST_EPISODES.length)} اپیزود</Text></View>
-        <View style={s.stat}><Text style={s.statText}>{fa(PODCAST_LEVELS.length)} فصل</Text></View>
-        <View style={s.stat}><Text style={s.statText}>{fa(completed)} شنیده‌شده</Text></View>
+      <View style={s.footRow}>
+        <View style={s.statsRow}>
+          <View style={s.stat}><Headphones size={13} color={C.accent} /><Text style={s.statText}>{fa(PODCAST_EPISODES.length)} اپیزود</Text></View>
+          <View style={s.stat}><Text style={s.statText}>{fa(PODCAST_LEVELS.length)} فصل</Text></View>
+          <View style={s.stat}><Text style={s.statText}>{fa(completed)} شنیده‌شده</Text></View>
+        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel="دیدن همهٔ اپیزودهای پادکست" style={({ pressed }) => [s.footAction, pressed && s.pressed]} onPress={() => router.push('/lang/podcast' as never)}>
+          <Text style={s.action} numberOfLines={1}>همهٔ اپیزودها</Text>
+          <ChevronLeft size={15} color={C.accent} />
+        </Pressable>
       </View>
-
-      <Pressable accessibilityRole="button" accessibilityLabel="دیدن همهٔ اپیزودهای پادکست" style={({ pressed }) => [s.actionRow, pressed && s.pressed]} onPress={() => router.push('/lang/podcast' as never)}>
-        <Text style={s.action}>دیدن همهٔ اپیزودها</Text>
-        <ChevronLeft size={15} color={C.accent} />
-      </Pressable>
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  card: { padding: 16, borderRadius: 18, borderWidth: 1, borderColor: C.border, backgroundColor: C.white, gap: 10 },
+  card: { padding: 14, borderRadius: 20, borderWidth: 1, borderColor: '#E8E3DA', backgroundColor: C.white, gap: 8 },
   headRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   badge: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6, borderRadius: 999, backgroundColor: C.accentSoft, paddingHorizontal: 10, paddingVertical: 5 },
   badgeText: { fontFamily: Typography.boldFontFamily, fontSize: 13, color: '#302880', writingDirection: 'rtl' },
   eyebrow: { fontFamily: 'Times New Roman', fontSize: 8, letterSpacing: 1.4, color: C.muted, writingDirection: 'ltr' },
-  description: { fontFamily: Typography.fontFamily, fontSize: 13, lineHeight: 22, color: '#475569', textAlign: 'right', writingDirection: 'rtl' },
+  description: { fontFamily: Typography.fontFamily, fontSize: 12, lineHeight: 20, color: '#475569', textAlign: 'right', writingDirection: 'rtl' },
   player: { borderRadius: 16, overflow: 'hidden', padding: 12, flexDirection: 'row-reverse', alignItems: 'center', gap: 12 },
   playButton: { width: 46, height: 46, borderRadius: 23, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   playerCopy: { flex: 1, minWidth: 0, gap: 3 },
@@ -81,10 +82,11 @@ const s = StyleSheet.create({
   playerMeta: { fontFamily: Typography.fontFamily, fontSize: 11, color: 'rgba(255,255,255,0.82)', textAlign: 'right', writingDirection: 'rtl' },
   track: { height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.22)', overflow: 'hidden', marginTop: 3 },
   fill: { height: 4, borderRadius: 2, backgroundColor: C.white },
-  statsRow: { flexDirection: 'row-reverse', gap: 8, flexWrap: 'wrap' },
+  footRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingTop: 2 },
+  statsRow: { flexDirection: 'row-reverse', gap: 6, flexWrap: 'wrap', flexShrink: 1 },
   stat: { flexDirection: 'row-reverse', alignItems: 'center', gap: 5, borderRadius: 999, backgroundColor: C.track, paddingHorizontal: 10, paddingVertical: 5 },
   statText: { fontFamily: Typography.fontFamily, fontSize: 11, color: '#302880', writingDirection: 'rtl' },
-  actionRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 4, alignSelf: 'flex-end' },
-  action: { fontFamily: Typography.boldFontFamily, fontSize: 13, color: C.accent, textAlign: 'right', writingDirection: 'rtl' },
+  footAction: { flexDirection: 'row-reverse', alignItems: 'center', gap: 2, flexShrink: 0, paddingVertical: 6, paddingHorizontal: 4 },
+  action: { fontFamily: Typography.boldFontFamily, fontSize: 12, color: C.accent, textAlign: 'right', writingDirection: 'rtl' },
   pressed: { opacity: .8 },
 });

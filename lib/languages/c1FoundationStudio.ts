@@ -1,6 +1,6 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 
-type Local = Record<NewLanguageId,string>;
+type Local = Record<EuropeanLanguageId,string>;
 export type C1FoundationStudio = {
  number:number;
  audio:Local;

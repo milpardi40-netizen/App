@@ -1,11 +1,11 @@
 import { ProfileIcon } from '@/components/ProfileIcon';
 import { LessonRestartActions } from '@/components/LessonRestartActions';
+import { CourseContinueCard } from '@/components/CourseContinueCard';
 import { useCourseHome } from '@/hooks/useCourseHome';
 import { progressLabel, formatPercent } from '@/lib/levelProgress';
-import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useMemo, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import DailyPlanCard from '@/components/DailyPlanCard';
 import {
@@ -18,17 +18,15 @@ import {
   Compass,
   Flame,
   MessageCircle,
-  Play,
   RefreshCw,
   Sparkles,
   RotateCcw,
-  Volume2,
   Award,
 } from 'lucide-react-native';
-import { PageNavigation } from '@/components/PageNavigation';
 import { StarterBottomNav } from '@/components/StarterBottomNav';
 import { LearningHomeColors as HomeColors, learningHomeStyles as styles } from '@/components/LearningHomeStyles';
 import { EnglishLevelRail, EnglishProgressTrack, displayEnglishModuleLabel } from '@/components/EnglishUI';
+import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
 import { starterDisplayPronunciation } from '@/lib/languages/starterEditorial';
 import type { StarterCourse, StarterLesson } from '@/lib/languages/newCourses';
 import LevelReadinessLine from '@/components/LevelReadinessLine';
@@ -41,14 +39,6 @@ import { toPersianDigits as fa } from '@/lib/format';
 import { Typography } from '@/lib/theme';
 
 const starterOnlyStyles = StyleSheet.create({
-  sentencePronunciation: {
-    fontFamily: Typography.fontFamily,
-    color: HomeColors.muted,
-    fontSize: 10,
-    lineHeight: 18,
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
   errorCard: {
     flexDirection: 'row-reverse',
     alignItems: 'center',
@@ -86,10 +76,15 @@ const COURSE_WELCOME: Record<string, { title: string; text: string }> = {
   de: { title: 'آلمانی', text: 'از نخستین سلام تا گفت‌وگوی روزمره.' },
   fr: { title: 'فرانسوی', text: 'از نخستین سلام تا گفت‌وگوی روزمره.' },
   es: { title: 'اسپانیایی', text: 'از نخستین سلام تا گفت‌وگوی روزمره.' },
+  iq: { title: 'عربی عراقی', text: 'جمله‌های واقعاً عراقی برای زیارت و سفر عراق؛ از اولین سلام تا مرقد.' },
 };
 
 export default function StarterHome({course}: {course: StarterCourse}) {
-  const readiness = useMemo(() => courseReadiness(course.id as 'de' | 'fr' | 'es', auditLessonsFromLearning(course.lessons as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>)), [course]);
+  // Iraqi readiness needs a curated Iraqi frequency list, which does not exist yet —
+  // rather than show the learner a number scored against the wrong corpus, the level bar is hidden for /learn/iq.
+  const readiness = useMemo(() => (course.id === 'iq'
+    ? null
+    : courseReadiness(course.id, auditLessonsFromLearning(course.lessons as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>))), [course]);
   const {lessons, levels} = course;
   const { width } = useWindowDimensions();
   const compact = width < 640;
@@ -138,53 +133,17 @@ export default function StarterHome({course}: {course: StarterCourse}) {
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.page}>
-          <View style={styles.header}>
-            <View style={styles.brandLockup}>
-              <View style={styles.brandMark}>
-                <MiloGlobeHeadphoneMark size={48} />
-              </View>
-              <View style={styles.brandCopy}>
-                <Text style={styles.headerTitle}>مسیر یادگیری {course.name}</Text>
-              </View>
-            </View>
-            <PageNavigation backFallback="/languages" />
-          </View>
+          <HomeHeader title={`مسیر یادگیری ${course.name}`} />
 
-          <LinearGradient
-            colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']}
-            start={{ x: .95, y: .08 }}
-            end={{ x: .04, y: 1 }}
-            style={[styles.welcomeBlock, compact && styles.welcomeBlockCompact]}
-          >
-            <View pointerEvents="none" style={styles.welcomeGlowOne} />
-            <View pointerEvents="none" style={styles.welcomeGlowTwo} />
-            <View style={styles.welcomeCopy}>
-              <View style={styles.welcomeEyebrowRow}>
-                <Sparkles size={13} color={HomeColors.gold} />
-              </View>
-              <Text style={styles.welcomeTitle}>{COURSE_WELCOME[course.id]?.title ?? course.name}</Text>
-              <Text style={styles.welcomeDescription}>{COURSE_WELCOME[course.id]?.text ?? 'از نخستین سلام تا گفت‌وگوی روزمره.'}</Text>
-              <View style={styles.welcomeTags}>
-                <View style={styles.welcomeTag}>
-                  <BookOpen size={12} color={HomeColors.gold} />
-                  <Text style={styles.welcomeTagText}>یادگیری گام‌به‌گام</Text>
-                </View>
-                <View style={styles.welcomeTag}>
-                  <Sparkles size={12} color="#07886A" />
-                  <Text style={styles.welcomeTagText}>تلفظ و شنیدن</Text>
-                </View>
-              </View>
-            </View>
-            <View style={[styles.welcomeVisual, compact && styles.welcomeVisualCompact]}>
-              <Image source={require('../assets/language-learning-hero.jpg')} resizeMode="cover" style={styles.welcomeImage} />
-              <LinearGradient colors={['rgba(16,42,86,0.02)', 'rgba(16,42,86,0.36)']} style={styles.welcomeImageShade} />
-              <View style={styles.welcomeImageStamp}>
-                <Text style={styles.welcomeImageStampMain}>✦</Text>
-                <View style={styles.welcomeImageStampLine} />
-                <Text style={styles.welcomeImageStampSub}>{course.brand}</Text>
-              </View>
-            </View>
-          </LinearGradient>
+          <HomeHero
+            compact={compact}
+            title={COURSE_WELCOME[course.id]?.title ?? course.name}
+            description={COURSE_WELCOME[course.id]?.text ?? 'از نخستین سلام تا گفت‌وگوی روزمره.'}
+            tags={[{ icon: 'book', text: 'یادگیری گام‌به‌گام' }, { icon: 'sparkles', text: 'تلفظ و شنیدن', color: '#7EE0C2' }]}
+            stampMain="✦"
+            stampSub={course.brand}
+            artwork={require('../assets/language-learning-hero.jpg')}
+          />
 
           <View style={styles.pathPanel}>
             <Text style={styles.panelHint}>درس‌های مسیر از Pre-A1 تا C1 در دسترس‌اند؛ درس‌های مرتبط لزوماً همهٔ بخش‌های هر سرفصل را پوشش نمی‌دهند.{course.id === 'es' ? ' گونهٔ اسپانیای اسپانیا مبناست.' : ''}</Text>
@@ -204,7 +163,7 @@ export default function StarterHome({course}: {course: StarterCourse}) {
             </View>
 
             <View style={styles.currentLevelCard}>
-              <View style={[styles.levelNumber, { backgroundColor: `${activeLevel.color}14` }]}>
+              <View style={[styles.levelNumber, { backgroundColor: `${activeLevel.color}1F` }]}>
                 <Text style={[styles.levelNumberText, { color: activeLevel.color }]}>{fa(Math.max(0, activeLevel.id))}</Text>
               </View>
               <View style={styles.currentLevelCopy}>
@@ -239,7 +198,7 @@ export default function StarterHome({course}: {course: StarterCourse}) {
                       style={({ pressed }) => [styles.levelCard, level.id === activeLevel.id && styles.levelCardActive, pressed && styles.buttonPressed]}
                       onPress={() => openLevel(level.id)}
                     >
-                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}14` }]}>
+                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}1F` }]}>
                         {passed ? <Check size={17} color={level.color} strokeWidth={2.6} /> : <Text style={[styles.levelNumberText, { color: level.color }]}>{fa(Math.max(0, level.id))}</Text>}
                       </View>
                       <View style={styles.levelText}>
@@ -250,7 +209,7 @@ export default function StarterHome({course}: {course: StarterCourse}) {
                         <Text style={styles.levelDesc} numberOfLines={1}>{level.description}</Text>
                         <Text style={styles.levelStats}>{progressLabel(snapshot?.levels[level.id])} · {level.status === 'planned' ? 'در نقشهٔ آینده' : 'محتوای موجود'}</Text>
                         <EnglishProgressTrack value={count.percent ?? 0} color={level.color} height={5} />
-                        <LevelReadinessLine course={readiness} levelId={level.id} color={level.color} />
+                        {readiness ? <LevelReadinessLine course={readiness} levelId={level.id} color={level.color} /> : null}
                       </View>
                       <ChevronLeft size={18} color={HomeColors.muted} />
                     </Pressable>
@@ -291,74 +250,36 @@ export default function StarterHome({course}: {course: StarterCourse}) {
           </Pressable>
 
           <PlacementCard courseId={course.id} href={`/learn/${course.id}/placement`} hasProgress={hasStartedCourse} />
-          <View style={styles.lessonCard}>
-            <LinearGradient colors={['#4D9AF2', '#20C49A', '#4D9AF2']} start={{ x: 1, y: 0 }} end={{ x: 0, y: 0 }} style={styles.lessonCardAccent} />
-            <View style={styles.lessonMetaRow}>
+          <CourseContinueCard
+            tag={(
               <View style={styles.levelTag}>
                 <View style={[styles.levelTagDot, { backgroundColor: activeLevel.color }]} />
                 <Text style={[styles.levelTagName, { color: activeLevel.color }]}>{activeLevel.title}</Text>
                 <Text style={styles.levelTagDivider}>·</Text>
                 <Text style={[styles.levelTagText, { fontFamily: 'Times New Roman', color: activeLevel.color, writingDirection: 'ltr' }]}>{activeLevel.cefr}</Text>
               </View>
-              <Text style={styles.lessonOrder}>{fa(heroLessonOrder)} از {fa(lessons.length)}</Text>
-            </View>
-
-            <View style={styles.lessonHeading}>
-              <Text style={styles.lessonEyebrow}>ادامهٔ یادگیری این زبان</Text>
-              <Text style={styles.lessonTitle}>{nextLesson ? heroLesson.title : 'درس‌های موجود تکمیل شد'}</Text>
-              {nextLesson ? <Text style={styles.lessonSubtitle}>{heroLesson.subtitle}</Text> : null}
-            </View>
-
-            <View style={styles.sentenceCard}>
-              <View style={styles.sentenceTopRow}>
-                <View style={styles.sentenceIcon}><BookOpen size={15} color={HomeColors.accent} /></View>
-                <Text style={styles.sentenceLabel}>{heroLesson.learningMode === 'chunks' ? 'عبارت منتخب این درس' : heroLesson.learningMode ? 'واژهٔ منتخب این درس' : 'جملهٔ منتخب این درس'}</Text>
-                <Text style={styles.sentenceNumber}>{fa(1)} / {fa(heroLesson.sentences.length)}</Text>
-              </View>
-              <Text style={styles.sentenceEnglish}>{firstSentence.text}</Text>
-              <Text style={styles.sentencePersian}>{firstSentence.fa}</Text>
-              <Text style={starterOnlyStyles.sentencePronunciation}>{starterDisplayPronunciation(firstSentence)}</Text>
-              {!!firstSentence.vocabulary.length && (
-                <View style={styles.wordChipRow}>
-                  {firstSentence.vocabulary.map(item => (
-                    <View key={`${firstSentence.id}-${item.word}`} style={styles.wordChip}>
-                      <Text style={styles.wordChipEn}>{item.word}</Text>
-                      <Text style={styles.wordChipDivider}>·</Text>
-                      <Text style={styles.wordChipFa}>{item.meaning}</Text>
-                    </View>
-                  ))}
-                </View>
-              )}
-            </View>
-
-            <View style={styles.levelProgressBlock}>
-              <View style={styles.levelProgressMeta}>
-                <Text style={styles.levelProgressLabel}>پیشرفت درس‌های موجود در {activeLevel.title}</Text>
-                <Text style={styles.levelProgressValue}>{progressLabel(snapshot?.levels[activeLevel.id])}</Text>
-              </View>
-              <EnglishProgressTrack value={levelProgress} color={activeLevel.color} height={7} />
-            </View>
-
-            <View style={styles.lessonFooter}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش این زبان' : 'شروع اولین درس این زبان'}
-                style={({ pressed }) => [styles.continueButton, pressed && styles.buttonPressed]}
-                onPress={openNextLesson}
-              >
-                <LinearGradient colors={['#635BFF', '#4338CA']} start={{ x: .96, y: 0 }} end={{ x: .04, y: 1 }} style={styles.continueButtonGradient}>
-                  <Play size={16} color="#F5E7BC" fill="#F5E7BC" />
-                  <Text style={styles.continueButtonText}>{resumeLesson ? hasStartedCourse ? 'ادامهٔ آموزش' : 'شروع اولین درس' : 'مشاهدهٔ سطح‌های بعدی'}</Text>
-                  <ChevronLeft size={17} color="#FFFFFF" />
-                </LinearGradient>
-              </Pressable>
-              <View style={styles.lessonCountPill}>
-                <Text style={styles.lessonCountValue}>{fa(heroLesson.sentences.length)}</Text>
-                <Text style={styles.lessonCountLabel}>{heroLesson.learningMode === 'chunks' ? 'عبارت' : heroLesson.learningMode ? 'واژه' : 'جمله'}</Text>
-              </View>
-            </View>
+            )}
+            order={heroLessonOrder}
+            total={lessons.length}
+            title={nextLesson ? heroLesson.title : 'درس‌های موجود تکمیل شد'}
+            subtitle={nextLesson ? heroLesson.subtitle : undefined}
+            eyebrow="ادامهٔ یادگیری این زبان"
+            sentence={{ id: firstSentence.id, text: firstSentence.text, fa: firstSentence.fa, pronunciation: starterDisplayPronunciation(firstSentence), vocabulary: firstSentence.vocabulary }}
+            sentenceLabel={heroLesson.learningMode === 'chunks' ? 'عبارت منتخب این درس' : heroLesson.learningMode ? 'واژهٔ منتخب این درس' : 'جملهٔ منتخب این درس'}
+            sentenceCount={heroLesson.sentences.length}
+            accentColors={['#4D9AF2', '#20C49A', '#4D9AF2']}
+            progressTitle={activeLevel.title}
+            progressLabel={progressLabel(snapshot?.levels[activeLevel.id])}
+            progressText={`پیشرفت درس‌های موجود در ${activeLevel.title}`}
+            progress={levelProgress}
+            accent={activeLevel.color}
+            started={hasStartedCourse}
+            done={!resumeLesson}
+            accessibilityLabel={!resumeLesson ? 'مشاهدهٔ سطح‌های بعدی' : hasStartedCourse ? 'ادامهٔ آموزش این زبان' : 'شروع اولین درس این زبان'}
+            onOpen={openNextLesson}
+          >
             <LessonRestartActions lessonPath={`${course.home}/lesson`} firstLessonId={levelLessons[0]?.id} lessonId={heroLesson.id} />
-          </View>
+          </CourseContinueCard>
 
           {plan.length ? <View style={{ marginBottom: 12 }}>
             <DailyPlanCard
@@ -367,16 +288,18 @@ export default function StarterHome({course}: {course: StarterCourse}) {
             />
           </View> : null}
 
-          <View style={styles.sectionHeader}>
-            <View style={styles.sectionTitleBlock}>
-              <Text style={styles.sectionTitle}>برنامهٔ امروز</Text>
-            </View>
-            <View style={styles.dailyGoalPill}>
-              <Flame size={14} color={HomeColors.amber} />
-              <Text style={styles.dailyGoalText}>{fa(dueCount)} نمونه برای مرور</Text>
-            </View>
-            {streak > 0 ? <View style={[styles.dailyGoalPill, { marginTop: 6 }]}><Flame size={14} color="#D97706" /><Text style={styles.dailyGoalText}>{fa(streak)} روز پیاپی</Text></View> : null}
-          </View>
+          <HomeSectionTitle
+            title="برنامهٔ امروز"
+            aside={(
+              <>
+                <View style={styles.dailyGoalPill}>
+                  <Flame size={14} color={HomeColors.amber} />
+                  <Text style={styles.dailyGoalText}>{fa(dueCount)} نمونه برای مرور</Text>
+                </View>
+                {streak > 0 ? <View style={[styles.dailyGoalPill, { marginTop: 6 }]}><Flame size={14} color="#D97706" /><Text style={styles.dailyGoalText}>{fa(streak)} روز پیاپی</Text></View> : null}
+              </>
+            )}
+          />
 
           <LinearGradient colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']} start={{ x: .95, y: .05 }} end={{ x: .04, y: 1 }} style={styles.todayCard}>
             <View pointerEvents="none" style={styles.todayGlow} />
@@ -400,61 +323,19 @@ export default function StarterHome({course}: {course: StarterCourse}) {
           </LinearGradient>
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
-            </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => open(`${course.home}/review`)}>
-                <View style={[styles.quickIcon, { backgroundColor: HomeColors.sageSoft }]}><RefreshCw size={18} color={HomeColors.sage} /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>مرور آموخته‌های این زبان</Text>
-                  <Text style={styles.quickDesc}>کارت‌های زمان‌بندی‌شدهٔ این زبان</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
+              <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور آموخته‌های این زبان" description="کارت‌های زمان‌بندی‌شدهٔ این زبان" onPress={() => open(`${course.home}/review`)} />
               {course.id === 'de' ? (
-                <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => open(`${course.home}/vocabulary`)}>
-                  <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><Sparkles size={18} color={HomeColors.accent} /></View>
-                  <View style={styles.quickCopy}>
-                    <Text style={styles.quickTitle}>واژه‌های آلمانی</Text>
-                    <Text style={styles.quickDesc}>ببین، یک بار بشنو، بعد از فارسی بگو</Text>
-                  </View>
-                  <ChevronLeft size={17} color={HomeColors.muted} />
-                </Pressable>
+                <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژه‌های آلمانی" description="ببین، یک بار بشنو، بعد از فارسی بگو" onPress={() => open(`${course.home}/vocabulary`)} />
               ) : null}
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => open(`${course.home}/studio`)}>
-                <View style={[styles.quickIcon, { backgroundColor: '#FEF3C7' }]}><Award size={18} color="#D97706" /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>آزمون و مسیر تکمیلی</Text>
-                  <Text style={styles.quickDesc}>آزمون پایان سطح و تمرین روزانهٔ هر سطح</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => open(`${course.home}/library`)}>
-                <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><MessageCircle size={18} color={HomeColors.accent} /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>کتابخانهٔ درس‌های این زبان</Text>
-                  <Text style={styles.quickDesc}>سطح و درس این زبان را انتخاب کن</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-              <Pressable accessibilityRole="button" style={styles.quickCard} accessibilityLabel="پروفایل و تنظیمات" onPress={() => open('/profile')}>
-                <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><ProfileIcon size={34} /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>پروفایل و تنظیمات</Text>
-                  <Text style={styles.quickDesc}>حساب، پیشرفت و تنظیمات برنامه</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
+              <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => open(`${course.home}/studio`)} />
+              <HomeQuickAction icon={MessageCircle} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="کتابخانهٔ درس‌های این زبان" description="سطح و درس این زبان را انتخاب کن" onPress={() => open(`${course.home}/library`)} />
+              <HomeQuickAction iconNode={<ProfileIcon size={34} />} backgroundColor={HomeColors.accentSoft} title="پروفایل و تنظیمات" description="حساب، پیشرفت و تنظیمات برنامه" accessibilityLabel="پروفایل و تنظیمات" onPress={() => open('/profile')} />
             </View>
           </View>
 
-          <View style={styles.noteCard}>
-            <Sparkles size={16} color={HomeColors.accent} />
-            <Text style={styles.noteText}>هر روز، یک قدم کوچک.</Text>
-          </View>
+          <HomeNoteCard text="هر روز، یک قدم کوچک." />
         </View>
       </ScrollView>
       <StarterBottomNav course={course} />

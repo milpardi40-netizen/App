@@ -1,4 +1,4 @@
-import type { NewLanguageId, SentenceSeed } from './newCourses';
+import type { EuropeanLanguageId, SentenceSeed } from './newCourses';
 
 /** Four authored, beginner-level extensions per introductory lesson. Rows are
  * appended so pre-existing sentence IDs, checks, answer indexes and dialogues
@@ -268,7 +268,7 @@ const EXTENSIONS: Readonly<Record<string,Set>> = {
   ],
 };
 
-export function topicExtensionRows(id:NewLanguageId, slug:string): SentenceSeed[] {
+export function topicExtensionRows(id:EuropeanLanguageId, slug:string): SentenceSeed[] {
   // The Spanish curriculum introduces present-tense daily activities here;
   // preserve this lesson's existing IDs without teaching A2 past conjugations.
   if (id === 'es' && slug === 'past-events') return [
@@ -505,7 +505,7 @@ const EXTENSION_NOTES: Readonly<Record<string,readonly [string,string,string]>> 
     'siéntese دستور رسمیِ نشستن است و encantada در مثال به گویندهٔ زن اشاره دارد.'
   ],
 };
-export function topicExtensionNote(id:NewLanguageId, slug:string): string {
+export function topicExtensionNote(id:EuropeanLanguageId, slug:string): string {
   const note = EXTENSION_NOTES[slug];
   if (!note) throw new Error(`Missing A1 extension note for ${id}/${slug}`);
   return note[{fr:0,de:1,es:2}[id]];

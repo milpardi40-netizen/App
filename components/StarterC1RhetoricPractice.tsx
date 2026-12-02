@@ -2,12 +2,12 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import {useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
 import type {C1RhetoricPractice} from '@/lib/languages/c1RhetoricPractice';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
 import StarterPracticeDraft from '@/components/StarterPracticeDraft';
 import {Typography} from '@/lib/theme';
 
-export default function StarterC1RhetoricPractice({item,language,lessonId,onSpeak}:{item:C1RhetoricPractice;language:NewLanguageId;lessonId:string;onSpeak:(text:string,rate?:number)=>void}){
+export default function StarterC1RhetoricPractice({item,language,lessonId,onSpeak}:{item:C1RhetoricPractice;language:EuropeanLanguageId;lessonId:string;onSpeak:(text:string,rate?:number)=>void}){
  const [answer,setAnswer]=useState<number|null>(null),[showModel,setShowModel]=useState(false);
  const correctPosition=item.number%3;
  const options=[...item.choices[language].slice(1)];options.splice(correctPosition,0,item.choices[language][0]);

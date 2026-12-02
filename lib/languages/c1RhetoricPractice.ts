@@ -1,6 +1,6 @@
-import type {NewLanguageId} from './newCourses';
-type Local=Record<NewLanguageId,string>;
-type LocalChoices=Record<NewLanguageId,readonly [string,string,string]>;
+import type {EuropeanLanguageId} from './newCourses';
+type Local=Record<EuropeanLanguageId,string>;
+type LocalChoices=Record<EuropeanLanguageId,readonly [string,string,string]>;
 export type C1RhetoricPractice={
  number:14|15|16|20|23|24;
  title:string;

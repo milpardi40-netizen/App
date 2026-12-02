@@ -1,4 +1,4 @@
-import type { NewLanguageId, SentenceSeed } from './newCourses';
+import type { EuropeanLanguageId, SentenceSeed } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
 // Authored examples and answer choices, kept separate from previously shipped lessons.
@@ -6,7 +6,7 @@ type CheckSeed = [prompt: string, options: [number,number,number,number], correc
 function unit(slug:string,title:string,subtitle:string,situation:string,teachingFa:string,rows:SentenceSeed[],dialogue:number[],checks:CheckSeed[]): A1Seed {
   return {slug,title,subtitle,situation,teachingFa,rows,dialogue,checks:checks.map(([promptFa,choices,correctIndex,explanationFa])=>({promptFa,choices,correctIndex,explanationFa}))};
 }
-export const A1_CORE_UNITS: Record<NewLanguageId,A1Seed[]> = {
+export const A1_CORE_UNITS: Record<EuropeanLanguageId,A1Seed[]> = {
   fr:[
     unit('subject-pronouns','ضمایر فاعلی','چه کسی کاری را انجام می‌دهد؟','در کلاس، دربارهٔ خود، هم‌کلاسی‌ها و معلم صحبت می‌کنید.','je یعنی من، tu خطاب دوستانهٔ یک نفر است و vous برای چند نفر یا یک نفر به‌صورت رسمی به کار می‌رود. il و elle به شخص یا اسم مذکر و مؤنث اشاره می‌کنند. nous و ils/elles جمع‌اند. در مثال‌ها یک شکل از فعل برای هر ضمیر آمده است؛ آوانویسی تقریبی است.',[
       ['Je parle français.','من فرانسوی صحبت می‌کنم.','ژُ پارل فرانسه','Je','من','Je parle …'],

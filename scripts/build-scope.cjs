@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '..');
-const ALL = ['en','ru','tr','de','fr','es','ar'];
+const ALL = ['en','ru','tr','de','fr','es','ar','iq'];
 function policy(env = process.env) {
   const admin = env.MILO_ADMIN_APP === 'true' || env.EXPO_PUBLIC_MILO_ADMIN_APP === 'true';
   const raw = env.EXPO_PUBLIC_RUSSIAN_ONLY === 'true' ? 'ru' : env.EXPO_PUBLIC_LANGUAGE_SCOPE || ALL.join(',');
@@ -20,6 +20,7 @@ function routeAllowed(relative, p) {
   if (r.startsWith('admin/')) return false;
   if (r.startsWith('learn/ru/')) return p.languages.includes('ru');
   if (r.startsWith('learn/ar/')) return p.languages.includes('ar');
+  if (r.startsWith('learn/iq/')) return p.languages.includes('iq');
   return true;
 }
 function prepare(p = policy()) {

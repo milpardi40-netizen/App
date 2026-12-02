@@ -558,7 +558,7 @@ function LanguageCard({ language, onOpen }: { language: LanguageProfileStat; onO
             {language.placement && <KeyValue label="نتیجهٔ تعیین سطح" value={language.placement} />}
             {(language.pronunciation.practiced + language.pronunciation.review > 0) && <KeyValue label="کارگاه تلفظ" value={`${fa(language.pronunciation.practiced)} تمرین‌شده · ${fa(language.pronunciation.review)} برای مرور`} />}
             {language.wordDeck.seen > 0 && <KeyValue label="آزمایشگاه واژه" value={`${fa(language.wordDeck.seen)} معرفی‌شده · ${fa(language.wordDeck.mastered)} تثبیت‌شده · ${fa(language.wordDeck.due)} آمادهٔ مرور`} />}
-            {language.extraPractice > 0 && <KeyValue label="دور تکمیلی و گرم‌کردن" value={fa(language.extraPractice)} />}
+            {language.extraPractice > 0 && <KeyValue label="دور تکمیلی و مرور سطح" value={fa(language.extraPractice)} />}
             {language.supplementExams > 0 && <KeyValue label="سنجش تکمیلی پایان‌یافته" value={fa(language.supplementExams)} />}
             {language.podcast.started > 0 && <KeyValue label="پادکست" value={`${fa(language.podcast.completed)} از ${fa(language.podcast.started)} قسمت شروع‌شده؛ ${fa(language.podcast.quizCorrect)} از ${fa(language.podcast.quizTotal)} پاسخ درست`} />}
             {language.drafts > 0 && <KeyValue label="پیش‌نویس‌های تمرین" value={fa(language.drafts)} />}

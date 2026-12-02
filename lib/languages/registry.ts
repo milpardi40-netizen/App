@@ -98,6 +98,16 @@ export const LANGUAGE_REGISTRY = [
     status: 'starter',
     home: '/learn/ar',
   },
+  {
+    id: 'iq',
+    name: 'عربی عراقی',
+    nativeName: 'العراقي الدارجة',
+    speechLocale: 'ar-IQ',
+    accent: '#9A3412',
+    description: 'لهجهٔ عراقیِ بغداد؛ برای زیارت نجف و کربلاء و سفر عراق — جمله‌های واقعاً عراقی',
+    status: 'starter',
+    home: '/learn/iq',
+  },
 ] as const satisfies readonly LanguageRegistryEntry[];
 
 /** Union of the registered language codes; TypeScript narrows every consumer. */
@@ -115,10 +125,10 @@ export const isLanguageId = (value: unknown): value is LanguageId =>
  */
 export const NATIVE_SCOPE_EXCLUSIONS: ReadonlySet<string> = new Set();
 export const ADMIN_SCOPE_IDS: readonly string[] = ['en', 'tr'];
-export const STARTS_FROM_ZERO: ReadonlySet<string> = new Set(['de', 'fr', 'es']);
+export const STARTS_FROM_ZERO: ReadonlySet<string> = new Set(['de', 'fr', 'es', 'iq']);
 
 /** Languages that have hand-written route files under app/learn/<id>. */
-export const DEDICATED_LANGUAGE_PAGES: ReadonlySet<string> = new Set(['ru', 'ar']);
+export const DEDICATED_LANGUAGE_PAGES: ReadonlySet<string> = new Set(['ru', 'ar', 'iq']);
 
 export const NATIVE_DEFAULT_SCOPE: readonly LanguageId[] =
   LANGUAGE_IDS.filter(id => !NATIVE_SCOPE_EXCLUSIONS.has(id));

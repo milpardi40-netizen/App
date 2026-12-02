@@ -1,4 +1,4 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 import {topicDeepeningExpansion} from './topicDeepeningExpansion';
 import {topicDeepeningMore} from './topicDeepeningMore';
 import {topicDeepeningFurther} from './topicDeepeningFurther';
@@ -8,10 +8,10 @@ import {topicDeepeningStage} from './topicDeepeningStage';
 import {topicDeepeningContinue} from './topicDeepeningContinue';
 import {topicDeepeningProgress} from './topicDeepeningProgress';
 import {topicDeepeningProgressB2} from './topicDeepeningProgressB2';
-type Local=Record<NewLanguageId,string>;
+type Local=Record<EuropeanLanguageId,string>;
 type LanguageNotes={explanation:string;first:string;second:string;difference:string;phrases:readonly {text:string;meaning:string}[]};
 type Question={prompt:string;choices:readonly string[];correctIndex:number;explanation:string;evidence:Local};
-export type TopicDeepening={id:string;level:'b1'|'b2'|'c1';section:'foundation'|'survival';number:number;title:string;passage:Local;questions:readonly Question[];notes:Record<NewLanguageId,LanguageNotes>;speaking:string;writing:string;steps:readonly string[];model:Local};
+export type TopicDeepening={id:string;level:'b1'|'b2'|'c1';section:'foundation'|'survival';number:number;title:string;passage:Local;questions:readonly Question[];notes:Record<EuropeanLanguageId,LanguageNotes>;speaking:string;writing:string;steps:readonly string[];model:Local};
 /** Authored fictional modules, associated only with the exact topics named below.
  * Additional topics require their own authored content and editorial review. */
 const modules:readonly TopicDeepening[]=[

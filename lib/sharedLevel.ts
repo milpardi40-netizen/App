@@ -42,7 +42,7 @@ import {
 
 export const CEFR_LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1'] as const;
 export type CefrLevel = (typeof CEFR_LEVELS)[number];
-export type SharedLanguage = TurnConversationLanguage;
+export type SharedLanguage = TurnConversationLanguage | 'iq';
 
 export interface SharedSentence {
   id: string;
@@ -100,7 +100,7 @@ export function levelMeta(levelId: number, language: SharedLanguage = 'en') {
     ? RUSSIAN_LEVELS
     : language === 'tr'
       ? TURKISH_LEVELS
-      : (language === 'de' || language === 'fr' || language === 'es')
+      : (language === 'de' || language === 'fr' || language === 'es' || language === 'iq')
         ? (NEW_COURSES[language]?.levels ?? [])
         : COURSE_LEVELS;
   return list.find(level => level.id === id) ?? list[0] ?? {id, title: CEFR_LEVELS[id], cefr: CEFR_LEVELS[id], description: '', modules: [], color: '#635BFF', status: 'available' as const};
@@ -140,7 +140,7 @@ export function encodeCourseLevels(
 ): string {
   const format = (ids: readonly CourseLevelId[]) => (ids.length ? [...new Set(ids)].sort((a, b) => a - b).join(',') : '-');
   const keys: SharedLanguage[] = ['en', 'ru'];
-  for (const extra of ['tr', 'de', 'fr', 'es'] as const) {
+  for (const extra of ['tr', 'de', 'fr', 'es', 'iq'] as const) {
     if (levels[extra] !== undefined) keys.push(extra);
   }
   return keys.map(key => `${key}:${format(levels[key] ?? [])}`).join(';');
@@ -167,6 +167,7 @@ function emptyStoredCourseLevels(): StoredCourseLevels {
     de: { completed: [], known: false },
     fr: { completed: [], known: false },
     es: { completed: [], known: false },
+    iq: { completed: [], known: false },
   };
 }
 
@@ -177,12 +178,12 @@ function emptyStoredCourseLevels(): StoredCourseLevels {
  */
 export function parseStoredCourseLevels(value?: string | null): StoredCourseLevels {
   const clean = (value || '').trim();
-  if (/^(?:en|ru|tr|de|fr|es):/i.test(clean)) {
+  if (/^(?:en|ru|tr|de|fr|es|iq):/i.test(clean)) {
     const result = emptyStoredCourseLevels();
     for (const segment of clean.split(';')) {
       const [lang, rawList = ''] = segment.split(':');
       const key = lang?.trim().toLowerCase();
-      if (key === 'en' || key === 'ru' || key === 'tr' || key === 'de' || key === 'fr' || key === 'es') {
+      if (key === 'en' || key === 'ru' || key === 'tr' || key === 'de' || key === 'fr' || key === 'es' || key === 'iq') {
         result[key] = { completed: parseLevelList(rawList), known: true };
       }
     }
@@ -245,7 +246,7 @@ export async function myCompletedLevels(language: SharedLanguage = 'en'): Promis
       const progress = await turkishProgress.getCourseProgress();
       return completedLevelIdsFromProgress(TURKISH_LESSONS, progress.completedLessonIds);
     }
-    if (language === 'de' || language === 'fr' || language === 'es') {
+    if (language === 'de' || language === 'fr' || language === 'es' || language === 'iq') {
       const course = NEW_COURSES[language];
       const progress = await course.progress.getCourseProgress();
       return completedLevelIdsFromProgress(course.lessons, progress.completedLessonIds);
@@ -258,15 +259,16 @@ export async function myCompletedLevels(language: SharedLanguage = 'en'): Promis
 }
 
 export async function myAllCompletedLevels(): Promise<Record<SharedLanguage, CourseLevelId[]>> {
-  const [en, ru, tr, de, fr, es] = await Promise.all([
+  const [en, ru, tr, de, fr, es, iq] = await Promise.all([
     myCompletedLevels('en'),
     myCompletedLevels('ru'),
     myCompletedLevels('tr'),
     myCompletedLevels('de'),
     myCompletedLevels('fr'),
     myCompletedLevels('es'),
+    myCompletedLevels('iq'),
   ]);
-  return { en, ru, tr, de, fr, es };
+  return { en, ru, tr, de, fr, es, iq };
 }
 
 export async function myCurrentLevelId(language: SharedLanguage = 'en'): Promise<CourseLevelId> {
@@ -336,6 +338,10 @@ export function findSharedLesson(lessonId?: string | null): SharedLesson | null 
     const es = NEW_COURSES.es?.lessons.find(item => item.id === lessonId);
     if (es) return fromTextLesson(es, 'es');
   }
+  if (lessonId.startsWith('iq-')) {
+    const iq = NEW_COURSES.iq?.lessons.find(item => item.id === lessonId);
+    if (iq) return fromTextLesson(iq, 'iq');
+  }
   if (lessonId.startsWith('ru-')) {
     const ru = findRussianLesson(lessonId);
     if (ru) return fromTextLesson(ru, 'ru');
@@ -346,7 +352,7 @@ export function findSharedLesson(lessonId?: string | null): SharedLesson | null 
   if (ru) return fromTextLesson(ru, 'ru');
   const tr = findTurkishLesson(lessonId);
   if (tr) return fromTextLesson(tr, 'tr');
-  for (const id of ['de', 'fr', 'es'] as const) {
+  for (const id of ['de', 'fr', 'es', 'iq'] as const) {
     const match = NEW_COURSES[id]?.lessons.find(item => item.id === lessonId);
     if (match) return fromTextLesson(match, id);
   }
@@ -371,7 +377,7 @@ export function lessonsOfLevel(levelId: number, language: SharedLanguage = 'en')
       .sort((a, b) => a.order - b.order)
       .map(lesson => fromTextLesson(lesson, 'tr'));
   }
-  if (language === 'de' || language === 'fr' || language === 'es') {
+  if (language === 'de' || language === 'fr' || language === 'es' || language === 'iq') {
     return NEW_COURSES[language].lessons
       .filter(lesson => lesson.levelId === id && lesson.sentences.length >= minSentences)
       .sort((a, b) => a.order - b.order)
@@ -400,6 +406,7 @@ const QUESTION_START_TR = /^(ne|nerede|nereye|nereden|ne zaman|neden|niçin|niye
 const QUESTION_START_DE = /^(was|wo|wohin|woher|wann|warum|wieso|wie|wer|wen|wem|welche|welcher|welches|kann|kannst|können|hast|haben|bist|sind|ist)\b/i;
 const QUESTION_START_FR = /^(quel|quelle|quels|quelles|quoi|où|quand|pourquoi|comment|qui|combien|est-ce)\b/i;
 const QUESTION_START_ES = /^(¿|qué|dónde|adónde|cuándo|por qué|cómo|quién|quiénes|cuál|cuáles|cuánto|cuántos)\b/i;
+const QUESTION_START_IQ = /^(شلون|شكو|شنو|شگد|اشگد|ليش|وين|منو|منين|اكو|ماكو|اكم|كم)(\s|$|؟)/;
 
 const isQuestionSentence = (text: string, language: SharedLanguage) => {
   const clean = text.trim();
@@ -409,6 +416,7 @@ const isQuestionSentence = (text: string, language: SharedLanguage) => {
   if (language === 'de') return QUESTION_START_DE.test(clean);
   if (language === 'fr') return QUESTION_START_FR.test(clean);
   if (language === 'es') return QUESTION_START_ES.test(clean);
+  if (language === 'iq') return QUESTION_START_IQ.test(clean);
   return QUESTION_START_EN.test(clean);
 };
 
@@ -523,7 +531,7 @@ function toSharedLesson(
   }
   if (lesson.sentences[0] && 'text' in lesson.sentences[0]) {
     const lang: Exclude<SharedLanguage, 'en'> =
-      language === 'tr' || language === 'de' || language === 'fr' || language === 'es' ? language : 'ru';
+      language === 'tr' || language === 'de' || language === 'fr' || language === 'es' || language === 'iq' ? language : 'ru';
     return fromTextLesson(lesson as RussianCourseLesson | TurkishCourseLesson | StarterLesson, lang);
   }
   return fromEnglishLesson(lesson as SentenceLesson);

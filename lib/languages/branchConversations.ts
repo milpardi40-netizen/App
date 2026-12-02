@@ -1,6 +1,6 @@
 import {extraConversations} from './extraConversations';
-import type {NewLanguageId} from './newCourses';
-type Local=Record<NewLanguageId,string>;
+import type {EuropeanLanguageId} from './newCourses';
+type Local=Record<EuropeanLanguageId,string>;
 type Option={text:Local;feedbackFa:string;next:string|null;appropriate:boolean};
 type Node={id:string;message:Local;options:readonly Option[]};
 export type BranchConversation={id:string;level:'b1'|'b2';title:string;opening:string;nodes:readonly Node[]};

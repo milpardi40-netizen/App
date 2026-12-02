@@ -62,7 +62,7 @@ export function courseReadiness(language: CourseLanguage, lessons: readonly Audi
   const key = `${language}:${lessons.length}:${includePublishedPacks}`;
   let value = cache.get(key);
   if (!value) {
-    value = computeReadiness(language, lessons, FREQUENCY[language], 60, includePublishedPacks ? PACK_COVERAGE[language] : undefined, {
+    value = computeReadiness(language, lessons, FREQUENCY[language] ?? [], 60, includePublishedPacks ? PACK_COVERAGE[language] : undefined, {
       beginnerFrequency: BEGINNER_FREQUENCY[language],
     });
     cache.set(key, value);

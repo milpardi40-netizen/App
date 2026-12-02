@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
 /** Individually authored starting units; append after the existing A1 lessons. */
-export const A1_NEXT_UNITS: Record<NewLanguageId, A1Seed[]> = {
+export const A1_NEXT_UNITS: Record<EuropeanLanguageId, A1Seed[]> = {
   de: [{
     slug: 'room-search', title: 'پیدا کردن اتاق', subtitle: 'پرسش دربارهٔ اتاق، اجاره و امکانات',
     situation: 'در آلمان به یک آگهی اتاق پاسخ می‌دهید و دربارهٔ قیمت و امکانات پرس‌وجو می‌کنید.',

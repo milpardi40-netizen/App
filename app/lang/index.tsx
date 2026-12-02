@@ -2,28 +2,27 @@ import { CourseContinueCard } from '@/components/CourseContinueCard';
 import { LessonRestartActions } from '@/components/LessonRestartActions';
 import { useCourseHome } from '@/hooks/useCourseHome';
 import { progressLabel } from '@/lib/levelProgress';
-import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
-import { lessonUnit } from '@/lib/lessonUnits';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import EnglishPodcastEntry from '@/components/EnglishPodcastEntry';
+import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Alert, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
-  ArrowLeft,
+
   BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
   ChevronUp,
+  ClipboardCheck,
   Clock3,
   Compass,
   Cloud,
   Download,
   Flame,
-  MessageCircle,
-  Play,
+  MessagesSquare,
   Podcast,
   RefreshCw,
   RotateCcw,
@@ -32,7 +31,6 @@ import {
 } from 'lucide-react-native';
 import { AppBottomNav } from '@/components/AppBottomNav';
 import { ProfileIcon } from '@/components/ProfileIcon';
-import { PageNavigation } from '@/components/PageNavigation';
 import { COURSE_LEVELS, ENGLISH_LEARNER_LESSONS as SENTENCE_LESSONS } from '@/lib/courseContent';
 import LevelReadinessLine from '@/components/LevelReadinessLine';
 import PlacementCard from '@/components/PlacementCard';
@@ -40,7 +38,6 @@ import { auditLessonsFromEnglish, courseReadiness } from '@/lib/content/courseAu
 const READINESS = courseReadiness('en', auditLessonsFromEnglish(SENTENCE_LESSONS));
 import { setCurrentLesson } from '@/lib/courseProgress';
 import { syncPersonalLearningData } from '@/lib/personalLearningSync';
-import { FEATURES } from '@/lib/features';
 import { LearningHomeColors as HomeColors, learningHomeStyles as styles } from '@/components/LearningHomeStyles';
 import DailyPlanCard from '@/components/DailyPlanCard';
 import { toPersianDigits } from '@/lib/format';
@@ -87,53 +84,17 @@ export default function LearningHome() {
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.page}>
-          <View style={styles.header}>
-            <View style={styles.brandLockup}>
-              <View style={styles.brandMark}>
-                <MiloGlobeHeadphoneMark size={48} />
-              </View>
-              <View style={styles.brandCopy}>
-                <Text style={styles.headerTitle}>مسیر یادگیری انگلیسی</Text>
-              </View>
-            </View>
-            <PageNavigation backFallback="/languages" />
-          </View>
+          <HomeHeader title="مسیر یادگیری انگلیسی" />
 
-          <LinearGradient
-            colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']}
-            start={{ x: .95, y: .08 }}
-            end={{ x: .04, y: 1 }}
-            style={[styles.welcomeBlock, compact && styles.welcomeBlockCompact]}
-          >
-            <View pointerEvents="none" style={styles.welcomeGlowOne} />
-            <View pointerEvents="none" style={styles.welcomeGlowTwo} />
-            <View style={styles.welcomeCopy}>
-              <View style={styles.welcomeEyebrowRow}>
-                <Sparkles size={13} color={HomeColors.gold} />
-              </View>
-              <Text style={styles.welcomeTitle}>انگلیسی؛ زبان کار، سفر و دنیای دیجیتال</Text>
-              <Text style={styles.welcomeDescription}>از جمله‌های روزمره تا گفت‌وگوی حرفه‌ای؛ هر درس یک موقعیت واقعی.</Text>
-              <View style={styles.welcomeTags}>
-                <View style={styles.welcomeTag}>
-                  <BookOpen size={12} color={HomeColors.gold} />
-                  <Text style={styles.welcomeTagText}>یادگیری جمله‌محور</Text>
-                </View>
-                <View style={styles.welcomeTag}>
-                  <Sparkles size={12} color="#B8E3D5" />
-                  <Text style={styles.welcomeTagText}>تمرین کوتاه روزانه</Text>
-                </View>
-              </View>
-            </View>
-            <View style={[styles.welcomeVisual, compact && styles.welcomeVisualCompact]}>
-              <Image source={require('../../assets/english-learning-hero.jpg')} resizeMode="cover" style={styles.welcomeImage} />
-              <LinearGradient colors={['rgba(16,42,86,0.00)', 'rgba(16,42,86,0.12)']} style={styles.welcomeImageShade} />
-              <View style={styles.welcomeImageStamp}>
-                <Text style={styles.welcomeImageStampMain}>EN</Text>
-                <View style={styles.welcomeImageStampLine} />
-                <Text style={styles.welcomeImageStampSub}>LEARN</Text>
-              </View>
-            </View>
-          </LinearGradient>
+          <HomeHero
+            compact={compact}
+            title="انگلیسی؛ زبان کار، سفر و دنیای دیجیتال"
+            description="از جمله‌های روزمره تا گفت‌وگوی حرفه‌ای؛ هر درس یک موقعیت واقعی."
+            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تمرین کوتاه روزانه', color: '#7EE0C2' }]}
+            stampMain="EN"
+            stampSub="LEARN"
+            artwork={require('../../assets/english-learning-hero.jpg')}
+          />
 
           {!!error && <Pressable accessibilityRole="button" onPress={retry}><Text accessibilityRole="alert">{error} تلاش دوباره</Text></Pressable>}
           <View style={styles.pathPanel}>
@@ -153,7 +114,7 @@ export default function LearningHome() {
             </View>
 
             <View style={styles.currentLevelCard}>
-              <View style={[styles.levelNumber, { backgroundColor: `${currentLevel.color}14` }]}>
+              <View style={[styles.levelNumber, { backgroundColor: `${currentLevel.color}1F` }]}>
                 <Text style={[styles.levelNumberText, { color: currentLevel.color }]}>{toPersianDigits(currentLevel.id)}</Text>
               </View>
               <View style={styles.currentLevelCopy}>
@@ -188,7 +149,7 @@ export default function LearningHome() {
                       style={({ pressed }) => [styles.levelCard, level.id === currentLevel.id && styles.levelCardActive, pressed && styles.buttonPressed]}
                       onPress={() => openLevel(level.id)}
                     >
-                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}14` }]}>
+                      <View style={[styles.levelNumber, { backgroundColor: `${level.color}1F` }]}>
                         {passed ? <Check size={17} color={level.color} strokeWidth={2.6} /> : <Text style={[styles.levelNumberText, { color: level.color }]}>{toPersianDigits(level.id)}</Text>}
                       </View>
                       <View style={styles.levelText}>
@@ -217,7 +178,7 @@ export default function LearningHome() {
                 <Text style={[styles.levelTagName, { color: currentLevel.color }]}>{currentLevel.title}</Text>
                 <Text style={styles.levelTagDivider}>·</Text>
                 <Text style={[styles.levelTagText, { color: currentLevel.color, writingDirection: currentLevel.id === 0 ? 'rtl' : 'ltr' }]}>{currentLevel.cefr}</Text>
-              </View>} order={currentLesson.order} total={SENTENCE_LESSONS.length} title={currentLesson.title} subtitle={currentLesson.subtitle} sentence={currentSentence ? {...currentSentence, text: currentSentence.en} : undefined} sentenceCount={currentLesson.sentences.length} unitLabel={lessonUnit(currentLesson.id)} progressTitle={currentLevel.title} progressLabel={progressLabel(levelCounts[currentLevel.id])} progress={levelProgress} accent={currentLevel.color} started={hasStartedCourse} accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش انگلیسی' : 'شروع اولین درس انگلیسی'} onOpen={openCurrentLesson}>
+              </View>} order={currentLesson.order} total={SENTENCE_LESSONS.length} title={currentLesson.title} subtitle={currentLesson.subtitle} sentence={currentSentence ? { id: currentSentence.id, text: currentSentence.en, fa: currentSentence.fa, vocabulary: currentSentence.vocabulary } : undefined} sentenceCount={currentLesson.sentences.length} progressTitle={currentLevel.title} progressLabel={progressLabel(levelCounts[currentLevel.id])} progress={levelProgress} accent={currentLevel.color} started={hasStartedCourse} accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش انگلیسی' : 'شروع اولین درس انگلیسی'} onOpen={openCurrentLesson}>
             <LessonRestartActions lessonPath="/course/lesson" firstLessonId={SENTENCE_LESSONS.find(item => item.levelId === currentLevel.id)?.id} lessonId={currentLesson.id} />
           </CourseContinueCard>
 
@@ -228,15 +189,15 @@ export default function LearningHome() {
             />
           </View> : null}
 
-          <View style={styles.sectionHeader}>
-            <View style={styles.sectionTitleBlock}>
-              <Text style={styles.sectionTitle}>برنامهٔ امروز</Text>
-            </View>
-            <View style={styles.dailyGoalPill}>
-              <Flame size={14} color={HomeColors.amber} />
-              <Text style={styles.dailyGoalText}>{toPersianDigits(dailyGoal)} دقیقه هدف روزانه</Text>
-            </View>
-          </View>
+          <HomeSectionTitle
+            title="برنامهٔ امروز"
+            aside={(
+              <View style={styles.dailyGoalPill}>
+                <Flame size={14} color={HomeColors.amber} />
+                <Text style={styles.dailyGoalText}>{toPersianDigits(dailyGoal)} دقیقه هدف روزانه</Text>
+              </View>
+            )}
+          />
 
           <LinearGradient colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']} start={{ x: .95, y: .05 }} end={{ x: .04, y: 1 }} style={styles.todayCard}>
             <View pointerEvents="none" style={styles.todayGlow} />
@@ -246,10 +207,8 @@ export default function LearningHome() {
                 <Text style={styles.todayValue}>{toPersianDigits(measuredMinutes)} <Text style={styles.todayUnit}>دقیقه</Text></Text>
                 <Text style={styles.todayLabel}>{timeError ? 'زمان ثبت‌شده خوانده نشد' : 'زمان یادگیری ثبت‌شده امروز'}</Text>
               </View>
-              <View style={styles.todayProgressRing}>
-                <View style={styles.todayProgressRingInner}>
-                  <Text style={styles.todayPercentText}>{toPersianDigits(Math.round(dailyPct))}٪</Text>
-                </View>
+              <View style={styles.todayPercentPill} accessibilityLabel={`٪${Math.round(dailyPct)} از هدف روزانه`}>
+                <Text style={styles.todayPercentText}>{toPersianDigits(Math.round(dailyPct))}٪</Text>
               </View>
             </View>
             <View style={styles.todayProgressTrack}>
@@ -268,93 +227,65 @@ export default function LearningHome() {
           </LinearGradient>
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
+              <HomeQuickAction icon={Flame} iconColor="#D97706" backgroundColor="#FEF3C7" title="مرور و آزمون سطح" description="مرور کامل هر سطح، آزمون و تمرین روزانه" onPress={() => router.push('/learn/en/studio' as never)} />
+              <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌ها" description="کارت‌های زمان‌بندی‌شدهٔ تو" onPress={() => router.push('/review' as never)} />
+              <HomeQuickAction
+                            icon={Sparkles}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="واژه‌خانهٔ انگلیسی"
+                            description="ببین، یک بار بشنو، بعد از فارسی بگو"
+                            accessibilityLabel="باز کردن واژه‌خانهٔ انگلیسی"
+                            onPress={() => router.push('/learn/en/vocabulary' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Volume2}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="کارگاه تلفظ انگلیسی"
+                            description="صداها، تکیه و آهنگ جمله"
+                            accessibilityLabel="باز کردن کارگاه تلفظ انگلیسی"
+                            accessibilityHint="تمرین صداهای انگلیسی، تکیه و آهنگ جمله؛ بدون ضبط میکروفن"
+                            onPress={() => router.push('/learn/en/pronunciation' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Podcast}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="پادکست انگلیسی"
+                            description="هر درس یک اپیزود"
+                            accessibilityLabel="باز کردن پادکست انگلیسی"
+                            accessibilityHint="هر درس یک اپیزود شنیداری با متن و ترجمهٔ هم‌زمان"
+                            onPress={() => router.push('/lang/podcast' as never)}
+                          />
+              <HomeQuickAction
+                            icon={MessagesSquare}
+                            iconColor={HomeColors.sage}
+                            backgroundColor={HomeColors.sageSoft}
+                            title="گفت‌وگوهای پایان درس"
+                            description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود"
+                            accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های انگلیسی"
+                            accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند"
+                            onPress={() => router.push('/lang/dialogues' as never)}
+                          />
+              <HomeQuickAction
+                            icon={ClipboardCheck}
+                            iconColor="#D97706"
+                            backgroundColor="#FEF3C7"
+                            title="سنجش واقعی"
+                            description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش"
+                            accessibilityLabel="باز کردن سنجش واقعی درس‌های انگلیسی"
+                            accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود"
+                            onPress={() => router.push('/lang/assessments' as never)}
+                          />
+              <HomeQuickAction icon={Download} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="پشتیبان پیشرفت" description="ذخیره و بازیابی پیشرفت" accessibilityLabel="پشتیبان‌گیری محلی از پیشرفت انگلیسی" onPress={() => router.push('/lang/backup' as never)} />
+              <HomeQuickAction iconNode={<ProfileIcon size={34} />} backgroundColor="transparent" title="پروفایل و تنظیمات" description="حساب، پیشرفت و تنظیمات برنامه" accessibilityLabel="پروفایل و تنظیمات" onPress={() => router.push('/profile' as never)} />
             </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => router.push('/learn/en/studio' as never)}>
-                <View style={[styles.quickIcon, { backgroundColor: '#FEF3C7' }]}><Flame size={18} color="#D97706" /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>گرم‌کردن و آزمون سطح</Text>
-                  <Text style={styles.quickDesc}>گرم‌کردن کامل هر سطح، آزمون و تمرین روزانه</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-              <Pressable accessibilityRole="button" style={styles.quickCard} onPress={() => router.push('/review' as never)}>
-                <View style={[styles.quickIcon, { backgroundColor: HomeColors.sageSoft }]}><RefreshCw size={18} color={HomeColors.sage} /></View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>مرور جمله‌ها</Text>
-                  <Text style={styles.quickDesc}>کارت‌های زمان‌بندی‌شدهٔ تو</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="باز کردن واژه‌خانهٔ انگلیسی"
-              style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]}
-              onPress={() => router.push('/learn/en/vocabulary' as never)}
-            >
-              <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><Sparkles size={18} color={HomeColors.accent} /></View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>واژه‌خانهٔ انگلیسی</Text>
-                <Text style={styles.quickDesc}>ببین، یک بار بشنو، بعد از فارسی بگو</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="باز کردن کارگاه تلفظ انگلیسی"
-              accessibilityHint="تمرین صداهای انگلیسی، تکیه و آهنگ جمله؛ بدون ضبط میکروفن"
-              style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]}
-              onPress={() => router.push('/learn/en/pronunciation' as never)}
-            >
-              <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><Volume2 size={18} color={HomeColors.accent} /></View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>کارگاه تلفظ انگلیسی</Text>
-                <Text style={styles.quickDesc}>{FEATURES.learnerLogin ? 'صداها، تکیه و آهنگ جمله' : 'صداها، تکیه و آهنگ جمله'}</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="باز کردن پادکست انگلیسی"
-              accessibilityHint="هر درس یک اپیزود شنیداری با متن و ترجمهٔ هم‌زمان"
-              style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]}
-              onPress={() => router.push('/lang/podcast' as never)}
-            >
-              <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}><Podcast size={18} color={HomeColors.accent} /></View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>پادکست انگلیسی</Text>
-                <Text style={styles.quickDesc}>هر درس یک اپیزود</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="پشتیبان‌گیری محلی از پیشرفت انگلیسی" style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]} onPress={() => router.push('/lang/backup' as never)}>
-              <View style={[styles.quickIcon, { backgroundColor: HomeColors.sageSoft }]}><Download size={18} color={HomeColors.sage} /></View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>پشتیبان پیشرفت</Text>
-                <Text style={styles.quickDesc}>ذخیره و بازیابی پیشرفت</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
-
-            <Pressable accessibilityRole="button" accessibilityLabel="پروفایل و تنظیمات" style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]} onPress={() => router.push('/profile' as never)}>
-              <View style={[styles.quickIcon, { backgroundColor: 'transparent' }]}><ProfileIcon size={34} /></View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>پروفایل و تنظیمات</Text>
-                <Text style={styles.quickDesc}>حساب، پیشرفت و تنظیمات برنامه</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
           </View>
 
-          <View style={styles.noteCard}>
-            <Sparkles size={16} color={HomeColors.accent} />
-            <Text style={styles.noteText}>هر روز، یک قدم کوچک.</Text>
-          </View>
+          <HomeNoteCard text="هر روز، یک قدم کوچک." />
         </View>
       </ScrollView>
       <AppBottomNav />

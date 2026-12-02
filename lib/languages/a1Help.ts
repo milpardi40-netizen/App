@@ -1,7 +1,7 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
-export const A1_HELP: Record<NewLanguageId,A1Seed> = {
+export const A1_HELP: Record<EuropeanLanguageId,A1Seed> = {
   fr:{slug:'asking-help',title:'درخواست کمک و بیان مشکلات',subtitle:'کمک خواستن و توضیح یک مشکل ساده',situation:'در ایستگاه به کمک نیاز دارید و مؤدبانه از یک کارمند سؤال می‌کنید.',
     teachingFa:'J’ai besoin de … یعنی به چیزی نیاز دارم؛ aide پس از de به صورت d’aide می‌آید. Pouvez-vous … ? یک درخواست رسمی است. آوانویسی تقریبی است.',
     rows:[

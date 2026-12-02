@@ -67,6 +67,6 @@ async function verify(scope, admin = false) {
   for(const file of ['lib/useRealAgent.ts','lib/pairing.ts','lib/storage.ts','lib/types.ts','app/permissions.tsx'])assert.equal(fs.existsSync(path.join(ROOT,file)),false,file);
   const pkg=require('../package.json');
   for(const dep of ['expo-location','expo-battery','expo-network'])assert.equal(pkg.dependencies[dep],undefined);
-  for(const scope of ['en','en,ru','en,fr,tr,es,de,ar'])await verify(scope);
+  for(const scope of ['en','en,ru','en,fr,tr,es,de,ar','en,ru,tr,de,fr,es,ar,iq'])await verify(scope);
   await verify('en,tr',true);
 })().catch(error=>{console.error(error);process.exitCode=1;});

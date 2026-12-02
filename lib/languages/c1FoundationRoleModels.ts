@@ -1,6 +1,6 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 /** One possible answer to each role task; alternatives may also be valid. */
-export const c1FoundationRoleModels:readonly Record<NewLanguageId,string>[]=[
+export const c1FoundationRoleModels:readonly Record<EuropeanLanguageId,string>[]=[
 {fr:'Un service accessible peut être utilisé par des personnes ayant des besoins différents : par exemple, une entrée sans marches facilite l’accès. Quels autres obstacles rencontrez-vous ?',de:'Ein zugänglicher Dienst ist für Menschen mit unterschiedlichen Bedürfnissen nutzbar: Ein Eingang ohne Stufen erleichtert zum Beispiel den Zugang. Welche weiteren Hindernisse erleben Sie?',es:'Un servicio accesible puede ser utilizado por personas con distintas necesidades: por ejemplo, una entrada sin escalones facilita el acceso. ¿Qué otros obstáculos encuentra?'},
 {fr:'La salle était fermée avant le début. Pendant que nous cherchions une clé, les participants attendaient à l’entrée. Savez-vous pourquoi la salle était fermée ?',de:'Der Raum war vor Beginn verschlossen. Während wir einen Schlüssel suchten, warteten die Teilnehmenden am Eingang. Wissen Sie, warum der Raum verschlossen war?',es:'La sala estaba cerrada antes de empezar. Mientras buscábamos una llave, los participantes esperaban en la entrada. ¿Sabe por qué estaba cerrada la sala?'},
 {fr:'Les archives avaient été classées avant mon arrivée. D’ici vendredi, nous aurons vérifié les autorisations reçues.',de:'Die Archive waren vor meiner Ankunft geordnet worden. Bis Freitag werden wir die erhaltenen Genehmigungen geprüft haben.',es:'Los archivos se habían ordenado antes de mi llegada. Para el viernes habremos comprobado las autorizaciones recibidas.'},

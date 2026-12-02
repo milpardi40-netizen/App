@@ -3,11 +3,11 @@ import { Platform } from 'react-native';
 import { CORE_AUDIO_INDEX } from './audioRelease';
 import { registerPackAudio } from './packAudio';
 import { loadPacks } from './packs';
-import type { CourseLanguage } from './readiness';
+import type { AudioLanguage } from './readiness';
 
 export interface CoreAudioIndex {
   schema: 1;
-  languages: Partial<Record<CourseLanguage, Array<{ text: string; audio: string }>>>;
+  languages: Partial<Record<AudioLanguage, Array<{ text: string; audio: string }>>>;
 }
 
 const STORE_KEY = 'milo_core_audio_index_v1';
@@ -15,7 +15,7 @@ const FETCH_TIMEOUT_MS = 8000;
 let memoryIndex: CoreAudioIndex | null = null;
 let inflight: Promise<void> | null = null;
 let lastFailedAt = 0;
-const registeredLanguages = new Set<CourseLanguage>();
+const registeredLanguages = new Set<AudioLanguage>();
 
 async function readLocal(): Promise<string | null> {
   try { return Platform.OS === 'web' ? window.localStorage.getItem(STORE_KEY) : await AsyncStorage.getItem(STORE_KEY); }
@@ -35,7 +35,7 @@ function isValidIndex(value: unknown): value is CoreAudioIndex {
   return obj.schema === 1 && !!obj.languages && typeof obj.languages === 'object';
 }
 
-function registerLanguageFromIndex(language: CourseLanguage, index: CoreAudioIndex): void {
+function registerLanguageFromIndex(language: AudioLanguage, index: CoreAudioIndex): void {
   if (registeredLanguages.has(language)) return;
   const entries = index.languages[language];
   if (!Array.isArray(entries) || !entries.length) return;
@@ -47,7 +47,7 @@ function registerLanguageFromIndex(language: CourseLanguage, index: CoreAudioInd
   registeredLanguages.add(language);
 }
 
-export async function loadCoreAudio(language: CourseLanguage): Promise<void> {
+export async function loadCoreAudio(language: AudioLanguage): Promise<void> {
   if (registeredLanguages.has(language)) return;
   if (memoryIndex) {
     registerLanguageFromIndex(language, memoryIndex);
@@ -88,14 +88,15 @@ export async function loadCoreAudio(language: CourseLanguage): Promise<void> {
   if (memoryIndex) registerLanguageFromIndex(language, memoryIndex);
 }
 
-const prepared = new Map<CourseLanguage, Promise<void>>();
+const prepared = new Map<AudioLanguage, Promise<void>>();
 
-export function ensureRecordedAudio(language: CourseLanguage): Promise<void> {
+export function ensureRecordedAudio(language: AudioLanguage): Promise<void> {
   const existing = prepared.get(language);
   if (existing) return existing;
   const task = Promise.all([
     loadCoreAudio(language).catch(() => undefined),
-    loadPacks(language).catch(() => undefined),
+    // Arabic has core recordings but no band packs yet. Iraqi has neither — don't probe for a pack.
+    (language === 'ar' || language === 'iq') ? Promise.resolve() : loadPacks(language).catch(() => undefined),
   ]).then(() => undefined);
   prepared.set(language, task);
   void task.then(() => {

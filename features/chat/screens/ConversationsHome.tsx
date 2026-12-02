@@ -5,6 +5,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { ChevronLeft, CircleHelp, Headphones, Plus, Search, Trash2, UserRound } from 'lucide-react-native';
 import { AppBottomNav } from '@/components/AppBottomNav';
 import { ArabicBottomNav } from '@/components/arabic/ArabicBottomNav';
+import { IraqiBottomNav } from '@/components/iraqi/IraqiBottomNav';
 import { RussianBottomNav } from '@/components/RussianBottomNav';
 import { TurkishBottomNav } from '@/components/TurkishBottomNav';
 import { StarterBottomNav } from '@/components/StarterBottomNav';
@@ -39,6 +40,7 @@ const CONVERSATION_COPY = {
   fr: { shortName: 'فرانسوی' },
   es: { shortName: 'اسپانیایی' },
   ar: { shortName: 'عربی' },
+  iq: { shortName: 'عربی عراقی' },
 };
 
 const toSharedLanguage = (value: string | null | undefined): SharedLanguage | null =>
@@ -277,7 +279,7 @@ export default function ConversationsHome() {
         )}
 
       </ScrollView>
-      {navLanguage === 'ar' ? <ArabicBottomNav /> : navLanguage === 'ru' ? <RussianBottomNav /> : navLanguage === 'tr' ? <TurkishBottomNav /> : navLanguage && navLanguage !== 'en' && NEW_COURSES[navLanguage as keyof typeof NEW_COURSES] ? <StarterBottomNav course={NEW_COURSES[navLanguage as keyof typeof NEW_COURSES]} /> : <AppBottomNav />}
+      {navLanguage === 'ar' ? <ArabicBottomNav /> : navLanguage === 'iq' ? <IraqiBottomNav /> : navLanguage === 'ru' ? <RussianBottomNav /> : navLanguage === 'tr' ? <TurkishBottomNav /> : navLanguage && navLanguage !== 'en' && NEW_COURSES[navLanguage as keyof typeof NEW_COURSES] ? <StarterBottomNav course={NEW_COURSES[navLanguage as keyof typeof NEW_COURSES]} /> : <AppBottomNav />}
     </View>
   );
 }

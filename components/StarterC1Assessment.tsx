@@ -2,7 +2,7 @@ import { recordObjectiveCheck } from '@/lib/lessonOutcomes';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import {useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {c1ExamSources,c1ExamProduction} from '@/lib/languages/c1ComprehensiveAssessment';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
 import {toPersianDigits as fa} from '@/lib/format';
@@ -10,7 +10,7 @@ import StarterPracticeDraft from '@/components/StarterPracticeDraft';
 import StarterC1AssessmentSelfReview from '@/components/StarterC1AssessmentSelfReview';
 import {Typography} from '@/lib/theme';
 
-export default function StarterC1Assessment({language,onSpeak}:{language:NewLanguageId;onSpeak:(text:string,rate?:number)=>void}){
+export default function StarterC1Assessment({language,onSpeak}:{language:EuropeanLanguageId;onSpeak:(text:string,rate?:number)=>void}){
  const [answers,setAnswers]=useState<Record<string,number>>({}),[transcripts,setTranscripts]=useState<Record<string,boolean>>({}),[models,setModels]=useState<Record<string,boolean>>({});
  const score=(kind:'reading'|'listening')=>{const sources=c1ExamSources.filter(x=>x.kind===kind);const questions=sources.flatMap(source=>source.questions.map((q,index)=>({key:`${source.id}:${index}`,q})));return {total:questions.length,answered:questions.filter(x=>answers[x.key]!==undefined).length,correct:questions.filter(x=>answers[x.key]===x.q.correctIndex).length};};
  return <View style={s.card}>

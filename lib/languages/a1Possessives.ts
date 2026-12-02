@@ -1,8 +1,8 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
 /** Possession in a concrete, beginner-level conversation; no old content is replaced. */
-export const A1_POSSESSIVES: Record<NewLanguageId,A1Seed> = {
+export const A1_POSSESSIVES: Record<EuropeanLanguageId,A1Seed> = {
   fr:{slug:'possessives',title:'مالکیت و صفات ملکی',subtitle:'کتاب من، کیف تو و وسایل خانواده',situation:'در کلاس، وسایل را به صاحبانشان نسبت می‌دهید.',
     teachingFa:'در این نمونه‌ها mon / ton پیش از اسم مذکر مفرد و ma / ta پیش از اسم مؤنث مفرد می‌آید؛ mes / tes برای جمع است. پیش از اسم مؤنثِ مفرد با صدای آغازین واکه نیز mon یا ton می‌آید، مانند mon amie. شکل ملکی با اسم بعدی هماهنگ است، نه جنس مالک. تلفظ فارسی تقریبی است.',
     rows:[

@@ -1,14 +1,14 @@
 import { LessonRestartActions } from '@/components/LessonRestartActions';
+import { CourseContinueCard } from '@/components/CourseContinueCard';
 import { useCourseHome } from '@/hooks/useCourseHome';
 import { progressLabel } from '@/lib/levelProgress';
-import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
-  ArrowLeft,
+
   BookOpen,
   Check,
   ChevronDown,
@@ -17,16 +17,16 @@ import {
   Clock3,
   Compass,
   Flame,
-  MessageCircle,
-  Play,
   RefreshCw,
   RotateCcw,
   Sparkles,
   Volume2,
+  MessagesSquare,
+  ClipboardCheck,
 } from 'lucide-react-native';
 import { ArabicBottomNav } from './ArabicBottomNav';
+import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
 import { ProfileIcon } from '@/components/ProfileIcon';
-import { PageNavigation } from '@/components/PageNavigation';
 import { ARABIC_LESSONS, ARABIC_LEVELS, type ArabicLevelId } from '@/lib/arabic/content';
 import { setArabicCurrentLesson } from '@/lib/arabic/progress';
 import { ARABIC_ENGINE_BLUEPRINT, getArabicLevelMetrics } from '@/lib/arabic/engine';
@@ -39,20 +39,6 @@ import { EnglishLevelRail, EnglishProgressTrack } from '@/components/EnglishUI';
 import { Typography } from '@/lib/theme';
 
 const arabicOverrides = StyleSheet.create({
-  sentenceArabic: {
-    fontFamily: Typography.boldFontFamily,
-    color: '#191919',
-    fontSize: 18,
-    lineHeight: 30,
-    textAlign: 'right',
-    writingDirection: 'rtl',
-  },
-  wordChipAr: {
-    fontFamily: Typography.boldFontFamily,
-    color: HomeColors.accentDeep,
-    fontSize: 12,
-    writingDirection: 'rtl',
-  },
   levelTitleFa: {
     fontFamily: Typography.boldFontFamily,
     color: '#191919',
@@ -136,62 +122,17 @@ export default function ArabicHomeScreen() {
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.page}>
-          <View style={styles.header}>
-            <View style={styles.brandLockup}>
-              <View style={styles.brandMark}>
-                <MiloGlobeHeadphoneMark size={48} />
-              </View>
-              <View style={styles.brandCopy}>
-                <Text style={styles.headerTitle}>مسیر یادگیری عربی</Text>
-              </View>
-            </View>
-            <PageNavigation backFallback="/languages" />
-          </View>
+          <HomeHeader title="مسیر یادگیری عربی" />
 
-          <LinearGradient
-            colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']}
-            start={{ x: 0.95, y: 0.08 }}
-            end={{ x: 0.04, y: 1 }}
-            style={[styles.welcomeBlock, compact && styles.welcomeBlockCompact]}
-          >
-            <View pointerEvents="none" style={styles.welcomeGlowOne} />
-            <View pointerEvents="none" style={styles.welcomeGlowTwo} />
-            <View style={styles.welcomeCopy}>
-              <View style={styles.welcomeEyebrowRow}>
-                <Sparkles size={13} color={HomeColors.gold} />
-              </View>
-              <Text style={styles.welcomeTitle}>عربی؛ زبان فرهنگ، گفت‌وگو و جهان معاصر</Text>
-              <Text style={styles.welcomeDescription}>
-                عربی فصیح معاصر از Pre-A1 تا C1؛ با خط حرکات‌دار، ساخت جملهٔ راست‌به‌چپ و مکالمهٔ واقعی.
-              </Text>
-              <View style={styles.welcomeTags}>
-                <View style={styles.welcomeTag}>
-                  <BookOpen size={12} color={HomeColors.gold} />
-                  <Text style={styles.welcomeTagText}>یادگیری جمله‌محور</Text>
-                </View>
-                <View style={styles.welcomeTag}>
-                  <Sparkles size={12} color="#B8E3D5" />
-                  <Text style={styles.welcomeTagText}>تمرین کوتاه روزانه</Text>
-                </View>
-              </View>
-            </View>
-            <View style={[styles.welcomeVisual, compact && styles.welcomeVisualCompact]}>
-              <Image
-                source={require('../../assets/images/language-ar-watercolor.jpg')}
-                resizeMode="cover"
-                style={styles.welcomeImage}
-              />
-              <LinearGradient
-                colors={['rgba(16,42,86,0.00)', 'rgba(16,42,86,0.12)']}
-                style={styles.welcomeImageShade}
-              />
-              <View style={styles.welcomeImageStamp}>
-                <Text style={styles.welcomeImageStampMain}>AR</Text>
-                <View style={styles.welcomeImageStampLine} />
-                <Text style={styles.welcomeImageStampSub}>LEARN</Text>
-              </View>
-            </View>
-          </LinearGradient>
+          <HomeHero
+            compact={compact}
+            title="عربی؛ زبان فرهنگ، گفت‌وگو و جهان معاصر"
+            description="عربی فصیح معاصر از Pre-A1 تا C1؛ با خط حرکات‌دار، ساخت جملهٔ راست‌به‌چپ و مکالمهٔ واقعی."
+            tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تمرین کوتاه روزانه', color: '#7EE0C2' }]}
+            stampMain="AR"
+            stampSub="LEARN"
+            artwork={require('../../assets/images/language-ar-watercolor.jpg')}
+          />
 
           {!!error && (
             <Pressable accessibilityRole="button" onPress={retry}>
@@ -226,7 +167,7 @@ export default function ArabicHomeScreen() {
             </View>
 
             <View style={styles.currentLevelCard}>
-              <View style={[styles.levelNumber, { backgroundColor: `${currentLevel.accent}14` }]}>
+              <View style={[styles.levelNumber, { backgroundColor: `${currentLevel.accent}1F` }]}>
                 <Text style={[styles.levelNumberText, { color: currentLevel.accent }]}>
                   {toPersianDigits(currentLevel.id)}
                 </Text>
@@ -288,7 +229,7 @@ export default function ArabicHomeScreen() {
                       ]}
                       onPress={() => openLevel(level.id)}
                     >
-                      <View style={[styles.levelNumber, { backgroundColor: `${level.accent}14` }]}>
+                      <View style={[styles.levelNumber, { backgroundColor: `${level.accent}1F` }]}>
                         {passed ? (
                           <Check size={17} color={level.accent} strokeWidth={2.6} />
                         ) : (
@@ -326,19 +267,11 @@ export default function ArabicHomeScreen() {
           </View>
 
           {currentLesson ? (
-            <View style={styles.lessonCard}>
-              <LinearGradient
-                colors={['#5146E5', '#20C49A', '#5146E5']}
-                start={{ x: 1, y: 0 }}
-                end={{ x: 0, y: 0 }}
-                style={styles.lessonCardAccent}
-              />
-              <View style={styles.lessonMetaRow}>
+            <CourseContinueCard
+              tag={(
                 <View style={styles.levelTag}>
                   <View style={[styles.levelTagDot, { backgroundColor: currentLevel.accent }]} />
-                  <Text style={[styles.levelTagText, { color: currentLevel.accent }]}>
-                    {currentLevel.arabicTitle}
-                  </Text>
+                  <Text style={[styles.levelTagText, { color: currentLevel.accent }]}>{currentLevel.arabicTitle}</Text>
                   <Text style={styles.levelTagDivider}>·</Text>
                   <Text
                     style={[
@@ -349,85 +282,24 @@ export default function ArabicHomeScreen() {
                     {currentLevel.cefr}
                   </Text>
                 </View>
-                <Text style={styles.lessonOrder}>
-                  {toPersianDigits(
-                    Math.max(1, ARABIC_LESSONS.findIndex(item => item.id === currentLesson.id) + 1),
-                  )}{' '}
-                  از {toPersianDigits(ARABIC_LESSONS.length)}
-                </Text>
-              </View>
-
-              <View style={styles.lessonHeading}>
-                <Text style={styles.lessonEyebrow}>ادامهٔ یادگیری</Text>
-                <Text style={styles.lessonTitle}>{currentLesson.title}</Text>
-                <Text style={styles.lessonSubtitle}>{currentLesson.subtitle}</Text>
-              </View>
-
-              {currentSentence ? (
-                <View style={styles.sentenceCard}>
-                  <View style={styles.sentenceTopRow}>
-                    <View style={styles.sentenceIcon}>
-                      <BookOpen size={15} color={HomeColors.accent} />
-                    </View>
-                    <Text style={styles.sentenceLabel}>جملهٔ منتخب این درس</Text>
-                    <Text style={styles.sentenceNumber}>
-                      {toPersianDigits(1)} / {toPersianDigits(currentLesson.sentences.length)}
-                    </Text>
-                  </View>
-                  <Text style={arabicOverrides.sentenceArabic}>{currentSentence.ar}</Text>
-                  <Text style={styles.sentencePersian}>{currentSentence.fa}</Text>
-                  {!!currentSentence.vocabulary.length && (
-                    <View style={styles.wordChipRow}>
-                      {currentSentence.vocabulary.map(item => (
-                        <View key={`${currentSentence.id}-${item.word}`} style={styles.wordChip}>
-                          <Text style={arabicOverrides.wordChipAr}>{item.word}</Text>
-                          <Text style={styles.wordChipDivider}>·</Text>
-                          <Text style={styles.wordChipFa}>{item.meaning}</Text>
-                        </View>
-                      ))}
-                    </View>
-                  )}
-                </View>
-              ) : null}
-
-              <View style={styles.levelProgressBlock}>
-                <View style={styles.levelProgressMeta}>
-                  <Text style={styles.levelProgressLabel}>پیشرفت در {currentLevel.title}</Text>
-                  <Text style={styles.levelProgressValue}>{progressLabel(levelCounts[currentLevel.id])}</Text>
-                </View>
-                <EnglishProgressTrack value={levelProgress} color={currentLevel.accent} height={7} />
-              </View>
-
-              <View style={styles.lessonFooter}>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش عربی' : 'شروع اولین درس عربی'}
-                  style={({ pressed }) => [styles.continueButton, pressed && styles.buttonPressed]}
-                  onPress={openCurrentLesson}
-                >
-                  <LinearGradient
-                    colors={['#635BFF', '#4338CA']}
-                    start={{ x: 0.96, y: 0 }}
-                    end={{ x: 0.04, y: 1 }}
-                    style={styles.continueButtonGradient}
-                  >
-                    <Play size={16} color="#F5E7BC" fill="#F5E7BC" />
-                    <Text style={styles.continueButtonText}>
-                      {hasStartedCourse ? 'ادامهٔ آموزش' : 'شروع اولین درس'}
-                    </Text>
-                    <ArrowLeft size={17} color="#FFFFFF" />
-                  </LinearGradient>
-                </Pressable>
-                <View style={styles.lessonCountPill}>
-                  <Text style={styles.lessonCountValue}>
-                    {toPersianDigits(currentLesson.sentences.length)}
-                  </Text>
-                  <Text style={styles.lessonCountLabel}>جمله</Text>
-                </View>
-              </View>
-
+              )}
+              order={Math.max(1, ARABIC_LESSONS.findIndex(item => item.id === currentLesson.id) + 1)}
+              total={ARABIC_LESSONS.length}
+              title={currentLesson.title}
+              subtitle={currentLesson.subtitle}
+              sentence={currentSentence ? { id: currentSentence.id, text: currentSentence.ar, fa: currentSentence.fa, vocabulary: currentSentence.vocabulary } : undefined}
+              sentenceCount={currentLesson.sentences.length}
+              sentenceScript="rtl"
+              progressTitle={currentLevel.title}
+              progressLabel={progressLabel(levelCounts[currentLevel.id])}
+              progress={levelProgress}
+              accent={currentLevel.accent}
+              started={hasStartedCourse}
+              accessibilityLabel={hasStartedCourse ? 'ادامهٔ آموزش عربی' : 'شروع اولین درس عربی'}
+              onOpen={openCurrentLesson}
+            >
               <LessonRestartActions lessonPath="/learn/ar/lesson" firstLessonId={ARABIC_LESSONS.find(item => item.levelId === currentLevel.id)?.id} lessonId={currentLesson.id} />
-            </View>
+            </CourseContinueCard>
           ) : null}
 
           {plan.length ? (
@@ -445,15 +317,15 @@ export default function ArabicHomeScreen() {
             </View>
           ) : null}
 
-          <View style={styles.sectionHeader}>
-            <View style={styles.sectionTitleBlock}>
-              <Text style={styles.sectionTitle}>برنامهٔ امروز</Text>
-            </View>
-            <View style={styles.dailyGoalPill}>
-              <Flame size={14} color={HomeColors.amber} />
-              <Text style={styles.dailyGoalText}>{toPersianDigits(dailyGoal)} دقیقه هدف روزانه</Text>
-            </View>
-          </View>
+          <HomeSectionTitle
+            title="برنامهٔ امروز"
+            aside={(
+              <View style={styles.dailyGoalPill}>
+                <Flame size={14} color={HomeColors.amber} />
+                <Text style={styles.dailyGoalText}>{toPersianDigits(dailyGoal)} دقیقه هدف روزانه</Text>
+              </View>
+            )}
+          />
 
           <LinearGradient
             colors={['#FFFFFF', '#FAF9F5', '#F4F1EA']}
@@ -474,10 +346,8 @@ export default function ArabicHomeScreen() {
                   {timeError ? 'زمان ثبت‌شده خوانده نشد' : 'زمان یادگیری ثبت‌شده امروز'}
                 </Text>
               </View>
-              <View style={styles.todayProgressRing}>
-                <View style={styles.todayProgressRingInner}>
-                  <Text style={styles.todayPercentText}>{toPersianDigits(Math.round(dailyPct))}٪</Text>
-                </View>
+              <View style={styles.todayPercentPill} accessibilityLabel={`٪${Math.round(dailyPct)} از هدف روزانه`}>
+                <Text style={styles.todayPercentText}>{toPersianDigits(Math.round(dailyPct))}٪</Text>
               </View>
             </View>
             <View style={styles.todayProgressTrack}>
@@ -498,96 +368,75 @@ export default function ArabicHomeScreen() {
           </LinearGradient>
 
           <View style={styles.quickSection}>
-            <View style={styles.sectionHeading}>
-              <View style={styles.sectionTitleBlock}>
-                <Text style={styles.sectionTitle}>میان‌برهای تو</Text>
-              </View>
+            <HomeSectionTitle title="میان‌برهای تو" />
+            <View style={styles.quickGrid}>
+              <HomeQuickAction
+                              icon={BookOpen}
+                              iconColor="#D97706"
+                              backgroundColor="#FEF3C7"
+                              title="کتابخانهٔ درس‌ها"
+                              description="فهرست کامل سطوح Pre-A1 تا C1"
+                              onPress={() => router.push('/learn/ar/library' as never)}
+                            />
+              <HomeQuickAction
+                              icon={RefreshCw}
+                              iconColor={HomeColors.sage}
+                              backgroundColor={HomeColors.sageSoft}
+                              title="مرور جمله‌ها"
+                              description="کارت‌های زمان‌بندی‌شدهٔ تو"
+                              onPress={() => router.push('/learn/ar/review' as never)}
+                            />
+              <HomeQuickAction
+                            icon={Sparkles}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="واژه‌خانهٔ عربی"
+                            description="ببین، یک بار بشنو، بعد از فارسی بگو"
+                            accessibilityLabel="باز کردن واژه‌خانهٔ عربی"
+                            onPress={() => router.push('/learn/ar/vocabulary' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Volume2}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="کارگاه تلفظ عربی"
+                            description="مخارج حروف، حرکات و آهنگ جمله"
+                            accessibilityLabel="باز کردن کارگاه تلفظ عربی"
+                            accessibilityHint="تمرین مخارج حروف، حرکات و آهنگ جمله؛ بدون ضبط میکروفن"
+                            onPress={() => router.push('/learn/ar/pronunciation' as never)}
+                          />
+              <HomeQuickAction
+                            icon={MessagesSquare}
+                            iconColor={HomeColors.sage}
+                            backgroundColor={HomeColors.sageSoft}
+                            title="گفت‌وگوهای پایان درس"
+                            description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود"
+                            accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های عربی"
+                            accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند"
+                            onPress={() => router.push('/learn/ar/dialogues' as never)}
+                          />
+              <HomeQuickAction
+                            icon={ClipboardCheck}
+                            iconColor="#D97706"
+                            backgroundColor="#FEF3C7"
+                            title="سنجش واقعی"
+                            description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش"
+                            accessibilityLabel="باز کردن سنجش واقعی درس‌های عربی"
+                            accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود"
+                            onPress={() => router.push('/learn/ar/assessments' as never)}
+                          />
+              <HomeQuickAction
+                iconNode={<ProfileIcon size={34} />}
+                backgroundColor="transparent"
+                title="پروفایل و تنظیمات"
+                description="حساب، پیشرفت و تنظیمات برنامه"
+                accessibilityLabel="پروفایل و تنظیمات"
+                onPress={() => router.push('/profile' as never)}
+              />
             </View>
-            <View style={[styles.quickRow, compact && styles.quickRowCompact]}>
-              <Pressable
-                accessibilityRole="button"
-                style={styles.quickCard}
-                onPress={() => router.push('/learn/ar/library' as never)}
-              >
-                <View style={[styles.quickIcon, { backgroundColor: '#FEF3C7' }]}>
-                  <BookOpen size={18} color="#D97706" />
-                </View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>کتابخانهٔ درس‌ها</Text>
-                  <Text style={styles.quickDesc}>فهرست کامل سطوح Pre-A1 تا C1</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                style={styles.quickCard}
-                onPress={() => router.push('/learn/ar/review' as never)}
-              >
-                <View style={[styles.quickIcon, { backgroundColor: HomeColors.sageSoft }]}>
-                  <RefreshCw size={18} color={HomeColors.sage} />
-                </View>
-                <View style={styles.quickCopy}>
-                  <Text style={styles.quickTitle}>مرور جمله‌ها</Text>
-                  <Text style={styles.quickDesc}>کارت‌های زمان‌بندی‌شدهٔ تو</Text>
-                </View>
-                <ChevronLeft size={17} color={HomeColors.muted} />
-              </Pressable>
-            </View>
-
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="باز کردن واژه‌خانهٔ عربی"
-              style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]}
-              onPress={() => router.push('/learn/ar/vocabulary' as never)}
-            >
-              <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}>
-                <Sparkles size={18} color={HomeColors.accent} />
-              </View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>واژه‌خانهٔ عربی</Text>
-                <Text style={styles.quickDesc}>ببین، یک بار بشنو، بعد از فارسی بگو</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
-
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="باز کردن کارگاه تلفظ عربی"
-              accessibilityHint="تمرین مخارج حروف، حرکات و آهنگ جمله؛ بدون ضبط میکروفن"
-              style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]}
-              onPress={() => router.push('/learn/ar/pronunciation' as never)}
-            >
-              <View style={[styles.quickIcon, { backgroundColor: HomeColors.accentSoft }]}>
-                <Volume2 size={18} color={HomeColors.accent} />
-              </View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>کارگاه تلفظ عربی</Text>
-                <Text style={styles.quickDesc}>مخارج حروف، حرکات و آهنگ جمله</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
-
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="پروفایل و تنظیمات"
-              style={({ pressed }) => [styles.quickCard, pressed && styles.buttonPressed]}
-              onPress={() => router.push('/profile' as never)}
-            >
-              <View style={[styles.quickIcon, { backgroundColor: 'transparent' }]}>
-                <ProfileIcon size={34} />
-              </View>
-              <View style={styles.quickCopy}>
-                <Text style={styles.quickTitle}>پروفایل و تنظیمات</Text>
-                <Text style={styles.quickDesc}>حساب، پیشرفت و تنظیمات برنامه</Text>
-              </View>
-              <ChevronLeft size={17} color={HomeColors.muted} />
-            </Pressable>
           </View>
 
-          <View style={styles.noteCard}>
-            <Sparkles size={16} color={HomeColors.accent} />
-            <Text style={styles.noteText}>هر روز، یک قدم کوچک.</Text>
-          </View>
+          <HomeNoteCard text="هر روز، یک قدم کوچک." />
         </View>
       </ScrollView>
       <ArabicBottomNav />

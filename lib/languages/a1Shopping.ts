@@ -1,7 +1,7 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
-export const A1_SHOPPING: Record<NewLanguageId,A1Seed> = {
+export const A1_SHOPPING: Record<EuropeanLanguageId,A1Seed> = {
   fr:{slug:'shopping-payment',title:'خرید، قیمت و پرداخت',subtitle:'پرسیدن قیمت و پرداخت در فروشگاه',situation:'در فروشگاه یک دفتر می‌خرید و دربارهٔ قیمت و روش پرداخت می‌پرسید.',
     teachingFa:'Combien coûte … ? برای پرسیدن قیمت به کار می‌رود. Je voudrais برای درخواست مؤدبانه مناسب است و carte bancaire به کارت بانکی اشاره دارد. آوانویسی تقریبی است.',
     rows:[

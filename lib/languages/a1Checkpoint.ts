@@ -1,4 +1,4 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 
 export type A1CheckpointQuestion = {
   kind:'listening'|'reading'; text:string; question:string; choices:readonly string[]; correctIndex:number; explanation:string;
@@ -8,7 +8,7 @@ export type A1Checkpoint = {questions:readonly A1CheckpointQuestion[]; speaking:
 
 /** New messages for independent end-of-course practice, not a certified test.
  * Answers are keyed by index and do not share storage with existing lessons. */
-export const A1_CHECKPOINT: Record<NewLanguageId,A1Checkpoint> = {
+export const A1_CHECKPOINT: Record<EuropeanLanguageId,A1Checkpoint> = {
  fr:{
   questions:[
    {kind:'listening',text:'Bonjour. Je m’appelle Lina. J’habite à Lyon.',question:'لینا کجا زندگی می‌کند؟',choices:['لیون','پاریس','مادرید'],correctIndex:0,explanation:'J’habite à Lyon یعنی در لیون زندگی می‌کنم.'},

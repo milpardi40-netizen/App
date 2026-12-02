@@ -1,4 +1,4 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 
 /** Requested syllabus; an entry is a topic, not evidence that a lesson exists. */
 const foundation = [
@@ -16,7 +16,7 @@ const foundation = [
  'سازمان‌دهی ایده‌ها در متون استدلالی و تحلیلی', 'ایجاد انسجام و پیوستگی در گفتار و نوشتار',
  'اصلاح ابهام‌های معنایی و افزایش دقت بیان',
 ] as const;
-const languageOverrides:Record<NewLanguageId,Partial<Record<number,string>>> = {
+const languageOverrides:Record<EuropeanLanguageId,Partial<Record<number,string>>> = {
  fr:{3:'استفاده دقیق از زمان‌های ترکیبی و پیشرفته (Passé composé / Imparfait / Plus-que-parfait / Futur antérieur)',5:'تحلیل شرط‌های ترکیبی و موقعیت‌های خلاف واقع (Si + Plus-que-parfait / Conditionnel passé)',7:'استفاده از ساختارهای پیشرفته مجهول و سببی (Voix passive / Faire + Infinitif)',9:'تأکید بر بخش‌های مختلف جمله (C’est ... qui / C’est ... que)',11:'کاربرد پیشرفته جملات موصولی و وابسته (Pronoms relatifs composés / Propositions subordonnées)',12:'استفاده دقیق از وجه‌های اخباری و التزامی (Indicatif / Subjonctif)',19:'انتخاب دقیق واژگان و هم‌آیندهای طبیعی (Collocations)'},
  de:{3:'استفاده دقیق از زمان‌های ترکیبی و پیشرفته (Plusquamperfekt / Futur II / Konjunktiv II Vergangenheit)',5:'تحلیل شرط‌های ترکیبی و موقعیت‌های خلاف واقع (Irreale Bedingungssätze)',7:'استفاده از ساختارهای پیشرفته مجهول و سببی (Vorgangspassiv / Zustandspassiv / Lassen + Infinitiv)',8:'استفاده از وارونگی و جابه‌جایی اجزای جمله (Inversion / Umstellung)',9:'تأکید بر بخش‌های مختلف جمله (Spaltsätze / Hervorhebung)',10:'استفاده از ساختارهای حذف و جانشینی در جمله (Ellipse / Ersatzformen)',11:'کاربرد پیشرفته جملات موصولی و وابسته (Relativsätze / Nebensätze)',12:'استفاده دقیق از افعال وجهی برای استنباط و ارزیابی (Modalverben in subjektiver Bedeutung)',17:'استفاده از افعال و ترکیب‌های فعلی متناسب با بافت (Funktionsverbgefüge / Redewendungen)',19:'انتخاب دقیق واژگان و هم‌آیندهای طبیعی (Kollokationen)',24:'ایجاد انسجام و پیوستگی در گفتار و نوشتار (Kohäsion / Kohärenz)'},
  es:{3:'استفاده دقیق از زمان‌های ترکیبی و پیشرفته (Pretérito Pluscuamperfecto / Futuro perfecto / Condicional compuesto)',5:'تحلیل شرط‌های ترکیبی و موقعیت‌های خلاف واقع (Condicionales irreales / Si + Pluscuamperfecto de subjuntivo)',7:'استفاده از ساختارهای پیشرفته مجهول و سببی (Voz pasiva / Construcciones causativas)',8:'استفاده از وارونگی و تغییر ترتیب اجزای جمله (Inversión sintáctica)',9:'تأکید بر بخش‌های مختلف جمله (Oraciones enfáticas / Estructuras ecuacionales)',10:'استفاده از ساختارهای حذف و جانشینی در جمله (Elipsis / Sustitución)',11:'کاربرد پیشرفته جملات موصولی و وابسته (Oraciones de relativo / Subordinadas)',12:'استفاده دقیق از وجه اخباری و التزامی (Indicativo / Subjuntivo)',17:'استفاده از اصطلاحات و ترکیب‌های فعلی متناسب با بافت (Locuciones verbales / Expresiones idiomáticas)',19:'انتخاب دقیق واژگان و هم‌آیندهای طبیعی (Colocaciones)',24:'ایجاد انسجام و پیوستگی در گفتار و نوشتار (Cohesión / Coherencia)'},
@@ -25,7 +25,7 @@ const survival=[
  'شرکت در بحث‌های تخصصی و انتزاعی','تحلیل انتقادی مسائل اجتماعی، فرهنگی و اقتصادی','دفاع از دیدگاه‌های پیچیده با شواهد و استدلال','مدیریت مذاکرات حرفه‌ای و حساس','متقاعدسازی مخاطبان با رویکردهای متناسب','شرکت در جلسات مدیریتی و تصمیم‌گیری','ارائه سخنرانی‌های حرفه‌ای و تأثیرگذار','دفاع از پروژه‌ها و پاسخ‌گویی به پرسش‌های چالش‌برانگیز','مدیریت اختلاف‌نظرهای جدی و تعارض‌های پیچیده','ارائه بازخورد دقیق و دیپلماتیک','تحلیل و نقد گزارش‌ها و اسناد حرفه‌ای','خلاصه‌سازی و ارزیابی چند منبع اطلاعاتی','تحلیل اخبار، سخنرانی‌ها و گفتمان رسانه‌ای','تشخیص سوگیری، پیش‌فرض و پیام ضمنی','بحث درباره موضوعات علمی و فناوری','نقد آثار ادبی، سینمایی و هنری','شرکت در گفت‌وگوهای دانشگاهی و پژوهشی','بیان و ارزیابی نظریه‌ها و فرضیه‌ها','توضیح مفاهیم تخصصی برای مخاطبان غیرمتخصص','مدیریت پرسش‌وپاسخ‌های پیچیده','تنظیم لحن برای موقعیت‌های رسمی و غیررسمی','استفاده از طنز، کنایه و ظرافت‌های زبانی متناسب با بافت','مدیریت ارتباطات بین‌فرهنگی','پاسخ‌گویی دقیق و حرفه‌ای در شرایط پیش‌بینی‌نشده','حل اختلاف از طریق مذاکره و استدلال','ارائه پیشنهادهای راهبردی و ارزیابی پیامدهای آن‌ها','نگارش مکاتبات رسمی و حرفه‌ای پیچیده','ارائه تحلیل مستقل از مسائل چندوجهی','بازسازی و نقد استدلال‌های دیگران','مدیریت مستقل ارتباطات پیچیده در محیط‌های حرفه‌ای، اجتماعی و دانشگاهی',
 ] as const;
 export type C1Section='foundation'|'survival';
-export function getC1Curriculum(language:NewLanguageId){return [
+export function getC1Curriculum(language:EuropeanLanguageId){return [
  {id:'foundation' as const,title:'بخش اول: Foundation',topics:foundation.map((title,index)=>({number:index+1,title:languageOverrides[language][index+1]??title}))},
  {id:'survival' as const,title:'بخش دوم: Survival',topics:survival.map((title,index)=>({number:index+1,title}))},
 ] as const;}

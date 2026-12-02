@@ -5,6 +5,8 @@ import {isFrenchA1Core, FRENCH_A1_ROOM_REVISION, FRENCH_A1_ASSESSMENT_REVISION, 
 import {germanLessonRoomPairs, germanA1Production, germanA1Skills} from '@/lib/languages/germanA1Practice';
 import {isGermanA1Core, GERMAN_A1_ROOM_REVISION, GERMAN_A1_ASSESSMENT_REVISION, germanA1SentenceRevision} from '@/lib/languages/germanA1Scope';
 import { lessonDialoguePairs } from '@/lib/lessonDialoguePairs';
+import { isEuropeanStarter, type EuropeanLanguageId } from '@/lib/languages/newLanguageIds';
+import type { AudioLanguage } from '@/lib/content/readiness';
 import { speakOperator } from '@/lib/operatorSpeech';
 import { expandedChoiceChecks } from '@/lib/lessonAssessment';
 import { practicalRoomRevision } from '@/lib/languages/preA1Practical/balanceRevision';
@@ -168,6 +170,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
   const teachingNote = starterTeachingNote(lesson);
   const allChecksPassed = checks.every((question, index) => answers[String(index)] === question.correctIndex);
   const progressPercent = Math.round(((stage + 1) / stages.length) * 100);
+  const europeanId: EuropeanLanguageId | null = isEuropeanStarter(course.id) ? course.id : null;
   const vocabulary = useMemo(() => {
     const byWord = new Map<string, { word: LearningLessonVocabulary; sentence: StarterCourseLesson['sentences'][number] }>();
     lesson.sentences.forEach(sentence => sentence.vocabulary.forEach(word => {
@@ -175,10 +178,11 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
     }));
     return [...byWord.values()];
   }, [lesson]);
-  const skills = spanishA1Skills(lesson.id) ?? frenchA1Skills(lesson.id) ?? germanA1Skills(lesson.id) ?? (lesson.id === `${course.id}-a2-present` ? A2_FIRST_SKILLS[course.id] : lesson.levelId === 2 ? (a2UnitSkills(course.id)[lesson.id] ?? a2ExpansionSkills(course.id)[lesson.id] ?? []) : lesson.levelId === 3 ? (b1UnitSkills(course.id)[lesson.id] ?? []) : lesson.levelId === 4 ? (b2UnitSkills(course.id)[lesson.id] ?? []) : A1_SKILLS[lesson.id] ?? []);
+  // The A2–C1 skill tables only exist for German/French/Spanish; the Iraqi starter shows the core lesson flow only.
+  const skills = !europeanId ? [] : spanishA1Skills(lesson.id) ?? frenchA1Skills(lesson.id) ?? germanA1Skills(lesson.id) ?? (lesson.id === `${course.id}-a2-present` ? A2_FIRST_SKILLS[europeanId] : lesson.levelId === 2 ? (a2UnitSkills(europeanId)[lesson.id] ?? a2ExpansionSkills(europeanId)[lesson.id] ?? []) : lesson.levelId === 3 ? (b1UnitSkills(europeanId)[lesson.id] ?? []) : lesson.levelId === 4 ? (b2UnitSkills(europeanId)[lesson.id] ?? []) : A1_SKILLS[lesson.id] ?? []);
   const listeningTask = skills.find(task => task.kind === 'listening');
   const readingTask = skills.find(task => task.kind === 'reading');
-  const a2Patterns = lesson.levelId === 2 ? a2GrammarPatterns(course.id, lesson.id) : lesson.levelId === 3 ? b1GrammarPatterns(course.id, lesson.id) : lesson.levelId === 4 ? b2GrammarPatterns(course.id, lesson.id) : [];
+  const a2Patterns = !europeanId ? [] : lesson.levelId === 2 ? a2GrammarPatterns(europeanId, lesson.id) : lesson.levelId === 3 ? b1GrammarPatterns(europeanId, lesson.id) : lesson.levelId === 4 ? b2GrammarPatterns(europeanId, lesson.id) : [];
   const matchedPatternEntry = a2Patterns.find(pattern => pattern.example === sentenceIndex + 1) ?? a2Patterns[0];
   const currentPattern = matchedPatternEntry?.form ?? current.pattern ?? lesson.sentences.find(s => s.pattern)?.pattern;
   const currentPatternExplanation = matchedPatternEntry?.explanationFa;
@@ -474,7 +478,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
         dueReviews,
         review: () => router.replace(`${course.home}/review` as never),
         newAchievements: rewards.medals,
-        levelFinished: (!nextLesson || nextLesson.levelId !== lesson.levelId) ? { readiness: bandReadinessForLevel(courseReadiness(course.id as 'de' | 'fr' | 'es', auditLessonsFromLearning(course.lessons as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>)), lesson.levelId)?.readiness, title: course.levels.find(item => item.id === lesson.levelId)?.title ?? '', lessons: course.lessons.filter(item => item.levelId === lesson.levelId).length, onStart: () => router.replace({ pathname: `${course.home}/studio`, params: { level: String(lesson.levelId), mode: 'warmup' } } as never) } : undefined,
+        levelFinished: (!nextLesson || nextLesson.levelId !== lesson.levelId) ? { readiness: bandReadinessForLevel(courseReadiness(course.id as 'de' | 'fr' | 'es', auditLessonsFromLearning(course.lessons as ReadonlyArray<import('@/lib/languages/types').LearningLesson & { levelId: number }>)), lesson.levelId)?.readiness, title: course.levels.find(item => item.id === lesson.levelId)?.title ?? '', lessons: course.lessons.filter(item => item.levelId === lesson.levelId).length, onStart: () => router.replace({ pathname: `${course.home}/studio`, params: { level: String(lesson.levelId), mode: 'review' } } as never) } : undefined,
       });
     } catch {
       completing.current = false;
@@ -720,7 +724,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
           source={lesson}
           levelLabel={isGermanA1Core(lesson.id) || isFrenchA1Core(lesson.id) || isSpanishA1Core(lesson.id) ? 'A1' : undefined}
           contentRevision={spanishA1SentenceRevision(lesson.id) ?? frenchA1SentenceRevision(lesson.id) ?? germanA1SentenceRevision(lesson.id)}
-          explicit={spanishA1Production(lesson.id) ?? frenchA1Production(lesson.id) ?? germanA1Production(lesson.id) ?? (lesson.levelId === 3 ? b1Production(course.id, lesson.id) : lesson.levelId === 4 ? b2Production(course.id, lesson.id) : undefined)}
+          explicit={spanishA1Production(lesson.id) ?? frenchA1Production(lesson.id) ?? germanA1Production(lesson.id) ?? (europeanId && lesson.levelId === 3 ? b1Production(europeanId, lesson.id) : europeanId && lesson.levelId === 4 ? b2Production(europeanId, lesson.id) : undefined)}
           examples={lesson.sentences}
           onSpeak={text => speak(text)}
           foreignStyle={styles.practiceForeign}
@@ -739,7 +743,8 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
           pairs={isSpanishA1Core(lesson.id) ? spanishLessonRoomPairs(lesson) : isFrenchA1Core(lesson.id) ? frenchLessonRoomPairs(lesson) : germanLessonRoomPairs(lesson)}
           locale={course.locale}
           onSpeak={(text, onDone) => void playStarterSpeech(course.locale, text, pace('normal'), onDone, undefined, onDone)}
-          onSpeakOperator={(text, onDone) => speakOperator(text, course.locale, course.id, onDone)}
+          // No Iraqi recorded-audio pack exists yet; the operator falls back to the device voice (see lib/content/speechFallback).
+          onSpeakOperator={(text, onDone) => speakOperator(text, course.locale, course.id as AudioLanguage, onDone)}
           onSpeakSlow={(text, onDone) => void playStarterSpeech(course.locale, text, pace('slow'), onDone, undefined, onDone)}
         />}
         {!!(sessionError || completionError) && <Text accessibilityRole="alert" style={styles.error}>{sessionError || completionError}</Text>}

@@ -101,7 +101,7 @@ on:
       language_scope_login:
         description: 'Languages for the learner build WITH login'
         required: false
-        default: 'en,de,fr,tr,es,ar'
+        default: 'en,de,fr,tr,es,ar,iq'
       language_scope_nologin:
         description: 'Languages for the learner build WITHOUT login'
         required: false
@@ -109,7 +109,7 @@ on:
       language_scope_five_nologin:
         description: 'Languages for the six-language learner build WITHOUT login'
         required: false
-        default: 'en,fr,tr,es,de,ar'
+        default: 'en,fr,tr,es,de,ar,iq'
       abis:
         description: 'CPU architectures (blank = 64-bit and 32-bit ARM phones)'
         required: false
@@ -260,7 +260,7 @@ jobs:
           EXPO_PUBLIC_MILO_ADMIN_APP: 'false'
           EXPO_PUBLIC_ENABLE_EDUCATION_ADMIN: 'false'
           EXPO_PUBLIC_RUSSIAN_ONLY: 'false'
-          EXPO_PUBLIC_LANGUAGE_SCOPE: 'en,ru,tr,de,fr,es,ar'
+          EXPO_PUBLIC_LANGUAGE_SCOPE: 'en,ru,tr,de,fr,es,ar,iq'
         run: |
           node scripts/verify-build-scope.cjs
           npm run validate:apk-download
@@ -318,7 +318,7 @@ jobs:
           text = bundle.decode('utf-8', 'ignore')
           if expected_scope not in text:
               sys.exit(f'{apk}: inlined language scope {expected_scope!r} not found in the bundle')
-          others = [s for s in ('en,ru', 'en,de,fr,tr,es,ar', 'en,fr,tr,es,de,ar', 'en,tr') if s != expected_scope and s in text]
+          others = [s for s in ('en,ru', 'en,de,fr,tr,es,ar,iq', 'en,fr,tr,es,de,ar,iq', 'en,tr') if s != expected_scope and s in text]
           print(f'{apk}: expected_package={expected_pkg} scope={expected_scope} foreign_scopes={others}')
           print(f'{apk}: standalone OK ({len(bundle)} bytes of JS)')
           PY
@@ -352,9 +352,9 @@ jobs:
       EXPO_PUBLIC_MILO_ADMIN_APP: 'false'
       EXPO_PUBLIC_ENABLE_EDUCATION_ADMIN: 'false'
       EXPO_PUBLIC_LEARNER_LOGIN: 'true'
-      EXPO_PUBLIC_LANGUAGE_SCOPE: ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar' }}
+      EXPO_PUBLIC_LANGUAGE_SCOPE: ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar,iq' }}
       EXPECTED_PACKAGE: 'com.devicecontrol.milomultilang'
-      EXPECTED_SCOPE: ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar' }}
+      EXPECTED_SCOPE: ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar,iq' }}
       APK_NAME: 'login.MiloLang.apk'
     steps:
       - *checkout
@@ -449,9 +449,9 @@ jobs:
       EXPO_PUBLIC_ENABLE_EDUCATION_ADMIN: 'false'
       EXPO_PUBLIC_LEARNER_LOGIN: 'false'
       EXPO_PUBLIC_LEARNER_FIVE_NOLOGIN: 'true'
-      EXPO_PUBLIC_LANGUAGE_SCOPE: ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar' }}
+      EXPO_PUBLIC_LANGUAGE_SCOPE: ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar,iq' }}
       EXPECTED_PACKAGE: 'com.devicecontrol.milofive'
-      EXPECTED_SCOPE: ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar' }}
+      EXPECTED_SCOPE: ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar,iq' }}
       APK_NAME: 'MiloLang.apk'
     steps:
       - *checkout
@@ -618,10 +618,10 @@ jobs:
 
             - `AdminApp.apk` — manager app, package `com.devicecontrol.miloadmin`, languages en, tr
             - `AdminApp-web.zip` — the same management panel as a static website (unzip and serve the folder)
-            - `login.MiloLang.apk` — MiloMultiLanguage WITH login, package `com.devicecontrol.milomultilang`, languages ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar' }}
+            - `login.MiloLang.apk` — MiloMultiLanguage WITH login, package `com.devicecontrol.milomultilang`, languages ${{ inputs.language_scope_login || 'en,de,fr,tr,es,ar,iq' }}
             - `MiloLang.3.apk` — three-section MiloLang (English, main Russian, travel Russian) WITHOUT login, package `com.devicecontrol.companion`, languages en, ru
             - `login.MiloLang.3.apk` — three-section MiloLang (English, main Russian, travel Russian) WITH login, package `com.devicecontrol.milolang2`, languages en, ru
-            - `MiloLang.apk` — six-language MiloMultiLanguage WITHOUT login, package `com.devicecontrol.milofive`, languages ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar' }}
+            - `MiloLang.apk` — seven-language MiloMultiLanguage WITHOUT login, package `com.devicecontrol.milofive`, languages ${{ inputs.language_scope_five_nologin || 'en,fr,tr,es,de,ar,iq' }}
             - `english.apk` — English-only MiloLang WITHOUT login, package `com.devicecontrol.miloenglish`, language en
           files: |
             out/AdminApp.apk/AdminApp.apk

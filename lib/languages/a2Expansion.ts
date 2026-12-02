@@ -1,4 +1,4 @@
-import type {NewLanguageId, SentenceSeed} from './newCourses';
+import type {EuropeanLanguageId, SentenceSeed} from './newCourses';
 import type {TopicIntro} from './a1TopicIntroductions';
 import type {A1SkillTask} from './a1Skills';
 import type {A2GrammarPattern} from './a2Grammar';
@@ -7,7 +7,7 @@ type Local = readonly [text:string, pronunciation:string, word:string];
 type Row = readonly [fa:string, meaning:string, fr:Local, de:Local, es:Local];
 type Message = readonly [question:string, answer:string, wrong1:string, wrong2:string, fr:string, de:string, es:string];
 type Pattern = readonly [form:string, explanationFa:string, example:number];
-type Unit = {slug:string; title:string; situation:string; notes:Record<NewLanguageId,string>; rows:readonly Row[]; messages:readonly [Message,Message]; patterns:Record<NewLanguageId,readonly Pattern[]>};
+type Unit = {slug:string; title:string; situation:string; notes:Record<EuropeanLanguageId,string>; rows:readonly Row[]; messages:readonly [Message,Message]; patterns:Record<EuropeanLanguageId,readonly Pattern[]>};
 
 /** A2 expansions: independently authored situations and listening/reading
  * messages; all indices reference existing sentences, not fabricated examples. */
@@ -221,15 +221,15 @@ const units:readonly Unit[] = [
  ['آن‌ها از کجا دیدن خواهند کرد؟','موزه','بیمارستان','ایستگاه','Nous visiterons le musée demain.','Wir werden morgen das Museum besuchen.','Mañana visitaremos el museo.'],
  ],patterns:{fr:[['futur simple','در voyagerai فعل آیندهٔ ساده به مقصد سفر اشاره می‌کند.',2],['futur simple irrégulier','viendra شکل آیندهٔ بی‌قاعدهٔ venir است.',4]],de:[['werden + Infinitiv','werden صرف‌شده و مصدر پایانی Futur I می‌سازند.',2],['Zeit + Verb + Subjekt','زمان حال همراه قید آینده نیز می‌تواند برنامه را بیان کند.',7]],es:[['futuro simple','viajaré صورت اول‌شخص آیندهٔ سادهٔ viajar است.',2],['futuro simple irregular','vendrá شکل آیندهٔ بی‌قاعدهٔ venir است.',4]]}},
 ];
-const rowIndex:Record<NewLanguageId,2|3|4>={fr:2,de:3,es:4};
-const msgIndex:Record<NewLanguageId,4|5|6>={fr:4,de:5,es:6};
-export function a2ExpansionUnits(id:NewLanguageId):TopicIntro[] {
+const rowIndex:Record<EuropeanLanguageId,2|3|4>={fr:2,de:3,es:4};
+const msgIndex:Record<EuropeanLanguageId,4|5|6>={fr:4,de:5,es:6};
+export function a2ExpansionUnits(id:EuropeanLanguageId):TopicIntro[] {
  return units.map(u=>({slug:u.slug,title:u.title,subtitle:'درس A2 در موقعیت روزمره',situation:u.situation,teachingFa:`${u.notes[id]} آوانویسی فارسی تقریبی است.`,rows:u.rows.map(r=>{const [text,pronunciation,word]=r[rowIndex[id]];return [text,r[0],pronunciation,word,r[1]] as SentenceSeed;})}));
 }
-export function a2ExpansionSkills(id:NewLanguageId):Record<string,readonly A1SkillTask[]> {
+export function a2ExpansionSkills(id:EuropeanLanguageId):Record<string,readonly A1SkillTask[]> {
  return Object.fromEntries(units.map(u=>[`${id}-a2-${u.slug}`,u.messages.map((m,i)=>{const choices=[m[2],m[3]];choices.splice(i+1,0,m[1]);return {kind:i===0?'listening':'reading',passage:m[msgIndex[id]],promptFa:m[0],choices,correctIndex:i+1,explanationFa:`بر اساس پیام، پاسخ «${m[1]}» است.`};})]));
 }
-export function a2ExpansionPatterns(id:NewLanguageId,lessonId:string):A2GrammarPattern[] {
+export function a2ExpansionPatterns(id:EuropeanLanguageId,lessonId:string):A2GrammarPattern[] {
  const prefix=`${id}-a2-`;if(!lessonId.startsWith(prefix))return [];
  return (units.find(u=>u.slug===lessonId.slice(prefix.length))?.patterns[id] ?? []).map(([form,explanationFa,example])=>({form,explanationFa,example}));
 }

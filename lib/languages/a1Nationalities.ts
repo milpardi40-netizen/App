@@ -1,7 +1,7 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 import type { A1Seed } from './a1FirstUnits';
 
-export const A1_NATIONALITIES: Record<NewLanguageId,A1Seed> = {
+export const A1_NATIONALITIES: Record<EuropeanLanguageId,A1Seed> = {
   fr:{slug:'nationalities',title:'ملیت، زبان و محل زندگی',subtitle:'گفت‌وگو دربارهٔ مبدأ، زبان و شهر',situation:'در کلاس زبان از یک هم‌کلاسی دربارهٔ کشور و زبانش می‌پرسید.',
     teachingFa:'برای مبدأ از venir de و برای شهر محل زندگی از habiter à استفاده می‌شود. ملیت ممکن است با جنس شخص تغییر کند: français و française. نام زبان پس از parler در این مثال بدون حرف تعریف آمده است. آوانویسی تقریبی است.',
     rows:[

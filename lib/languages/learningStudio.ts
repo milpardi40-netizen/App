@@ -1,9 +1,9 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 import type {B2WorkshopQuestion} from './b2Workshops';
-export type Local=Record<NewLanguageId,string>;
+export type Local=Record<EuropeanLanguageId,string>;
 type Phrase={text:string;meaning:string;note:string};
 type Grammar={form:string;explanation:string;example:string;alternative:string;contrast:string;question:string;correctIndex:0|1};
-export type StudioTask={id:string;level:'b1'|'b2';title:string;text:Local;questions:readonly B2WorkshopQuestion[];phrases:Record<NewLanguageId,readonly Phrase[]>;grammar:Record<NewLanguageId,Grammar>;speaking:string;writing:string;steps:readonly string[];model:Local};
+export type StudioTask={id:string;level:'b1'|'b2';title:string;text:Local;questions:readonly B2WorkshopQuestion[];phrases:Record<EuropeanLanguageId,readonly Phrase[]>;grammar:Record<EuropeanLanguageId,Grammar>;speaking:string;writing:string;steps:readonly string[];model:Local};
 /** Fictional material. Translations share the facts, not necessarily identical wording. */
 const tasks:readonly StudioTask[]=[
 {id:'work-patterns',level:'b2',title:'سیاست دورکاری: شواهد و تصمیم',text:{

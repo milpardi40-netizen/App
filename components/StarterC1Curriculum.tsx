@@ -5,13 +5,13 @@ import StarterTopicDeepening from '@/components/StarterTopicDeepening';
 import StarterC1Assessment from '@/components/StarterC1Assessment';
 import {getC1Curriculum,type C1Section} from '@/lib/languages/c1Curriculum';
 import {c1Deepening} from '@/lib/languages/c1Deepening';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {playStarterSpeech,stopStarterSpeech} from '@/lib/starterSpeech';
 import {narrationRate} from '@/lib/narration';
 import {toPersianDigits as fa} from '@/lib/format';
 import {Typography} from '@/lib/theme';
 
-function Topic({language,locale,section,number,title}:{language:NewLanguageId;locale:string;section:C1Section;number:number;title:string}) {
+function Topic({language,locale,section,number,title}:{language:EuropeanLanguageId;locale:string;section:C1Section;number:number;title:string}) {
  const [open,setOpen]=useState(false),[error,setError]=useState('');
  const item=c1Deepening(section,number);
  const speak=(text:string,rate=narrationRate(locale,'listen'))=>{setError('');void playStarterSpeech(locale,text,rate,()=>setError('پخش صدا در دسترس نیست.'),()=>setError('صدای منطقه‌ای تأیید نشد؛ تلفظ ممکن است متفاوت باشد.'));};
@@ -21,12 +21,12 @@ function Topic({language,locale,section,number,title}:{language:NewLanguageId;lo
   </>:<Text style={s.pending}>به‌زودی اضافه می‌شود.</Text>}
  </View>;
 }
-const sampleTranslation:Record<NewLanguageId,string>={
+const sampleTranslation:Record<EuropeanLanguageId,string>={
  fr:'تا زمان جلسه، مسئولان مجوزها را بررسی کرده خواهند بود.',
  de:'تا زمان جلسه، تیم رضایت‌های باقی‌مانده را بررسی کرده خواهد بود.',
  es:'تا زمان جلسه، او مجوزها را بررسی کرده خواهد بود.',
 };
-export default function StarterC1Curriculum({language,locale}:{language:NewLanguageId;locale:string}){
+export default function StarterC1Curriculum({language,locale}:{language:EuropeanLanguageId;locale:string}){
  const [assessmentOpen,setAssessmentOpen]=useState(false),[assessmentError,setAssessmentError]=useState('');
  const speak=(text:string,rate=narrationRate(locale,'listen'))=>{setAssessmentError('');void playStarterSpeech(locale,text,rate,()=>setAssessmentError('پخش صدا در دسترس نیست.'),()=>setAssessmentError('صدای منطقه‌ای تأیید نشد؛ تلفظ ممکن است متفاوت باشد.'));};
  useEffect(()=>()=>{void stopStarterSpeech();},[]);

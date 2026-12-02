@@ -1,4 +1,4 @@
-import type { NewLanguageId } from './newCourses';
+import type { EuropeanLanguageId } from './newCourses';
 
 /**
  * Additive prelude for complete beginners. Rows are independently authored for
@@ -17,7 +17,7 @@ export type FoundationSeed = {
   rows: Row[];
 };
 
-export const STARTER_FOUNDATIONS: Record<NewLanguageId, FoundationSeed[]> = {
+export const STARTER_FOUNDATIONS: Record<EuropeanLanguageId, FoundationSeed[]> = {
   de: [
     {id:'sounds-1',mode:'sounds',title:'اولین صداهای آلمانی',subtitle:'بشنو، ببین، تکرار کن',situation:'بدون دانستن دستور، چند واژهٔ مستقل را می‌شنوید و شکل نوشتاری‌شان را می‌بینید.',teachingFa:'در این نمونه‌ها h در آغاز Hallo شنیده می‌شود و j در ja تقریباً مانند «ی» است. آوانویسی فارسی دقیق نیست؛ هر واژه را جداگانه با صدای دستگاه بشنوید.',rows:[
       ['Hallo','سلام','هالو'],['ja','بله','یا'],['nein','نه','ناین'],['danke','ممنون','دانکِه'],['bitte','لطفاً','بیتِه'],['Auto','ماشین','آوتو'],['Wasser','آب','واسِر'],['Haus','خانه','هاوس'],

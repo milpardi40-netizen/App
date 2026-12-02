@@ -1,6 +1,6 @@
-import type {NewLanguageId} from './newCourses';
+import type {EuropeanLanguageId} from './newCourses';
 type Pair=readonly [string,string];
-export type SurvivalConversation=Record<NewLanguageId,readonly [Pair,Pair]>;
+export type SurvivalConversation=Record<EuropeanLanguageId,readonly [Pair,Pair]>;
 const row=(fr1:Pair,fr2:Pair,de1:Pair,de2:Pair,es1:Pair,es2:Pair):SurvivalConversation=>({fr:[fr1,fr2],de:[de1,de2],es:[es1,es2]});
 /** Target-language replies in the two-stage scenarios. The second reply is deliberately inappropriate. */
 export const c1SurvivalConversations:readonly SurvivalConversation[]=[
@@ -37,7 +37,7 @@ row(['Récapitulons les responsabilités, les points ouverts et le consentement.
 ];
 
 /** Shared partner lines are scripted and do not imply a live interlocutor. */
-export const c1SurvivalPartnerLines:Record<NewLanguageId,{opening:string;nextGood:string;nextBad:string;endGood:string;endBad:string}>={
+export const c1SurvivalPartnerLines:Record<EuropeanLanguageId,{opening:string;nextGood:string;nextBad:string;endGood:string;endBad:string}>={
  fr:{opening:'Comment devrions-nous répondre dans cette situation ?',nextGood:'Merci. Quelle serait la prochaine étape ?',nextBad:'Je ne suis pas convaincu. Comment pourrions-nous avancer ?',endGood:'Merci, examinons ce point avant de conclure.',endBad:'Ce point reste problématique. Pouvez-vous reformuler ?'},
  de:{opening:'Wie sollten wir in dieser Situation reagieren?',nextGood:'Danke. Was wäre der nächste Schritt?',nextBad:'Ich bin noch nicht überzeugt. Wie könnten wir weiter vorgehen?',endGood:'Danke, prüfen wir diesen Punkt, bevor wir abschließen.',endBad:'Dieser Punkt bleibt problematisch. Können Sie ihn anders formulieren?'},
  es:{opening:'¿Cómo deberíamos responder en esta situación?',nextGood:'Gracias. ¿Cuál sería el siguiente paso?',nextBad:'Todavía no estoy convencido. ¿Cómo podríamos avanzar?',endGood:'Gracias, examinemos este punto antes de concluir.',endBad:'Este punto sigue siendo problemático. ¿Puede reformularlo?'},

@@ -2,7 +2,7 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import {useState} from 'react';
 import {Pressable,StyleSheet,View} from 'react-native';
 import type {TopicDeepening} from '@/lib/languages/topicDeepening';
-import type {NewLanguageId} from '@/lib/languages/newCourses';
+import type {EuropeanLanguageId} from '@/lib/languages/newCourses';
 import {practiceDraftKey} from '@/lib/languages/localPracticeDraft';
 import {Typography} from '@/lib/theme';
 import StarterOralSelfReview from '@/components/StarterOralSelfReview';
@@ -17,7 +17,7 @@ import StarterC1SurvivalListening from '@/components/StarterC1SurvivalListening'
 import StarterC1FoundationStudio from '@/components/StarterC1FoundationStudio';
 
 /** Independent topic material, deliberately not lesson progress or a CEFR test. */
-export default function StarterTopicDeepening({item,language,onSpeak}:{item:TopicDeepening;language:NewLanguageId;onSpeak:(text:string,rate?:number)=>void}){
+export default function StarterTopicDeepening({item,language,onSpeak}:{item:TopicDeepening;language:EuropeanLanguageId;onSpeak:(text:string,rate?:number)=>void}){
  const transfer=item.level==='c1'&&item.section==='foundation'?c1FoundationTransfer[item.number-1]:undefined;
  const studio=item.level==='c1'&&item.section==='foundation'?c1FoundationStudio[item.number-1]:undefined;
  const rhetoric=item.level==='c1'&&item.section==='foundation'?getC1RhetoricPractice(item.number):undefined;
