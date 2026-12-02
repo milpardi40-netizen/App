@@ -21,7 +21,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "اسمي سعيد.",
         "fa": "نامم سعید است.",
         "pronunciation": "ismī saʿīd",
-        "pattern": "در اماراتی جملهٔ اسمی فعل ربطی نمی‌خواهد: أَنَا إِيرَانِي / أَنَا طَالِبْ. مالکیت با «ـِي» و «ـْي» بسته می‌شود: اِسْمِي، دُبَيْ. پرسش هویت با شِسْمَكْ (اسمت چیست) و إِنْتَ مِنْ وَيْنْ ساخته می‌شود؛ ضمیر إِنْتَ برای مرد و إِنْتِي برای زن است.",
+        "pattern": "جملهٔ اسمی: اِسْمِي + اسم (ملکیت با ـِي)",
         "vocabulary": [
           {
             "word": "اِسْمِي",
@@ -36,7 +36,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنا من الإمارات.",
         "fa": "اهل اماراتم.",
         "pronunciation": "ana min il-imārāt",
-        "pattern": "در اماراتی جملهٔ اسمی فعل ربطی نمی‌خواهد: أَنَا إِيرَانِي / أَنَا طَالِبْ. مالکیت با «ـِي» و «ـْي» بسته می‌شود: اِسْمِي، دُبَيْ. پرسش هویت با شِسْمَكْ (اسمت چیست) و إِنْتَ مِنْ وَيْنْ ساخته می‌شود؛ ضمیر إِنْتَ برای مرد و إِنْتِي برای زن است.",
+        "pattern": "مِنْ + کشور: اهل کجا بودن",
         "vocabulary": [
           {
             "word": "الْإِمَارَاتْ",
@@ -51,7 +51,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنا إيراني، من طهران.",
         "fa": "ایرانی‌ام، از تهران.",
         "pronunciation": "ana īrāni, min Ṭihrān",
-        "pattern": "در اماراتی جملهٔ اسمی فعل ربطی نمی‌خواهد: أَنَا إِيرَانِي / أَنَا طَالِبْ. مالکیت با «ـِي» و «ـْي» بسته می‌شود: اِسْمِي، دُبَيْ. پرسش هویت با شِسْمَكْ (اسمت چیست) و إِنْتَ مِنْ وَيْنْ ساخته می‌شود؛ ضمیر إِنْتَ برای مرد و إِنْتِي برای زن است.",
+        "pattern": "تابعیت + مِنْ + شهر",
         "vocabulary": [
           {
             "word": "إِيرَانِي",
@@ -66,7 +66,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أسكن في دبي.",
         "fa": "در دبی زندگی می‌کنم.",
         "pronunciation": "askin fi Dubay",
-        "pattern": "در اماراتی جملهٔ اسمی فعل ربطی نمی‌خواهد: أَنَا إِيرَانِي / أَنَا طَالِبْ. مالکیت با «ـِي» و «ـْي» بسته می‌شود: اِسْمِي، دُبَيْ. پرسش هویت با شِسْمَكْ (اسمت چیست) و إِنْتَ مِنْ وَيْنْ ساخته می‌شود؛ ضمیر إِنْتَ برای مرد و إِنْتِي برای زن است.",
+        "pattern": "مضارع أَ + فِي + مکان",
         "vocabulary": [
           {
             "word": "أَسْكِنْ",
@@ -81,7 +81,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أتكلم عربي وفارسي.",
         "fa": "عربی و فارسی حرف می‌زنم.",
         "pronunciation": "atakallam ʿarabi w fārisi",
-        "pattern": "در اماراتی جملهٔ اسمی فعل ربطی نمی‌خواهد: أَنَا إِيرَانِي / أَنَا طَالِبْ. مالکیت با «ـِي» و «ـْي» بسته می‌شود: اِسْمِي، دُبَيْ. پرسش هویت با شِسْمَكْ (اسمت چیست) و إِنْتَ مِنْ وَيْنْ ساخته می‌شود؛ ضمیر إِنْتَ برای مرد و إِنْتِي برای زن است.",
+        "pattern": "مضارع + زبان + و",
         "vocabulary": [
           {
             "word": "أَتَكَلَّمْ",
@@ -96,7 +96,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "إنت من وين؟",
         "fa": "اهل کجایی؟ (خطاب به مرد)",
         "pronunciation": "inta min wēn",
-        "pattern": "در اماراتی جملهٔ اسمی فعل ربطی نمی‌خواهد: أَنَا إِيرَانِي / أَنَا طَالِبْ. مالکیت با «ـِي» و «ـْي» بسته می‌شود: اِسْمِي، دُبَيْ. پرسش هویت با شِسْمَكْ (اسمت چیست) و إِنْتَ مِنْ وَيْنْ ساخته می‌شود؛ ضمیر إِنْتَ برای مرد و إِنْتِي برای زن است.",
+        "pattern": "پرسش با وَيْنْ + خطاب إِنْتَ",
         "vocabulary": [
           {
             "word": "إِنْتَ",
@@ -111,7 +111,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنا طالب في الجامعة.",
         "fa": "دانشجوی دانشگاهم.",
         "pronunciation": "ana ṭālib fil-jāmʿa",
-        "pattern": "در اماراتی جملهٔ اسمی فعل ربطی نمی‌خواهد: أَنَا إِيرَانِي / أَنَا طَالِبْ. مالکیت با «ـِي» و «ـْي» بسته می‌شود: اِسْمِي، دُبَيْ. پرسش هویت با شِسْمَكْ (اسمت چیست) و إِنْتَ مِنْ وَيْنْ ساخته می‌شود؛ ضمیر إِنْتَ برای مرد و إِنْتِي برای زن است.",
+        "pattern": "جملهٔ اسمی + فِي + مکان",
         "vocabulary": [
           {
             "word": "طَالِبْ",
@@ -126,7 +126,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تشرفنا، يا سعيد.",
         "fa": "از آشنایی خوشبخت شدیم، ای سعید.",
         "pronunciation": "tisharrafnā, yā saʿīd",
-        "pattern": "در اماراتی جملهٔ اسمی فعل ربطی نمی‌خواهد: أَنَا إِيرَانِي / أَنَا طَالِبْ. مالکیت با «ـِي» و «ـْي» بسته می‌شود: اِسْمِي، دُبَيْ. پرسش هویت با شِسْمَكْ (اسمت چیست) و إِنْتَ مِنْ وَيْنْ ساخته می‌شود؛ ضمیر إِنْتَ برای مرد و إِنْتِي برای زن است.",
+        "pattern": "تعارف + ندای يَا",
         "vocabulary": [
           {
             "word": "تِشَرَّفْنَا",
@@ -242,7 +242,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنا مب طالب.",
         "fa": "من دانشجو نیستم.",
         "pronunciation": "ana mub ṭālib",
-        "pattern": "نفی اسمی در اماراتی با مُب یا مَا: أَنَا مُب طَالِبْ / مَا أَفْهَمْ. پرسش بله/خیر بدون هَلْ ساخته می‌شود و تنها با آهنگ جمله: إِنْتَ تَعْرَفْ؟ درخواست مؤدبانه با لَوْ سَمَحْتْ و مُمْكِنْ می‌آید.",
+        "pattern": "نفی اسمی با مُب",
         "vocabulary": [
           {
             "word": "مُب",
@@ -257,7 +257,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ما أفهم زين.",
         "fa": "خوب نمی‌فهمم.",
         "pronunciation": "mā afham zēn",
-        "pattern": "نفی اسمی در اماراتی با مُب یا مَا: أَنَا مُب طَالِبْ / مَا أَفْهَمْ. پرسش بله/خیر بدون هَلْ ساخته می‌شود و تنها با آهنگ جمله: إِنْتَ تَعْرَفْ؟ درخواست مؤدبانه با لَوْ سَمَحْتْ و مُمْكِنْ می‌آید.",
+        "pattern": "نفی فعل با مَا",
         "vocabulary": [
           {
             "word": "أَفْهَمْ",
@@ -272,7 +272,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ممكن تعيد؟",
         "fa": "می‌شود تکرار کنی؟",
         "pronunciation": "mumkin tiʿīd",
-        "pattern": "نفی اسمی در اماراتی با مُب یا مَا: أَنَا مُب طَالِبْ / مَا أَفْهَمْ. پرسش بله/خیر بدون هَلْ ساخته می‌شود و تنها با آهنگ جمله: إِنْتَ تَعْرَفْ؟ درخواست مؤدبانه با لَوْ سَمَحْتْ و مُمْكِنْ می‌آید.",
+        "pattern": "درخواست تکرار با مُمْكِنْ",
         "vocabulary": [
           {
             "word": "تِعِيدْ",
@@ -287,7 +287,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "شو هذا؟",
         "fa": "این چیست؟",
         "pronunciation": "shū hādha",
-        "pattern": "نفی اسمی در اماراتی با مُب یا مَا: أَنَا مُب طَالِبْ / مَا أَفْهَمْ. پرسش بله/خیر بدون هَلْ ساخته می‌شود و تنها با آهنگ جمله: إِنْتَ تَعْرَفْ؟ درخواست مؤدبانه با لَوْ سَمَحْتْ و مُمْكِنْ می‌آید.",
+        "pattern": "پرسش با شُو",
         "vocabulary": [
           {
             "word": "هَذَا",
@@ -302,7 +302,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "هذا دفتري، مب دفترك.",
         "fa": "این دفتر من است، نه دفتر تو.",
         "pronunciation": "hādha daftarī, mub daftarak",
-        "pattern": "نفی اسمی در اماراتی با مُب یا مَا: أَنَا مُب طَالِبْ / مَا أَفْهَمْ. پرسش بله/خیر بدون هَلْ ساخته می‌شود و تنها با آهنگ جمله: إِنْتَ تَعْرَفْ؟ درخواست مؤدبانه با لَوْ سَمَحْتْ و مُمْكِنْ می‌آید.",
+        "pattern": "تقابل ملکیت: ـِي در برابر ـَكْ",
         "vocabulary": [
           {
             "word": "دَفْتَرِي",
@@ -317,7 +317,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "إنت تعرف الإنجليزي؟",
         "fa": "انگلیسی می‌دانی؟",
         "pronunciation": "inta tiʿraf il-injlīzi",
-        "pattern": "نفی اسمی در اماراتی با مُب یا مَا: أَنَا مُب طَالِبْ / مَا أَفْهَمْ. پرسش بله/خیر بدون هَلْ ساخته می‌شود و تنها با آهنگ جمله: إِنْتَ تَعْرَفْ؟ درخواست مؤدبانه با لَوْ سَمَحْتْ و مُمْكِنْ می‌آید.",
+        "pattern": "پرسش بله/خیر با إِنْتَ",
         "vocabulary": [
           {
             "word": "تَعْرَفْ",
@@ -332,7 +332,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "إيه، شوي.",
         "fa": "آره، کمی.",
         "pronunciation": "ēh, shway",
-        "pattern": "نفی اسمی در اماراتی با مُب یا مَا: أَنَا مُب طَالِبْ / مَا أَفْهَمْ. پرسش بله/خیر بدون هَلْ ساخته می‌شود و تنها با آهنگ جمله: إِنْتَ تَعْرَفْ؟ درخواست مؤدبانه با لَوْ سَمَحْتْ و مُمْكِنْ می‌آید.",
+        "pattern": "پاسخ کوتاه + قید مقدار شْوَيْ",
         "vocabulary": [
           {
             "word": "إِيهْ",
@@ -347,7 +347,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "لو سمحت، تكلم بطيء.",
         "fa": "لطفاً آهسته حرف بزن.",
         "pronunciation": "law samaḥt, takallam baṭīʾ",
-        "pattern": "نفی اسمی در اماراتی با مُب یا مَا: أَنَا مُب طَالِبْ / مَا أَفْهَمْ. پرسش بله/خیر بدون هَلْ ساخته می‌شود و تنها با آهنگ جمله: إِنْتَ تَعْرَفْ؟ درخواست مؤدبانه با لَوْ سَمَحْتْ و مُمْكِنْ می‌آید.",
+        "pattern": "درخواست مؤدبانه + فعل امر",
         "vocabulary": [
           {
             "word": "بَطِيءْ",
@@ -457,7 +457,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندي ثلاثة إخوة.",
         "fa": "سه برادر دارم.",
         "pronunciation": "ʿindī thalātha ikhwa",
-        "pattern": "«عِنْدِي» داشتن را می‌سازد: عِنْدِي أَخْ / عِنْدَنَا بَيْتْ. جمع سالم در اماراتی کم‌کار است؛ إِخْوَةْ و عِيَالْ به‌صورت واژهٔ آماده یاد گرفته می‌شوند. مقایسه با أَكْبَرْ مِنْ و صفت بعد از اسم می‌آید: بَيْتْ كَبِيرْ.",
+        "pattern": "عِنْدِي + عدد + جمع",
         "vocabulary": [
           {
             "word": "إِخْوَةْ",
@@ -472,7 +472,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أختي أكبر مني.",
         "fa": "خواهرم از من بزرگ‌تر است.",
         "pronunciation": "ukhtī akbar minnī",
-        "pattern": "«عِنْدِي» داشتن را می‌سازد: عِنْدِي أَخْ / عِنْدَنَا بَيْتْ. جمع سالم در اماراتی کم‌کار است؛ إِخْوَةْ و عِيَالْ به‌صورت واژهٔ آماده یاد گرفته می‌شوند. مقایسه با أَكْبَرْ مِنْ و صفت بعد از اسم می‌آید: بَيْتْ كَبِيرْ.",
+        "pattern": "مقایسه با أَكْبَرْ مِنْ",
         "vocabulary": [
           {
             "word": "أَكْبَرْ",
@@ -487,7 +487,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبوي يشتغل في مكتب.",
         "fa": "پدرم در دفتر کار می‌کند.",
         "pronunciation": "abūy yishtaghil fi maktab",
-        "pattern": "«عِنْدِي» داشتن را می‌سازد: عِنْدِي أَخْ / عِنْدَنَا بَيْتْ. جمع سالم در اماراتی کم‌کار است؛ إِخْوَةْ و عِيَالْ به‌صورت واژهٔ آماده یاد گرفته می‌شوند. مقایسه با أَكْبَرْ مِنْ و صفت بعد از اسم می‌آید: بَيْتْ كَبِيرْ.",
+        "pattern": "سوم‌شخص يِـ + مکان",
         "vocabulary": [
           {
             "word": "مَكْتَبْ",
@@ -502,7 +502,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أمي ما تشتغل.",
         "fa": "مادرم کار نمی‌کند.",
         "pronunciation": "ummī mā tishtaghil",
-        "pattern": "«عِنْدِي» داشتن را می‌سازد: عِنْدِي أَخْ / عِنْدَنَا بَيْتْ. جمع سالم در اماراتی کم‌کار است؛ إِخْوَةْ و عِيَالْ به‌صورت واژهٔ آماده یاد گرفته می‌شوند. مقایسه با أَكْبَرْ مِنْ و صفت بعد از اسم می‌آید: بَيْتْ كَبِيرْ.",
+        "pattern": "نفی سوم‌شخص با مَا تِـ",
         "vocabulary": [
           {
             "word": "تِشْتَغِلْ",
@@ -517,7 +517,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "هذا بيت جدي.",
         "fa": "این خانهٔ پدربزرگم است.",
         "pronunciation": "hādha bēt jiddī",
-        "pattern": "«عِنْدِي» داشتن را می‌سازد: عِنْدِي أَخْ / عِنْدَنَا بَيْتْ. جمع سالم در اماراتی کم‌کار است؛ إِخْوَةْ و عِيَالْ به‌صورت واژهٔ آماده یاد گرفته می‌شوند. مقایسه با أَكْبَرْ مِنْ و صفت بعد از اسم می‌آید: بَيْتْ كَبِيرْ.",
+        "pattern": "اضافه: بَيْتْ + جِدِّي",
         "vocabulary": [
           {
             "word": "جِدِّي",
@@ -532,7 +532,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بيتكم كبير؟",
         "fa": "خانه‌تان بزرگ است؟",
         "pronunciation": "bētkum kbīr",
-        "pattern": "«عِنْدِي» داشتن را می‌سازد: عِنْدِي أَخْ / عِنْدَنَا بَيْتْ. جمع سالم در اماراتی کم‌کار است؛ إِخْوَةْ و عِيَالْ به‌صورت واژهٔ آماده یاد گرفته می‌شوند. مقایسه با أَكْبَرْ مِنْ و صفت بعد از اسم می‌آید: بَيْتْ كَبِيرْ.",
+        "pattern": "پرسش اسمی با ـكُمْ",
         "vocabulary": [
           {
             "word": "بَيْتْكُمْ",
@@ -547,7 +547,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "إيه، فيه أربع غرف.",
         "fa": "آره، چهار اتاق دارد.",
         "pronunciation": "ēh, fīh arbaʿ ghuraf",
-        "pattern": "«عِنْدِي» داشتن را می‌سازد: عِنْدِي أَخْ / عِنْدَنَا بَيْتْ. جمع سالم در اماراتی کم‌کار است؛ إِخْوَةْ و عِيَالْ به‌صورت واژهٔ آماده یاد گرفته می‌شوند. مقایسه با أَكْبَرْ مِنْ و صفت بعد از اسم می‌آید: بَيْتْ كَبِيرْ.",
+        "pattern": "فِيهِ + عدد + جمع",
         "vocabulary": [
           {
             "word": "فِيهِ",
@@ -562,7 +562,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عيالي صغار.",
         "fa": "بچه‌هایم کوچک‌اند.",
         "pronunciation": "ʿiyālī ṣghār",
-        "pattern": "«عِنْدِي» داشتن را می‌سازد: عِنْدِي أَخْ / عِنْدَنَا بَيْتْ. جمع سالم در اماراتی کم‌کار است؛ إِخْوَةْ و عِيَالْ به‌صورت واژهٔ آماده یاد گرفته می‌شوند. مقایسه با أَكْبَرْ مِنْ و صفت بعد از اسم می‌آید: بَيْتْ كَبِيرْ.",
+        "pattern": "اسم + صفت جمع",
         "vocabulary": [
           {
             "word": "عِيَالِي",
@@ -672,7 +672,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنا أستاذ في مدرسة.",
         "fa": "من معلم در مدرسه‌ام.",
         "pronunciation": "ana ustādh fi madrasa",
-        "pattern": "فعل حال با پیشوند آغاز می‌شود: أَشْتَغِلْ (من)، تِشْتَغِلْ (تو/او)، يِشْتَغِلْ (او مرد). پرسش مکان با وَيْنْ و پاسخ با فِي + جا. «شُغْلِي» و «مُدِيرِي» مالکیت را با ـِي نشان می‌دهند.",
+        "pattern": "شغل + فِي + محل",
         "vocabulary": [
           {
             "word": "أُسْتَاذْ",
@@ -687,7 +687,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "وين تشتغل؟",
         "fa": "کجا کار می‌کنی؟",
         "pronunciation": "wēn tishtaghil",
-        "pattern": "فعل حال با پیشوند آغاز می‌شود: أَشْتَغِلْ (من)، تِشْتَغِلْ (تو/او)، يِشْتَغِلْ (او مرد). پرسش مکان با وَيْنْ و پاسخ با فِي + جا. «شُغْلِي» و «مُدِيرِي» مالکیت را با ـِي نشان می‌دهند.",
+        "pattern": "پرسش مکان کار با وَيْنْ",
         "vocabulary": [
           {
             "word": "تِشْتَغِلْ",
@@ -702,7 +702,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أشتغل في شركة.",
         "fa": "در شرکت کار می‌کنم.",
         "pronunciation": "ashtaghil fi sharika",
-        "pattern": "فعل حال با پیشوند آغاز می‌شود: أَشْتَغِلْ (من)، تِشْتَغِلْ (تو/او)، يِشْتَغِلْ (او مرد). پرسش مکان با وَيْنْ و پاسخ با فِي + جا. «شُغْلِي» و «مُدِيرِي» مالکیت را با ـِي نشان می‌دهند.",
+        "pattern": "پاسخ با فعل أَشْتَغِلْ",
         "vocabulary": [
           {
             "word": "شَرِكَةْ",
@@ -717,7 +717,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أدرس العربي في المساء.",
         "fa": "عصر عربی می‌خوانم.",
         "pronunciation": "adrus il-ʿarabi fil-masā",
-        "pattern": "فعل حال با پیشوند آغاز می‌شود: أَشْتَغِلْ (من)، تِشْتَغِلْ (تو/او)، يِشْتَغِلْ (او مرد). پرسش مکان با وَيْنْ و پاسخ با فِي + جا. «شُغْلِي» و «مُدِيرِي» مالکیت را با ـِي نشان می‌دهند.",
+        "pattern": "فعل + مفعول + زمان",
         "vocabulary": [
           {
             "word": "الْمَسَاءْ",
@@ -732,7 +732,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أخوي يدرس في الجامعة.",
         "fa": "برادرم در دانشگاه درس می‌خواند.",
         "pronunciation": "akhūy yidrus fil-jāmʿa",
-        "pattern": "فعل حال با پیشوند آغاز می‌شود: أَشْتَغِلْ (من)، تِشْتَغِلْ (تو/او)، يِشْتَغِلْ (او مرد). پرسش مکان با وَيْنْ و پاسخ با فِي + جا. «شُغْلِي» و «مُدِيرِي» مالکیت را با ـِي نشان می‌دهند.",
+        "pattern": "سوم‌شخص يِدْرُسْ + مکان",
         "vocabulary": [
           {
             "word": "يِدْرُسْ",
@@ -747,7 +747,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "شغلي قريب من البيت.",
         "fa": "کارم نزدیک خانه است.",
         "pronunciation": "shughlī garīb min il-bēt",
-        "pattern": "فعل حال با پیشوند آغاز می‌شود: أَشْتَغِلْ (من)، تِشْتَغِلْ (تو/او)، يِشْتَغِلْ (او مرد). پرسش مکان با وَيْنْ و پاسخ با فِي + جا. «شُغْلِي» و «مُدِيرِي» مالکیت را با ـِي نشان می‌دهند.",
+        "pattern": "صفت + مِنْ برای فاصله",
         "vocabulary": [
           {
             "word": "شُغْلِي",
@@ -762,7 +762,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "مديري إماراتي.",
         "fa": "مدیرم اماراتی است.",
         "pronunciation": "mudīrī imārāti",
-        "pattern": "فعل حال با پیشوند آغاز می‌شود: أَشْتَغِلْ (من)، تِشْتَغِلْ (تو/او)، يِشْتَغِلْ (او مرد). پرسش مکان با وَيْنْ و پاسخ با فِي + جا. «شُغْلِي» و «مُدِيرِي» مالکیت را با ـِي نشان می‌دهند.",
+        "pattern": "ملکیت ـِي + تابعیت",
         "vocabulary": [
           {
             "word": "مُدِيرِي",
@@ -777,7 +777,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنا موظف جديد.",
         "fa": "من کارمند تازه‌ام.",
         "pronunciation": "ana muwaẓẓaf jadīd",
-        "pattern": "فعل حال با پیشوند آغاز می‌شود: أَشْتَغِلْ (من)، تِشْتَغِلْ (تو/او)، يِشْتَغِلْ (او مرد). پرسش مکان با وَيْنْ و پاسخ با فِي + جا. «شُغْلِي» و «مُدِيرِي» مالکیت را با ـِي نشان می‌دهند.",
+        "pattern": "اسم + صفت",
         "vocabulary": [
           {
             "word": "مُوَظَّفْ",
@@ -887,7 +887,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الكتاب على الطاولة.",
         "fa": "کتاب روی میز است.",
         "pronunciation": "il-kitāb ʿalāṭ-ṭāwla",
-        "pattern": "حرف اضافه در اماراتی: فِي، عَلَى، تَحْتْ، جَنْبَ، جُدَّامْ. ترتیب «اسم + حرف اضافه + جا» است: الْمِفْتَاحْ فِي الدُّرْجْ. «فِيهِ» و «عِنْدَنَا» وجود را می‌رسانند و جمله فعل نمی‌خواهد.",
+        "pattern": "حرف اضافه: عَلَى",
         "vocabulary": [
           {
             "word": "عَلَى",
@@ -902,7 +902,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "المفتاح في الدرج.",
         "fa": "کلید در کشو است.",
         "pronunciation": "il-miftāḥ fid-durj",
-        "pattern": "حرف اضافه در اماراتی: فِي، عَلَى، تَحْتْ، جَنْبَ، جُدَّامْ. ترتیب «اسم + حرف اضافه + جا» است: الْمِفْتَاحْ فِي الدُّرْجْ. «فِيهِ» و «عِنْدَنَا» وجود را می‌رسانند و جمله فعل نمی‌خواهد.",
+        "pattern": "حرف اضافه: فِي",
         "vocabulary": [
           {
             "word": "الدُّرْجْ",
@@ -917,7 +917,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الشنطة تحت الكرسي.",
         "fa": "کیف زیر صندلی است.",
         "pronunciation": "ish-shanṭa taḥt il-kursī",
-        "pattern": "حرف اضافه در اماراتی: فِي، عَلَى، تَحْتْ، جَنْبَ، جُدَّامْ. ترتیب «اسم + حرف اضافه + جا» است: الْمِفْتَاحْ فِي الدُّرْجْ. «فِيهِ» و «عِنْدَنَا» وجود را می‌رسانند و جمله فعل نمی‌خواهد.",
+        "pattern": "حرف اضافه: تَحْتْ",
         "vocabulary": [
           {
             "word": "تَحْتْ",
@@ -932,7 +932,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "في غرفتي سرير ومروحة.",
         "fa": "در اتاقم تخت و پنکه است.",
         "pronunciation": "fi ghurfatī sarīr w mirwaḥa",
-        "pattern": "حرف اضافه در اماراتی: فِي، عَلَى، تَحْتْ، جَنْبَ، جُدَّامْ. ترتیب «اسم + حرف اضافه + جا» است: الْمِفْتَاحْ فِي الدُّرْجْ. «فِيهِ» و «عِنْدَنَا» وجود را می‌رسانند و جمله فعل نمی‌خواهد.",
+        "pattern": "فِي + ملکیت ـِي + و",
         "vocabulary": [
           {
             "word": "مِرْوَحَةْ",
@@ -947,7 +947,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "وين الحمام؟",
         "fa": "حمام کجاست؟",
         "pronunciation": "wēn il-ḥammām",
-        "pattern": "حرف اضافه در اماراتی: فِي، عَلَى، تَحْتْ، جَنْبَ، جُدَّامْ. ترتیب «اسم + حرف اضافه + جا» است: الْمِفْتَاحْ فِي الدُّرْجْ. «فِيهِ» و «عِنْدَنَا» وجود را می‌رسانند و جمله فعل نمی‌خواهد.",
+        "pattern": "پرسش مکان اسم",
         "vocabulary": [
           {
             "word": "الْحَمَّامْ",
@@ -962,7 +962,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "على اليمين، جنب المطبخ.",
         "fa": "سمت راست، کنار آشپزخانه.",
         "pronunciation": "ʿalā il-yamīn, janb il-maṭbakh",
-        "pattern": "حرف اضافه در اماراتی: فِي، عَلَى، تَحْتْ، جَنْبَ، جُدَّامْ. ترتیب «اسم + حرف اضافه + جا» است: الْمِفْتَاحْ فِي الدُّرْجْ. «فِيهِ» و «عِنْدَنَا» وجود را می‌رسانند و جمله فعل نمی‌خواهد.",
+        "pattern": "نشانهٔ مسیر: عَلَى الْيَمِينْ، جَنْبَ",
         "vocabulary": [
           {
             "word": "جَنْبَ",
@@ -977,7 +977,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندنا مطبخ صغير.",
         "fa": "آشپزخانهٔ کوچکی داریم.",
         "pronunciation": "ʿindana maṭbakh ṣghīr",
-        "pattern": "حرف اضافه در اماراتی: فِي، عَلَى، تَحْتْ، جَنْبَ، جُدَّامْ. ترتیب «اسم + حرف اضافه + جا» است: الْمِفْتَاحْ فِي الدُّرْجْ. «فِيهِ» و «عِنْدَنَا» وجود را می‌رسانند و جمله فعل نمی‌خواهد.",
+        "pattern": "عِنْدَنَا + اسم + صفت",
         "vocabulary": [
           {
             "word": "عِنْدَنَا",
@@ -992,7 +992,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الباب مب مفتوح.",
         "fa": "در باز نیست.",
         "pronunciation": "il-bāb mub maftūḥ",
-        "pattern": "حرف اضافه در اماراتی: فِي، عَلَى، تَحْتْ، جَنْبَ، جُدَّامْ. ترتیب «اسم + حرف اضافه + جا» است: الْمِفْتَاحْ فِي الدُّرْجْ. «فِيهِ» و «عِنْدَنَا» وجود را می‌رسانند و جمله فعل نمی‌خواهد.",
+        "pattern": "نفی صفت با مُب",
         "vocabulary": [
           {
             "word": "مِفْتُوحْ",
@@ -1102,7 +1102,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أقوم الصبح بدري.",
         "fa": "صبح زود بیدار می‌شوم.",
         "pronunciation": "agūm iṣ-ṣubḥ badrī",
-        "pattern": "فعل حال اول‌شخص با أَ آغاز می‌شود: أَقُومْ، أَرُوحْ، أَرْجَعْ. زمان با اسم ساده می‌آید: الصُّبْحْ، بَعْدَ الْعَصِرْ، الْجُمُعَةْ. برای کار تکراری همین حال کافی است و گذشته لازم نیست.",
+        "pattern": "مضارع أَ + زمان",
         "vocabulary": [
           {
             "word": "أَقُومْ",
@@ -1117,7 +1117,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أروح الشغل الساعة سبعة.",
         "fa": "ساعت هفت می‌روم سر کار.",
         "pronunciation": "arūḥ ish-shughl is-sāʿa sabʿa",
-        "pattern": "فعل حال اول‌شخص با أَ آغاز می‌شود: أَقُومْ، أَرُوحْ، أَرْجَعْ. زمان با اسم ساده می‌آید: الصُّبْحْ، بَعْدَ الْعَصِرْ، الْجُمُعَةْ. برای کار تکراری همین حال کافی است و گذشته لازم نیست.",
+        "pattern": "مضارع + ساعت",
         "vocabulary": [
           {
             "word": "الشُّغْلْ",
@@ -1132,7 +1132,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أتريق في المكتب.",
         "fa": "در دفتر صبحانه می‌خورم.",
         "pronunciation": "atarayyag fil-maktab",
-        "pattern": "فعل حال اول‌شخص با أَ آغاز می‌شود: أَقُومْ، أَرُوحْ، أَرْجَعْ. زمان با اسم ساده می‌آید: الصُّبْحْ، بَعْدَ الْعَصِرْ، الْجُمُعَةْ. برای کار تکراری همین حال کافی است و گذشته لازم نیست.",
+        "pattern": "مضارع + مکان",
         "vocabulary": [
           {
             "word": "أَتَرَيَّقْ",
@@ -1147,7 +1147,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أرجع البيت بعد العصر.",
         "fa": "بعد از عصر به خانه برمی‌گردم.",
         "pronunciation": "arjaʿ il-bēt baʿd il-ʿaṣir",
-        "pattern": "فعل حال اول‌شخص با أَ آغاز می‌شود: أَقُومْ، أَرُوحْ، أَرْجَعْ. زمان با اسم ساده می‌آید: الصُّبْحْ، بَعْدَ الْعَصِرْ، الْجُمُعَةْ. برای کار تکراری همین حال کافی است و گذشته لازم نیست.",
+        "pattern": "مضارع + بَعْدَ + زمان",
         "vocabulary": [
           {
             "word": "أَرْجَعْ",
@@ -1162,7 +1162,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أتعشى مع عيالي.",
         "fa": "با بچه‌هایم شام می‌خورم.",
         "pronunciation": "atʿashshā maʿ ʿiyālī",
-        "pattern": "فعل حال اول‌شخص با أَ آغاز می‌شود: أَقُومْ، أَرُوحْ، أَرْجَعْ. زمان با اسم ساده می‌آید: الصُّبْحْ، بَعْدَ الْعَصِرْ، الْجُمُعَةْ. برای کار تکراری همین حال کافی است و گذشته لازم نیست.",
+        "pattern": "مضارع + مَعْ + ملکیت",
         "vocabulary": [
           {
             "word": "أَتْعَشَّى",
@@ -1177,7 +1177,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنام بدري.",
         "fa": "زود می‌خوابم.",
         "pronunciation": "anām badrī",
-        "pattern": "فعل حال اول‌شخص با أَ آغاز می‌شود: أَقُومْ، أَرُوحْ، أَرْجَعْ. زمان با اسم ساده می‌آید: الصُّبْحْ، بَعْدَ الْعَصِرْ، الْجُمُعَةْ. برای کار تکراری همین حال کافی است و گذشته لازم نیست.",
+        "pattern": "مضارع + قید زمان",
         "vocabulary": [
           {
             "word": "أَنَامْ",
@@ -1192,7 +1192,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الجمعة ما أشتغل.",
         "fa": "جمعه کار نمی‌کنم.",
         "pronunciation": "il-jumʿa mā ashtaghil",
-        "pattern": "فعل حال اول‌شخص با أَ آغاز می‌شود: أَقُومْ، أَرُوحْ، أَرْجَعْ. زمان با اسم ساده می‌آید: الصُّبْحْ، بَعْدَ الْعَصِرْ، الْجُمُعَةْ. برای کار تکراری همین حال کافی است و گذشته لازم نیست.",
+        "pattern": "نفی مضارع با مَا",
         "vocabulary": [
           {
             "word": "الْجُمُعَةْ",
@@ -1207,7 +1207,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعد الشغل أرتاح شوي.",
         "fa": "بعد از کار کمی استراحت می‌کنم.",
         "pronunciation": "baʿd ish-shughl artāḥ shway",
-        "pattern": "فعل حال اول‌شخص با أَ آغاز می‌شود: أَقُومْ، أَرُوحْ، أَرْجَعْ. زمان با اسم ساده می‌آید: الصُّبْحْ، بَعْدَ الْعَصِرْ، الْجُمُعَةْ. برای کار تکراری همین حال کافی است و گذشته لازم نیست.",
+        "pattern": "زمان مقدم + فعل + شْوَيْ",
         "vocabulary": [
           {
             "word": "أَرْتَاحْ",
@@ -1317,7 +1317,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كم الساعة؟",
         "fa": "ساعت چند است؟",
         "pronunciation": "kam is-sāʿa",
-        "pattern": "پرسش ساعت كَمْ السَّاعَةْ است و پاسخ «السَّاعَةْ + عدد»؛ نیم با وَنُصْ می‌آید. روزها بدون حرف اضافه می‌آیند: الْيَوْمْ الْأَرْبِعَاءْ. قرار با مَوْعِدْنَا + ساعت ساخته می‌شود.",
+        "pattern": "پرسش ساعت با كَمْ",
         "vocabulary": [
           {
             "word": "السَّاعَةْ",
@@ -1332,7 +1332,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الساعة ثلاثة ونص.",
         "fa": "ساعت سه و نیم است.",
         "pronunciation": "is-sāʿa thalātha w nuṣṣ",
-        "pattern": "پرسش ساعت كَمْ السَّاعَةْ است و پاسخ «السَّاعَةْ + عدد»؛ نیم با وَنُصْ می‌آید. روزها بدون حرف اضافه می‌آیند: الْيَوْمْ الْأَرْبِعَاءْ. قرار با مَوْعِدْنَا + ساعت ساخته می‌شود.",
+        "pattern": "گفتن ساعت + وَنُصْ",
         "vocabulary": [
           {
             "word": "نُصْ",
@@ -1347,7 +1347,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "اليوم الأربعاء.",
         "fa": "امروز چهارشنبه است.",
         "pronunciation": "il-yōm il-arbiʿā",
-        "pattern": "پرسش ساعت كَمْ السَّاعَةْ است و پاسخ «السَّاعَةْ + عدد»؛ نیم با وَنُصْ می‌آید. روزها بدون حرف اضافه می‌آیند: الْيَوْمْ الْأَرْبِعَاءْ. قرار با مَوْعِدْنَا + ساعت ساخته می‌شود.",
+        "pattern": "جملهٔ اسمی روز هفته",
         "vocabulary": [
           {
             "word": "الْأَرْبِعَاءْ",
@@ -1362,7 +1362,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "العطلة يوم السبت.",
         "fa": "تعطیلی روز شنبه است.",
         "pronunciation": "il-ʿuṭla yōm is-sabt",
-        "pattern": "پرسش ساعت كَمْ السَّاعَةْ است و پاسخ «السَّاعَةْ + عدد»؛ نیم با وَنُصْ می‌آید. روزها بدون حرف اضافه می‌آیند: الْيَوْمْ الْأَرْبِعَاءْ. قرار با مَوْعِدْنَا + ساعت ساخته می‌شود.",
+        "pattern": "اضافه: الْعُطْلَةْ + يَوْمْ",
         "vocabulary": [
           {
             "word": "الْعُطْلَةْ",
@@ -1377,7 +1377,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "موعدنا الساعة خمسة.",
         "fa": "قرارمان ساعت پنج است.",
         "pronunciation": "mawʿidna is-sāʿa khamsa",
-        "pattern": "پرسش ساعت كَمْ السَّاعَةْ است و پاسخ «السَّاعَةْ + عدد»؛ نیم با وَنُصْ می‌آید. روزها بدون حرف اضافه می‌آیند: الْيَوْمْ الْأَرْبِعَاءْ. قرار با مَوْعِدْنَا + ساعت ساخته می‌شود.",
+        "pattern": "ملکیت ـنَا + ساعت",
         "vocabulary": [
           {
             "word": "مَوْعِدْنَا",
@@ -1392,7 +1392,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عيد ميلادي في مارس.",
         "fa": "تولدم در مارس است.",
         "pronunciation": "ʿīd mīlādī fi Mārs",
-        "pattern": "پرسش ساعت كَمْ السَّاعَةْ است و پاسخ «السَّاعَةْ + عدد»؛ نیم با وَنُصْ می‌آید. روزها بدون حرف اضافه می‌آیند: الْيَوْمْ الْأَرْبِعَاءْ. قرار با مَوْعِدْنَا + ساعت ساخته می‌شود.",
+        "pattern": "فِي + ماه",
         "vocabulary": [
           {
             "word": "مَارْسْ",
@@ -1407,7 +1407,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "باجر الخميس، صح؟",
         "fa": "فردا پنجشنبه است، درست؟",
         "pronunciation": "bāchir il-khamīs, ṣaḥḥ",
-        "pattern": "پرسش ساعت كَمْ السَّاعَةْ است و پاسخ «السَّاعَةْ + عدد»؛ نیم با وَنُصْ می‌آید. روزها بدون حرف اضافه می‌آیند: الْيَوْمْ الْأَرْبِعَاءْ. قرار با مَوْعِدْنَا + ساعت ساخته می‌شود.",
+        "pattern": "پرسش تأییدی با صَحْ",
         "vocabulary": [
           {
             "word": "الْخَمِيسْ",
@@ -1422,7 +1422,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الحين الساعة عشرة.",
         "fa": "الان ساعت ده است.",
         "pronunciation": "il-ḥīn is-sāʿa ʿashara",
-        "pattern": "پرسش ساعت كَمْ السَّاعَةْ است و پاسخ «السَّاعَةْ + عدد»؛ نیم با وَنُصْ می‌آید. روزها بدون حرف اضافه می‌آیند: الْيَوْمْ الْأَرْبِعَاءْ. قرار با مَوْعِدْنَا + ساعت ساخته می‌شود.",
+        "pattern": "قید زمان + ساعت",
         "vocabulary": [
           {
             "word": "عَشَرَةْ",
@@ -1532,7 +1532,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا أروح البحر.",
         "fa": "می‌خواهم بروم دریا.",
         "pronunciation": "abā arūḥ il-baḥar",
-        "pattern": "أَبَا خواستن است و با فعل ساده می‌آید: أَبَا أَرُوحْ. نیاز با أَحْتَاجْ + اسم. توانایی با أَقْدِرْ أَسْوِي؛ نفی آن مَا أَقْدِرْ. دعوت با تِبَا تْرُوحْ مَعَايْ؟ و پاسخ بِكِلْ سُرُورْ.",
+        "pattern": "أَبَا + مضارع (خواستن)",
         "vocabulary": [
           {
             "word": "أَبَا",
@@ -1547,7 +1547,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أحتاج ماي، عافاك.",
         "fa": "به آب نیاز دارم، لطفاً.",
         "pronunciation": "aḥtāj māy, ʿāfāk",
-        "pattern": "أَبَا خواستن است و با فعل ساده می‌آید: أَبَا أَرُوحْ. نیاز با أَحْتَاجْ + اسم. توانایی با أَقْدِرْ أَسْوِي؛ نفی آن مَا أَقْدِرْ. دعوت با تِبَا تْرُوحْ مَعَايْ؟ و پاسخ بِكِلْ سُرُورْ.",
+        "pattern": "أَحْتَاجْ + درخواست مؤدبانه عَافَاكْ",
         "vocabulary": [
           {
             "word": "أَحْتَاجْ",
@@ -1562,7 +1562,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أقدر أسوي هذا.",
         "fa": "می‌توانم این را انجام دهم.",
         "pronunciation": "agdir asawwī hādha",
-        "pattern": "أَبَا خواستن است و با فعل ساده می‌آید: أَبَا أَرُوحْ. نیاز با أَحْتَاجْ + اسم. توانایی با أَقْدِرْ أَسْوِي؛ نفی آن مَا أَقْدِرْ. دعوت با تِبَا تْرُوحْ مَعَايْ؟ و پاسخ بِكِلْ سُرُورْ.",
+        "pattern": "أَقْدِرْ + مضارع (توانایی)",
         "vocabulary": [
           {
             "word": "أَقْدِرْ",
@@ -1577,7 +1577,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ما أقدر الحين.",
         "fa": "الان نمی‌توانم.",
         "pronunciation": "mā agdir il-ḥīn",
-        "pattern": "أَبَا خواستن است و با فعل ساده می‌آید: أَبَا أَرُوحْ. نیاز با أَحْتَاجْ + اسم. توانایی با أَقْدِرْ أَسْوِي؛ نفی آن مَا أَقْدِرْ. دعوت با تِبَا تْرُوحْ مَعَايْ؟ و پاسخ بِكِلْ سُرُورْ.",
+        "pattern": "نفی توانایی + زمان",
         "vocabulary": [
           {
             "word": "الْحِينْ",
@@ -1592,7 +1592,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تبا تروح معاي؟",
         "fa": "می‌خواهی با من بیایی؟",
         "pronunciation": "tibā trūḥ maʿāy",
-        "pattern": "أَبَا خواستن است و با فعل ساده می‌آید: أَبَا أَرُوحْ. نیاز با أَحْتَاجْ + اسم. توانایی با أَقْدِرْ أَسْوِي؛ نفی آن مَا أَقْدِرْ. دعوت با تِبَا تْرُوحْ مَعَايْ؟ و پاسخ بِكِلْ سُرُورْ.",
+        "pattern": "پرسش خواستن با تِبَا",
         "vocabulary": [
           {
             "word": "مَعَايْ",
@@ -1607,7 +1607,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "إيه، بكل سرور.",
         "fa": "آره، با کمال میل.",
         "pronunciation": "ēh, bikl surūr",
-        "pattern": "أَبَا خواستن است و با فعل ساده می‌آید: أَبَا أَرُوحْ. نیاز با أَحْتَاجْ + اسم. توانایی با أَقْدِرْ أَسْوِي؛ نفی آن مَا أَقْدِرْ. دعوت با تِبَا تْرُوحْ مَعَايْ؟ و پاسخ بِكِلْ سُرُورْ.",
+        "pattern": "پاسخ مثبت + عبارت بِكِلْ سُرُورْ",
         "vocabulary": [
           {
             "word": "سُرُورْ",
@@ -1622,7 +1622,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "وين نلتقي؟",
         "fa": "کجا همدیگر را ببینیم؟",
         "pronunciation": "wēn niltaqī",
-        "pattern": "أَبَا خواستن است و با فعل ساده می‌آید: أَبَا أَرُوحْ. نیاز با أَحْتَاجْ + اسم. توانایی با أَقْدِرْ أَسْوِي؛ نفی آن مَا أَقْدِرْ. دعوت با تِبَا تْرُوحْ مَعَايْ؟ و پاسخ بِكِلْ سُرُورْ.",
+        "pattern": "پرسش قرار با مضارع جمع",
         "vocabulary": [
           {
             "word": "نِلْتَقِي",
@@ -1637,7 +1637,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "جدام القهوة الساعة ستة.",
         "fa": "جلوی کافه ساعت شش.",
         "pronunciation": "juddām il-gahwa is-sāʿa sitta",
-        "pattern": "أَبَا خواستن است و با فعل ساده می‌آید: أَبَا أَرُوحْ. نیاز با أَحْتَاجْ + اسم. توانایی با أَقْدِرْ أَسْوِي؛ نفی آن مَا أَقْدِرْ. دعوت با تِبَا تْرُوحْ مَعَايْ؟ و پاسخ بِكِلْ سُرُورْ.",
+        "pattern": "مکان + زمان",
         "vocabulary": [
           {
             "word": "جُدَّامْ",
@@ -1732,7 +1732,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا قهوة عربي، عافاك.",
         "fa": "قهوهٔ عربی می‌خواهم، لطفاً.",
         "pronunciation": "abā gahwa ʿarabi, ʿāfāk",
-        "pattern": "سفارش با أَبَا + اسم می‌آید: أَبَا قَهْوَةْ. انتخاب با وَلَّا: كَبِيرْ وَلَّا صْغِيرْ. حذف/بدون با بِدُونْ: بِدُونْ سُكَّرْ. حساب با الْحِسَابْ كَمْ؟ و پاسخ عدد + دَرَاهِمْ.",
+        "pattern": "أَبَا + اسم + صفت",
         "vocabulary": [
           {
             "word": "قَهْوَةْ",
@@ -1747,7 +1747,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كبير ولا صغير؟",
         "fa": "بزرگ یا کوچک؟",
         "pronunciation": "kbīr walla ṣghīr",
-        "pattern": "سفارش با أَبَا + اسم می‌آید: أَبَا قَهْوَةْ. انتخاب با وَلَّا: كَبِيرْ وَلَّا صْغِيرْ. حذف/بدون با بِدُونْ: بِدُونْ سُكَّرْ. حساب با الْحِسَابْ كَمْ؟ و پاسخ عدد + دَرَاهِمْ.",
+        "pattern": "پرسش انتخابی با وَلَّا",
         "vocabulary": [
           {
             "word": "وَلَّا",
@@ -1762,7 +1762,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "صغير، بدون سكر.",
         "fa": "کوچک، بدون شکر.",
         "pronunciation": "ṣghīr, bidūn sukkar",
-        "pattern": "سفارش با أَبَا + اسم می‌آید: أَبَا قَهْوَةْ. انتخاب با وَلَّا: كَبِيرْ وَلَّا صْغِيرْ. حذف/بدون با بِدُونْ: بِدُونْ سُكَّرْ. حساب با الْحِسَابْ كَمْ؟ و پاسخ عدد + دَرَاهِمْ.",
+        "pattern": "پاسخ کوتاه + بِدُونْ",
         "vocabulary": [
           {
             "word": "بِدُونْ",
@@ -1777,7 +1777,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تبا شي معاه؟",
         "fa": "چیزی همراه آن می‌خواهی؟",
         "pronunciation": "tibā shay maʿāh",
-        "pattern": "سفارش با أَبَا + اسم می‌آید: أَبَا قَهْوَةْ. انتخاب با وَلَّا: كَبِيرْ وَلَّا صْغِيرْ. حذف/بدون با بِدُونْ: بِدُونْ سُكَّرْ. حساب با الْحِسَابْ كَمْ؟ و پاسخ عدد + دَرَاهِمْ.",
+        "pattern": "پرسش افزودنی با مَعَاهْ",
         "vocabulary": [
           {
             "word": "شَيْ",
@@ -1792,7 +1792,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كروسان، عافاك.",
         "fa": "دو کروسان، لطفاً.",
         "pronunciation": "kurūsān, ʿāfāk",
-        "pattern": "سفارش با أَبَا + اسم می‌آید: أَبَا قَهْوَةْ. انتخاب با وَلَّا: كَبِيرْ وَلَّا صْغِيرْ. حذف/بدون با بِدُونْ: بِدُونْ سُكَّرْ. حساب با الْحِسَابْ كَمْ؟ و پاسخ عدد + دَرَاهِمْ.",
+        "pattern": "سفارش کوتاه + عَافَاكْ",
         "vocabulary": [
           {
             "word": "كُرُوسَانْ",
@@ -1807,7 +1807,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الحساب كم؟",
         "fa": "صورت‌حساب چند است؟",
         "pronunciation": "il-ḥisāb kam",
-        "pattern": "سفارش با أَبَا + اسم می‌آید: أَبَا قَهْوَةْ. انتخاب با وَلَّا: كَبِيرْ وَلَّا صْغِيرْ. حذف/بدون با بِدُونْ: بِدُونْ سُكَّرْ. حساب با الْحِسَابْ كَمْ؟ و پاسخ عدد + دَرَاهِمْ.",
+        "pattern": "پرسش بها با كَمْ",
         "vocabulary": [
           {
             "word": "الْحِسَابْ",
@@ -1822,7 +1822,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "خمسة ونص دراهم.",
         "fa": "پنج و نیم درهم.",
         "pronunciation": "khamsa w nuṣṣ darāhim",
-        "pattern": "سفارش با أَبَا + اسم می‌آید: أَبَا قَهْوَةْ. انتخاب با وَلَّا: كَبِيرْ وَلَّا صْغِيرْ. حذف/بدون با بِدُونْ: بِدُونْ سُكَّرْ. حساب با الْحِسَابْ كَمْ؟ و پاسخ عدد + دَرَاهِمْ.",
+        "pattern": "عدد + وَنُصْ + واحد پول",
         "vocabulary": [
           {
             "word": "دَرَاهِمْ",
@@ -1837,7 +1837,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الباقي لك.",
         "fa": "بقیه برای تو.",
         "pronunciation": "il-bāqī lak",
-        "pattern": "سفارش با أَبَا + اسم می‌آید: أَبَا قَهْوَةْ. انتخاب با وَلَّا: كَبِيرْ وَلَّا صْغِيرْ. حذف/بدون با بِدُونْ: بِدُونْ سُكَّرْ. حساب با الْحِسَابْ كَمْ؟ و پاسخ عدد + دَرَاهِمْ.",
+        "pattern": "اسم + لَـ + ضمیر",
         "vocabulary": [
           {
             "word": "الْبَاقِي",
@@ -1938,7 +1938,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا قميص أزرق.",
         "fa": "پیراهن آبی می‌خواهم.",
         "pronunciation": "abā gamīṣ azrag",
-        "pattern": "صفت بعد از اسم و بدون حرف ربط می‌آید: قَمِيصْ أَزْرَقْ. مقایسه با أَكْبَرْ و حِلْوْ زِيَادَةْ. پرسش قیمت بِكَمْ + اسم. اجازه با مُمْكِنْ أَجَرِّبْ؟",
+        "pattern": "أَبَا + اسم + رنگ",
         "vocabulary": [
           {
             "word": "قَمِيصْ",
@@ -1953,7 +1953,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندك مقاس أكبر؟",
         "fa": "سایز بزرگ‌تر داری؟",
         "pronunciation": "ʿindak maqās akbar",
-        "pattern": "صفت بعد از اسم و بدون حرف ربط می‌آید: قَمِيصْ أَزْرَقْ. مقایسه با أَكْبَرْ و حِلْوْ زِيَادَةْ. پرسش قیمت بِكَمْ + اسم. اجازه با مُمْكِنْ أَجَرِّبْ؟",
+        "pattern": "عِنْدَكْ + صفت مقایسه‌ای",
         "vocabulary": [
           {
             "word": "مَقَاسْ",
@@ -1968,7 +1968,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "هذا صغير علي.",
         "fa": "این برای من کوچک است.",
         "pronunciation": "hādha ṣghīr ʿalay",
-        "pattern": "صفت بعد از اسم و بدون حرف ربط می‌آید: قَمِيصْ أَزْرَقْ. مقایسه با أَكْبَرْ و حِلْوْ زِيَادَةْ. پرسش قیمت بِكَمْ + اسم. اجازه با مُمْكِنْ أَجَرِّبْ؟",
+        "pattern": "صفت + عَلَى + ضمیر",
         "vocabulary": [
           {
             "word": "عَلَيَّ",
@@ -1983,7 +1983,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الأحمر حلو زيادة.",
         "fa": "قرمز قشنگ‌تر است.",
         "pronunciation": "il-aḥmar ḥilu ziyāda",
-        "pattern": "صفت بعد از اسم و بدون حرف ربط می‌آید: قَمِيصْ أَزْرَقْ. مقایسه با أَكْبَرْ و حِلْوْ زِيَادَةْ. پرسش قیمت بِكَمْ + اسم. اجازه با مُمْكِنْ أَجَرِّبْ؟",
+        "pattern": "اسم + صفت + زِيَادَةْ",
         "vocabulary": [
           {
             "word": "الْأَحْمَرْ",
@@ -1998,7 +1998,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بكم هذي الشمسية؟",
         "fa": "این چتر آفتابی چند است؟",
         "pronunciation": "bkam hādhi sh-shamsiyya",
-        "pattern": "صفت بعد از اسم و بدون حرف ربط می‌آید: قَمِيصْ أَزْرَقْ. مقایسه با أَكْبَرْ و حِلْوْ زِيَادَةْ. پرسش قیمت بِكَمْ + اسم. اجازه با مُمْكِنْ أَجَرِّبْ؟",
+        "pattern": "پرسش بها با بِكَمْ",
         "vocabulary": [
           {
             "word": "الشَّمْسِيَّةْ",
@@ -2013,7 +2013,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بخمسين درهم.",
         "fa": "پنجاه درهم.",
         "pronunciation": "b-khamsīn darham",
-        "pattern": "صفت بعد از اسم و بدون حرف ربط می‌آید: قَمِيصْ أَزْرَقْ. مقایسه با أَكْبَرْ و حِلْوْ زِيَادَةْ. پرسش قیمت بِكَمْ + اسم. اجازه با مُمْكِنْ أَجَرِّبْ؟",
+        "pattern": "پاسخ بها با بـِ",
         "vocabulary": [
           {
             "word": "بِخَمْسِينْ",
@@ -2028,7 +2028,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ممكن أجرب؟",
         "fa": "می‌شود پرو کنم؟",
         "pronunciation": "mumkin ajarrib",
-        "pattern": "صفت بعد از اسم و بدون حرف ربط می‌آید: قَمِيصْ أَزْرَقْ. مقایسه با أَكْبَرْ و حِلْوْ زِيَادَةْ. پرسش قیمت بِكَمْ + اسم. اجازه با مُمْكِنْ أَجَرِّبْ؟",
+        "pattern": "درخواست با مُمْكِنْ",
         "vocabulary": [
           {
             "word": "أَجَرِّبْ",
@@ -2043,7 +2043,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "غرفة التجريب هناك.",
         "fa": "اتاق پرو آنجاست.",
         "pronunciation": "ghurfit it-tajrīb hunāk",
-        "pattern": "صفت بعد از اسم و بدون حرف ربط می‌آید: قَمِيصْ أَزْرَقْ. مقایسه با أَكْبَرْ و حِلْوْ زِيَادَةْ. پرسش قیمت بِكَمْ + اسم. اجازه با مُمْكِنْ أَجَرِّبْ؟",
+        "pattern": "اضافه + اشاره به مکان هُنَاكْ",
         "vocabulary": [
           {
             "word": "التَّجْرِيبْ",
@@ -2144,7 +2144,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "روح دغري لآخر الشارع.",
         "fa": "مستقیم تا آخر خیابان برو.",
         "pronunciation": "rūḥ dighri l-ākhir ish-shāriʿ",
-        "pattern": "امر مفرد با فعل بی‌پیشوند ساخته می‌شود: رُوحْ، لِفْ، خُذْ. مسیر با دِغْرِي (مستقیم)، يَمِينْ/يَسَارْ و عِنْدَ + نشانه. پرسش مسافت با بَعِيدْ مِنْ هِنَا؟",
+        "pattern": "فعل امر: رُوحْ + دِغْرِي",
         "vocabulary": [
           {
             "word": "الشَّارِعْ",
@@ -2159,7 +2159,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "لف يمين عند الإشارة.",
         "fa": "سر چراغ بپیچ راست.",
         "pronunciation": "lif yamīn ʿind il-ishāra",
-        "pattern": "امر مفرد با فعل بی‌پیشوند ساخته می‌شود: رُوحْ، لِفْ، خُذْ. مسیر با دِغْرِي (مستقیم)، يَمِينْ/يَسَارْ و عِنْدَ + نشانه. پرسش مسافت با بَعِيدْ مِنْ هِنَا؟",
+        "pattern": "فعل امر: لِفْ + جهت",
         "vocabulary": [
           {
             "word": "لِفْ",
@@ -2174,7 +2174,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "خذ أول شارع على اليسار.",
         "fa": "اولین خیابان را برو چپ.",
         "pronunciation": "khudh awwal shāriʿ ʿalā il-yasār",
-        "pattern": "امر مفرد با فعل بی‌پیشوند ساخته می‌شود: رُوحْ، لِفْ، خُذْ. مسیر با دِغْرِي (مستقیم)، يَمِينْ/يَسَارْ و عِنْدَ + نشانه. پرسش مسافت با بَعِيدْ مِنْ هِنَا؟",
+        "pattern": "فعل امر: خُذْ + ترتیب",
         "vocabulary": [
           {
             "word": "خُذْ",
@@ -2189,7 +2189,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "المكتبة جنب البنك.",
         "fa": "کتابخانه کنار بانک است.",
         "pronunciation": "il-maktaba janb il-bank",
-        "pattern": "امر مفرد با فعل بی‌پیشوند ساخته می‌شود: رُوحْ، لِفْ، خُذْ. مسیر با دِغْرِي (مستقیم)، يَمِينْ/يَسَارْ و عِنْدَ + نشانه. پرسش مسافت با بَعِيدْ مِنْ هِنَا؟",
+        "pattern": "اسم + جَنْبَ + اسم",
         "vocabulary": [
           {
             "word": "الْبَنْكْ",
@@ -2204,7 +2204,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعيد من هنا؟",
         "fa": "از اینجا دور است؟",
         "pronunciation": "baʿīd min hina",
-        "pattern": "امر مفرد با فعل بی‌پیشوند ساخته می‌شود: رُوحْ، لِفْ، خُذْ. مسیر با دِغْرِي (مستقیم)، يَمِينْ/يَسَارْ و عِنْدَ + نشانه. پرسش مسافت با بَعِيدْ مِنْ هِنَا؟",
+        "pattern": "پرسش فاصله با بَعِيدْ مِنْ",
         "vocabulary": [
           {
             "word": "بَعِيدْ",
@@ -2219,7 +2219,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "لا، خمس دقايق مشي.",
         "fa": "نه، پنج دقیقه پیاده.",
         "pronunciation": "lā, khams dagāyiq mashy",
-        "pattern": "امر مفرد با فعل بی‌پیشوند ساخته می‌شود: رُوحْ، لِفْ، خُذْ. مسیر با دِغْرِي (مستقیم)، يَمِينْ/يَسَارْ و عِنْدَ + نشانه. پرسش مسافت با بَعِيدْ مِنْ هِنَا؟",
+        "pattern": "پاسخ + مقدار زمان",
         "vocabulary": [
           {
             "word": "مَشْي",
@@ -2234,7 +2234,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "وين موقف التاكسي؟",
         "fa": "ایستگاه تاکسی کجاست؟",
         "pronunciation": "wēn mawgif it-tāksī",
-        "pattern": "امر مفرد با فعل بی‌پیشوند ساخته می‌شود: رُوحْ، لِفْ، خُذْ. مسیر با دِغْرِي (مستقیم)، يَمِينْ/يَسَارْ و عِنْدَ + نشانه. پرسش مسافت با بَعِيدْ مِنْ هِنَا؟",
+        "pattern": "پرسش مکان + اضافه",
         "vocabulary": [
           {
             "word": "مَوْقِفْ",
@@ -2249,7 +2249,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "هناك، عند المسجد.",
         "fa": "آنجا، نزدیک مسجد.",
         "pronunciation": "hunāk, ʿind il-masjid",
-        "pattern": "امر مفرد با فعل بی‌پیشوند ساخته می‌شود: رُوحْ، لِفْ، خُذْ. مسیر با دِغْرِي (مستقیم)، يَمِينْ/يَسَارْ و عِنْدَ + نشانه. پرسش مسافت با بَعِيدْ مِنْ هِنَا؟",
+        "pattern": "اشاره + عِنْدَ",
         "vocabulary": [
           {
             "word": "الْمَسْجِدْ",
@@ -2344,7 +2344,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا تذكرة لأبوظبي.",
         "fa": "بلیت به ابوظبی می‌خواهم.",
         "pronunciation": "abā tadhkara l-Abūẓaby",
-        "pattern": "بلیت با أَبَا تَذْكَرَةْ لِـ + مقصد. حرکت با يِطْلَعْ + ساعت. مدت با كَمْ يَاخُذْ الْوَقْتْ؟ و تَقْرِيبًا. مبدأ با مِنْ + مَحَطَّةْ.",
+        "pattern": "أَبَا + اسم + لِـ مقصد",
         "vocabulary": [
           {
             "word": "تَذْكَرَةْ",
@@ -2359,7 +2359,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الباص يطلع الساعة عشرة.",
         "fa": "اتوبوس ساعت ده حرکت می‌کند.",
         "pronunciation": "il-bāṣ yiṭlaʿ is-sāʿa ʿashara",
-        "pattern": "بلیت با أَبَا تَذْكَرَةْ لِـ + مقصد. حرکت با يِطْلَعْ + ساعت. مدت با كَمْ يَاخُذْ الْوَقْتْ؟ و تَقْرِيبًا. مبدأ با مِنْ + مَحَطَّةْ.",
+        "pattern": "سوم‌شخص + ساعت حرکت",
         "vocabulary": [
           {
             "word": "الْبَاصْ",
@@ -2374,7 +2374,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كم ياخذ الوقت؟",
         "fa": "چقدر وقت می‌برد؟",
         "pronunciation": "kam yākhudh il-wagt",
-        "pattern": "بلیت با أَبَا تَذْكَرَةْ لِـ + مقصد. حرکت با يِطْلَعْ + ساعت. مدت با كَمْ يَاخُذْ الْوَقْتْ؟ و تَقْرِيبًا. مبدأ با مِنْ + مَحَطَّةْ.",
+        "pattern": "پرسش مدت با كَمْ يَاخُذْ",
         "vocabulary": [
           {
             "word": "الْوَقْتْ",
@@ -2389,7 +2389,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ساعة ونص تقريبا.",
         "fa": "حدود یک ساعت و نیم.",
         "pronunciation": "sāʿa w nuṣṣ tagrīban",
-        "pattern": "بلیت با أَبَا تَذْكَرَةْ لِـ + مقصد. حرکت با يِطْلَعْ + ساعت. مدت با كَمْ يَاخُذْ الْوَقْتْ؟ و تَقْرِيبًا. مبدأ با مِنْ + مَحَطَّةْ.",
+        "pattern": "مدت + تَقْرِيبًا",
         "vocabulary": [
           {
             "word": "تَقْرِيبًا",
@@ -2404,7 +2404,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "من أي محطة؟",
         "fa": "از کدام ایستگاه؟",
         "pronunciation": "min ayy maḥaṭṭa",
-        "pattern": "بلیت با أَبَا تَذْكَرَةْ لِـ + مقصد. حرکت با يِطْلَعْ + ساعت. مدت با كَمْ يَاخُذْ الْوَقْتْ؟ و تَقْرِيبًا. مبدأ با مِنْ + مَحَطَّةْ.",
+        "pattern": "پرسش با أَيّ",
         "vocabulary": [
           {
             "word": "مَحَطَّةْ",
@@ -2419,7 +2419,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "محطة المركز.",
         "fa": "ایستگاه مرکز.",
         "pronunciation": "maḥaṭṭat il-markaz",
-        "pattern": "بلیت با أَبَا تَذْكَرَةْ لِـ + مقصد. حرکت با يِطْلَعْ + ساعت. مدت با كَمْ يَاخُذْ الْوَقْتْ؟ و تَقْرِيبًا. مبدأ با مِنْ + مَحَطَّةْ.",
+        "pattern": "اضافه: مَحَطَّةْ + الْـ",
         "vocabulary": [
           {
             "word": "الْمَرْكَزْ",
@@ -2434,7 +2434,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الرحلة مب مريحة؟",
         "fa": "سفر راحت نیست؟",
         "pronunciation": "ir-riḥla mub murīḥa",
-        "pattern": "بلیت با أَبَا تَذْكَرَةْ لِـ + مقصد. حرکت با يِطْلَعْ + ساعت. مدت با كَمْ يَاخُذْ الْوَقْتْ؟ و تَقْرِيبًا. مبدأ با مِنْ + مَحَطَّةْ.",
+        "pattern": "پرسش منفی با مُب",
         "vocabulary": [
           {
             "word": "مُرِيحَةْ",
@@ -2449,7 +2449,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بالعكس، مريحة زيادة.",
         "fa": "برعکس، خیلی راحت است.",
         "pronunciation": "bil-ʿaks, murīḥa ziyāda",
-        "pattern": "بلیت با أَبَا تَذْكَرَةْ لِـ + مقصد. حرکت با يِطْلَعْ + ساعت. مدت با كَمْ يَاخُذْ الْوَقْتْ؟ و تَقْرِيبًا. مبدأ با مِنْ + مَحَطَّةْ.",
+        "pattern": "رد انتظار + صفت + زِيَادَةْ",
         "vocabulary": [
           {
             "word": "بِالْعَكْسْ",
@@ -2544,7 +2544,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أمس رحت السوق.",
         "fa": "دیروز رفتم بازار.",
         "pronunciation": "ams ruḥt is-sūq",
-        "pattern": "گذشتهٔ اول‌شخص با ـْتْ بسته می‌شود: رُحْتْ، شِرِيتْ، شُفْتْ، رَجَعْتْ. جمع اول‌شخص ـْنَا: قَعَدْنَا، شِرِبْنَا. نفی گذشته با مَا + فعل: مَا رُحْتْ.",
+        "pattern": "ماضی: رُحْتْ (رفتم)",
         "vocabulary": [
           {
             "word": "رُحْتْ",
@@ -2559,7 +2559,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "شريت خبز وسمج.",
         "fa": "نان و ماهی خریدم.",
         "pronunciation": "shirīt khubz w simij",
-        "pattern": "گذشتهٔ اول‌شخص با ـْتْ بسته می‌شود: رُحْتْ، شِرِيتْ، شُفْتْ، رَجَعْتْ. جمع اول‌شخص ـْنَا: قَعَدْنَا، شِرِبْنَا. نفی گذشته با مَا + فعل: مَا رُحْتْ.",
+        "pattern": "ماضی + مفعول",
         "vocabulary": [
           {
             "word": "شِرِيتْ",
@@ -2574,7 +2574,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "شفت صاحبي في السوق.",
         "fa": "دوستم را در بازار دیدم.",
         "pronunciation": "shuft ṣāḥibī fis-sūq",
-        "pattern": "گذشتهٔ اول‌شخص با ـْتْ بسته می‌شود: رُحْتْ، شِرِيتْ، شُفْتْ، رَجَعْتْ. جمع اول‌شخص ـْنَا: قَعَدْنَا، شِرِبْنَا. نفی گذشته با مَا + فعل: مَا رُحْتْ.",
+        "pattern": "ماضی شُفْتْ + ملکیت ـِي",
         "vocabulary": [
           {
             "word": "شُفْتْ",
@@ -2589,7 +2589,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "قعدنا في القهوة ساعة.",
         "fa": "یک ساعت در کافه نشستیم.",
         "pronunciation": "gaʿadna fil-gahwa sāʿa",
-        "pattern": "گذشتهٔ اول‌شخص با ـْتْ بسته می‌شود: رُحْتْ، شِرِيتْ، شُفْتْ، رَجَعْتْ. جمع اول‌شخص ـْنَا: قَعَدْنَا، شِرِبْنَا. نفی گذشته با مَا + فعل: مَا رُحْتْ.",
+        "pattern": "ماضی جمع با ـنَا",
         "vocabulary": [
           {
             "word": "قَعَدْنَا",
@@ -2604,7 +2604,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "شربنا شاي ونتكلم.",
         "fa": "چای نوشیدیم و حرف زدیم.",
         "pronunciation": "shiribna shāy w nitkallam",
-        "pattern": "گذشتهٔ اول‌شخص با ـْتْ بسته می‌شود: رُحْتْ، شِرِيتْ، شُفْتْ، رَجَعْتْ. جمع اول‌شخص ـْنَا: قَعَدْنَا، شِرِبْنَا. نفی گذشته با مَا + فعل: مَا رُحْتْ.",
+        "pattern": "ماضی + و + مضارع",
         "vocabulary": [
           {
             "word": "شِرِبْنَا",
@@ -2619,7 +2619,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "رجعت البيت بعد المغرب.",
         "fa": "بعد از مغرب برگشتم خانه.",
         "pronunciation": "rajaʿt il-bēt baʿd il-maghrib",
-        "pattern": "گذشتهٔ اول‌شخص با ـْتْ بسته می‌شود: رُحْتْ، شِرِيتْ، شُفْتْ، رَجَعْتْ. جمع اول‌شخص ـْنَا: قَعَدْنَا، شِرِبْنَا. نفی گذشته با مَا + فعل: مَا رُحْتْ.",
+        "pattern": "ماضی + بَعْدَ",
         "vocabulary": [
           {
             "word": "رَجَعْتْ",
@@ -2634,7 +2634,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ما نمت بدري.",
         "fa": "زود نخوابیدم.",
         "pronunciation": "mā nimt badrī",
-        "pattern": "گذشتهٔ اول‌شخص با ـْتْ بسته می‌شود: رُحْتْ، شِرِيتْ، شُفْتْ، رَجَعْتْ. جمع اول‌شخص ـْنَا: قَعَدْنَا، شِرِبْنَا. نفی گذشته با مَا + فعل: مَا رُحْتْ.",
+        "pattern": "نفی ماضی با مَا",
         "vocabulary": [
           {
             "word": "نِمْتْ",
@@ -2649,7 +2649,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "اليوم ما رحت الشغل.",
         "fa": "امروز نرفتم سر کار.",
         "pronunciation": "il-yōm mā ruḥt ish-shughl",
-        "pattern": "گذشتهٔ اول‌شخص با ـْتْ بسته می‌شود: رُحْتْ، شِرِيتْ، شُفْتْ، رَجَعْتْ. جمع اول‌شخص ـْنَا: قَعَدْنَا، شِرِبْنَا. نفی گذشته با مَا + فعل: مَا رُحْتْ.",
+        "pattern": "ماضی منفی + زمان",
         "vocabulary": [
           {
             "word": "مَا رُحْتْ",
@@ -2744,7 +2744,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أهلا، أنا سعيد من دبي.",
         "fa": "سلام، من سعید از دبی هستم.",
         "pronunciation": "ahlan, ana saʿīd min Dubay",
-        "pattern": "این درس الگوهای پیشین را پیوند می‌دهد: معرفی، پرسش شغل و درس، دعوت با تِبَا و تعیین قرار با مَوْعِدْنَا. پیوند جمله‌ها با وَ، بَعْدَ، وَبَاجِرْ. توافق پایانی باید در پایان بدون تناقض بازگو شود.",
+        "pattern": "معرفی کامل: اسم + مِنْ",
         "vocabulary": [
           {
             "word": "دُبَيْ",
@@ -2759,7 +2759,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تشرفنا، أنا ليلى.",
         "fa": "افتخار کردیم، من لیلی هستم.",
         "pronunciation": "tisharrafnā, ana Laylā",
-        "pattern": "این درس الگوهای پیشین را پیوند می‌دهد: معرفی، پرسش شغل و درس، دعوت با تِبَا و تعیین قرار با مَوْعِدْنَا. پیوند جمله‌ها با وَ، بَعْدَ، وَبَاجِرْ. توافق پایانی باید در پایان بدون تناقض بازگو شود.",
+        "pattern": "پاسخ تعارف + معرفی",
         "vocabulary": [
           {
             "word": "لَيْلَى",
@@ -2774,7 +2774,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تشتغل ولا تدرس؟",
         "fa": "کار می‌کنی یا درس می‌خوانی؟",
         "pronunciation": "tishtaghil walla tidrus",
-        "pattern": "این درس الگوهای پیشین را پیوند می‌دهد: معرفی، پرسش شغل و درس، دعوت با تِبَا و تعیین قرار با مَوْعِدْنَا. پیوند جمله‌ها با وَ، بَعْدَ، وَبَاجِرْ. توافق پایانی باید در پایان بدون تناقض بازگو شود.",
+        "pattern": "پرسش انتخابی با وَلَّا",
         "vocabulary": [
           {
             "word": "تِدْرُسْ",
@@ -2789,7 +2789,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أدرس، وأشتغل في العطلة.",
         "fa": "درس می‌خوانم و در تعطیلی کار می‌کنم.",
         "pronunciation": "adrus, w ashtaghil fil-ʿuṭla",
-        "pattern": "این درس الگوهای پیشین را پیوند می‌دهد: معرفی، پرسش شغل و درس، دعوت با تِبَا و تعیین قرار با مَوْعِدْنَا. پیوند جمله‌ها با وَ، بَعْدَ، وَبَاجِرْ. توافق پایانی باید در پایان بدون تناقض بازگو شود.",
+        "pattern": "دو فعل با و",
         "vocabulary": [
           {
             "word": "الْعُطْلَةْ",
@@ -2804,7 +2804,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "خلنا نروح القهوة بعد المحاضرة.",
         "fa": "بیا بعد از کلاس برویم کافه.",
         "pronunciation": "khallina nirūḥ il-gahwa baʿd il-maḥāḍara",
-        "pattern": "این درس الگوهای پیشین را پیوند می‌دهد: معرفی، پرسش شغل و درس، دعوت با تِبَا و تعیین قرار با مَوْعِدْنَا. پیوند جمله‌ها با وَ، بَعْدَ، وَبَاجِرْ. توافق پایانی باید در پایان بدون تناقض بازگو شود.",
+        "pattern": "پیشنهاد با خَلِّنَا",
         "vocabulary": [
           {
             "word": "الْمَحَاضَرَةْ",
@@ -2819,7 +2819,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "زين، نلتقي في القهوة الساعة خمسة.",
         "fa": "خوب، ساعت پنج در کافه می‌بینیم.",
         "pronunciation": "zēn, niltaqī fil-gahwa is-sāʿa khamsa",
-        "pattern": "این درس الگوهای پیشین را پیوند می‌دهد: معرفی، پرسش شغل و درس، دعوت با تِبَا و تعیین قرار با مَوْعِدْنَا. پیوند جمله‌ها با وَ، بَعْدَ، وَبَاجِرْ. توافق پایانی باید در پایان بدون تناقض بازگو شود.",
+        "pattern": "موافقت + قرار",
         "vocabulary": [
           {
             "word": "نِلْتَقِي",
@@ -2834,7 +2834,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "وباجر؟",
         "fa": "و فردا؟",
         "pronunciation": "w bāchir",
-        "pattern": "این درس الگوهای پیشین را پیوند می‌دهد: معرفی، پرسش شغل و درس، دعوت با تِبَا و تعیین قرار با مَوْعِدْنَا. پیوند جمله‌ها با وَ، بَعْدَ، وَبَاجِرْ. توافق پایانی باید در پایان بدون تناقض بازگو شود.",
+        "pattern": "پرسش کوتاه با و",
         "vocabulary": [
           {
             "word": "بَاجِرْ",
@@ -2849,7 +2849,7 @@ export const ARABIC_A1_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "باجر عندي دوام، أشوفك الجمعة.",
         "fa": "فردا کار دارم، جمعه می‌بینمت.",
         "pronunciation": "bāchir ʿindī dawām, ashūfak il-jumʿa",
-        "pattern": "این درس الگوهای پیشین را پیوند می‌دهد: معرفی، پرسش شغل و درس، دعوت با تِبَا و تعیین قرار با مَوْعِدْنَا. پیوند جمله‌ها با وَ، بَعْدَ، وَبَاجِرْ. توافق پایانی باید در پایان بدون تناقض بازگو شود.",
+        "pattern": "دلیل + وعده",
         "vocabulary": [
           {
             "word": "دَوَامْ",

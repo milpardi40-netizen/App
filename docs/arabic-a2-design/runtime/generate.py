@@ -8,6 +8,7 @@ from extra import EXTRA
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
 B = json.loads((ROOT / 'scripts/fixtures/arabic-a2-before.json').read_text())
+SENTENCE_PATTERNS = json.loads((HERE / 'sentence-patterns.json').read_text(encoding='utf-8'))
 strip = lambda s: re.sub('[\u064b-\u065f\u0670ـ]', '', s)
 words = lambda s: re.findall('[ء-ي]+', strip(s))
 ids = {l['number']: l['id'] for l in LESSONS}
@@ -31,7 +32,7 @@ for index, p in enumerate(LESSONS):
         assert word in ar and re.search('[\u064b-\u0652]', ar), (p['id'], ar, word)
         assert not re.search('[ء-ي]', pron), (p['id'], pron)
         rows.append(dict(id=sid, ar=ar, arPlain=strip(ar), fa=fa, pronunciation=pron,
-                         pattern=p['grammarFa'],
+                         pattern=SENTENCE_PATTERNS[sid],
                          vocabulary=[dict(word=word, meaning=meaning, core=True)]))
         taught.update(words(ar))
     assert len({strip(s['ar']) for s in rows}) == 8, p['id']

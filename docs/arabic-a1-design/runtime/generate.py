@@ -9,6 +9,7 @@ strip=lambda s:re.sub('[\u064b-\u065f\u0670ـ]','',s)
 words=lambda s:re.findall('[ء-ي]+',strip(s))
 from supplement import GLOSS,NOTES
 from extra import EXTRA
+SENTENCE_PATTERNS=json.loads((HERE/'sentence-patterns.json').read_text(encoding='utf-8'))
 ids={l['number']:l['id'] for l in LESSONS}
 CONTENT={};SKILLS={};PRODUCTION={};CHANGED={};INTRO={};PLANS=[]
 taught={w for l in B['preA1'] for s in l['sentences'] for w in words(s['ar'])}
@@ -21,7 +22,7 @@ for index,p in enumerate(LESSONS):
     for (ar,fa,pron,word,meaning),prev in zip(p['rows'],old['sentences']):
         assert word in ar and re.search('[\u064b-\u0652]',ar),(id,ar,word)
         assert not re.search('[ء-ي]',pron),(id,pron)
-        rows.append(dict(id=prev['id'],ar=ar,arPlain=strip(ar),fa=fa,pronunciation=pron,pattern=p['grammarFa'],vocabulary=[dict(word=word,meaning=meaning,core=True)]))
+        rows.append(dict(id=prev['id'],ar=ar,arPlain=strip(ar),fa=fa,pronunciation=pron,pattern=SENTENCE_PATTERNS.get(prev['id'],p['grammarFa']),vocabulary=[dict(word=word,meaning=meaning,core=True)]))
         taught.update(words(ar))
     assert len({strip(s['ar']) for s in rows})==8,id
     intro={}

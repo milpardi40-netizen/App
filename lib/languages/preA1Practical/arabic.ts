@@ -19,7 +19,7 @@ export function enrichArabicPreA1(lesson: ArabicLesson): ArabicLesson {
   let rows = plan.rows;
   let sentences = lesson.sentences.map((sentence, index) => {
     const row = rows[index];
-    return { ...sentence, ar: row[0], arPlain: row[0].replace(/[\u064B-\u065F\u0670]/g, ''), fa: row[1], pronunciation: row[2], pattern: index === 1 ? plan.pattern : undefined, vocabulary: [{ word: row[3], meaning: row[4], core: true as const }] };
+    return { ...sentence, ar: row[0], arPlain: row[0].replace(/[\u064B-\u065F\u0670]/g, ''), fa: row[1], pronunciation: row[2], pattern: plan.pattern, vocabulary: [{ word: row[3], meaning: row[4], core: true as const }] };
   });
   const dialogue = (plan.turns ?? []).map((index, turn) => ({ speaker: turn % 2 ? 'learner' as const : 'partner' as const, ar: rows[index][0], fa: rows[index][1], pronunciation: rows[index][2] }));
   sentences = balanceSamples(lesson.id, sentences.map(sentence => ({ ...sentence, text: sentence.ar }))).map(({ text, ...sentence }) => ({

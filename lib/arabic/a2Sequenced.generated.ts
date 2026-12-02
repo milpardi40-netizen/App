@@ -21,7 +21,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أروح النادي مرتين في الأسبوع.",
         "fa": "هفته‌ای دو بار به باشگاه می‌روم.",
         "pronunciation": "arūḥ in-nādi marratēn fil-usbūʿ",
-        "pattern": "قید تکرار پیش از فعل می‌آید: دَايِمْ أَقْعُدْ، أَحْيَانًا أْفُوتْ، أَبَدًا در جملهٔ منفی. «مَرَّتَيْنْ» و «مَرَّةْ» شمارش تکرار را می‌سازند و با «كِلْ يَوْمْ» (هر روز) فرق دارند. نفی حال با مَا + فعل: مَا آكِلْ.",
+        "pattern": "تکرار با مَرَّتَيْنْ فِي الْأُسْبُوعْ",
         "vocabulary": [
           {
             "word": "مَرَّتَيْنْ",
@@ -36,7 +36,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "دايم أقعد بدري الصبح.",
         "fa": "همیشه صبح زود بیدار می‌شوم.",
         "pronunciation": "dāyim agʿud badrī iṣ-ṣubḥ",
-        "pattern": "قید تکرار پیش از فعل می‌آید: دَايِمْ أَقْعُدْ، أَحْيَانًا أْفُوتْ، أَبَدًا در جملهٔ منفی. «مَرَّتَيْنْ» و «مَرَّةْ» شمارش تکرار را می‌سازند و با «كِلْ يَوْمْ» (هر روز) فرق دارند. نفی حال با مَا + فعل: مَا آكِلْ.",
+        "pattern": "قید تکرار دَايِمْ پیش از فعل",
         "vocabulary": [
           {
             "word": "دَايِمْ",
@@ -51,7 +51,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أحيانا أفوت القهوة قبل الشغل.",
         "fa": "گاهی قبل از کار سراغ کافه می‌روم.",
         "pronunciation": "aḥyānan afūt il-gahwa gabl ish-shughl",
-        "pattern": "قید تکرار پیش از فعل می‌آید: دَايِمْ أَقْعُدْ، أَحْيَانًا أْفُوتْ، أَبَدًا در جملهٔ منفی. «مَرَّتَيْنْ» و «مَرَّةْ» شمارش تکرار را می‌سازند و با «كِلْ يَوْمْ» (هر روز) فرق دارند. نفی حال با مَا + فعل: مَا آكِلْ.",
+        "pattern": "أَحْيَانًا + قَبْلَ + زمان",
         "vocabulary": [
           {
             "word": "أَحْيَانًا",
@@ -66,7 +66,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ما آكل سكر أبدا.",
         "fa": "هرگز شکر نمی‌خورم.",
         "pronunciation": "mā ākil sukkar abadan",
-        "pattern": "قید تکرار پیش از فعل می‌آید: دَايِمْ أَقْعُدْ، أَحْيَانًا أْفُوتْ، أَبَدًا در جملهٔ منفی. «مَرَّتَيْنْ» و «مَرَّةْ» شمارش تکرار را می‌سازند و با «كِلْ يَوْمْ» (هر روز) فرق دارند. نفی حال با مَا + فعل: مَا آكِلْ.",
+        "pattern": "نفی + أَبَدًا در پایان",
         "vocabulary": [
           {
             "word": "أَبَدًا",
@@ -81,7 +81,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كل يوم أمشي نص ساعة.",
         "fa": "هر روز نیم ساعت پیاده‌روی می‌کنم.",
         "pronunciation": "kil yōm imshī niṣṣ sāʿa",
-        "pattern": "قید تکرار پیش از فعل می‌آید: دَايِمْ أَقْعُدْ، أَحْيَانًا أْفُوتْ، أَبَدًا در جملهٔ منفی. «مَرَّتَيْنْ» و «مَرَّةْ» شمارش تکرار را می‌سازند و با «كِلْ يَوْمْ» (هر روز) فرق دارند. نفی حال با مَا + فعل: مَا آكِلْ.",
+        "pattern": "كِلْ يَوْمْ + مدت",
         "vocabulary": [
           {
             "word": "أِمْشِي",
@@ -96,7 +96,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعد الغدا أرتاح شوي.",
         "fa": "بعد از ناهار کمی استراحت می‌کنم.",
         "pronunciation": "baʿd il-ghada artāḥ shway",
-        "pattern": "قید تکرار پیش از فعل می‌آید: دَايِمْ أَقْعُدْ، أَحْيَانًا أْفُوتْ، أَبَدًا در جملهٔ منفی. «مَرَّتَيْنْ» و «مَرَّةْ» شمارش تکرار را می‌سازند و با «كِلْ يَوْمْ» (هر روز) فرق دارند. نفی حال با مَا + فعل: مَا آكِلْ.",
+        "pattern": "بَعْدْ + اسم + شْوَيْ",
         "vocabulary": [
           {
             "word": "الْغَدَا",
@@ -111,7 +111,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الجمعة أسوي غدا للعايلة.",
         "fa": "جمعه برای خانواده ناهار درست می‌کنم.",
         "pronunciation": "il-jumʿa asawwī ghada lil-ʿāyla",
-        "pattern": "قید تکرار پیش از فعل می‌آید: دَايِمْ أَقْعُدْ، أَحْيَانًا أْفُوتْ، أَبَدًا در جملهٔ منفی. «مَرَّتَيْنْ» و «مَرَّةْ» شمارش تکرار را می‌سازند و با «كِلْ يَوْمْ» (هر روز) فرق دارند. نفی حال با مَا + فعل: مَا آكِلْ.",
+        "pattern": "زمان + فعل + لِـ + مخاطب",
         "vocabulary": [
           {
             "word": "أَسْوِي",
@@ -126,7 +126,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنام ما يزيد عن سبع ساعات.",
         "fa": "بیشتر از هفت ساعت نمی‌خوابم.",
         "pronunciation": "anām mā yizīd ʿan sabʿ sāʿāt",
-        "pattern": "قید تکرار پیش از فعل می‌آید: دَايِمْ أَقْعُدْ، أَحْيَانًا أْفُوتْ، أَبَدًا در جملهٔ منفی. «مَرَّتَيْنْ» و «مَرَّةْ» شمارش تکرار را می‌سازند و با «كِلْ يَوْمْ» (هر روز) فرق دارند. نفی حال با مَا + فعل: مَا آكِلْ.",
+        "pattern": "سقف با مَا يِزِيدْ عَنْ",
         "vocabulary": [
           {
             "word": "يِزِيدْ",
@@ -242,7 +242,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كان الجو حار أمس.",
         "fa": "دیروز هوا گرم بود.",
         "pronunciation": "kān il-jō ḥār ams",
-        "pattern": "گذشتهٔ روایی با فعل‌های ـْتْ/ـْنَا ساخته می‌شود: رُحْتْ، شِرِيتْ، قَعَدْنَا. ترتیب با بَعْدَهَا و فَجْأَةْ می‌آید. حالِ گذشته با كَانْ + اسم/صفت: كَانْ الْجَوْ حَارْ.",
+        "pattern": "كَانْ + اسم + صفت + زمان",
         "vocabulary": [
           {
             "word": "كَانْ",
@@ -257,7 +257,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "رحت السوق وشريت هدية.",
         "fa": "رفتم بازار و کادو خریدم.",
         "pronunciation": "ruḥt is-sūq w shirīt hadiyya",
-        "pattern": "گذشتهٔ روایی با فعل‌های ـْتْ/ـْنَا ساخته می‌شود: رُحْتْ، شِرِيتْ، قَعَدْنَا. ترتیب با بَعْدَهَا و فَجْأَةْ می‌آید. حالِ گذشته با كَانْ + اسم/صفت: كَانْ الْجَوْ حَارْ.",
+        "pattern": "دو فعل ماضی با و",
         "vocabulary": [
           {
             "word": "هَدِيَّةْ",
@@ -272,7 +272,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعدها شفت صاحبي في المطعم.",
         "fa": "بعدش دوستم را در رستوران دیدم.",
         "pronunciation": "baʿdahā shuft ṣāḥibī fil-maṭʿam",
-        "pattern": "گذشتهٔ روایی با فعل‌های ـْتْ/ـْنَا ساخته می‌شود: رُحْتْ، شِرِيتْ، قَعَدْنَا. ترتیب با بَعْدَهَا و فَجْأَةْ می‌آید. حالِ گذشته با كَانْ + اسم/صفت: كَانْ الْجَوْ حَارْ.",
+        "pattern": "بَعْدَهَا برای ترتیب رویداد",
         "vocabulary": [
           {
             "word": "بَعْدَهَا",
@@ -287,7 +287,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "قعدنا ساعة ونتكلم.",
         "fa": "یک ساعت نشستیم و حرف زدیم.",
         "pronunciation": "gaʿadna sāʿa w nitkallam",
-        "pattern": "گذشتهٔ روایی با فعل‌های ـْتْ/ـْنَا ساخته می‌شود: رُحْتْ، شِرِيتْ، قَعَدْنَا. ترتیب با بَعْدَهَا و فَجْأَةْ می‌آید. حالِ گذشته با كَانْ + اسم/صفت: كَانْ الْجَوْ حَارْ.",
+        "pattern": "ماضی جمع + مضارع با و",
         "vocabulary": [
           {
             "word": "قَعَدْنَا",
@@ -302,7 +302,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "فجأة نزل المطر.",
         "fa": "ناگهان باران آمد.",
         "pronunciation": "fajʾa nizil il-maṭar",
-        "pattern": "گذشتهٔ روایی با فعل‌های ـْتْ/ـْنَا ساخته می‌شود: رُحْتْ، شِرِيتْ، قَعَدْنَا. ترتیب با بَعْدَهَا و فَجْأَةْ می‌آید. حالِ گذشته با كَانْ + اسم/صفت: كَانْ الْجَوْ حَارْ.",
+        "pattern": "فَجْأَةْ + فعل ماضی",
         "vocabulary": [
           {
             "word": "فَجْأَةْ",
@@ -317,7 +317,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "رجعنا البيت بسرعة.",
         "fa": "سریع برگشتیم خانه.",
         "pronunciation": "rajaʿna il-bēt bisurʿa",
-        "pattern": "گذشتهٔ روایی با فعل‌های ـْتْ/ـْنَا ساخته می‌شود: رُحْتْ، شِرِيتْ، قَعَدْنَا. ترتیب با بَعْدَهَا و فَجْأَةْ می‌آید. حالِ گذشته با كَانْ + اسم/صفت: كَانْ الْجَوْ حَارْ.",
+        "pattern": "ماضی جمع + بِسُرْعَةْ",
         "vocabulary": [
           {
             "word": "بِسُرْعَةْ",
@@ -332,7 +332,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كان يوم حلو بعد كل شي.",
         "fa": "با همهٔ اینها روز قشنگی بود.",
         "pronunciation": "kān yōm ḥilu baʿd kil shay",
-        "pattern": "گذشتهٔ روایی با فعل‌های ـْتْ/ـْنَا ساخته می‌شود: رُحْتْ، شِرِيتْ، قَعَدْنَا. ترتیب با بَعْدَهَا و فَجْأَةْ می‌آید. حالِ گذشته با كَانْ + اسم/صفت: كَانْ الْجَوْ حَارْ.",
+        "pattern": "حکم نهایی با بَعْدْ كِلْ شَيْ",
         "vocabulary": [
           {
             "word": "حِلْوْ",
@@ -347,7 +347,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ما نمت بدري من الحماس.",
         "fa": "از هیجان زود نخوابیدم.",
         "pronunciation": "mā nimt badrī min il-ḥamās",
-        "pattern": "گذشتهٔ روایی با فعل‌های ـْتْ/ـْنَا ساخته می‌شود: رُحْتْ، شِرِيتْ، قَعَدْنَا. ترتیب با بَعْدَهَا و فَجْأَةْ می‌آید. حالِ گذشته با كَانْ + اسم/صفت: كَانْ الْجَوْ حَارْ.",
+        "pattern": "نفی ماضی + مِنْ علت",
         "vocabulary": [
           {
             "word": "الْحَمَاسْ",
@@ -448,7 +448,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "باجر بسیر البحر مع أصحابي.",
         "fa": "فردا با دوستانم می‌روم دریا.",
         "pronunciation": "bāchir basīr il-baḥar maʿ aṣḥābi",
-        "pattern": "آیندهٔ نزدیک با بَـ پیش از فعل: بَسِیرْ، بِنْرُوحْ، بَنْحَجِزْ. دعوت با تِبَا + فعل. شرط ساده با إِذَا كَانْ ... بِنْ ... . قطعی کردن قرار با ثَابِتْ و لَا تِتَأَخَّرْ.",
+        "pattern": "آیندهٔ نزدیک با بـِ + مضارع",
         "vocabulary": [
           {
             "word": "بَسِیرْ",
@@ -463,7 +463,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بنتلاقى الساعة عشرة عند القهوة.",
         "fa": "ساعت ده در کافه همدیگر را می‌بینیم.",
         "pronunciation": "bintilāga is-sāʿa ʿashara ʿind il-gahwa",
-        "pattern": "آیندهٔ نزدیک با بَـ پیش از فعل: بَسِیرْ، بِنْرُوحْ، بَنْحَجِزْ. دعوت با تِبَا + فعل. شرط ساده با إِذَا كَانْ ... بِنْ ... . قطعی کردن قرار با ثَابِتْ و لَا تِتَأَخَّرْ.",
+        "pattern": "مضارع جمع برای قرار",
         "vocabulary": [
           {
             "word": "بِنْتِلَاقَى",
@@ -478,7 +478,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تبا تجي معانا؟",
         "fa": "می‌خواهی با ما بیایی؟",
         "pronunciation": "tibā tjī maʿāna",
-        "pattern": "آیندهٔ نزدیک با بَـ پیش از فعل: بَسِیرْ، بِنْرُوحْ، بَنْحَجِزْ. دعوت با تِبَا + فعل. شرط ساده با إِذَا كَانْ ... بِنْ ... . قطعی کردن قرار با ثَابِتْ و لَا تِتَأَخَّرْ.",
+        "pattern": "دعوت با تِبَا",
         "vocabulary": [
           {
             "word": "مَعَانَا",
@@ -493,7 +493,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعد بكرة عندي دوام.",
         "fa": "پس‌فردا کار دارم.",
         "pronunciation": "baʿd bukra ʿindī dawām",
-        "pattern": "آیندهٔ نزدیک با بَـ پیش از فعل: بَسِیرْ، بِنْرُوحْ، بَنْحَجِزْ. دعوت با تِبَا + فعل. شرط ساده با إِذَا كَانْ ... بِنْ ... . قطعی کردن قرار با ثَابِتْ و لَا تِتَأَخَّرْ.",
+        "pattern": "بَعْدْ بُكْرَةْ + عِنْدِي",
         "vocabulary": [
           {
             "word": "بُكْرَةْ",
@@ -508,7 +508,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بنحجز طاولة لأربعة أشخاص.",
         "fa": "برای چهار نفر میز رزرو می‌کنیم.",
         "pronunciation": "banḥajiz ṭāwla li-arbaʿa ashkhāṣ",
-        "pattern": "آیندهٔ نزدیک با بَـ پیش از فعل: بَسِیرْ، بِنْرُوحْ، بَنْحَجِزْ. دعوت با تِبَا + فعل. شرط ساده با إِذَا كَانْ ... بِنْ ... . قطعی کردن قرار با ثَابِتْ و لَا تِتَأَخَّرْ.",
+        "pattern": "بَنْـ + مفعول + لِـ عدد",
         "vocabulary": [
           {
             "word": "بَنْحَجِزْ",
@@ -523,7 +523,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "إذا كان الجو زين، بنروح الجبل.",
         "fa": "اگر هوا خوب باشد، می‌رویم کوه.",
         "pronunciation": "idhā kān il-jō zēn, binrūḥ il-jabal",
-        "pattern": "آیندهٔ نزدیک با بَـ پیش از فعل: بَسِیرْ، بِنْرُوحْ، بَنْحَجِزْ. دعوت با تِبَا + فعل. شرط ساده با إِذَا كَانْ ... بِنْ ... . قطعی کردن قرار با ثَابِتْ و لَا تِتَأَخَّرْ.",
+        "pattern": "شرط با إِذَا كَانْ",
         "vocabulary": [
           {
             "word": "إِذَا",
@@ -538,7 +538,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بخبرك بعد المكلمة.",
         "fa": "بعد از تماس خبرت می‌کنم.",
         "pronunciation": "bakhbirk baʿd il-maklama",
-        "pattern": "آیندهٔ نزدیک با بَـ پیش از فعل: بَسِیرْ، بِنْرُوحْ، بَنْحَجِزْ. دعوت با تِبَا + فعل. شرط ساده با إِذَا كَانْ ... بِنْ ... . قطعی کردن قرار با ثَابِتْ و لَا تِتَأَخَّرْ.",
+        "pattern": "بَخْبِرْ + ضمیر مفعولی ـكْ",
         "vocabulary": [
           {
             "word": "بَخْبِرْكْ",
@@ -553,7 +553,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "موعدنا ثابت، لا تتأخر.",
         "fa": "قرارمان ثابت است، دیر نکن.",
         "pronunciation": "mawʿidna thābit, lā titʾakhkhar",
-        "pattern": "آیندهٔ نزدیک با بَـ پیش از فعل: بَسِیرْ، بِنْرُوحْ، بَنْحَجِزْ. دعوت با تِبَا + فعل. شرط ساده با إِذَا كَانْ ... بِنْ ... . قطعی کردن قرار با ثَابِتْ و لَا تِتَأَخَّرْ.",
+        "pattern": "تأکید قرار + نهی با لَا",
         "vocabulary": [
           {
             "word": "ثَابِتْ",
@@ -654,7 +654,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "حجزت غرفة في فندق قريب.",
         "fa": "اتاقی در هتل نزدیک رزرو کردم.",
         "pronunciation": "ḥajazt ghurfa fi funduq garīb",
-        "pattern": "رزرو با حَجَزْتْ و تمدید با أْجَدِّدْ (بَـ/أَ). پرسش دربارهٔ قیمت و خدمات: كَمْ اللَّيْلَةْ؟ مَتَى يِبْدَأْ؟ درخواست با أَبَا + اسم و عطف صفت: غُرْفَةْ هَادْيَةْ بَعِيدَةْ.",
+        "pattern": "ماضی + اسم + صفت",
         "vocabulary": [
           {
             "word": "حَجَزْتْ",
@@ -669,7 +669,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كم الليلة؟",
         "fa": "هر شب چند است؟",
         "pronunciation": "kam il-lēla",
-        "pattern": "رزرو با حَجَزْتْ و تمدید با أْجَدِّدْ (بَـ/أَ). پرسش دربارهٔ قیمت و خدمات: كَمْ اللَّيْلَةْ؟ مَتَى يِبْدَأْ؟ درخواست با أَبَا + اسم و عطف صفت: غُرْفَةْ هَادْيَةْ بَعِيدَةْ.",
+        "pattern": "پرسش بها با كَمْ",
         "vocabulary": [
           {
             "word": "اللَّيْلَةْ",
@@ -684,7 +684,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الفطور مع الغرفة.",
         "fa": "صبحانه با اتاق هست.",
         "pronunciation": "il-faṭūr maʿ il-ghurfa",
-        "pattern": "رزرو با حَجَزْتْ و تمدید با أْجَدِّدْ (بَـ/أَ). پرسش دربارهٔ قیمت و خدمات: كَمْ اللَّيْلَةْ؟ مَتَى يِبْدَأْ؟ درخواست با أَبَا + اسم و عطف صفت: غُرْفَةْ هَادْيَةْ بَعِيدَةْ.",
+        "pattern": "مَعَ برای همراهی",
         "vocabulary": [
           {
             "word": "الْفَطُورْ",
@@ -699,7 +699,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا غرفة هادية بعيدة عن الشارع.",
         "fa": "اتاق آرام دور از خیابان می‌خواهم.",
         "pronunciation": "abā ghurfa hādya baʿīda ʿan ish-shāriʿ",
-        "pattern": "رزرو با حَجَزْتْ و تمدید با أْجَدِّدْ (بَـ/أَ). پرسش دربارهٔ قیمت و خدمات: كَمْ اللَّيْلَةْ؟ مَتَى يِبْدَأْ؟ درخواست با أَبَا + اسم و عطف صفت: غُرْفَةْ هَادْيَةْ بَعِيدَةْ.",
+        "pattern": "أَبَا + دو صفت + عَنْ",
         "vocabulary": [
           {
             "word": "هَادْيَةْ",
@@ -714,7 +714,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "المفتاح يخترب، ممكن تبدل؟",
         "fa": "کلید خراب است، می‌شود عوض کنی؟",
         "pronunciation": "il-miftāḥ yikhtarib, mumkin tibaddil",
-        "pattern": "رزرو با حَجَزْتْ و تمدید با أْجَدِّدْ (بَـ/أَ). پرسش دربارهٔ قیمت و خدمات: كَمْ اللَّيْلَةْ؟ مَتَى يِبْدَأْ؟ درخواست با أَبَا + اسم و عطف صفت: غُرْفَةْ هَادْيَةْ بَعِيدَةْ.",
+        "pattern": "گزارش مشکل + درخواست",
         "vocabulary": [
           {
             "word": "يِخْتَرِبْ",
@@ -729,7 +729,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "متى الفطور يبدأ؟",
         "fa": "صبحانه کِی شروع می‌شود؟",
         "pronunciation": "mata il-faṭūr yibda",
-        "pattern": "رزرو با حَجَزْتْ و تمدید با أْجَدِّدْ (بَـ/أَ). پرسش دربارهٔ قیمت و خدمات: كَمْ اللَّيْلَةْ؟ مَتَى يِبْدَأْ؟ درخواست با أَبَا + اسم و عطف صفت: غُرْفَةْ هَادْيَةْ بَعِيدَةْ.",
+        "pattern": "پرسش زمان با مَتَى",
         "vocabulary": [
           {
             "word": "يِبْدَأْ",
@@ -744,7 +744,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا أجدد ليلتين.",
         "fa": "می‌خواهم دو شب تمدید کنم.",
         "pronunciation": "abā ajaddid laylatēn",
-        "pattern": "رزرو با حَجَزْتْ و تمدید با أْجَدِّدْ (بَـ/أَ). پرسش دربارهٔ قیمت و خدمات: كَمْ اللَّيْلَةْ؟ مَتَى يِبْدَأْ؟ درخواست با أَبَا + اسم و عطف صفت: غُرْفَةْ هَادْيَةْ بَعِيدَةْ.",
+        "pattern": "أَبَا + مضارع + مدت",
         "vocabulary": [
           {
             "word": "أْجَدِّدْ",
@@ -759,7 +759,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الموقف تحت الفندق.",
         "fa": "پارکینگ زیر هتل است.",
         "pronunciation": "il-mawgif taḥt il-funduq",
-        "pattern": "رزرو با حَجَزْتْ و تمدید با أْجَدِّدْ (بَـ/أَ). پرسش دربارهٔ قیمت و خدمات: كَمْ اللَّيْلَةْ؟ مَتَى يِبْدَأْ؟ درخواست با أَبَا + اسم و عطف صفت: غُرْفَةْ هَادْيَةْ بَعِيدَةْ.",
+        "pattern": "جملهٔ اسمی مکان با تَحْتْ",
         "vocabulary": [
           {
             "word": "الْمَوْقِفْ",
@@ -861,7 +861,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "خذ المترو، بعد محطتين تنزل.",
         "fa": "مترو بگیر، بعد از دو ایستگاه پیاده شو.",
         "pronunciation": "khudh il-mitrū, baʿd maḥaṭṭatēn tinzil",
-        "pattern": "امر مسیر با فعل بی‌پیشوند: خُذْ، تِنْزِلْ (در گفتار برای «پیاده شو» هم می‌آید)، لِفْ. ترتیب دستور با بَعْدْ + نشانه. ابزار با الْمِتْرُو/الْبَاصْ بدون حرف اضافه در جملهٔ کوتاه.",
+        "pattern": "امر + ترتیب با بَعْدْ",
         "vocabulary": [
           {
             "word": "الْمِتْرُو",
@@ -876,7 +876,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعد المحطة لف يسار.",
         "fa": "بعد از ایستگاه بپیچ چپ.",
         "pronunciation": "baʿd il-maḥaṭṭa lif yasār",
-        "pattern": "امر مسیر با فعل بی‌پیشوند: خُذْ، تِنْزِلْ (در گفتار برای «پیاده شو» هم می‌آید)، لِفْ. ترتیب دستور با بَعْدْ + نشانه. ابزار با الْمِتْرُو/الْبَاصْ بدون حرف اضافه در جملهٔ کوتاه.",
+        "pattern": "امر لِفْ + جهت",
         "vocabulary": [
           {
             "word": "الْمَحَطَّةْ",
@@ -891,7 +891,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "المبنى الأبيض جدام الحديقة.",
         "fa": "ساختمان سفید جلوی پارک است.",
         "pronunciation": "il-mabna il-abyaḍ juddām il-ḥadīga",
-        "pattern": "امر مسیر با فعل بی‌پیشوند: خُذْ، تِنْزِلْ (در گفتار برای «پیاده شو» هم می‌آید)، لِفْ. ترتیب دستور با بَعْدْ + نشانه. ابزار با الْمِتْرُو/الْبَاصْ بدون حرف اضافه در جملهٔ کوتاه.",
+        "pattern": "اسم + صفت + جُدَّامْ",
         "vocabulary": [
           {
             "word": "الْمَبْنَى",
@@ -906,7 +906,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ياخذ عشرة دقايق مشي.",
         "fa": "ده دقیقه پیاده می‌برد.",
         "pronunciation": "yākhudh ʿashara dagāyiq mashy",
-        "pattern": "امر مسیر با فعل بی‌پیشوند: خُذْ، تِنْزِلْ (در گفتار برای «پیاده شو» هم می‌آید)، لِفْ. ترتیب دستور با بَعْدْ + نشانه. ابزار با الْمِتْرُو/الْبَاصْ بدون حرف اضافه در جملهٔ کوتاه.",
+        "pattern": "مدت با يَاخُذْ",
         "vocabulary": [
           {
             "word": "يَاخُذْ",
@@ -921,7 +921,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "إذا توهت، سأل الشرطة.",
         "fa": "اگر گم شدی، از پلیس بپرس.",
         "pronunciation": "idhā twaht, saʾal ish-shurṭa",
-        "pattern": "امر مسیر با فعل بی‌پیشوند: خُذْ، تِنْزِلْ (در گفتار برای «پیاده شو» هم می‌آید)، لِفْ. ترتیب دستور با بَعْدْ + نشانه. ابزار با الْمِتْرُو/الْبَاصْ بدون حرف اضافه در جملهٔ کوتاه.",
+        "pattern": "شرط + امر",
         "vocabulary": [
           {
             "word": "تْوَهْتْ",
@@ -936,7 +936,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الباص الأزرق يروح المركز.",
         "fa": "اتوبوس آبی به مرکز می‌رود.",
         "pronunciation": "il-bāṣ il-azrag yirūḥ il-markaz",
-        "pattern": "امر مسیر با فعل بی‌پیشوند: خُذْ، تِنْزِلْ (در گفتار برای «پیاده شو» هم می‌آید)، لِفْ. ترتیب دستور با بَعْدْ + نشانه. ابزار با الْمِتْرُو/الْبَاصْ بدون حرف اضافه در جملهٔ کوتاه.",
+        "pattern": "اسم + صفت + فعل حرکت",
         "vocabulary": [
           {
             "word": "الْأَزْرَقْ",
@@ -951,7 +951,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعيد؟ لا، عشرة دقايق بس.",
         "fa": "دور است؟ نه، فقط ده دقیقه.",
         "pronunciation": "baʿīd? lā, ʿashara dagāyiq bas",
-        "pattern": "امر مسیر با فعل بی‌پیشوند: خُذْ، تِنْزِلْ (در گفتار برای «پیاده شو» هم می‌آید)، لِفْ. ترتیب دستور با بَعْدْ + نشانه. ابزار با الْمِتْرُو/الْبَاصْ بدون حرف اضافه در جملهٔ کوتاه.",
+        "pattern": "پرسش کوتاه + پاسخ با بَسْ",
         "vocabulary": [
           {
             "word": "بَسْ",
@@ -966,7 +966,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أنا ما أعرف الدرب زين.",
         "fa": "من راه را خوب نمی‌شناسم.",
         "pronunciation": "ana mā aʿraf id-darb zēn",
-        "pattern": "امر مسیر با فعل بی‌پیشوند: خُذْ، تِنْزِلْ (در گفتار برای «پیاده شو» هم می‌آید)، لِفْ. ترتیب دستور با بَعْدْ + نشانه. ابزار با الْمِتْرُو/الْبَاصْ بدون حرف اضافه در جملهٔ کوتاه.",
+        "pattern": "نفی فعل + قید زَيْنْ",
         "vocabulary": [
           {
             "word": "الدَّرْبْ",
@@ -1061,7 +1061,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندي صداع من أمس.",
         "fa": "از دیروز سردرد دارم.",
         "pronunciation": "ʿindī ṣudāʿ min ams",
-        "pattern": "درد با عِنْدِي + اسم: عِنْدِي صُدَاعْ. مدت با مِنْ + زمان. دستور دارو با امر: خُذْ، شُرِبْ، لَا تْرُوحْ. حساسیت با عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
+        "pattern": "عِنْدِي + درد + مِنْ زمان",
         "vocabulary": [
           {
             "word": "صُدَاعْ",
@@ -1076,7 +1076,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أحس بحرارة وتعب.",
         "fa": "تب و خستگی حس می‌کنم.",
         "pronunciation": "aḥiss bi-ḥarāra w taʿab",
-        "pattern": "درد با عِنْدِي + اسم: عِنْدِي صُدَاعْ. مدت با مِنْ + زمان. دستور دارو با امر: خُذْ، شُرِبْ، لَا تْرُوحْ. حساسیت با عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
+        "pattern": "أَحِسْ بِـ + دو اسم",
         "vocabulary": [
           {
             "word": "حَرَارَةْ",
@@ -1091,7 +1091,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا موعد مع الدكتور.",
         "fa": "با دکتر نوبت می‌خواهم.",
         "pronunciation": "abā mawʿid maʿ id-duktūr",
-        "pattern": "درد با عِنْدِي + اسم: عِنْدِي صُدَاعْ. مدت با مِنْ + زمان. دستور دارو با امر: خُذْ، شُرِبْ، لَا تْرُوحْ. حساسیت با عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
+        "pattern": "أَبَا + اسم + مَعَ",
         "vocabulary": [
           {
             "word": "الدُّكْتُورْ",
@@ -1106,7 +1106,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "خذ هذا الدواء مرتين في اليوم.",
         "fa": "این دارو را دو بار در روز بخور.",
         "pronunciation": "khudh hādha id-dawā marratēn fil-yōm",
-        "pattern": "درد با عِنْدِي + اسم: عِنْدِي صُدَاعْ. مدت با مِنْ + زمان. دستور دارو با امر: خُذْ، شُرِبْ، لَا تْرُوحْ. حساسیت با عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
+        "pattern": "امر + تکرار",
         "vocabulary": [
           {
             "word": "الدَّوَاءْ",
@@ -1121,7 +1121,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "شرب ماي كثير وارتاح.",
         "fa": "آب زیاد بخور و استراحت کن.",
         "pronunciation": "shurib māy kithīr w artāḥ",
-        "pattern": "درد با عِنْدِي + اسم: عِنْدِي صُدَاعْ. مدت با مِنْ + زمان. دستور دارو با امر: خُذْ، شُرِبْ، لَا تْرُوحْ. حساسیت با عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
+        "pattern": "دو امر با و",
         "vocabulary": [
           {
             "word": "كِثِيرْ",
@@ -1136,7 +1136,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "لا تروح الشغل باجر.",
         "fa": "فردا نرو سر کار.",
         "pronunciation": "lā trūḥ ish-shughl bāchir",
-        "pattern": "درد با عِنْدِي + اسم: عِنْدِي صُدَاعْ. مدت با مِنْ + زمان. دستور دارو با امر: خُذْ، شُرِبْ، لَا تْرُوحْ. حساسیت با عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
+        "pattern": "نهی با لَا + زمان",
         "vocabulary": [
           {
             "word": "بَاجِرْ",
@@ -1151,7 +1151,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندك حساسية من شي؟",
         "fa": "به چیزی حساسیت داری؟",
         "pronunciation": "ʿindak ḥassāsiyya min shay",
-        "pattern": "درد با عِنْدِي + اسم: عِنْدِي صُدَاعْ. مدت با مِنْ + زمان. دستور دارو با امر: خُذْ، شُرِبْ، لَا تْرُوحْ. حساسیت با عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
+        "pattern": "پرسش با عِنْدَكْ + مِنْ",
         "vocabulary": [
           {
             "word": "حَسَّاسِيَّةْ",
@@ -1166,7 +1166,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعد ثلاثة أيام تراجعني.",
         "fa": "بعد از سه روز دوباره بیا.",
         "pronunciation": "baʿd thalātha ayyām tirājiʿnī",
-        "pattern": "درد با عِنْدِي + اسم: عِنْدِي صُدَاعْ. مدت با مِنْ + زمان. دستور دارو با امر: خُذْ، شُرِبْ، لَا تْرُوحْ. حساسیت با عِنْدَكْ حَسَّاسِيَّةْ مِنْ شَيْ؟",
+        "pattern": "بعد از مدت + امر",
         "vocabulary": [
           {
             "word": "تِرَاجِعْنِي",
@@ -1268,7 +1268,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندي اجتماع الساعة عشرة.",
         "fa": "ساعت ده جلسه دارم.",
         "pronunciation": "ʿindī ijtimaʿ is-sāʿa ʿashara",
-        "pattern": "کار روزانه با حال ساده: أَرُدْ عَلَى الْإِيمَيْلَاتْ. جلسه با عِنْدِي اِجْتِمَاعْ. آیندهٔ کاری با بَـ: بَنْرُوحْ، يِخْلَصْ. گزارش و پروژه اسم‌های کلیدی همین درس‌اند.",
+        "pattern": "عِنْدِي + رویداد + زمان",
         "vocabulary": [
           {
             "word": "اِجْتِمَاعْ",
@@ -1283,7 +1283,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أرد على الإيميلات الصبح.",
         "fa": "صبح به ایمیل‌ها جواب می‌دهم.",
         "pronunciation": "arudd ʿalā il-īmēlāt iṣ-ṣubḥ",
-        "pattern": "کار روزانه با حال ساده: أَرُدْ عَلَى الْإِيمَيْلَاتْ. جلسه با عِنْدِي اِجْتِمَاعْ. آیندهٔ کاری با بَـ: بَنْرُوحْ، يِخْلَصْ. گزارش و پروژه اسم‌های کلیدی همین درس‌اند.",
+        "pattern": "فعل + عَلَى + زمان",
         "vocabulary": [
           {
             "word": "أَرُدْ",
@@ -1298,7 +1298,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "المشروع يخلص الأسبوع الجاي.",
         "fa": "پروژه هفتهٔ آینده تمام می‌شود.",
         "pronunciation": "il-mashrūʿ yikhlaṣ il-usbūʿ il-jāy",
-        "pattern": "کار روزانه با حال ساده: أَرُدْ عَلَى الْإِيمَيْلَاتْ. جلسه با عِنْدِي اِجْتِمَاعْ. آیندهٔ کاری با بَـ: بَنْرُوحْ، يِخْلَصْ. گزارش و پروژه اسم‌های کلیدی همین درس‌اند.",
+        "pattern": "مضارع سوم‌شخص + زمان آینده",
         "vocabulary": [
           {
             "word": "الْمَشْرُوعْ",
@@ -1313,7 +1313,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "زميلي يساعدني في التقرير.",
         "fa": "همکارم در گزارش کمکم می‌کند.",
         "pronunciation": "zamīlī yisāʿidnī fit-tagrīr",
-        "pattern": "کار روزانه با حال ساده: أَرُدْ عَلَى الْإِيمَيْلَاتْ. جلسه با عِنْدِي اِجْتِمَاعْ. آیندهٔ کاری با بَـ: بَنْرُوحْ، يِخْلَصْ. گزارش و پروژه اسم‌های کلیدی همین درس‌اند.",
+        "pattern": "فعل + ضمیر ـنِي",
         "vocabulary": [
           {
             "word": "التَّقْرِيرْ",
@@ -1328,7 +1328,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "المدير طلب تقرير قصير.",
         "fa": "مدیر گزارش کوتاه خواست.",
         "pronunciation": "il-mudīr ṭalab tagrīr gaṣīr",
-        "pattern": "کار روزانه با حال ساده: أَرُدْ عَلَى الْإِيمَيْلَاتْ. جلسه با عِنْدِي اِجْتِمَاعْ. آیندهٔ کاری با بَـ: بَنْرُوحْ، يِخْلَصْ. گزارش و پروژه اسم‌های کلیدی همین درس‌اند.",
+        "pattern": "ماضی + مفعول + صفت",
         "vocabulary": [
           {
             "word": "طَلَبْ",
@@ -1343,7 +1343,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "نشتغل مع بعض زين.",
         "fa": "با هم خوب کار می‌کنیم.",
         "pronunciation": "nishtaghil maʿ baʿaḍ zēn",
-        "pattern": "کار روزانه با حال ساده: أَرُدْ عَلَى الْإِيمَيْلَاتْ. جلسه با عِنْدِي اِجْتِمَاعْ. آیندهٔ کاری با بَـ: بَنْرُوحْ، يِخْلَصْ. گزارش و پروژه اسم‌های کلیدی همین درس‌اند.",
+        "pattern": "مضارع جمع + مَعْ بَعَضْ",
         "vocabulary": [
           {
             "word": "بَعَضْ",
@@ -1358,7 +1358,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعد الاجتماع بنروح الغدا.",
         "fa": "بعد از جلسه ناهار می‌رویم.",
         "pronunciation": "baʿd il-ijtimāʿ banrūḥ il-ghada",
-        "pattern": "کار روزانه با حال ساده: أَرُدْ عَلَى الْإِيمَيْلَاتْ. جلسه با عِنْدِي اِجْتِمَاعْ. آیندهٔ کاری با بَـ: بَنْرُوحْ، يِخْلَصْ. گزارش و پروژه اسم‌های کلیدی همین درس‌اند.",
+        "pattern": "بَعْدْ + اسم + بَنْـ",
         "vocabulary": [
           {
             "word": "بَعْدْ",
@@ -1373,7 +1373,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندي شغل كثير هذا الأسبوع.",
         "fa": "این هفته کار زیاد دارم.",
         "pronunciation": "ʿindī shughl kithīr hādha il-usbūʿ",
-        "pattern": "کار روزانه با حال ساده: أَرُدْ عَلَى الْإِيمَيْلَاتْ. جلسه با عِنْدِي اِجْتِمَاعْ. آیندهٔ کاری با بَـ: بَنْرُوحْ، يِخْلَصْ. گزارش و پروژه اسم‌های کلیدی همین درس‌اند.",
+        "pattern": "عِنْدِي + مقدار + زمان",
         "vocabulary": [
           {
             "word": "الْأُسْبُوعْ",
@@ -1468,7 +1468,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "سجلت في دورة عربي.",
         "fa": "در دورهٔ عربی ثبت‌نام کردم.",
         "pronunciation": "sajjalt fi dawra ʿarabi",
-        "pattern": "ثبت‌نام در گذشته با سَجَّلْتْ و شروع دوره با تِبْدَأْ. سطح با مُسْتَوَايْ + صفت. هدف با أَبَا + فعل: أَبَا أْحَسِّنْ. تعداد و تکرار با عَشَرَةْ كِلْمَاتْ كِلْ يَوْمْ.",
+        "pattern": "ماضی + فِي + دوره",
         "vocabulary": [
           {
             "word": "سَجَّلْتْ",
@@ -1483,7 +1483,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الدورة تبدأ الأسبوع الجاي.",
         "fa": "دوره هفتهٔ آینده شروع می‌شود.",
         "pronunciation": "id-dawra tibda il-usbūʿ il-jāy",
-        "pattern": "ثبت‌نام در گذشته با سَجَّلْتْ و شروع دوره با تِبْدَأْ. سطح با مُسْتَوَايْ + صفت. هدف با أَبَا + فعل: أَبَا أْحَسِّنْ. تعداد و تکرار با عَشَرَةْ كِلْمَاتْ كِلْ يَوْمْ.",
+        "pattern": "مضارع + زمان آینده",
         "vocabulary": [
           {
             "word": "الدَّوْرَةْ",
@@ -1498,7 +1498,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أتعلم قراية وكتابة.",
         "fa": "خواندن و نوشتن یاد می‌گیرم.",
         "pronunciation": "ataʿallam girāya w kitāba",
-        "pattern": "ثبت‌نام در گذشته با سَجَّلْتْ و شروع دوره با تِبْدَأْ. سطح با مُسْتَوَايْ + صفت. هدف با أَبَا + فعل: أَبَا أْحَسِّنْ. تعداد و تکرار با عَشَرَةْ كِلْمَاتْ كِلْ يَوْمْ.",
+        "pattern": "فعل + دو اسم با و",
         "vocabulary": [
           {
             "word": "أَتَعَلَّمْ",
@@ -1513,7 +1513,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "مستواي مب عالي.",
         "fa": "سطحم بالا نیست.",
         "pronunciation": "mustawāy mub ʿāli",
-        "pattern": "ثبت‌نام در گذشته با سَجَّلْتْ و شروع دوره با تِبْدَأْ. سطح با مُسْتَوَايْ + صفت. هدف با أَبَا + فعل: أَبَا أْحَسِّنْ. تعداد و تکرار با عَشَرَةْ كِلْمَاتْ كِلْ يَوْمْ.",
+        "pattern": "ملکیت ـيْ + نفی صفت",
         "vocabulary": [
           {
             "word": "مُسْتَوَايْ",
@@ -1528,7 +1528,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الأستاذ يشرح بسيط.",
         "fa": "استاد ساده توضیح می‌دهد.",
         "pronunciation": "il-ustādh yishraḥ basīṭ",
-        "pattern": "ثبت‌نام در گذشته با سَجَّلْتْ و شروع دوره با تِبْدَأْ. سطح با مُسْتَوَايْ + صفت. هدف با أَبَا + فعل: أَبَا أْحَسِّنْ. تعداد و تکرار با عَشَرَةْ كِلْمَاتْ كِلْ يَوْمْ.",
+        "pattern": "فعل + قید حالت",
         "vocabulary": [
           {
             "word": "يِشْرَحْ",
@@ -1543,7 +1543,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندي امتحان بعد شهر.",
         "fa": "بعد از یک ماه امتحان دارم.",
         "pronunciation": "ʿindī imtiḥān baʿd shahr",
-        "pattern": "ثبت‌نام در گذشته با سَجَّلْتْ و شروع دوره با تِبْدَأْ. سطح با مُسْتَوَايْ + صفت. هدف با أَبَا + فعل: أَبَا أْحَسِّنْ. تعداد و تکرار با عَشَرَةْ كِلْمَاتْ كِلْ يَوْمْ.",
+        "pattern": "عِنْدِي + رویداد + بَعْدْ",
         "vocabulary": [
           {
             "word": "اِمْتِحَانْ",
@@ -1558,7 +1558,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أحفظ عشرة كلمات كل يوم.",
         "fa": "هر روز ده کلمه حفظ می‌کنم.",
         "pronunciation": "aḥfaẓ ʿashara kilmāt kil yōm",
-        "pattern": "ثبت‌نام در گذشته با سَجَّلْتْ و شروع دوره با تِبْدَأْ. سطح با مُسْتَوَايْ + صفت. هدف با أَبَا + فعل: أَبَا أْحَسِّنْ. تعداد و تکرار با عَشَرَةْ كِلْمَاتْ كِلْ يَوْمْ.",
+        "pattern": "فعل + عدد + تکرار",
         "vocabulary": [
           {
             "word": "أَحْفَظْ",
@@ -1573,7 +1573,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا أحسن النطق.",
         "fa": "می‌خواهم تلفظ را بهتر کنم.",
         "pronunciation": "abā aḥassin in-nuṭq",
-        "pattern": "ثبت‌نام در گذشته با سَجَّلْتْ و شروع دوره با تِبْدَأْ. سطح با مُسْتَوَايْ + صفت. هدف با أَبَا + فعل: أَبَا أْحَسِّنْ. تعداد و تکرار با عَشَرَةْ كِلْمَاتْ كِلْ يَوْمْ.",
+        "pattern": "أَبَا + مضارع + مفعول",
         "vocabulary": [
           {
             "word": "النُّطْقْ",
@@ -1683,7 +1683,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "شريت جوتي بس ما ناسبني.",
         "fa": "کفشی خریدم ولی اندازه نشد.",
         "pronunciation": "shirīt jūti bas mā nāsabnī",
-        "pattern": "تعویض با أَبَا أْبَدِّلْ. مقایسه با أَرْخَصْ/أَغْلَى مِنْ. موجودی با مُب مَوجُودَةْ. بازگشت پول با أَرْجِعْ الْفَلُوسْ. فاکتور با عِنْدَكْ فَاتُورَةْ؟",
+        "pattern": "ماضی + بَسْ + نفی",
         "vocabulary": [
           {
             "word": "جُوتِي",
@@ -1698,7 +1698,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا أبدل بمقاس أكبر.",
         "fa": "می‌خواهم با سایز بزرگ‌تر عوض کنم.",
         "pronunciation": "abā abdil bimaqās akbar",
-        "pattern": "تعویض با أَبَا أْبَدِّلْ. مقایسه با أَرْخَصْ/أَغْلَى مِنْ. موجودی با مُب مَوجُودَةْ. بازگشت پول با أَرْجِعْ الْفَلُوسْ. فاکتور با عِنْدَكْ فَاتُورَةْ؟",
+        "pattern": "أَبَا + فعل + بـِ مقایسه",
         "vocabulary": [
           {
             "word": "أْبَدِّلْ",
@@ -1713,7 +1713,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندك فاتورة؟",
         "fa": "فاکتور داری؟",
         "pronunciation": "ʿindak fātūra",
-        "pattern": "تعویض با أَبَا أْبَدِّلْ. مقایسه با أَرْخَصْ/أَغْلَى مِنْ. موجودی با مُب مَوجُودَةْ. بازگشت پول با أَرْجِعْ الْفَلُوسْ. فاکتور با عِنْدَكْ فَاتُورَةْ؟",
+        "pattern": "پرسش با عِنْدَكْ",
         "vocabulary": [
           {
             "word": "فَاتُورَةْ",
@@ -1728,7 +1728,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "هذا أرخص من الأول.",
         "fa": "این از اولی ارزان‌تر است.",
         "pronunciation": "hādha arkhaṣ min il-awwal",
-        "pattern": "تعویض با أَبَا أْبَدِّلْ. مقایسه با أَرْخَصْ/أَغْلَى مِنْ. موجودی با مُب مَوجُودَةْ. بازگشت پول با أَرْجِعْ الْفَلُوسْ. فاکتور با عِنْدَكْ فَاتُورَةْ؟",
+        "pattern": "مقایسه با أَرْخَصْ مِنْ",
         "vocabulary": [
           {
             "word": "أَرْخَصْ",
@@ -1743,7 +1743,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أرجع الفلوس بس.",
         "fa": "فقط پول را پس بده.",
         "pronunciation": "arjiʿ il-flūs bas",
-        "pattern": "تعویض با أَبَا أْبَدِّلْ. مقایسه با أَرْخَصْ/أَغْلَى مِنْ. موجودی با مُب مَوجُودَةْ. بازگشت پول با أَرْجِعْ الْفَلُوسْ. فاکتور با عِنْدَكْ فَاتُورَةْ؟",
+        "pattern": "امر + بَسْ برای محدود کردن",
         "vocabulary": [
           {
             "word": "الْفَلُوسْ",
@@ -1758,7 +1758,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "البضاعة مب موجودة الحين.",
         "fa": "کالا الان موجود نیست.",
         "pronunciation": "il-biḍāʿa mub mawjūda il-ḥīn",
-        "pattern": "تعویض با أَبَا أْبَدِّلْ. مقایسه با أَرْخَصْ/أَغْلَى مِنْ. موجودی با مُب مَوجُودَةْ. بازگشت پول با أَرْجِعْ الْفَلُوسْ. فاکتور با عِنْدَكْ فَاتُورَةْ؟",
+        "pattern": "نفی وجود با مُب",
         "vocabulary": [
           {
             "word": "الْبِضَاعَةْ",
@@ -1773,7 +1773,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "باجر تجي البضاعة الجديدة.",
         "fa": "فردا کالای جدید می‌آید.",
         "pronunciation": "bāchir tijī il-biḍāʿa il-jadīda",
-        "pattern": "تعویض با أَبَا أْبَدِّلْ. مقایسه با أَرْخَصْ/أَغْلَى مِنْ. موجودی با مُب مَوجُودَةْ. بازگشت پول با أَرْجِعْ الْفَلُوسْ. فاکتور با عِنْدَكْ فَاتُورَةْ؟",
+        "pattern": "زمان + فعل + فاعل مؤخر",
         "vocabulary": [
           {
             "word": "الْجَدِيدَةْ",
@@ -1788,7 +1788,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أبا نفس اللون.",
         "fa": "همان رنگ را می‌خواهم.",
         "pronunciation": "abā nafs il-lōn",
-        "pattern": "تعویض با أَبَا أْبَدِّلْ. مقایسه با أَرْخَصْ/أَغْلَى مِنْ. موجودی با مُب مَوجُودَةْ. بازگشت پول با أَرْجِعْ الْفَلُوسْ. فاکتور با عِنْدَكْ فَاتُورَةْ؟",
+        "pattern": "أَبَا + نَفْسْ + اسم",
         "vocabulary": [
           {
             "word": "اللَّوْنْ",
@@ -1883,7 +1883,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الجو بارد في الجبل.",
         "fa": "هوا در کوه سرد است.",
         "pronunciation": "il-jō bārid fil-jabal",
-        "pattern": "توصیف آب‌وهوا با جملهٔ اسمی: الْجَوْ بَارِدْ. دما با تِوصِلْ + عدد. شرط با إِذَا مَا ... . بهترین/بدترین با أَحْسَنْ/أَسْوَأْ. فصل‌ها با فِي الصَّيْفْ/الشِّتَاءْ.",
+        "pattern": "اسم + صفت + مکان",
         "vocabulary": [
           {
             "word": "بَارِدْ",
@@ -1898,7 +1898,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بنروح الوادي إذا ما نزل مطر.",
         "fa": "اگر باران نیاید به دره می‌رویم.",
         "pronunciation": "binrūḥ il-wādi idhā mā nizil maṭar",
-        "pattern": "توصیف آب‌وهوا با جملهٔ اسمی: الْجَوْ بَارِدْ. دما با تِوصِلْ + عدد. شرط با إِذَا مَا ... . بهترین/بدترین با أَحْسَنْ/أَسْوَأْ. فصل‌ها با فِي الصَّيْفْ/الشِّتَاءْ.",
+        "pattern": "شرط منفی با إِذَا مَا",
         "vocabulary": [
           {
             "word": "الْوَادِي",
@@ -1913,7 +1913,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الحرارة توصل أربعين.",
         "fa": "دما به چهل می‌رسد.",
         "pronunciation": "il-ḥarāra tiwṣil arbaʿīn",
-        "pattern": "توصیف آب‌وهوا با جملهٔ اسمی: الْجَوْ بَارِدْ. دما با تِوصِلْ + عدد. شرط با إِذَا مَا ... . بهترین/بدترین با أَحْسَنْ/أَسْوَأْ. فصل‌ها با فِي الصَّيْفْ/الشِّتَاءْ.",
+        "pattern": "فعل + عدد",
         "vocabulary": [
           {
             "word": "تِوصِلْ",
@@ -1928,7 +1928,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "نحتاج ماي كثير في الصيف.",
         "fa": "تابستان آب زیاد لازم داریم.",
         "pronunciation": "niḥtāj māy kithīr fiṣ-ṣēf",
-        "pattern": "توصیف آب‌وهوا با جملهٔ اسمی: الْجَوْ بَارِدْ. دما با تِوصِلْ + عدد. شرط با إِذَا مَا ... . بهترین/بدترین با أَحْسَنْ/أَسْوَأْ. فصل‌ها با فِي الصَّيْفْ/الشِّتَاءْ.",
+        "pattern": "فعل + مقدار + فصل",
         "vocabulary": [
           {
             "word": "الصَّيْفْ",
@@ -1943,7 +1943,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الرياح قوية اليوم.",
         "fa": "امروز باد شدید است.",
         "pronunciation": "ir-riyāḥ gawiyya il-yōm",
-        "pattern": "توصیف آب‌وهوا با جملهٔ اسمی: الْجَوْ بَارِدْ. دما با تِوصِلْ + عدد. شرط با إِذَا مَا ... . بهترین/بدترین با أَحْسَنْ/أَسْوَأْ. فصل‌ها با فِي الصَّيْفْ/الشِّتَاءْ.",
+        "pattern": "اسم جمع + صفت + زمان",
         "vocabulary": [
           {
             "word": "الرِّيَاحْ",
@@ -1958,7 +1958,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أحسن وقت للرحلة الشتاء.",
         "fa": "بهترین وقت سفر زمستان است.",
         "pronunciation": "aḥsan wagt lir-riḥla ish-shitā",
-        "pattern": "توصیف آب‌وهوا با جملهٔ اسمی: الْجَوْ بَارِدْ. دما با تِوصِلْ + عدد. شرط با إِذَا مَا ... . بهترین/بدترین با أَحْسَنْ/أَسْوَأْ. فصل‌ها با فِي الصَّيْفْ/الشِّتَاءْ.",
+        "pattern": "تفضیل + لِـ + زمان",
         "vocabulary": [
           {
             "word": "أَحْسَنْ",
@@ -1973,7 +1973,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "المطر يبدأ في نوفمبر.",
         "fa": "باران در نوامبر شروع می‌شود.",
         "pronunciation": "il-maṭar yibda fi Nūfambar",
-        "pattern": "توصیف آب‌وهوا با جملهٔ اسمی: الْجَوْ بَارِدْ. دما با تِوصِلْ + عدد. شرط با إِذَا مَا ... . بهترین/بدترین با أَحْسَنْ/أَسْوَأْ. فصل‌ها با فِي الصَّيْفْ/الشِّتَاءْ.",
+        "pattern": "فعل + فِي + ماه",
         "vocabulary": [
           {
             "word": "نُوفَمْبَرْ",
@@ -1988,7 +1988,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بنقعد في الخيمة إذا كان بارد.",
         "fa": "اگر سرد باشد در چادر می‌نشینیم.",
         "pronunciation": "binqaʿud fil-khēma idhā kān bārid",
-        "pattern": "توصیف آب‌وهوا با جملهٔ اسمی: الْجَوْ بَارِدْ. دما با تِوصِلْ + عدد. شرط با إِذَا مَا ... . بهترین/بدترین با أَحْسَنْ/أَسْوَأْ. فصل‌ها با فِي الصَّيْفْ/الشِّتَاءْ.",
+        "pattern": "شرط با إِذَا كَانْ + مکان",
         "vocabulary": [
           {
             "word": "الْخَيْمَةْ",
@@ -2084,7 +2084,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ألعب كورة مع أصحابي.",
         "fa": "با دوستانم فوتبال بازی می‌کنم.",
         "pronunciation": "alʿab kūra maʿ aṣḥābi",
-        "pattern": "عادت ورزشی با أَلْعَبْ/أَتْمَرَّنْ + بسامد. دعوت با تِبَا نْرُوحْ. ترجیح با أُحِبْ ... بَسْ مَا أُحِبْ. قرار با نِلْتَقِي جُدَّامْ + جا.",
+        "pattern": "فعل + مَعْ + ملکیت",
         "vocabulary": [
           {
             "word": "كُورَةْ",
@@ -2099,7 +2099,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أتمرن في النادي مرتين.",
         "fa": "هفته‌ای دو بار در باشگاه تمرین می‌کنم.",
         "pronunciation": "atmarran fin-nādi marratēn",
-        "pattern": "عادت ورزشی با أَلْعَبْ/أَتْمَرَّنْ + بسامد. دعوت با تِبَا نْرُوحْ. ترجیح با أُحِبْ ... بَسْ مَا أُحِبْ. قرار با نِلْتَقِي جُدَّامْ + جا.",
+        "pattern": "فعل + مکان + تکرار",
         "vocabulary": [
           {
             "word": "أَتْمَرَّنْ",
@@ -2114,7 +2114,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تبا نروح السينما؟",
         "fa": "می‌خواهی برویم سینما؟",
         "pronunciation": "tibā nrūḥ is-sīnimā",
-        "pattern": "عادت ورزشی با أَلْعَبْ/أَتْمَرَّنْ + بسامد. دعوت با تِبَا نْرُوحْ. ترجیح با أُحِبْ ... بَسْ مَا أُحِبْ. قرار با نِلْتَقِي جُدَّامْ + جا.",
+        "pattern": "پیشنهاد با تِبَا + مضارع جمع",
         "vocabulary": [
           {
             "word": "السِّينِمَا",
@@ -2129,7 +2129,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الفيلم يبدأ الساعة ثمان.",
         "fa": "فیلم ساعت هشت شروع می‌شود.",
         "pronunciation": "il-fīlm yibda is-sāʿa thamān",
-        "pattern": "عادت ورزشی با أَلْعَبْ/أَتْمَرَّنْ + بسامد. دعوت با تِبَا نْرُوحْ. ترجیح با أُحِبْ ... بَسْ مَا أُحِبْ. قرار با نِلْتَقِي جُدَّامْ + جا.",
+        "pattern": "فعل + ساعت",
         "vocabulary": [
           {
             "word": "الْفِيلْمْ",
@@ -2144,7 +2144,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "نلتقي جدام الباب.",
         "fa": "جلوی در همدیگر را می‌بینیم.",
         "pronunciation": "niltaqī juddām il-bāb",
-        "pattern": "عادت ورزشی با أَلْعَبْ/أَتْمَرَّنْ + بسامد. دعوت با تِبَا نْرُوحْ. ترجیح با أُحِبْ ... بَسْ مَا أُحِبْ. قرار با نِلْتَقِي جُدَّامْ + جا.",
+        "pattern": "فعل + جُدَّامْ",
         "vocabulary": [
           {
             "word": "جُدَّامْ",
@@ -2159,7 +2159,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أحب ألعب بس ما أحب أتفرج.",
         "fa": "دوست دارم بازی کنم ولی دوست ندارم تماشا کنم.",
         "pronunciation": "uḥibb alʿab bas mā uḥibb atfarraj",
-        "pattern": "عادت ورزشی با أَلْعَبْ/أَتْمَرَّنْ + بسامد. دعوت با تِبَا نْرُوحْ. ترجیح با أُحِبْ ... بَسْ مَا أُحِبْ. قرار با نِلْتَقِي جُدَّامْ + جا.",
+        "pattern": "تقابل با بَسْ + نفی",
         "vocabulary": [
           {
             "word": "أَتْفَرَّجْ",
@@ -2174,7 +2174,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "عندنا فريق في الشغل.",
         "fa": "در محل کار تیم داریم.",
         "pronunciation": "ʿindana farīq ish-shughl",
-        "pattern": "عادت ورزشی با أَلْعَبْ/أَتْمَرَّنْ + بسامد. دعوت با تِبَا نْرُوحْ. ترجیح با أُحِبْ ... بَسْ مَا أُحِبْ. قرار با نِلْتَقِي جُدَّامْ + جا.",
+        "pattern": "عِنْدَنَا + اسم + مکان",
         "vocabulary": [
           {
             "word": "فَرِيقْ",
@@ -2189,7 +2189,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعد المباراة بنروح العشا.",
         "fa": "بعد از مسابقه شام می‌رویم.",
         "pronunciation": "baʿd il-mubārā banrūḥ il-ʿasha",
-        "pattern": "عادت ورزشی با أَلْعَبْ/أَتْمَرَّنْ + بسامد. دعوت با تِبَا نْرُوحْ. ترجیح با أُحِبْ ... بَسْ مَا أُحِبْ. قرار با نِلْتَقِي جُدَّامْ + جا.",
+        "pattern": "بَعْدْ + رویداد + بَنْـ",
         "vocabulary": [
           {
             "word": "الْمُبَارَاةْ",
@@ -2285,7 +2285,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أرسل لك رسالة الحين.",
         "fa": "الان برایت پیام می‌فرستم.",
         "pronunciation": "arsil lak risāla il-ḥīn",
-        "pattern": "فرستادن با أَرْسَلْ، بارگذاری با أَرْفَعْ، رسیدن ایمیل با يِوْصَلْنِي. مشکل با الْبَطَّارِيَةْ خَلَصْ و الْإِنْتَرْنِتْ بَطِيءْ. درخواست با مُمْكِنْ تْصَوِّرْ؟",
+        "pattern": "فعل + لَكْ + زمان",
         "vocabulary": [
           {
             "word": "أَرْسَلْ",
@@ -2300,7 +2300,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الإنترنت بطيء اليوم.",
         "fa": "اینترنت امروز کند است.",
         "pronunciation": "il-intarnit baṭīʾ il-yōm",
-        "pattern": "فرستادن با أَرْسَلْ، بارگذاری با أَرْفَعْ، رسیدن ایمیل با يِوْصَلْنِي. مشکل با الْبَطَّارِيَةْ خَلَصْ و الْإِنْتَرْنِتْ بَطِيءْ. درخواست با مُمْكِنْ تْصَوِّرْ؟",
+        "pattern": "اسم + صفت + زمان",
         "vocabulary": [
           {
             "word": "الْإِنْتَرْنِتْ",
@@ -2315,7 +2315,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "البطارية خلص.",
         "fa": "باتری تمام شد.",
         "pronunciation": "il-baṭṭāriya khalaṣ",
-        "pattern": "فرستادن با أَرْسَلْ، بارگذاری با أَرْفَعْ، رسیدن ایمیل با يِوْصَلْنِي. مشکل با الْبَطَّارِيَةْ خَلَصْ و الْإِنْتَرْنِتْ بَطِيءْ. درخواست با مُمْكِنْ تْصَوِّرْ؟",
+        "pattern": "جملهٔ اسمی: تمام شدن",
         "vocabulary": [
           {
             "word": "الْبَطَّارِيَةْ",
@@ -2330,7 +2330,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أرفع الصورة على الجهاز.",
         "fa": "عکس را روی دستگاه بارگذاری می‌کنم.",
         "pronunciation": "arfaʿ iṣ-ṣūra ʿalā il-jihāz",
-        "pattern": "فرستادن با أَرْسَلْ، بارگذاری با أَرْفَعْ، رسیدن ایمیل با يِوْصَلْنِي. مشکل با الْبَطَّارِيَةْ خَلَصْ و الْإِنْتَرْنِتْ بَطِيءْ. درخواست با مُمْكِنْ تْصَوِّرْ؟",
+        "pattern": "فعل + عَلَى + مکان",
         "vocabulary": [
           {
             "word": "أَرْفَعْ",
@@ -2345,7 +2345,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ما يوصلني الإيميل.",
         "fa": "ایمیل به من نمی‌رسد.",
         "pronunciation": "mā yiwṣalnī il-īmēl",
-        "pattern": "فرستادن با أَرْسَلْ، بارگذاری با أَرْفَعْ، رسیدن ایمیل با يِوْصَلْنِي. مشکل با الْبَطَّارِيَةْ خَلَصْ و الْإِنْتَرْنِتْ بَطِيءْ. درخواست با مُمْكِنْ تْصَوِّرْ؟",
+        "pattern": "نفی + ضمیر ـنِي + فاعل مؤخر",
         "vocabulary": [
           {
             "word": "يِوْصَلْنِي",
@@ -2360,7 +2360,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "رقمي في الملف.",
         "fa": "شماره‌ام در فایل است.",
         "pronunciation": "ragmī fil-milaf",
-        "pattern": "فرستادن با أَرْسَلْ، بارگذاری با أَرْفَعْ، رسیدن ایمیل با يِوْصَلْنِي. مشکل با الْبَطَّارِيَةْ خَلَصْ و الْإِنْتَرْنِتْ بَطِيءْ. درخواست با مُمْكِنْ تْصَوِّرْ؟",
+        "pattern": "ملکیت ـِي + فِي",
         "vocabulary": [
           {
             "word": "الْمِلَفْ",
@@ -2375,7 +2375,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ممكن تصور الشاشة؟",
         "fa": "می‌شود از صفحه عکس بگیری؟",
         "pronunciation": "mumkin tiṣawwir ish-shāsha",
-        "pattern": "فرستادن با أَرْسَلْ، بارگذاری با أَرْفَعْ، رسیدن ایمیل با يِوْصَلْنِي. مشکل با الْبَطَّارِيَةْ خَلَصْ و الْإِنْتَرْنِتْ بَطِيءْ. درخواست با مُمْكِنْ تْصَوِّرْ؟",
+        "pattern": "درخواست با مُمْكِنْ",
         "vocabulary": [
           {
             "word": "الشَّاشَةْ",
@@ -2390,7 +2390,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "بعد ما ترسل، اتصل بي.",
         "fa": "بعد از اینکه فرستادی، با من تماس بگیر.",
         "pronunciation": "baʿd mā tirsil, ittaṣil bī",
-        "pattern": "فرستادن با أَرْسَلْ، بارگذاری با أَرْفَعْ، رسیدن ایمیل با يِوْصَلْنِي. مشکل با الْبَطَّارِيَةْ خَلَصْ و الْإِنْتَرْنِتْ بَطِيءْ. درخواست با مُمْكِنْ تْصَوِّرْ؟",
+        "pattern": "بَعْدْ مَا + امر",
         "vocabulary": [
           {
             "word": "اتَّصِلْ",
@@ -2486,7 +2486,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ما رحت أمس لأنني كنت تعبان.",
         "fa": "دیروز نرفتم چون خسته بودم.",
         "pronunciation": "mā ruḥt ams liʾannanī kunt taʿbān",
-        "pattern": "پیوند علت با لِأَنَّنِي/عَشَانْ، تضاد با بَسْ. نفی گذشته مَا رُحْتْ و نفی آینده مَا بَسِیرْ. جمع فاعل با فعل جمع: الرِّجَالْ يِشْتَغِلُوا. مقایسه با أَحْسَنْ مِنْ. نسبت با كِلْمَا ... أَكْثَرْ.",
+        "pattern": "نفی ماضی + لِأَنَّنِي",
         "vocabulary": [
           {
             "word": "لِأَنَّنِي",
@@ -2501,7 +2501,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "ما بسير باجر عشان عندي امتحان.",
         "fa": "فردا نمی‌روم چون امتحان دارم.",
         "pronunciation": "mā basīr bāchir ʿashān ʿindī imtiḥān",
-        "pattern": "پیوند علت با لِأَنَّنِي/عَشَانْ، تضاد با بَسْ. نفی گذشته مَا رُحْتْ و نفی آینده مَا بَسِیرْ. جمع فاعل با فعل جمع: الرِّجَالْ يِشْتَغِلُوا. مقایسه با أَحْسَنْ مِنْ. نسبت با كِلْمَا ... أَكْثَرْ.",
+        "pattern": "نفی آینده + عَشَانْ علت",
         "vocabulary": [
           {
             "word": "عَشَانْ",
@@ -2516,7 +2516,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "القهوة حارة بس حلوة.",
         "fa": "قهوه داغ است ولی خوشمزه است.",
         "pronunciation": "il-gahwa ḥārra bas ḥilwa",
-        "pattern": "پیوند علت با لِأَنَّنِي/عَشَانْ، تضاد با بَسْ. نفی گذشته مَا رُحْتْ و نفی آینده مَا بَسِیرْ. جمع فاعل با فعل جمع: الرِّجَالْ يِشْتَغِلُوا. مقایسه با أَحْسَنْ مِنْ. نسبت با كِلْمَا ... أَكْثَرْ.",
+        "pattern": "تقابل دو صفت با بَسْ",
         "vocabulary": [
           {
             "word": "حَارَّةْ",
@@ -2531,7 +2531,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "الرجال يشتغلوا في المكتب.",
         "fa": "مردها در دفتر کار می‌کنند.",
         "pronunciation": "ir-rijāl yishtaghilū fil-maktab",
-        "pattern": "پیوند علت با لِأَنَّنِي/عَشَانْ، تضاد با بَسْ. نفی گذشته مَا رُحْتْ و نفی آینده مَا بَسِیرْ. جمع فاعل با فعل جمع: الرِّجَالْ يِشْتَغِلُوا. مقایسه با أَحْسَنْ مِنْ. نسبت با كِلْمَا ... أَكْثَرْ.",
+        "pattern": "جمع مذکر با ـوا",
         "vocabulary": [
           {
             "word": "الرِّجَالْ",
@@ -2546,7 +2546,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "البنات يدرسوا العربي.",
         "fa": "دخترها عربی می‌خوانند.",
         "pronunciation": "il-banāt yidrusū il-ʿarabi",
-        "pattern": "پیوند علت با لِأَنَّنِي/عَشَانْ، تضاد با بَسْ. نفی گذشته مَا رُحْتْ و نفی آینده مَا بَسِیرْ. جمع فاعل با فعل جمع: الرِّجَالْ يِشْتَغِلُوا. مقایسه با أَحْسَنْ مِنْ. نسبت با كِلْمَا ... أَكْثَرْ.",
+        "pattern": "جمع مؤنث با ـوا",
         "vocabulary": [
           {
             "word": "الْبَنَاتْ",
@@ -2561,7 +2561,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "هذا الكتاب أحسن من ذاك.",
         "fa": "این کتاب از آن یکی بهتر است.",
         "pronunciation": "hādha il-kitāb aḥsan min dhāk",
-        "pattern": "پیوند علت با لِأَنَّنِي/عَشَانْ، تضاد با بَسْ. نفی گذشته مَا رُحْتْ و نفی آینده مَا بَسِیرْ. جمع فاعل با فعل جمع: الرِّجَالْ يِشْتَغِلُوا. مقایسه با أَحْسَنْ مِنْ. نسبت با كِلْمَا ... أَكْثَرْ.",
+        "pattern": "مقایسه با أَحْسَنْ مِنْ",
         "vocabulary": [
           {
             "word": "أَحْسَنْ",
@@ -2576,7 +2576,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "كلما تتكلم كثير، تتعلم أكثر.",
         "fa": "هرچه بیشتر حرف بزنی، بیشتر یاد می‌گیری.",
         "pronunciation": "kilmā titkallam kithīr, titʿallam akthar",
-        "pattern": "پیوند علت با لِأَنَّنِي/عَشَانْ، تضاد با بَسْ. نفی گذشته مَا رُحْتْ و نفی آینده مَا بَسِیرْ. جمع فاعل با فعل جمع: الرِّجَالْ يِشْتَغِلُوا. مقایسه با أَحْسَنْ مِنْ. نسبت با كِلْمَا ... أَكْثَرْ.",
+        "pattern": "تناسب با كِلْمَا ... كِلْمَا",
         "vocabulary": [
           {
             "word": "كِلْمَا",
@@ -2591,7 +2591,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "لا تتأخر ولا تستعجل.",
         "fa": "نه دیر کن و نه عجله کن.",
         "pronunciation": "lā titʾakhkhar wa lā tistaʿjil",
-        "pattern": "پیوند علت با لِأَنَّنِي/عَشَانْ، تضاد با بَسْ. نفی گذشته مَا رُحْتْ و نفی آینده مَا بَسِیرْ. جمع فاعل با فعل جمع: الرِّجَالْ يِشْتَغِلُوا. مقایسه با أَحْسَنْ مِنْ. نسبت با كِلْمَا ... أَكْثَرْ.",
+        "pattern": "دو نهی با وَلَا",
         "vocabulary": [
           {
             "word": "تِسْتَعْجِلْ",
@@ -2686,7 +2686,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "أهلا، أنا سعيد، أشتغل في شركة في دبي.",
         "fa": "سلام، من سعیدم، در شرکتی در دبی کار می‌کنم.",
         "pronunciation": "ahlan, ana saʿīd, ashtaghil fi sharika fi Dubay",
-        "pattern": "این درس الگوهای A2 را پیوند می‌دهد: گذشتهٔ روایی، آیندهٔ بَـ، شرط، دعوت و قرار. پیوندها: بَعْدْ، بَسْ، إِذَا، لِأَنَّ. توافق پایانی (روز، ساعت، جا) باید در بازگویی بدون تناقض باشد.",
+        "pattern": "معرفی + شغل + مکان",
         "vocabulary": [
           {
             "word": "أَشْتَغِلْ",
@@ -2701,7 +2701,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تشرفنا، أنا نورة، أدرس العربي.",
         "fa": "افتخار کردیم، من نوردهام، عربی می‌خوانم.",
         "pronunciation": "tisharrafnā, ana Nūra, adrus il-ʿarabi",
-        "pattern": "این درس الگوهای A2 را پیوند می‌دهد: گذشتهٔ روایی، آیندهٔ بَـ، شرط، دعوت و قرار. پیوندها: بَعْدْ، بَسْ، إِذَا، لِأَنَّ. توافق پایانی (روز، ساعت، جا) باید در بازگویی بدون تناقض باشد.",
+        "pattern": "پاسخ تعارف + مشغولیت",
         "vocabulary": [
           {
             "word": "أَدْرُسْ",
@@ -2716,7 +2716,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "شو سويت في العطلة؟",
         "fa": "در تعطیلات چه کردی؟",
         "pronunciation": "shū sawwīt fil-ʿuṭla",
-        "pattern": "این درس الگوهای A2 را پیوند می‌دهد: گذشتهٔ روایی، آیندهٔ بَـ، شرط، دعوت و قرار. پیوندها: بَعْدْ، بَسْ، إِذَا، لِأَنَّ. توافق پایانی (روز، ساعت، جا) باید در بازگویی بدون تناقض باشد.",
+        "pattern": "پرسش ماضی با شُو",
         "vocabulary": [
           {
             "word": "الْعُطْلَةْ",
@@ -2731,7 +2731,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "رحت الجبل مع العايلة، وكان الجو زين.",
         "fa": "با خانواده رفتم کوه و هوا خوب بود.",
         "pronunciation": "ruḥt il-jabal maʿ il-ʿāyla, w kān il-jō zēn",
-        "pattern": "این درس الگوهای A2 را پیوند می‌دهد: گذشتهٔ روایی، آیندهٔ بَـ، شرط، دعوت و قرار. پیوندها: بَعْدْ، بَسْ، إِذَا، لِأَنَّ. توافق پایانی (روز، ساعت، جا) باید در بازگویی بدون تناقض باشد.",
+        "pattern": "ماضی + و + كَانْ",
         "vocabulary": [
           {
             "word": "الْعَايْلَةْ",
@@ -2746,7 +2746,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "باجر عندي اجتماع، بس بعد بكرة فاضي.",
         "fa": "فردا جلسه دارم ولی پس‌فردا آزادم.",
         "pronunciation": "bāchir ʿindī ijtimaʿ, bas baʿd bukra fāḍī",
-        "pattern": "این درس الگوهای A2 را پیوند می‌دهد: گذشتهٔ روایی، آیندهٔ بَـ، شرط، دعوت و قرار. پیوندها: بَعْدْ، بَسْ، إِذَا، لِأَنَّ. توافق پایانی (روز، ساعت، جا) باید در بازگویی بدون تناقض باشد.",
+        "pattern": "تقابل زمان با بَسْ",
         "vocabulary": [
           {
             "word": "فَاضِي",
@@ -2761,7 +2761,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "زين، بنتلاقى الجمعة الساعة ستة في القهوة.",
         "fa": "خوب، جمعه ساعت شش در کافه می‌بینیم.",
         "pronunciation": "zēn, bintilāga il-jumʿa is-sāʿa sitta fil-gahwa",
-        "pattern": "این درس الگوهای A2 را پیوند می‌دهد: گذشتهٔ روایی، آیندهٔ بَـ، شرط، دعوت و قرار. پیوندها: بَعْدْ، بَسْ، إِذَا، لِأَنَّ. توافق پایانی (روز، ساعت، جا) باید در بازگویی بدون تناقض باشد.",
+        "pattern": "موافقت + قرار کامل",
         "vocabulary": [
           {
             "word": "بِنْتِلَاقَى",
@@ -2776,7 +2776,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "موعدنا ثابت، بخبرك إذا تغير شي.",
         "fa": "قرارمان ثابت است، اگر چیزی عوض شد خبرت می‌کنم.",
         "pronunciation": "mawʿidna thābit, bakhbirk idhā taghayyar shay",
-        "pattern": "این درس الگوهای A2 را پیوند می‌دهد: گذشتهٔ روایی، آیندهٔ بَـ، شرط، دعوت و قرار. پیوندها: بَعْدْ، بَسْ، إِذَا، لِأَنَّ. توافق پایانی (روز، ساعت، جا) باید در بازگویی بدون تناقض باشد.",
+        "pattern": "تأکید + شرط",
         "vocabulary": [
           {
             "word": "ثَابِتْ",
@@ -2791,7 +2791,7 @@ export const ARABIC_A2_CONTENT: Readonly<Record<string, Pick<ArabicLesson, 'titl
         "arPlain": "تشرفنا، في أمان الله.",
         "fa": "افتخار کردیم، در امان خدا.",
         "pronunciation": "tisharrafnā, fi amān Allāh",
-        "pattern": "این درس الگوهای A2 را پیوند می‌دهد: گذشتهٔ روایی، آیندهٔ بَـ، شرط، دعوت و قرار. پیوندها: بَعْدْ، بَسْ، إِذَا، لِأَنَّ. توافق پایانی (روز، ساعت، جا) باید در بازگویی بدون تناقض باشد.",
+        "pattern": "تعارف + عبارت خداحافظی",
         "vocabulary": [
           {
             "word": "تِشَرَّفْنَا",

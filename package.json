@@ -114,6 +114,7 @@
     "build:arabic-c1-practice": "node scripts/build-arabic-c1-practice.cjs",
     "build:iraqi-prea1-cefr": "node scripts/build-iraqi-prea1-cefr.cjs",
     "build:arabic-c1-cefr": "node scripts/build-arabic-c1-cefr.cjs",
+    "validate:arabic-structure": "node scripts/verify-arabic-structure.cjs",
     "validate:arabic-c1": "node scripts/verify-arabic-c1.cjs",
     "validate:arabic-c1-cefr": "node scripts/verify-arabic-c1-cefr.cjs",
     "validate:chat-media": "node scripts/verify-chat-media.cjs"
