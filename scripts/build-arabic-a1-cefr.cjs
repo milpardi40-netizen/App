@@ -149,6 +149,7 @@ function track({ id, language, variety, lessons, metrics, skills, production, ba
       sentences: metrics.sentences,
       sentencesPerLesson: metrics.sentences / metrics.lessons,
       dialogueTurns: metrics.dialogueTurns,
+      dialogueTransliteratedTurns: lessons.flatMap((l) => l.dialogue || []).filter((turn) => turn.pronunciation && !/[\u0600-\u06ff]/.test(turn.pronunciation)).length,
       authoredChecks: metrics.checks,
       checksBySkill: metrics.checksBySkill,
       independentSkillTasks: skills.total,

@@ -59,11 +59,19 @@ for (const track of alignment.tracks) {
   for (const lesson of source.lessons) {
     assert.equal(lesson.sentences.length, 8, `${lesson.id}: 8 stable sentences`);
     assert.ok((lesson.dialogue || []).length > 0, `${lesson.id}: scene required`);
+    for (const turn of lesson.dialogue) {
+      assert.ok(turn.pronunciation, `${lesson.id}: every scene turn needs a reading aid`);
+      assert.ok(!/[\u0600-\u06ff]/.test(turn.pronunciation), `${lesson.id}: scene reading aid must stay Latin`);
+    }
     assert.ok((lesson.checks || []).length >= 3, `${lesson.id}: at least three authored checks`);
     for (const sentence of lesson.sentences) {
       assert.ok(sentence.pronunciation && sentence.fa && sentence.vocabulary?.length, `${sentence.id}: readable row`);
     }
   }
+
+  const transliterated = source.lessons.flatMap((l) => l.dialogue || []).filter((turn) => turn.pronunciation && !/[\u0600-\u06ff]/.test(turn.pronunciation)).length;
+  assert.equal(transliterated, metrics.dialogueTurns, `${track.id}: every scene turn must be transliterated`);
+  assert.equal(track.metrics.dialogueTransliteratedTurns, transliterated, `${track.id}: declared scene transliteration drifted`);
 
   // 2. every metric recorded in the matrix must equal the live content
   const rename = { checks: 'authoredChecks', targets: 'vocabularyTargets' };

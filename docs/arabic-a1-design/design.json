@@ -22,27 +22,32 @@
         {
           "speaker": "partner",
           "ar": "السَّلَامُ عَلَيْكُمْ.",
-          "fa": "سلام بر شما."
+          "fa": "سلام بر شما.",
+          "pronunciation": "as-salāmu ʿalaykum"
         },
         {
           "speaker": "learner",
           "ar": "وَعَلَيْكُمُ السَّلَامْ، شِسْمَكْ؟",
-          "fa": "و بر شما سلام، اسمت چیست؟"
+          "fa": "و بر شما سلام، اسمت چیست؟",
+          "pronunciation": "wa-ʿalaykum is-salām, shismak?"
         },
         {
           "speaker": "partner",
           "ar": "اِسْمِي سَعِيدْ، وَإِنْتَ؟",
-          "fa": "نامم سعید است، و تو؟"
+          "fa": "نامم سعید است، و تو؟",
+          "pronunciation": "ismī saʿīd, wa-inta?"
         },
         {
           "speaker": "learner",
           "ar": "أَنَا لَيْلَى، مِنْ الْإِمَارَاتْ.",
-          "fa": "من لیلی هستم، اهل امارات."
+          "fa": "من لیلی هستم، اهل امارات.",
+          "pronunciation": "ana Layla, min il-imārāt"
         },
         {
           "speaker": "partner",
           "ar": "أَنَا سَعِيدْ مِنْ دُبَيْ، تِشَرَّفْنَا.",
-          "fa": "من سعید از دبی هستم، افتخار کردیم."
+          "fa": "من سعید از دبی هستم، افتخار کردیم.",
+          "pronunciation": "ana Saʿīd min Dubay, tisharrafnā"
         }
       ],
       "skills": [
@@ -93,22 +98,26 @@
         {
           "speaker": "partner",
           "ar": "شُو هَذَا؟",
-          "fa": "این چیست؟"
+          "fa": "این چیست؟",
+          "pronunciation": "shū hādha"
         },
         {
           "speaker": "learner",
           "ar": "هَذَا دَفْتَرِي.",
-          "fa": "این دفتر من است."
+          "fa": "این دفتر من است.",
+          "pronunciation": "hādha daftarī"
         },
         {
           "speaker": "partner",
           "ar": "مُمْكِنْ تِعِيدْ، عَافَاكْ؟",
-          "fa": "می‌شود تکرار کنی، لطفاً؟"
+          "fa": "می‌شود تکرار کنی، لطفاً؟",
+          "pronunciation": "mumkin tiʿīd, ʿāfāk?"
         },
         {
           "speaker": "learner",
           "ar": "لَوْ سَمَحْتْ، تَكَلَّمْ بَطِيءْ، أَنَا مَا أَفْهَمْ زَيْنْ.",
-          "fa": "لطفاً آهسته حرف بزن، من خوب نمی‌فهمم."
+          "fa": "لطفاً آهسته حرف بزن، من خوب نمی‌فهمم.",
+          "pronunciation": "law samaḥt, takallam baṭīʾ, ana mā afham zēn"
         }
       ],
       "skills": [
@@ -161,22 +170,26 @@
         {
           "speaker": "partner",
           "ar": "بَيْتْكُمْ كَبِيرْ؟",
-          "fa": "خانه‌تان بزرگ است؟"
+          "fa": "خانه‌تان بزرگ است؟",
+          "pronunciation": "bētkum kbīr"
         },
         {
           "speaker": "learner",
           "ar": "إِيهْ، فِيهِ أَرْبَعْ غُرَفْ.",
-          "fa": "آره، چهار اتاق دارد."
+          "fa": "آره، چهار اتاق دارد.",
+          "pronunciation": "ēh, fīh arbaʿ ghuraf"
         },
         {
           "speaker": "partner",
           "ar": "وَعِنْدَكُمْ عِيَالْ؟",
-          "fa": "و بچه دارید؟"
+          "fa": "و بچه دارید؟",
+          "pronunciation": "wa-ʿindakum ʿiyāl?"
         },
         {
           "speaker": "learner",
           "ar": "عِنْدِي ثَلَاثَةْ إِخْوَةْ وَأُخْتْ.",
-          "fa": "سه برادر و یک خواهر دارم."
+          "fa": "سه برادر و یک خواهر دارم.",
+          "pronunciation": "ʿindī thalātha ikhwa wa-ukht"
         }
       ],
       "skills": [
@@ -227,22 +240,26 @@
         {
           "speaker": "partner",
           "ar": "وَيْنْ تِشْتَغِلْ؟",
-          "fa": "کجا کار می‌کنی؟"
+          "fa": "کجا کار می‌کنی؟",
+          "pronunciation": "wēn tishtaghil"
         },
         {
           "speaker": "learner",
           "ar": "أَشْتَغِلْ فِي شَرِكَةْ قَرِيبَةْ مِنْ الْبَيْتْ.",
-          "fa": "در شرکتی نزدیک خانه کار می‌کنم."
+          "fa": "در شرکتی نزدیک خانه کار می‌کنم.",
+          "pronunciation": "ashtaghil fi sharika garība min il-bēt"
         },
         {
           "speaker": "partner",
           "ar": "وَمُدِيرَكْ؟",
-          "fa": "و مدیرت؟"
+          "fa": "و مدیرت؟",
+          "pronunciation": "wa-mudīrak?"
         },
         {
           "speaker": "learner",
           "ar": "مُدِيرِي إِمَارَاتِي، وَأَنَا مُوَظَّفْ جَدِيدْ.",
-          "fa": "مدیرم اماراتی است و من کارمند تازه‌ام."
+          "fa": "مدیرم اماراتی است و من کارمند تازه‌ام.",
+          "pronunciation": "mudīri imārāti, wa-ana muwaḍḍhaf jadīd"
         }
       ],
       "skills": [
@@ -294,22 +311,26 @@
         {
           "speaker": "partner",
           "ar": "وَيْنْ الْحَمَّامْ؟",
-          "fa": "حمام کجاست؟"
+          "fa": "حمام کجاست؟",
+          "pronunciation": "wēn il-ḥammām"
         },
         {
           "speaker": "learner",
           "ar": "عَلَى الْيَمِينْ، جَنْبَ الْمَطْبَخْ.",
-          "fa": "سمت راست، کنار آشپزخانه."
+          "fa": "سمت راست، کنار آشپزخانه.",
+          "pronunciation": "ʿalā il-yamīn, janb il-maṭbakh"
         },
         {
           "speaker": "partner",
           "ar": "وَالْبَابْ مِفْتُوحْ؟",
-          "fa": "و در باز است؟"
+          "fa": "و در باز است؟",
+          "pronunciation": "wa-l-bāb miftūḥ?"
         },
         {
           "speaker": "learner",
           "ar": "لَا، الْبَابْ مُب مِفْتُوحْ، الْمِفْتَاحْ فِي الدُّرْجْ.",
-          "fa": "نه، در باز نیست، کلید در کشو است."
+          "fa": "نه، در باز نیست، کلید در کشو است.",
+          "pronunciation": "lā, il-bāb mub miftūḥ, il-miftāḥ fid-durj"
         }
       ],
       "skills": [
@@ -362,22 +383,26 @@
         {
           "speaker": "partner",
           "ar": "مَتَى تَرْجَعْ الْبَيْتْ؟",
-          "fa": "کِی به خانه برمی‌گردی؟"
+          "fa": "کِی به خانه برمی‌گردی؟",
+          "pronunciation": "mata tirjaʿ il-bēt?"
         },
         {
           "speaker": "learner",
           "ar": "أَرْجَعْ بَعْدَ الْعَصِرْ، وَأَتْعَشَّى مَعْ عِيَالِي.",
-          "fa": "بعد از عصر برمی‌گردم و با بچه‌هایم شام می‌خورم."
+          "fa": "بعد از عصر برمی‌گردم و با بچه‌هایم شام می‌خورم.",
+          "pronunciation": "arjaʿ baʿd il-ʿaṣir, wa-atʿashshā maʿ ʿiyāli"
         },
         {
           "speaker": "partner",
           "ar": "وَتَشْتَغِلْ الْجُمُعَةْ؟",
-          "fa": "و جمعه کار می‌کنی؟"
+          "fa": "و جمعه کار می‌کنی؟",
+          "pronunciation": "wa-tishtaghil il-jumʿa?"
         },
         {
           "speaker": "learner",
           "ar": "لَا، الْجُمُعَةْ مَا أَشْتَغِلْ، أَرْتَاحْ شْوَيْ.",
-          "fa": "نه، جمعه کار نمی‌کنم، کمی استراحت می‌کنم."
+          "fa": "نه، جمعه کار نمی‌کنم، کمی استراحت می‌کنم.",
+          "pronunciation": "lā, il-jumʿa mā ashtaghil, artāḥ shway"
         }
       ],
       "skills": [
@@ -428,22 +453,26 @@
         {
           "speaker": "partner",
           "ar": "كَمْ السَّاعَةْ؟",
-          "fa": "ساعت چند است؟"
+          "fa": "ساعت چند است؟",
+          "pronunciation": "kam is-sāʿa"
         },
         {
           "speaker": "learner",
           "ar": "السَّاعَةْ خَمْسَةْ وَنُصْ.",
-          "fa": "ساعت پنج و نیم است."
+          "fa": "ساعت پنج و نیم است.",
+          "pronunciation": "is-sāʿa khamsa wa-nuṣ"
         },
         {
           "speaker": "partner",
           "ar": "وَمَوْعِدْنَا؟",
-          "fa": "و قرارمان؟"
+          "fa": "و قرارمان؟",
+          "pronunciation": "wa-mawʿidna?"
         },
         {
           "speaker": "learner",
           "ar": "مَوْعِدْنَا الْخَمِيسْ السَّاعَةْ سِتَّةْ.",
-          "fa": "قرارمان پنجشنبه ساعت شش است."
+          "fa": "قرارمان پنجشنبه ساعت شش است.",
+          "pronunciation": "mawʿidna il-khamīs is-sāʿa sitta"
         }
       ],
       "skills": [
@@ -495,22 +524,26 @@
         {
           "speaker": "partner",
           "ar": "تِبَا تْرُوحْ الْبَحَرْ مَعَايْ؟",
-          "fa": "می‌خواهی با من بروی دریا؟"
+          "fa": "می‌خواهی با من بروی دریا؟",
+          "pronunciation": "tibā trūḥ il-baḥar maʿāy?"
         },
         {
           "speaker": "learner",
           "ar": "إِيهْ، بِكِلْ سُرُورْ، وَيْنْ نِلْتَقِي؟",
-          "fa": "آره با کمال میل، کجا همدیگر را ببینیم؟"
+          "fa": "آره با کمال میل، کجا همدیگر را ببینیم؟",
+          "pronunciation": "ēh, b-kil surūr, wēn niltaqi?"
         },
         {
           "speaker": "partner",
           "ar": "جُدَّامْ الْقَهْوَةْ السَّاعَةْ سِتَّةْ.",
-          "fa": "جلوی کافه ساعت شش."
+          "fa": "جلوی کافه ساعت شش.",
+          "pronunciation": "juddām il-gahwa is-sāʿa sitta"
         },
         {
           "speaker": "learner",
           "ar": "زَيْنْ، أَحْتَاجْ مَايْ، عَافَاكْ.",
-          "fa": "خوب، به آب نیاز دارم، لطفاً."
+          "fa": "خوب، به آب نیاز دارم، لطفاً.",
+          "pronunciation": "zēn, aḥtāj māy, ʿāfāk"
         }
       ],
       "skills": [
@@ -560,27 +593,32 @@
         {
           "speaker": "partner",
           "ar": "أَبَا قَهْوَةْ عَرَبِي، عَافَاكْ.",
-          "fa": "قهوهٔ عربی می‌خواهم، لطفاً."
+          "fa": "قهوهٔ عربی می‌خواهم، لطفاً.",
+          "pronunciation": "abā gahwa ʿarabi, ʿāfāk"
         },
         {
           "speaker": "learner",
           "ar": "كَبِيرْ وَلَّا صْغِيرْ؟",
-          "fa": "بزرگ یا کوچک؟"
+          "fa": "بزرگ یا کوچک؟",
+          "pronunciation": "kbīr walla ṣghīr"
         },
         {
           "speaker": "partner",
           "ar": "صْغِيرْ، بِدُونْ سُكَّرْ.",
-          "fa": "کوچک، بدون شکر."
+          "fa": "کوچک، بدون شکر.",
+          "pronunciation": "ṣghīr, bidūn sukkar"
         },
         {
           "speaker": "learner",
           "ar": "تِبَا شَيْ مَعَاهْ؟",
-          "fa": "چیزی همراه آن می‌خواهی؟"
+          "fa": "چیزی همراه آن می‌خواهی؟",
+          "pronunciation": "tibā shay maʿāh"
         },
         {
           "speaker": "partner",
           "ar": "كُرُوسَانْ، عَافَاكْ.",
-          "fa": "دو کروسان، لطفاً."
+          "fa": "دو کروسان، لطفاً.",
+          "pronunciation": "kurūsān, ʿāfāk"
         }
       ],
       "skills": [
@@ -633,27 +671,32 @@
         {
           "speaker": "partner",
           "ar": "عِنْدَكْ قَمِيصْ أَزْرَقْ؟",
-          "fa": "پیراهن آبی داری؟"
+          "fa": "پیراهن آبی داری؟",
+          "pronunciation": "ʿindak gamīṣ azrag?"
         },
         {
           "speaker": "learner",
           "ar": "إِيهْ، هَذَا قَمِيصْ أَزْرَقْ كَبِيرْ.",
-          "fa": "آره، این پیراهن آبی بزرگ است."
+          "fa": "آره، این پیراهن آبی بزرگ است.",
+          "pronunciation": "ēh, hādha gamīṣ azrag kbīr"
         },
         {
           "speaker": "partner",
           "ar": "هَذَا صْغِيرْ عَلَيَّ، عِنْدَكْ مَقَاسْ أَكْبَرْ؟",
-          "fa": "این برای من کوچک است، سایز بزرگ‌تر داری؟"
+          "fa": "این برای من کوچک است، سایز بزرگ‌تر داری؟",
+          "pronunciation": "hādha ṣghīr ʿalayy, ʿindak magās akbar?"
         },
         {
           "speaker": "learner",
           "ar": "إِيهْ، الْأَحْمَرْ أَكْبَرْ وَحِلْوْ زِيَادَةْ.",
-          "fa": "آره، قرمز بزرگ‌تر و قشنگ‌تر است."
+          "fa": "آره، قرمز بزرگ‌تر و قشنگ‌تر است.",
+          "pronunciation": "ēh, il-aḥmar akbar wa-ḥilw ziyāda"
         },
         {
           "speaker": "partner",
           "ar": "بِكَمْ؟ وَمُمْكِنْ أَجَرِّبْ؟",
-          "fa": "چند است؟ و می‌شود پرو کنم؟"
+          "fa": "چند است؟ و می‌شود پرو کنم؟",
+          "pronunciation": "b-kam? wa-mumkin ajarrib?"
         }
       ],
       "skills": [
@@ -705,22 +748,26 @@
         {
           "speaker": "partner",
           "ar": "وَيْنْ الْمَكْتَبَةْ؟",
-          "fa": "کتابخانه کجاست؟"
+          "fa": "کتابخانه کجاست؟",
+          "pronunciation": "wēn il-maktaba?"
         },
         {
           "speaker": "learner",
           "ar": "رُوحْ دِغْرِي لِآخِرْ الشَّارِعْ، وَلِفْ يَمِينْ عِنْدَ الْإِشَارَةْ.",
-          "fa": "مستقیم تا آخر خیابان برو و سر چراغ بپیچ راست."
+          "fa": "مستقیم تا آخر خیابان برو و سر چراغ بپیچ راست.",
+          "pronunciation": "rūḥ dighri li-ākhir ish-shāriʿ, wilif yamīn ʿind il-ishāra"
         },
         {
           "speaker": "partner",
           "ar": "بَعِيدْ مِنْ هِنَا؟",
-          "fa": "از اینجا دور است؟"
+          "fa": "از اینجا دور است؟",
+          "pronunciation": "baʿīd min hina"
         },
         {
           "speaker": "learner",
           "ar": "لَا، خَمْسْ دَقَايِقْ مَشْي، الْمَكْتَبَةْ جَنْبَ الْبَنْكْ.",
-          "fa": "نه، پنج دقیقه پیاده، کتابخانه کنار بانک است."
+          "fa": "نه، پنج دقیقه پیاده، کتابخانه کنار بانک است.",
+          "pronunciation": "lā, khams dagāyig mashy, il-maktaba janb il-bank"
         }
       ],
       "skills": [
@@ -772,22 +819,26 @@
         {
           "speaker": "partner",
           "ar": "أَبَا تَذْكَرَةْ لِأَبُوظَبِي، عَافَاكْ.",
-          "fa": "بلیت به ابوظبی می‌خواهم، لطفاً."
+          "fa": "بلیت به ابوظبی می‌خواهم، لطفاً.",
+          "pronunciation": "abā tadhkara li-Abūẓabi, ʿāfāk"
         },
         {
           "speaker": "learner",
           "ar": "الْبَاصْ يِطْلَعْ السَّاعَةْ عَشَرَةْ مِنْ مَحَطَّةْ الْمَرْكَزْ.",
-          "fa": "اتوبوس ساعت ده از ایستگاه مرکز حرکت می‌کند."
+          "fa": "اتوبوس ساعت ده از ایستگاه مرکز حرکت می‌کند.",
+          "pronunciation": "il-bāṣ yiṭlaʿ is-sāʿa ʿashara min maḥaṭṭat il-markaz"
         },
         {
           "speaker": "partner",
           "ar": "كَمْ يَاخُذْ الْوَقْتْ؟",
-          "fa": "چقدر وقت می‌برد؟"
+          "fa": "چقدر وقت می‌برد؟",
+          "pronunciation": "kam yākhudh il-wagt"
         },
         {
           "speaker": "learner",
           "ar": "سَاعَةْ وَنُصْ تَقْرِيبًا، وَالرِّحْلَةْ مُرِيحَةْ.",
-          "fa": "حدود یک ساعت و نیم، و سفر راحت است."
+          "fa": "حدود یک ساعت و نیم، و سفر راحت است.",
+          "pronunciation": "sāʿa wa-nuṣ tagrīban, wir-riḥla murīḥa"
         }
       ],
       "skills": [
@@ -838,22 +889,26 @@
         {
           "speaker": "partner",
           "ar": "وَيْنْ رُحْتْ أَمْسْ؟",
-          "fa": "دیروز کجا رفتی؟"
+          "fa": "دیروز کجا رفتی؟",
+          "pronunciation": "wēn ruḥt ams?"
         },
         {
           "speaker": "learner",
           "ar": "رُحْتْ السُّوقْ وَشِرِيتْ خُبْزْ وَسِمِجْ.",
-          "fa": "رفتم بازار و نان و ماهی خریدم."
+          "fa": "رفتم بازار و نان و ماهی خریدم.",
+          "pronunciation": "ruḥt is-sūg wa-shirīt khubz wa-simij"
         },
         {
           "speaker": "partner",
           "ar": "وَبَعْدَ؟",
-          "fa": "و بعد؟"
+          "fa": "و بعد؟",
+          "pronunciation": "wa-baʿd?"
         },
         {
           "speaker": "learner",
           "ar": "قَعَدْنَا فِي الْقَهْوَةْ، شِرِبْنَا شَايْ، وَرَجَعْتْ بَعْدَ الْمَغْرِبْ.",
-          "fa": "در کافه نشستیم، چای نوشیدیم و بعد از مغرب برگشتم."
+          "fa": "در کافه نشستیم، چای نوشیدیم و بعد از مغرب برگشتم.",
+          "pronunciation": "gaʿadna fil-gahwa, shiribna shāy, wa-rajaʿt baʿd il-maghrib"
         }
       ],
       "skills": [
@@ -909,32 +964,38 @@
         {
           "speaker": "partner",
           "ar": "السَّلَامُ عَلَيْكُمْ.",
-          "fa": "سلام بر شما."
+          "fa": "سلام بر شما.",
+          "pronunciation": "as-salāmu ʿalaykum"
         },
         {
           "speaker": "learner",
           "ar": "وَعَلَيْكُمُ السَّلَامْ، أَنَا سَعِيدْ مِنْ دُبَيْ، وَإِنْتَ؟",
-          "fa": "و بر شما سلام، من سعید از دبی هستم، و تو؟"
+          "fa": "و بر شما سلام، من سعید از دبی هستم، و تو؟",
+          "pronunciation": "wa-ʿalaykum is-salām, ana Saʿīd min Dubay, wa-inta?"
         },
         {
           "speaker": "partner",
           "ar": "أَنَا مُحَمَّدْ، أَدْرُسْ فِي الْجَامْعَةْ، وَأَشْتَغِلْ فِي الْعُطْلَةْ.",
-          "fa": "من محمد هستم، در دانشگاه درس می‌خوانم و در تعطیلی کار می‌کنم."
+          "fa": "من محمد هستم، در دانشگاه درس می‌خوانم و در تعطیلی کار می‌کنم.",
+          "pronunciation": "ana Muḥammad, adrus fil-jāmʿa, wa-ashtaghil fil-ʿuṭla"
         },
         {
           "speaker": "learner",
           "ar": "أَنَا أَيْضًا أَدْرُسْ، تِشَرَّفْنَا.",
-          "fa": "من هم درس می‌خوانم، افتخار کردیم."
+          "fa": "من هم درس می‌خوانم، افتخار کردیم.",
+          "pronunciation": "ana aydan adrus, tisharrafnā"
         },
         {
           "speaker": "partner",
           "ar": "خَلِّنَا نِرُوحْ الْقَهْوَةْ بَعْدَ الْمَحَاضَرَةْ.",
-          "fa": "بیا بعد از کلاس برویم کافه."
+          "fa": "بیا بعد از کلاس برویم کافه.",
+          "pronunciation": "khallina nirūḥ il-gahwa baʿd il-maḥāḍara"
         },
         {
           "speaker": "learner",
           "ar": "زَيْنْ، مَوْعِدْنَا الْجُمُعَةْ السَّاعَةْ خَمْسَةْ، فِي الْقَهْوَةْ.",
-          "fa": "خوب، قرارمان جمعه ساعت پنج، در کافه."
+          "fa": "خوب، قرارمان جمعه ساعت پنج، در کافه.",
+          "pronunciation": "zēn, mawʿidna il-jumʿa is-sāʿa khamsa, fil-gahwa"
         }
       ],
       "skills": [
