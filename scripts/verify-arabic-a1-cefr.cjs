@@ -78,6 +78,9 @@ for (const track of alignment.tracks) {
   for (const key of METRIC_KEYS) assert.equal(track.metrics[rename[key] || key], metrics[key], `${track.id}: ${key} drifted`);
   assert.equal(track.metrics.sentencesPerLesson, 8, `${track.id}: sentencesPerLesson`);
   assert.deepEqual(track.metrics.checksBySkill, metrics.checksBySkill, `${track.id}: check skills drifted`);
+  for (const skill of ['listening', 'reading', 'grammar', 'writing']) {
+    assert.ok((track.metrics.checksBySkill[skill] || 0) >= 8, `${track.id}: ${skill} needs at least eight authored checks (audit item 5)`);
+  }
 
   // 3. independent skill tasks and production prompts exist for every lesson
   const skillTasks = Object.values(source.skills).flat();

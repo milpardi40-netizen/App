@@ -19,12 +19,12 @@
         "sentencesPerLesson": 8,
         "dialogueTurns": 61,
         "dialogueTransliteratedTurns": 61,
-        "authoredChecks": 43,
+        "authoredChecks": 50,
         "checksBySkill": {
           "listening": 14,
           "grammar": 14,
           "writing": 14,
-          "reading": 1
+          "reading": 8
         },
         "independentSkillTasks": 28,
         "independentSkillsByKind": {
@@ -36,7 +36,7 @@
         "avgSentenceTokens": 3.15,
         "maxSentenceTokens": 6,
         "targetExposureInSentences": 1.48,
-        "targetExposureInInput": 2.61,
+        "targetExposureInInput": 2.71,
         "targetsNeverInSentences": 1,
         "totalMinutes": 116
       },
@@ -483,12 +483,12 @@
         "sentencesPerLesson": 8,
         "dialogueTurns": 62,
         "dialogueTransliteratedTurns": 62,
-        "authoredChecks": 43,
+        "authoredChecks": 47,
         "checksBySkill": {
           "reading": 14,
           "listening": 14,
           "grammar": 11,
-          "writing": 4
+          "writing": 8
         },
         "independentSkillTasks": 28,
         "independentSkillsByKind": {

@@ -53,6 +53,9 @@ for (const track of alignment.tracks) {
   for (const key of METRIC_KEYS) assert.equal(track.metrics[RENAME[key] || key], metrics[key], `${track.id}: ${key} drifted`);
   assert.equal(track.metrics.sentencesPerLesson, 8);
   assert.deepEqual(track.metrics.checksBySkill, metrics.checksBySkill);
+  for (const skill of ['listening', 'reading', 'grammar', 'writing']) {
+    assert.ok((track.metrics.checksBySkill[skill] || 0) >= 8, `${track.id}: ${skill} needs at least eight authored checks (audit item 5)`);
+  }
 
   for (const lesson of source.lessons) {
     assert.equal(lesson.sentences.length, 8, `${lesson.id}: 8 sentences`);

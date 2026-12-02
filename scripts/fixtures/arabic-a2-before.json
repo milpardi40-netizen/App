@@ -365,6 +365,10 @@
         {
           "id": "ar-a2-01-c3",
           "skill": "writing"
+        },
+        {
+          "id": "ar-a2-01-c4",
+          "skill": "reading"
         }
       ]
     },
@@ -770,6 +774,10 @@
         {
           "id": "ar-a2-08-c3",
           "skill": "writing"
+        },
+        {
+          "id": "ar-a2-08-c4",
+          "skill": "reading"
         }
       ]
     },

@@ -29,6 +29,10 @@
         {
           "id": "iq-b1-01-c3",
           "skill": "grammar"
+        },
+        {
+          "id": "iq-b1-01-c4",
+          "skill": "writing"
         }
       ]
     },
@@ -87,6 +91,10 @@
         {
           "id": "iq-b1-03-c3",
           "skill": "grammar"
+        },
+        {
+          "id": "iq-b1-03-c4",
+          "skill": "writing"
         }
       ]
     },
@@ -145,6 +153,10 @@
         {
           "id": "iq-b1-05-c3",
           "skill": "grammar"
+        },
+        {
+          "id": "iq-b1-05-c4",
+          "skill": "writing"
         }
       ]
     },
@@ -203,6 +215,10 @@
         {
           "id": "iq-b1-07-c3",
           "skill": "grammar"
+        },
+        {
+          "id": "iq-b1-07-c4",
+          "skill": "writing"
         }
       ]
     },
@@ -261,6 +277,10 @@
         {
           "id": "iq-b1-09-c3",
           "skill": "grammar"
+        },
+        {
+          "id": "iq-b1-09-c4",
+          "skill": "writing"
         }
       ]
     },

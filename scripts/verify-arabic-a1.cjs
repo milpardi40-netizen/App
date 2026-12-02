@@ -136,5 +136,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
  }
  for(const bank of Object.values(inventory))for(const l of bank.filter(l=>!api.isArabicA1Core(l.id))){assert.equal(api.arabicA1Skills(l.id),undefined);assert.equal(api.arabicA1Production(l.id),undefined);assert.equal(api.arabicA1SentenceRevision(l.id),undefined);}
  assert.ok(fs.readFileSync('components/arabic/ArabicLibraryScreen.tsx','utf8').includes('.sort((a, b) => a.order - b.order)'),'the actual library uses authored order');
- console.log(`Arabic A1 passed: 14 lessons/112 stable changed rows/61 exact scene turns/43 authored→70 expanded checks/28 independent skills/14 production; ${cases} web/native-stub migration, archive, reset, stale autosave, failure, outcome, SRS, completion and backup scenarios; all six other languages byte-identical, Arabic A2, B1 and B2 verified by validate:arabic-a2 / validate:arabic-b1 / validate:arabic-b2 and their own CEFR matrices.`);
+ const authored=core.reduce((n,l)=>n+l.checks.length,0);
+ assert.ok(authored>=50,`authored checks kept`);
+ console.log(`Arabic A1 passed: 14 lessons/112 stable changed rows/61 exact scene turns/${authored} authored→70 expanded checks/28 independent skills/14 production; ${cases} web/native-stub migration, archive, reset, stale autosave, failure, outcome, SRS, completion and backup scenarios; all six other languages byte-identical, Arabic A2, B1 and B2 verified by validate:arabic-a2 / validate:arabic-b1 / validate:arabic-b2 and their own CEFR matrices.`);
 })().catch(e=>{console.error(e);process.exitCode=1});

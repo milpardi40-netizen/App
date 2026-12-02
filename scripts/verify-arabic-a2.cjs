@@ -29,6 +29,7 @@ const tracks = [
     core: load('lib/arabic/a2Scope.ts', 'isArabicA2Core'),
     revision: load('lib/arabic/a2Scope.ts', 'ARABIC_A2_CONTENT_REVISION'),
     fixture: arabicFixture,
+    authoredChecks: 45,
   },
   {
     id: 'iq-a2',
@@ -41,6 +42,7 @@ const tracks = [
     core: load('lib/iraqi/a2Scope.ts', 'isIraqiA2Core'),
     revision: load('lib/iraqi/a2Scope.ts', 'IRAQI_A2_CONTENT_REVISION'),
     fixture: iraqiFixture,
+    authoredChecks: 46,
   },
 ];
 
@@ -53,7 +55,10 @@ for (const track of tracks) {
   const lessons = [...track.lessons].sort((a, b) => a.order - b.order);
   assert.equal(lessons.length, 14, `${track.id}: 14 lessons`);
   assert.equal(lessons.reduce((n, l) => n + l.sentences.length, 0), 112, `${track.id}: 112 sentences`);
-  assert.equal(lessons.reduce((n, l) => n + l.checks.length, 0), 43, `${track.id}: 43 authored checks`);
+  assert.equal(lessons.reduce((n, l) => n + l.checks.length, 0), track.authoredChecks, `${track.id}: ${track.authoredChecks} authored checks`);
+  const checksBySkill = {};
+  for (const lesson of lessons) for (const check of lesson.checks) checksBySkill[check.skill] = (checksBySkill[check.skill] || 0) + 1;
+  for (const skill of ['listening', 'reading', 'grammar', 'writing']) assert.ok((checksBySkill[skill] || 0) >= 8, `${track.id}: ${skill} needs at least eight authored checks`);
   assert.equal(lessons.reduce((n, l) => n + l.dialogue.length, 0), track.fixture.lessons.reduce((n, l) => n + l.dialogueLength, 0), `${track.id}: scene turns`);
 
   for (const [index, lesson] of lessons.entries()) {

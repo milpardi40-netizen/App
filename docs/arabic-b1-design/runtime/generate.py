@@ -125,6 +125,8 @@ def main() -> None:
             row = {"id": before_check["id"], "skill": before_check["skill"], "prompt": check["prompt"]}
             if check.get("audio"):
                 row["audio"] = check["audio"]
+            if check.get("source"):
+                row["source"] = check["source"]
             if check.get("options"):
                 if len(set(check["options"])) < 3:
                     fail(f"{before_check['id']}: three distinct options required")

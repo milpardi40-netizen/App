@@ -67,6 +67,12 @@
           "skill": "writing",
           "options": 0,
           "answers": 2
+        },
+        {
+          "id": "ar-b2-02-c4",
+          "skill": "reading",
+          "options": 3,
+          "answers": 1
         }
       ]
     },
@@ -137,6 +143,12 @@
           "skill": "writing",
           "options": 0,
           "answers": 3
+        },
+        {
+          "id": "ar-b2-04-c4",
+          "skill": "reading",
+          "options": 3,
+          "answers": 1
         }
       ]
     },

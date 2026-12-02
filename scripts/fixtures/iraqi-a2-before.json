@@ -28,6 +28,10 @@
         {
           "id": "iq-a2-01-c3",
           "skill": "grammar"
+        },
+        {
+          "id": "iq-a2-01-c4",
+          "skill": "writing"
         }
       ]
     },
@@ -88,6 +92,10 @@
         {
           "id": "iq-a2-03-c3",
           "skill": "reading"
+        },
+        {
+          "id": "iq-a2-03-c4",
+          "skill": "writing"
         }
       ]
     },
@@ -178,6 +186,10 @@
         {
           "id": "iq-a2-06-c3",
           "skill": "grammar"
+        },
+        {
+          "id": "iq-a2-06-c4",
+          "skill": "writing"
         }
       ]
     },

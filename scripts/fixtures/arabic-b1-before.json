@@ -29,6 +29,10 @@
         {
           "id": "ar-b1-01-c3",
           "skill": "writing"
+        },
+        {
+          "id": "ar-b1-01-c4",
+          "skill": "reading"
         }
       ]
     },
@@ -145,6 +149,10 @@
         {
           "id": "ar-b1-05-c3",
           "skill": "writing"
+        },
+        {
+          "id": "ar-b1-05-c4",
+          "skill": "reading"
         }
       ]
     },
@@ -261,6 +269,10 @@
         {
           "id": "ar-b1-09-c3",
           "skill": "writing"
+        },
+        {
+          "id": "ar-b1-09-c4",
+          "skill": "reading"
         }
       ]
     },
