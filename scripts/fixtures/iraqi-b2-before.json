@@ -1,0 +1,500 @@
+{
+  "lessons": [
+    {
+      "order": 1,
+      "id": "iq-b2-01-sociology-identity-global-shifts",
+      "sentenceIds": [
+        "iq-b2-01-s1",
+        "iq-b2-01-s2",
+        "iq-b2-01-s3",
+        "iq-b2-01-s4",
+        "iq-b2-01-s5",
+        "iq-b2-01-s6",
+        "iq-b2-01-s7",
+        "iq-b2-01-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-01-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-01-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-01-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "id": "iq-b2-02-media-literacy-critical-news",
+      "sentenceIds": [
+        "iq-b2-02-s1",
+        "iq-b2-02-s2",
+        "iq-b2-02-s3",
+        "iq-b2-02-s4",
+        "iq-b2-02-s5",
+        "iq-b2-02-s6",
+        "iq-b2-02-s7",
+        "iq-b2-02-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-02-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-02-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-02-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "iq-b2-03-ai-science-tech-ethics",
+      "sentenceIds": [
+        "iq-b2-03-s1",
+        "iq-b2-03-s2",
+        "iq-b2-03-s3",
+        "iq-b2-03-s4",
+        "iq-b2-03-s5",
+        "iq-b2-03-s6",
+        "iq-b2-03-s7",
+        "iq-b2-03-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-03-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-03-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-03-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "iq-b2-04-economy-trade-business-management",
+      "sentenceIds": [
+        "iq-b2-04-s1",
+        "iq-b2-04-s2",
+        "iq-b2-04-s3",
+        "iq-b2-04-s4",
+        "iq-b2-04-s5",
+        "iq-b2-04-s6",
+        "iq-b2-04-s7",
+        "iq-b2-04-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-04-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-04-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-04-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "id": "iq-b2-05-sustainability-climate-policy",
+      "sentenceIds": [
+        "iq-b2-05-s1",
+        "iq-b2-05-s2",
+        "iq-b2-05-s3",
+        "iq-b2-05-s4",
+        "iq-b2-05-s5",
+        "iq-b2-05-s6",
+        "iq-b2-05-s7",
+        "iq-b2-05-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-05-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-05-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-05-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "id": "iq-b2-06-psychology-behavior-decision-making",
+      "sentenceIds": [
+        "iq-b2-06-s1",
+        "iq-b2-06-s2",
+        "iq-b2-06-s3",
+        "iq-b2-06-s4",
+        "iq-b2-06-s5",
+        "iq-b2-06-s6",
+        "iq-b2-06-s7",
+        "iq-b2-06-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-06-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-06-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-06-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "id": "iq-b2-07-higher-education-academic-research",
+      "sentenceIds": [
+        "iq-b2-07-s1",
+        "iq-b2-07-s2",
+        "iq-b2-07-s3",
+        "iq-b2-07-s4",
+        "iq-b2-07-s5",
+        "iq-b2-07-s6",
+        "iq-b2-07-s7",
+        "iq-b2-07-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-07-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-07-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-07-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "id": "iq-b2-08-civic-rights-law-public-policy",
+      "sentenceIds": [
+        "iq-b2-08-s1",
+        "iq-b2-08-s2",
+        "iq-b2-08-s3",
+        "iq-b2-08-s4",
+        "iq-b2-08-s5",
+        "iq-b2-08-s6",
+        "iq-b2-08-s7",
+        "iq-b2-08-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-08-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-08-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-08-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "id": "iq-b2-09-arts-literary-criticism-aesthetics",
+      "sentenceIds": [
+        "iq-b2-09-s1",
+        "iq-b2-09-s2",
+        "iq-b2-09-s3",
+        "iq-b2-09-s4",
+        "iq-b2-09-s5",
+        "iq-b2-09-s6",
+        "iq-b2-09-s7",
+        "iq-b2-09-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-09-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-09-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-09-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "id": "iq-b2-10-complex-negotiation-persuasion-conflict",
+      "sentenceIds": [
+        "iq-b2-10-s1",
+        "iq-b2-10-s2",
+        "iq-b2-10-s3",
+        "iq-b2-10-s4",
+        "iq-b2-10-s5",
+        "iq-b2-10-s6",
+        "iq-b2-10-s7",
+        "iq-b2-10-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-10-c1",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-10-c2",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-10-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "id": "iq-b2-11-analytical-reports-evidence-synthesis",
+      "sentenceIds": [
+        "iq-b2-11-s1",
+        "iq-b2-11-s2",
+        "iq-b2-11-s3",
+        "iq-b2-11-s4",
+        "iq-b2-11-s5",
+        "iq-b2-11-s6",
+        "iq-b2-11-s7",
+        "iq-b2-11-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-11-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-11-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-11-c3",
+          "skill": "writing",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "id": "iq-b2-12-formal-correspondence-business-etiquette",
+      "sentenceIds": [
+        "iq-b2-12-s1",
+        "iq-b2-12-s2",
+        "iq-b2-12-s3",
+        "iq-b2-12-s4",
+        "iq-b2-12-s5",
+        "iq-b2-12-s6",
+        "iq-b2-12-s7",
+        "iq-b2-12-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-12-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-12-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-12-c3",
+          "skill": "writing",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "id": "iq-b2-13-grammar-b2-passive-participles-channels",
+      "sentenceIds": [
+        "iq-b2-13-s1",
+        "iq-b2-13-s2",
+        "iq-b2-13-s3",
+        "iq-b2-13-s4",
+        "iq-b2-13-s5",
+        "iq-b2-13-s6",
+        "iq-b2-13-s7",
+        "iq-b2-13-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-13-c1",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-13-c2",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-13-c3",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "id": "iq-b2-14-b2-integrated-skills-capstone",
+      "sentenceIds": [
+        "iq-b2-14-s1",
+        "iq-b2-14-s2",
+        "iq-b2-14-s3",
+        "iq-b2-14-s4",
+        "iq-b2-14-s5",
+        "iq-b2-14-s6",
+        "iq-b2-14-s7",
+        "iq-b2-14-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-b2-14-c1",
+          "skill": "reading",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-14-c2",
+          "skill": "listening",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-14-c3",
+          "skill": "writing",
+          "options": 4,
+          "answers": 1
+        },
+        {
+          "id": "iq-b2-14-c4",
+          "skill": "grammar",
+          "options": 4,
+          "answers": 1
+        }
+      ]
+    }
+  ]
+}

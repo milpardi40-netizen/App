@@ -47,6 +47,7 @@ function propExpression(tag, name) {
     export * from './lib/arabic/a1Practice'; export * from './lib/arabic/a1Scope';
     export * from './lib/arabic/a2Practice'; export * from './lib/arabic/a2Scope';
     export * from './lib/arabic/b1Practice'; export * from './lib/arabic/b1Scope';
+    export * from './lib/arabic/b2Practice'; export * from './lib/arabic/b2Scope';
     export {default as Room} from './components/LessonDialogueRoom';
     export {default as Production} from './components/ProductionTask';
     export {ArabicLessonEvidence as Evidence} from './components/arabic/ArabicLessonEvidence';
@@ -97,9 +98,21 @@ function propExpression(tag, name) {
     assert.equal(evaluate(revisionFor, lesson), api.ARABIC_B1_ROOM_REVISION);
     assert.equal(api.arabicB1Skills(lesson.id).length, 2);
   }
+  const b2 = inventory.ar.filter(l => api.isArabicB2Core(l.id));
+  // B2 keeps the same guarantees as B1: sentence-level pairs, authored production and its own revision.
+  for (const lesson of b2) {
+    assert.equal(b2.length, 14);
+    assert.deepEqual(evaluate(pairsFor, lesson), api.arabicB2LessonRoomPairs(lesson));
+    assert.deepEqual(evaluate(sceneFor, lesson), api.arabicB2RoomScene(lesson));
+    assert.equal(evaluate(productionFor, lesson), api.arabicB2Production(lesson.id));
+    assert.equal(evaluate(productionRevisionFor, lesson), api.ARABIC_B2_CONTENT_REVISION);
+    assert.equal(evaluate(labelFor, lesson), 'B2');
+    assert.equal(evaluate(revisionFor, lesson), api.ARABIC_B2_ROOM_REVISION);
+    assert.equal(api.arabicB2Skills(lesson.id).length, 2);
+  }
   const a1 = inventory.ar.filter(l => api.isArabicA1Core(l.id));
   // Every other Arabic lesson, still receives the exact original pairs, prompt and history revision.
-  for (const lesson of [...inventory.ar].filter(l => !api.isArabicA1Core(l.id) && !api.isArabicA2Core(l.id) && !api.isArabicB1Core(l.id))) {
+  for (const lesson of [...inventory.ar].filter(l => !api.isArabicA1Core(l.id) && !api.isArabicA2Core(l.id) && !api.isArabicB1Core(l.id) && !api.isArabicB2Core(l.id))) {
     assert.deepEqual(evaluate(pairsFor, lesson), api.lessonDialoguePairs(lesson.sentences, lesson.dialogue.map(l=>({text:l.ar,fa:l.fa}))));
     assert.deepEqual(evaluate(productionFor, lesson), undefined);
     assert.equal(evaluate(labelFor, lesson), undefined);
@@ -112,7 +125,8 @@ function propExpression(tag, name) {
   for(const lesson of a1){assert.equal(mountedAt(lesson,8,false,...Object.values(api)),true);assert.equal(mountedAt(lesson,7,false,...Object.values(api)),false);}
   for(const lesson of a2)assert.equal(mountedAt(lesson,8,false,...Object.values(api)),true,'A2 core mounts the authored production task');
   for(const lesson of b1)assert.equal(mountedAt(lesson,8,false,...Object.values(api)),true,'B1 core mounts the authored production task');
-  for(const lesson of [...inventory.ar].filter(l=>!api.isArabicA1Core(l.id)&&!api.isArabicA2Core(l.id)&&!api.isArabicB1Core(l.id)))assert.equal(mountedAt(lesson,8,lesson.id.includes('foundation'),...Object.values(api)),false,'no production outside approved scopes or higher levels');
+  for(const lesson of b2)assert.equal(mountedAt(lesson,8,false,...Object.values(api)),true,'B2 core mounts the authored production task');
+  for(const lesson of [...inventory.ar].filter(l=>!api.isArabicA1Core(l.id)&&!api.isArabicA2Core(l.id)&&!api.isArabicB1Core(l.id)&&!api.isArabicB2Core(l.id)))assert.equal(mountedAt(lesson,8,lesson.id.includes('foundation'),...Object.values(api)),false,'no production outside approved scopes or higher levels');
   let room;
   let production;
   let covered = 0;
@@ -240,7 +254,7 @@ function propExpression(tag, name) {
       }finally{if(evidence)await act(async()=>{evidence.unmount();});}
     }
     assert.equal(evidenceCount,14);
-    console.log(`Arabic A1 integration passed: ${executions} complete rendered room runs, 112/112 educational sentences for EACH starter (224 checked learner targets), contiguous scenes, 14 rendered A1 writing tasks, 28 optional comprehension tasks, 14 rendered short assessments (70 answers with listening gates), isolated old/new drafts and room histories; unchanged non-core wiring for Pre-A1 and B2–C1, plus the separately verified A2 and B1 cores.`);
+    console.log(`Arabic A1 integration passed: ${executions} complete rendered room runs, 112/112 educational sentences for EACH starter (224 checked learner targets), contiguous scenes, 14 rendered A1 writing tasks, 28 optional comprehension tasks, 14 rendered short assessments (70 answers with listening gates), isolated old/new drafts and room histories; unchanged non-core wiring for Pre-A1 and C1, plus the separately verified A2, B1 and B2 cores.`);
 
   } finally {
     if (room) await act(async () => { room.unmount(); });

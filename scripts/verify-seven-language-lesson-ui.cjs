@@ -66,7 +66,7 @@ const handlerHashes = {
     // Only the assessment denominator inside `next` changed, not navigation/speech control flow.
     if (file === 'components/EnglishLessonRoute.tsx') handlers.next = handlers.next.replace('englishEvidenceFor(lesson).length', 'CORE_LESSON_EVIDENCE[lesson.id]?.length ?? 2');
     // The Arabic A1/A2 save stamps a content generation; navigation/speech logic is protected by the original hash.
-    if (file === 'components/arabic/ArabicLessonScreen.tsx') for (const key of Object.keys(handlers)) handlers[key] = handlers[key].replace(/^[ \t]*\.\.\.\(isArabic(?:A1|A2|B1)Core\(lesson\.id\) \? \{sampleRevision:.*?\}[^\n]*\n/gm, '');
+    if (file === 'components/arabic/ArabicLessonScreen.tsx') for (const key of Object.keys(handlers)) handlers[key] = handlers[key].replace(/^[ \t]*\.\.\.\(isArabic(?:A1|A2|B1|B2)Core\(lesson\.id\) \? \{sampleRevision:.*?\}[^\n]*\n/gm, '');
     // Allow exactly the requested removal of the 7.5s narrator-to-microphone race.
     // Keep the original hash protecting EVERY other handler, stage and control.
     assert.ok(!handlers.speakForTarget.includes('setTimeout(armMic,'));

@@ -105,7 +105,11 @@
     "build:arabic-b1": "python3 docs/arabic-b1-design/runtime/generate.py && python3 docs/iraqi-b1-design/runtime/generate.py",
     "validate:arabic-b1": "node scripts/verify-arabic-b1.cjs",
     "build:arabic-b1-cefr": "node scripts/build-arabic-b1-cefr.cjs",
-    "validate:arabic-b1-cefr": "node scripts/verify-arabic-b1-cefr.cjs"
+    "validate:arabic-b1-cefr": "node scripts/verify-arabic-b1-cefr.cjs",
+    "build:arabic-b2": "python3 docs/arabic-b2-design/runtime/generate.py && python3 docs/iraqi-b2-design/runtime/generate.py",
+    "validate:arabic-b2": "node scripts/verify-arabic-b2.cjs",
+    "build:arabic-b2-cefr": "node scripts/build-arabic-b2-cefr.cjs",
+    "validate:arabic-b2-cefr": "node scripts/verify-arabic-b2-cefr.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/beiruti": "^0.4.1",

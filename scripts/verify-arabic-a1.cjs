@@ -23,6 +23,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
  export * from './lib/arabic/a1Scope'; export * from './lib/arabic/a1Practice';
  export * from './lib/arabic/a2Scope'; export * from './lib/arabic/a2Practice';
  export * from './lib/arabic/b1Scope'; export * from './lib/arabic/b1Practice';
+ export * from './lib/arabic/b2Scope'; export * from './lib/arabic/b2Practice';
  export * from './lib/lessonAssessment'; export * from './lib/lessonEvidenceBank';
  export * from './lib/createCourseProgressStore'; export * as outcomes from './lib/lessonOutcomes';
  export * from './lib/reviewHistory'; export * from './lib/lessonDialoguePairs';
@@ -49,7 +50,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
   }
   ts.forEachChild(n,visit);
  }visit(ast);assert.equal(saves.length,2);assert.deepEqual(skills,['t','t']);
- assert.ok(screen.includes("const levelSkills = isB1 ? arabicB1Skills(lesson.id) : isA2 ? arabicA2Skills(lesson.id) : arabicA1Skills(lesson.id)"),'level-aware skills source');
+ assert.ok(screen.includes("const levelSkills = isB2 ? arabicB2Skills(lesson.id) : isB1 ? arabicB1Skills(lesson.id) : isA2 ? arabicA2Skills(lesson.id) : arabicA1Skills(lesson.id)"),'level-aware skills source');
  assert.ok(screen.includes("{levelSkills?.filter(t=>t.kind==='listening')")&&screen.includes("{levelSkills?.filter(t=>t.kind==='reading')"),'one skill renderer per kind, level aware');
  const uiSaves=saves.map(expression=>new Function('lesson','stage','sentenceIndex','revealed','evidencePassed','attempt','attemptEvidence','LESSON_STAGE_VERSION',...Object.keys(api),`return (${expression});`));
  const words=s=>s.replace(/[\u064b-\u065f\u0670ـ]/g,'').match(/[ء-ي]+/g)??[];
@@ -134,5 +135,5 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
  }
  for(const bank of Object.values(inventory))for(const l of bank.filter(l=>!api.isArabicA1Core(l.id))){assert.equal(api.arabicA1Skills(l.id),undefined);assert.equal(api.arabicA1Production(l.id),undefined);assert.equal(api.arabicA1SentenceRevision(l.id),undefined);}
  assert.ok(fs.readFileSync('components/arabic/ArabicLibraryScreen.tsx','utf8').includes('.sort((a, b) => a.order - b.order)'),'the actual library uses authored order');
- console.log(`Arabic A1 passed: 14 lessons/112 stable changed rows/61 exact scene turns/43 authored→70 expanded checks/28 independent skills/14 production; ${cases} web/native-stub migration, archive, reset, stale autosave, failure, outcome, SRS, completion and backup scenarios; all six other languages byte-identical, Arabic A2 and B1 verified by validate:arabic-a2 / validate:arabic-b1 and their own CEFR matrices.`);
+ console.log(`Arabic A1 passed: 14 lessons/112 stable changed rows/61 exact scene turns/43 authored→70 expanded checks/28 independent skills/14 production; ${cases} web/native-stub migration, archive, reset, stale autosave, failure, outcome, SRS, completion and backup scenarios; all six other languages byte-identical, Arabic A2, B1 and B2 verified by validate:arabic-a2 / validate:arabic-b1 / validate:arabic-b2 and their own CEFR matrices.`);
 })().catch(e=>{console.error(e);process.exitCode=1});

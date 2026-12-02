@@ -1,6 +1,8 @@
 import {iraqiLessonRoomPairs, iraqiA1RoomScene, iraqiA1Production, iraqiA1Skills} from '@/lib/iraqi/a1Practice';
 import {isIraqiA1Core, iraqiA1SentenceRevision, IRAQI_A1_ASSESSMENT_REVISION, IRAQI_A1_ROOM_REVISION} from '@/lib/iraqi/a1Scope';
 import {iraqiA2LessonRoomPairs, iraqiA2RoomScene, iraqiA2Production, iraqiA2Skills} from '@/lib/iraqi/a2Practice';
+import {iraqiB2LessonRoomPairs, iraqiB2RoomScene, iraqiB2Production, iraqiB2Skills} from '@/lib/iraqi/b2Practice';
+import {isIraqiB2Core, iraqiB2SentenceRevision, IRAQI_B2_ASSESSMENT_REVISION, IRAQI_B2_ROOM_REVISION} from '@/lib/iraqi/b2Scope';
 import {iraqiB1LessonRoomPairs, iraqiB1RoomScene, iraqiB1Production, iraqiB1Skills} from '@/lib/iraqi/b1Practice';
 import {isIraqiB1Core, iraqiB1SentenceRevision, IRAQI_B1_ASSESSMENT_REVISION, IRAQI_B1_ROOM_REVISION} from '@/lib/iraqi/b1Scope';
 import {isIraqiA2Core, iraqiA2SentenceRevision, IRAQI_A2_ASSESSMENT_REVISION, IRAQI_A2_ROOM_REVISION} from '@/lib/iraqi/a2Scope';
@@ -288,7 +290,7 @@ export default function IraqiLessonScreen() {
       !sessionError
     ) {
       void saveIraqiLessonSession(lesson.id, {
-        ...(isIraqiB1Core(lesson.id) ? {sampleRevision:iraqiB1SentenceRevision(lesson.id),checksRevision:IRAQI_B1_ASSESSMENT_REVISION} : isIraqiA2Core(lesson.id) ? {sampleRevision:iraqiA2SentenceRevision(lesson.id),checksRevision:IRAQI_A2_ASSESSMENT_REVISION} : isIraqiA1Core(lesson.id) ? {sampleRevision:iraqiA1SentenceRevision(lesson.id),checksRevision:IRAQI_A1_ASSESSMENT_REVISION} : {}),
+        ...(isIraqiB2Core(lesson.id) ? {sampleRevision:iraqiB2SentenceRevision(lesson.id),checksRevision:IRAQI_B2_ASSESSMENT_REVISION} : isIraqiB1Core(lesson.id) ? {sampleRevision:iraqiB1SentenceRevision(lesson.id),checksRevision:IRAQI_B1_ASSESSMENT_REVISION} : isIraqiA2Core(lesson.id) ? {sampleRevision:iraqiA2SentenceRevision(lesson.id),checksRevision:IRAQI_A2_ASSESSMENT_REVISION} : isIraqiA1Core(lesson.id) ? {sampleRevision:iraqiA1SentenceRevision(lesson.id),checksRevision:IRAQI_A1_ASSESSMENT_REVISION} : {}),
         stageVersion: LESSON_STAGE_VERSION,
         stage,
         sentenceIndex,
@@ -516,7 +518,7 @@ export default function IraqiLessonScreen() {
       for (const sId of weak) await addIraqiSentenceToReview(sId, lesson.id).catch(() => undefined);
 
       await saveIraqiLessonSession(lesson.id, {
-        ...(isIraqiB1Core(lesson.id) ? {sampleRevision:iraqiB1SentenceRevision(lesson.id),checksRevision:IRAQI_B1_ASSESSMENT_REVISION} : isIraqiA2Core(lesson.id) ? {sampleRevision:iraqiA2SentenceRevision(lesson.id),checksRevision:IRAQI_A2_ASSESSMENT_REVISION} : isIraqiA1Core(lesson.id) ? {sampleRevision:iraqiA1SentenceRevision(lesson.id),checksRevision:IRAQI_A1_ASSESSMENT_REVISION} : {}),
+        ...(isIraqiB2Core(lesson.id) ? {sampleRevision:iraqiB2SentenceRevision(lesson.id),checksRevision:IRAQI_B2_ASSESSMENT_REVISION} : isIraqiB1Core(lesson.id) ? {sampleRevision:iraqiB1SentenceRevision(lesson.id),checksRevision:IRAQI_B1_ASSESSMENT_REVISION} : isIraqiA2Core(lesson.id) ? {sampleRevision:iraqiA2SentenceRevision(lesson.id),checksRevision:IRAQI_A2_ASSESSMENT_REVISION} : isIraqiA1Core(lesson.id) ? {sampleRevision:iraqiA1SentenceRevision(lesson.id),checksRevision:IRAQI_A1_ASSESSMENT_REVISION} : {}),
         stageVersion: LESSON_STAGE_VERSION,
         stage,
         sentenceIndex,
@@ -794,7 +796,7 @@ export default function IraqiLessonScreen() {
                 <Headphones size={34} color={Colors.primary[400]} />
               </View>
               <Text style={styles.stageTitle}>شنیدن جمله‌ها</Text>
-              {(lesson.levelId === 3 ? iraqiB1Skills(lesson.id) : lesson.levelId === 2 ? iraqiA2Skills(lesson.id) : iraqiA1Skills(lesson.id))?.filter(t=>t.kind==='listening').map(t=><StarterA1Skill key={`${lesson.id}-listening`} task={t} onSpeak={speak} foreignStyle={styles.listenIraqi} />)}
+              {(lesson.levelId === 4 ? iraqiB2Skills(lesson.id) : lesson.levelId === 3 ? iraqiB1Skills(lesson.id) : lesson.levelId === 2 ? iraqiA2Skills(lesson.id) : iraqiA1Skills(lesson.id))?.filter(t=>t.kind==='listening').map(t=><StarterA1Skill key={`${lesson.id}-listening`} task={t} onSpeak={speak} foreignStyle={styles.listenIraqi} />)}
 
               <View
                 style={{ width: '100%' }}
@@ -1024,7 +1026,7 @@ export default function IraqiLessonScreen() {
                 }
               />
               {lesson.teachingFa ? <GrammarNoteCard title="نکتهٔ آموزشی درس" text={lesson.teachingFa} /> : null}
-              {(lesson.levelId === 3 ? iraqiB1Skills(lesson.id) : lesson.levelId === 2 ? iraqiA2Skills(lesson.id) : iraqiA1Skills(lesson.id))?.filter(t=>t.kind==='reading').map(t=><StarterA1Skill key={`${lesson.id}-reading`} task={t} onSpeak={speak} foreignStyle={styles.listenIraqi} />)}
+              {(lesson.levelId === 4 ? iraqiB2Skills(lesson.id) : lesson.levelId === 3 ? iraqiB1Skills(lesson.id) : lesson.levelId === 2 ? iraqiA2Skills(lesson.id) : iraqiA1Skills(lesson.id))?.filter(t=>t.kind==='reading').map(t=><StarterA1Skill key={`${lesson.id}-reading`} task={t} onSpeak={speak} foreignStyle={styles.listenIraqi} />)}
               {patterns.map((p, idx) => (
                 <GrammarPatternCard
                   key={`${p.pattern}-${idx}`}
@@ -1097,7 +1099,7 @@ export default function IraqiLessonScreen() {
           )}
 
 
-          {stage === 8 && (isIraqiB1Core(lesson.id) || isIraqiA2Core(lesson.id) || isIraqiA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 3 ? iraqiB1Production(lesson.id) : lesson.levelId === 2 ? iraqiA2Production(lesson.id) : iraqiA1Production(lesson.id)} contentRevision={lesson.levelId === 3 ? iraqiB1SentenceRevision(lesson.id) : lesson.levelId === 2 ? iraqiA2SentenceRevision(lesson.id) : iraqiA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 3 ? 'B1' : lesson.levelId === 2 ? 'A2' : isIraqiA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenIraqi} /> : null}
+          {stage === 8 && (isIraqiB2Core(lesson.id) || isIraqiB1Core(lesson.id) || isIraqiA2Core(lesson.id) || isIraqiA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 4 ? iraqiB2Production(lesson.id) : lesson.levelId === 3 ? iraqiB1Production(lesson.id) : lesson.levelId === 2 ? iraqiA2Production(lesson.id) : iraqiA1Production(lesson.id)} contentRevision={lesson.levelId === 4 ? iraqiB2SentenceRevision(lesson.id) : lesson.levelId === 3 ? iraqiB1SentenceRevision(lesson.id) : lesson.levelId === 2 ? iraqiA2SentenceRevision(lesson.id) : iraqiA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 4 ? 'B2' : lesson.levelId === 3 ? 'B1' : lesson.levelId === 2 ? 'A2' : isIraqiA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenIraqi} /> : null}
 
           {stage === 9 && (
             <LessonDialogueRoom
@@ -1107,9 +1109,9 @@ export default function IraqiLessonScreen() {
               lessonTitle={lesson.title}
               levelId={lesson.levelId}
               situation={lesson.situation}
-              contentRevision={lesson.levelId === 3 ? IRAQI_B1_ROOM_REVISION : lesson.levelId === 2 ? IRAQI_A2_ROOM_REVISION : isIraqiA1Core(lesson.id) ? IRAQI_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined}
-              scene={lesson.levelId === 3 ? iraqiB1RoomScene(lesson) : lesson.levelId === 2 ? iraqiA2RoomScene(lesson) : iraqiA1RoomScene(lesson)}
-          pairs={lesson.levelId === 3 ? iraqiB1LessonRoomPairs(lesson) : lesson.levelId === 2 ? iraqiA2LessonRoomPairs(lesson) : iraqiLessonRoomPairs(lesson)}
+              contentRevision={lesson.levelId === 4 ? IRAQI_B2_ROOM_REVISION : lesson.levelId === 3 ? IRAQI_B1_ROOM_REVISION : lesson.levelId === 2 ? IRAQI_A2_ROOM_REVISION : isIraqiA1Core(lesson.id) ? IRAQI_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined}
+              scene={lesson.levelId === 4 ? iraqiB2RoomScene(lesson) : lesson.levelId === 3 ? iraqiB1RoomScene(lesson) : lesson.levelId === 2 ? iraqiA2RoomScene(lesson) : iraqiA1RoomScene(lesson)}
+          pairs={lesson.levelId === 4 ? iraqiB2LessonRoomPairs(lesson) : lesson.levelId === 3 ? iraqiB1LessonRoomPairs(lesson) : lesson.levelId === 2 ? iraqiA2LessonRoomPairs(lesson) : iraqiLessonRoomPairs(lesson)}
               locale="ar-IQ"
               onSpeak={(text, onDone) => playIraqiSpeech(text, { rate: IRAQI_NORMAL_SPEECH_RATE, onDone, onError: onDone })}
               onSpeakOperator={(text, onDone) => speakOperator(text, 'ar-IQ', 'iq', onDone)}
