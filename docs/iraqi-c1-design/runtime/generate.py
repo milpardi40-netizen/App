@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -186,6 +187,63 @@ def build_skills(lesson: dict) -> list[dict]:
     ]
 
 
+PASSAGES = pathlib.Path(__file__).parent / "skill-passages.json"
+
+
+def arabic_tokens(text: str) -> str:
+    bare = "".join(ch for ch in text if not ("\u064B" <= ch <= "\u065F" or ch in "\u0670\u0640"))
+    return " ".join(re.findall(r"[\u0621-\u064A]+", bare))
+
+
+def apply_skill_overrides(authored: list) -> dict:
+    """Authored C1 skill messages, validated against their own lesson."""
+    data = json.loads(PASSAGES.read_text(encoding="utf-8"))
+    overrides = {key: value for key, value in data.items() if not key.startswith("_")}
+    if set(overrides) != {lesson["id"] for lesson in authored}:
+        fail("skill passages must cover exactly the authored lessons")
+    skills = {}
+    for lesson in authored:
+        keywords = set()
+        for sentence in lesson["sentences"]:
+            for word, _meaning, _root in sentence["vocab"]:
+                keywords.update(token for token in arabic_tokens(word).split() if len(token) >= 3)
+        previous = {item["kind"]: item["passage"] for item in build_skills(lesson)}
+        tasks = []
+        for kind in ("listening", "reading"):
+            task = overrides[lesson["id"]].get(kind)
+            if not task:
+                fail(f"{lesson['id']}: missing {kind} passage")
+            for field in ("passage", "promptFa", "explanationFa"):
+                if not task.get(field):
+                    fail(f"{lesson['id']}: {kind} is missing {field}")
+            choices = task["choices"]
+            if len(choices) != 3 or len(set(choices)) != 3:
+                fail(f"{lesson['id']}: {kind} needs three distinct choices")
+            if task["answer"] not in choices:
+                fail(f"{lesson['id']}: {kind} answer is not one of the choices")
+            passage = f" {arabic_tokens(task['passage'])} "
+            met = {keyword for keyword in keywords if f" {keyword} " in passage}
+            if len(met) < 2:
+                fail(f"{lesson['id']}: {kind} recycles {len(met)} keyword(s); at least two are required")
+            # The message that already existed stays as the opening: the authored layer
+            # must add input, never drop what the learner could already read.
+            message = task["passage"]
+            if previous.get(kind) and previous[kind] != message:
+                message = previous[kind] + " " + message
+            tasks.append(
+                {
+                    "kind": kind,
+                    "passage": message,
+                    "promptFa": task["promptFa"],
+                    "choices": list(choices),
+                    "correctIndex": choices.index(task["answer"]),
+                    "explanationFa": task["explanationFa"],
+                }
+            )
+        skills[lesson["id"]] = tasks
+    return skills
+
+
 def build_production(lesson: dict) -> dict:
     return {
         "speaking": f"دربارهٔ «{lesson['title']}» یک دقیقه صحبت کن: {lesson['goal']}",
@@ -220,7 +278,7 @@ def main() -> None:
     emit(ROOT / "lib/iraqi/c1Part2.ts", head + "import type {IraqiLesson} from './content';\n\n",
          "export const IRAQI_C1_PART2: IraqiLesson[] = " + json.dumps(lessons[7:], ensure_ascii=False, indent=2) + ";\n")
 
-    skills = {built["id"]: build_skills(source) for source, built in zip(authored, lessons)}
+    skills = apply_skill_overrides(authored)
     emit(ROOT / "lib/iraqi/c1Skills.generated.ts",
          head + "import type {A1SkillTask} from '../languages/a1Skills';\n\n",
          "export const IRAQI_C1_SKILLS: Readonly<Record<string, readonly A1SkillTask[]>> = "

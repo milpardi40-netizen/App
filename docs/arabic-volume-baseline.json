@@ -69,13 +69,13 @@
       "sentences": 112,
       "turns": 56,
       "passages": 28,
-      "passageWords": 452,
-      "uniqueWords": 931,
-      "cumulativeWords": 1974,
+      "passageWords": 1084,
+      "uniqueWords": 1031,
+      "cumulativeWords": 2064,
       "targets": 255,
       "targetEntries": 263,
-      "recycling": 1.63,
-      "metTwice": 100
+      "recycling": 2.34,
+      "metTwice": 177
     },
     {
       "track": "Emirati",
@@ -84,13 +84,13 @@
       "sentences": 112,
       "turns": 56,
       "passages": 28,
-      "passageWords": 676,
-      "uniqueWords": 2005,
-      "cumulativeWords": 3714,
+      "passageWords": 1447,
+      "uniqueWords": 2158,
+      "cumulativeWords": 3923,
       "targets": 220,
       "targetEntries": 220,
-      "recycling": 0.69,
-      "metTwice": 48
+      "recycling": 0.87,
+      "metTwice": 73
     },
     {
       "track": "Iraqi",
@@ -159,13 +159,13 @@
       "sentences": 112,
       "turns": 56,
       "passages": 28,
-      "passageWords": 438,
-      "uniqueWords": 947,
-      "cumulativeWords": 2246,
+      "passageWords": 1147,
+      "uniqueWords": 1092,
+      "cumulativeWords": 2377,
       "targets": 258,
       "targetEntries": 265,
-      "recycling": 1.48,
-      "metTwice": 86
+      "recycling": 2.19,
+      "metTwice": 175
     },
     {
       "track": "Iraqi",
@@ -174,13 +174,13 @@
       "sentences": 112,
       "turns": 56,
       "passages": 28,
-      "passageWords": 632,
-      "uniqueWords": 1086,
-      "cumulativeWords": 2991,
+      "passageWords": 1481,
+      "uniqueWords": 1244,
+      "cumulativeWords": 3219,
       "targets": 309,
       "targetEntries": 320,
-      "recycling": 1.47,
-      "metTwice": 149
+      "recycling": 1.77,
+      "metTwice": 183
     }
   ]
 }
