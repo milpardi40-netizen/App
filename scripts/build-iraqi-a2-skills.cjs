@@ -1,9 +1,14 @@
 // Deterministic builder for the Iraqi A2 independent skill tasks and production prompts.
+const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { buildSync } = require('esbuild');
 
 const root = path.resolve(__dirname, '..');
+
+// Authored longer messages (audit item 7). When a lesson has one, it replaces the one-clause message
+// derived from its dialogue/sentence, so the level gains input without touching the sentence rows.
+const authored = JSON.parse(fs.readFileSync(path.join(root, 'docs/iraqi-a2-design/skill-passages.json'), 'utf8'));
 
 function loadIraqiA2() {
   const bundle = buildSync({
@@ -30,6 +35,21 @@ function buildTask(lesson, index, kind) {
   while (options.length < 3) options.push(`گزینهٔ ${options.length + 1}`);
   const rotate = (index + (kind === 'listening' ? 0 : 1)) % 3;
   const choices = [...options.slice(rotate), ...options.slice(0, rotate)];
+  const override = authored[lesson.id]?.[kind];
+  if (override) {
+    const choices = [...override.choices];
+    assert.equal(choices.length, 3, `${lesson.id} ${kind}: three choices`);
+    assert.equal(new Set(choices).size, 3, `${lesson.id} ${kind}: distinct choices`);
+    assert.ok(choices.includes(override.answer), `${lesson.id} ${kind}: answer must be one of the choices`);
+    return {
+      kind,
+      passage: override.passage,
+      promptFa: override.promptFa,
+      choices,
+      correctIndex: choices.indexOf(override.answer),
+      explanationFa: override.explanationFa,
+    };
+  }
   return {
     kind,
     passage: anchor.ar,
