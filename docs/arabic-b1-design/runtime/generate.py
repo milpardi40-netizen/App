@@ -119,7 +119,7 @@ def main() -> None:
         if len({s["fa"] for s in sentences}) != 8:
             fail(f"{lesson['id']}: eight distinct meanings required")
 
-        dialogue = [{"speaker": speaker, "ar": ar, "fa": fa} for speaker, ar, fa in lesson["dialogue"]]
+        dialogue = [{"speaker": speaker, "ar": ar, "fa": fa, "pronunciation": pron} for speaker, ar, fa, pron in lesson["dialogue"]]
         checks = []
         for check, before_check in zip(lesson["checks"], before["checks"]):
             row = {"id": before_check["id"], "skill": before_check["skill"], "prompt": check["prompt"]}

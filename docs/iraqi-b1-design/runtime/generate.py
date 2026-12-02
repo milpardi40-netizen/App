@@ -18,6 +18,7 @@ from content_a import LESSONS_A  # noqa: E402
 from content_b import LESSONS_B  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
+DIALOGUE_PRON = json.loads((Path(__file__).parent / 'dialogue-pron.json').read_text(encoding='utf-8'))
 FIXTURE = ROOT / "scripts/fixtures/iraqi-b1-before.json"
 OUT = ROOT / "lib/iraqi/b1Sequenced.generated.ts"
 
@@ -116,7 +117,12 @@ def main() -> None:
         if len({s["fa"] for s in sentences}) != 8:
             fail(f"{lesson['id']}: eight distinct meanings required")
 
-        dialogue = [{"speaker": speaker, "ar": ar, "fa": fa} for speaker, ar, fa in lesson["dialogue"]]
+        dialogue = []
+        for speaker, ar, fa in lesson["dialogue"]:
+            pron = DIALOGUE_PRON.get(ar)
+            if not pron:
+                fail(f"{lesson['id']}: scene turn has no reading aid: {ar[:40]}")
+            dialogue.append({"speaker": speaker, "ar": ar, "fa": fa, "pronunciation": pron})
         checks = []
         for check, before_check in zip(lesson["checks"], before["checks"]):
             row = {"id": before_check["id"], "skill": before_check["skill"], "prompt": check["prompt"]}

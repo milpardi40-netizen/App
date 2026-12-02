@@ -18,6 +18,7 @@
         "sentences": 112,
         "sentencesPerLesson": 8,
         "dialogueTurns": 58,
+        "dialogueTransliteratedTurns": 58,
         "authoredChecks": 43,
         "checksBySkill": {
           "listening": 14,
@@ -485,6 +486,7 @@
         "sentences": 112,
         "sentencesPerLesson": 8,
         "dialogueTurns": 58,
+        "dialogueTransliteratedTurns": 58,
         "authoredChecks": 43,
         "checksBySkill": {
           "reading": 14,

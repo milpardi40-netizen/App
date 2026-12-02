@@ -224,27 +224,32 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو رأيك بالزميل الجديد؟",
-        "fa": "نظرت دربارهٔ همکار جدید چیست؟"
+        "fa": "نظرت دربارهٔ همکار جدید چیست؟",
+        "pronunciation": "SHI-nu RAʾ-yak biz-za-MĪL il-ja-DĪD?"
       },
       {
         "speaker": "learner",
         "ar": "أثق بيه لأن صريح وما يخبي رأيه.",
-        "fa": "به او اعتماد دارم چون صریح است و نظرش را پنهان نمی‌کند."
+        "fa": "به او اعتماد دارم چون صریح است و نظرش را پنهان نمی‌کند.",
+        "pronunciation": "Ā-thig BĪH li-AN-nu ṢA-rīḥ w mā YIKH-bi RĀ-yuh"
       },
       {
         "speaker": "partner",
         "ar": "وإذا اختلفتوا؟",
-        "fa": "و اگر اختلاف پیدا کنید؟"
+        "fa": "و اگر اختلاف پیدا کنید؟",
+        "pronunciation": "w I-dha IKH-ta-LIF-taw?"
       },
       {
         "speaker": "learner",
         "ar": "إذا أكو سوء فهم، أسأل مو أفترض.",
-        "fa": "اگر سوءتفاهمی باشد، می‌پرسم نه اینکه فرض کنم."
+        "fa": "اگر سوءتفاهمی باشد، می‌پرسم نه اینکه فرض کنم.",
+        "pronunciation": "I-dha A-kū SŪʾ FIH-im, AS-ʾal mū AF-ti-riḍ"
       },
       {
         "speaker": "partner",
         "ar": "هذا الكلام يبني الثقة فعلاً.",
-        "fa": "این حرف واقعاً اعتماد می‌سازد."
+        "fa": "این حرف واقعاً اعتماد می‌سازد.",
+        "pronunciation": "HA-tha il-ka-LĀM YIB-ni ith-THI-ga FIʿ-lan"
       }
     ],
     "checks": [
@@ -507,22 +512,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "العرس أيام أول چان شلون؟",
-        "fa": "عروسی قدیم‌ها چطور بود؟"
+        "fa": "عروسی قدیم‌ها چطور بود؟",
+        "pronunciation": "il-ʿIRS ay-YĀM AW-wal CHĀN shi-LŌN?"
       },
       {
         "speaker": "learner",
         "ar": "أيام أول چان الجيران يتعشّون عند بعض كل جمعة.",
-        "fa": "قدیم‌ها همسایه‌ها هر جمعه باهم شام می‌خوردند."
+        "fa": "قدیم‌ها همسایه‌ها هر جمعه باهم شام می‌خوردند.",
+        "pronunciation": "ay-YĀM AW-wal CHĀN il-jī-RĀN yi-TIʿ-ash-shūn ʿind BAʿ-aḍ kull JUM-ʿa"
       },
       {
         "speaker": "partner",
         "ar": "وهسة؟",
-        "fa": "و حالا؟"
+        "fa": "و حالا؟",
+        "pronunciation": "w HIS-sa?"
       },
       {
         "speaker": "learner",
         "ar": "هسة الكل مشغول، بس بعدنا نتلاقى بالمناسبات.",
-        "fa": "حالا همه مشغول‌اند، اما هنوز در مناسبت‌ها می‌بینیم."
+        "fa": "حالا همه مشغول‌اند، اما هنوز در مناسبت‌ها می‌بینیم.",
+        "pronunciation": "HIS-sa il-KULL mash-GHŪL, bas BAʿ-id-na nit-LĀ-ga bil-mu-NĀ-sa-bāt"
       }
     ],
     "checks": [
@@ -756,22 +765,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "ليش سجلت بدورة العربي؟",
-        "fa": "چرا در دورهٔ عربی ثبت‌نام کردی؟"
+        "fa": "چرا در دورهٔ عربی ثبت‌نام کردی؟",
+        "pronunciation": "LĒSH SAJ-jalt bi-DAW-rit il-ʿA-ra-bi?"
       },
       {
         "speaker": "learner",
         "ar": "عشان أحسّن شغلي، ولازم أذاكر كل يوم نص ساعة.",
-        "fa": "تا کارم را بهتر کنم، و باید هر روز نیم ساعت مرور کنم."
+        "fa": "تا کارم را بهتر کنم، و باید هر روز نیم ساعت مرور کنم.",
+        "pronunciation": "ʿA-shān A-ḤAS-sin SHUGH-li, w LĀ-zim A-DHĀ-kir kull YŌM niṣ SĀ-ʿa"
       },
       {
         "speaker": "partner",
         "ar": "تدرس الصبح لو بالليل؟",
-        "fa": "صبح درس می‌خوانی یا شب؟"
+        "fa": "صبح درس می‌خوانی یا شب؟",
+        "pronunciation": "TID-rus iṣ-ṣU-buḥ LAW bil-LĒL?"
       },
       {
         "speaker": "learner",
         "ar": "أفضل الصبح لأن بالليل أتعب بسرعة.",
-        "fa": "صبح را ترجیح می‌دهم چون شب زود خسته می‌شوم."
+        "fa": "صبح را ترجیح می‌دهم چون شب زود خسته می‌شوم.",
+        "pronunciation": "AF-ḍal iṣ-ṣU-buḥ li-AN-nu bil-LĒL AT-ʿab bi-SUR-ʿa"
       }
     ],
     "checks": [
@@ -1008,22 +1021,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو چان شغلك گبل؟",
-        "fa": "کار قبلی‌ات چه بود؟"
+        "fa": "کار قبلی‌ات چه بود؟",
+        "pronunciation": "SHI-nu CHĀN SHUGH-lak GIB-il?"
       },
       {
         "speaker": "learner",
         "ar": "اشتغلت أربع سنوات بشركة گبل ما أجي هنا.",
-        "fa": "پیش از آمدن به اینجا چهار سال در شرکت کار کردم."
+        "fa": "پیش از آمدن به اینجا چهار سال در شرکت کار کردم.",
+        "pronunciation": "ish-TAGH-alt AR-baʿ sa-NĪN bi-SHAR-ka GIB-il mā Ā-ji H-NĀ"
       },
       {
         "speaker": "partner",
         "ar": "وليش تحب تشتغل ويانا؟",
-        "fa": "و چرا دوست داری با ما کار کنی؟"
+        "fa": "و چرا دوست داری با ما کار کنی؟",
+        "pronunciation": "w LĒSH TḤIB tish-TIGH-il wi-YĀ-na?"
       },
       {
         "speaker": "learner",
         "ar": "أحب الشغل اللي بيه تحدي، ولو چان التعب أكثر.",
-        "fa": "کاری را دوست دارم که چالش دارد، حتی اگر خستگی‌اش بیشتر باشد."
+        "fa": "کاری را دوست دارم که چالش دارد، حتی اگر خستگی‌اش بیشتر باشد.",
+        "pronunciation": "A-ḥib ish-SHUGH-il ILLI BĪH ta-HAD-di, WA-law CHĀN it-TA-ʿab AK-thar"
       }
     ],
     "checks": [
@@ -1264,22 +1281,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "الراتب يكفي هالشهر؟",
-        "fa": "حقوق این ماه کافی است؟"
+        "fa": "حقوق این ماه کافی است؟",
+        "pronunciation": "ir-RĀ-tib yiK-fi HASH-SHAH-ir?"
       },
       {
         "speaker": "learner",
         "ar": "ما يكفي لأن الإيجار صار أغلى من گبل.",
-        "fa": "کافی نیست چون اجاره از قبل گران‌تر شده است."
+        "fa": "کافی نیست چون اجاره از قبل گران‌تر شده است.",
+        "pronunciation": "mā yiK-fi li-AN-n il-ī-JĀR ṢĀR AGH-la min GIB-il"
       },
       {
         "speaker": "partner",
         "ar": "شنو نسوي؟",
-        "fa": "چه کار کنیم؟"
+        "fa": "چه کار کنیم؟",
+        "pronunciation": "SHI-nu NIS-wi?"
       },
       {
         "speaker": "learner",
         "ar": "لو وفّرت كل شهر مية ألف، نگدر نسافر الصيف.",
-        "fa": "اگر هر ماه صد هزار پس‌انداز کنی، می‌توانیم تابستان سفر کنیم."
+        "fa": "اگر هر ماه صد هزار پس‌انداز کنی، می‌توانیم تابستان سفر کنیم.",
+        "pronunciation": "law WAF-fart kull SHAH-ir MĪ-yit ALF, NIG-dar ni-SĀ-fir iṣ-ṢĒF"
       }
     ],
     "checks": [
@@ -1510,22 +1531,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو تحس؟",
-        "fa": "چه احساسی داری؟"
+        "fa": "چه احساسی داری؟",
+        "pronunciation": "SHI-nu TḤISS?"
       },
       {
         "speaker": "learner",
         "ar": "من ثلاثة أيام أحس بصداع ودوار، خاصة بعد الشغل.",
-        "fa": "سه روز است سردرد و سرگیجه دارم، مخصوصاً بعد از کار."
+        "fa": "سه روز است سردرد و سرگیجه دارم، مخصوصاً بعد از کار.",
+        "pronunciation": "min THA-LĀ-thit ay-YĀM A-ḥiss bi-ṣu-DĀʿ w-da-WĀR, KHĀ-ṣa-tan baʿd ish-SHUGH-il"
       },
       {
         "speaker": "partner",
         "ar": "تنام كفاية؟",
-        "fa": "به‌اندازهٔ کافی می‌خوابی؟"
+        "fa": "به‌اندازهٔ کافی می‌خوابی؟",
+        "pronunciation": "ti-NĀM ki-FĀ-ya?"
       },
       {
         "speaker": "learner",
         "ar": "لازم أنام سبع ساعات على الأقل وأبعد عن الكافيين بعد الساعة خمسة.",
-        "fa": "باید دست‌کم هفت ساعت بخوابم و بعد از پنج از کافئین دوری کنم."
+        "fa": "باید دست‌کم هفت ساعت بخوابم و بعد از پنج از کافئین دوری کنم.",
+        "pronunciation": "LĀ-zim A-NĀM SABʿ sā-ʿĀT ʿA-lal-A-gal w AB-ʿid ʿan il-kā-FĪN baʿd is-SĀ-ʿa KHAM-sa"
       }
     ],
     "checks": [
@@ -1758,22 +1783,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "سمعت عن الحديقة الجديدة؟",
-        "fa": "دربارهٔ پارک جدید شنیدی؟"
+        "fa": "دربارهٔ پارک جدید شنیدی؟",
+        "pronunciation": "SIM-ʿit ʿan il-ḥa-DĪ-ga il-ja-DĪ-da?"
       },
       {
         "speaker": "learner",
         "ar": "سمعت بالأخبار إن البلدية راح تفتح حديقة جديدة.",
-        "fa": "در اخبار شنیدم شهرداری پارک جدیدی افتتاح می‌کند."
+        "fa": "در اخبار شنیدم شهرداری پارک جدیدی افتتاح می‌کند.",
+        "pronunciation": "SIM-ʿit bil-akh-BĀR in il-ba-la-DĪ-ya RĀḥ TIF-taḥ ḥa-DĪ-ga ja-DĪ-da"
       },
       {
         "speaker": "partner",
         "ar": "من وين الخبر؟",
-        "fa": "منبع خبر کجاست؟"
+        "fa": "منبع خبر کجاست؟",
+        "pronunciation": "min WEIN il-KHA-bar?"
       },
       {
         "speaker": "learner",
         "ar": "المصدر اللي نقرأ منه لازم يكون موثوق، وما نتعجل بالحكم.",
-        "fa": "منبع باید معتبر باشد و در قضاوت عجله نکنیم."
+        "fa": "منبع باید معتبر باشد و در قضاوت عجله نکنیم.",
+        "pronunciation": "il-MAṢ-dar ILLI NIG-ra MIN-nu LĀ-zim yi-KŪN maw-THŪG, w mā nit-ʿAJ-jal bil-ḤUKM"
       }
     ],
     "checks": [
@@ -2011,22 +2040,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "چم ساعة تلكضى على الموبايل باليوم؟",
-        "fa": "چند ساعت در روز با موبایل می‌گذرانی؟"
+        "fa": "چند ساعت در روز با موبایل می‌گذرانی؟",
+        "pronunciation": "CHAM SĀ-ʿa til-KA-ḍi ʿA-la il-mō-BĀ-yel bil-YŌM?"
       },
       {
         "speaker": "learner",
         "ar": "أحاول أقضي يوم بالأسبوع بلا شاشة، مع إني أحب التكنولوجيا.",
-        "fa": "تلاش می‌کنم هفته‌ای یک روز بدون صفحه باشم، هرچند فناوری را دوست دارم."
+        "fa": "تلاش می‌کنم هفته‌ای یک روز بدون صفحه باشم، هرچند فناوری را دوست دارم.",
+        "pronunciation": "A-ḤĀ-wil AG-ḍi YŌM bil-us-BŪʿ ba-LA SHĀ-sha, maʿ INN-i A-ḤIB it-tik-nō-LŌ-jya"
       },
       {
         "speaker": "partner",
         "ar": "والإشعارات؟",
-        "fa": "و اعلان‌ها؟"
+        "fa": "و اعلان‌ها؟",
+        "pronunciation": "w il-ish-ʿA-RĀT?"
       },
       {
         "speaker": "learner",
         "ar": "الإشعارات تسرق التركيز، فأسكرها وقت الشغل.",
-        "fa": "اعلان‌ها تمرکز را می‌دزدند، پس هنگام کار خاموششان می‌کنم."
+        "fa": "اعلان‌ها تمرکز را می‌دزدند، پس هنگام کار خاموششان می‌کنم.",
+        "pronunciation": "il-ish-ʿA-RĀT TIS-rig it-TAR-kīz, fa-AS-kir-ha WAGT ish-SHUGH-il"
       }
     ],
     "checks": [
@@ -2277,22 +2310,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو رأيك بنظافة المحلة؟",
-        "fa": "نظرت دربارهٔ نظافت محله چیست؟"
+        "fa": "نظرت دربارهٔ نظافت محله چیست؟",
+        "pronunciation": "SHI-nu RAʾ-yak bi-na-ẒĀ-fit il-MA-ḥal-la?"
       },
       {
         "speaker": "learner",
         "ar": "البلدية بدت تفصل الزبالة، بس لازم نحاسب اللي يرمي بالشارع.",
-        "fa": "شهرداری تفکیک زباله را شروع کرده، اما باید کسی را که در خیابان می‌ریزد بازخواست کنیم."
+        "fa": "شهرداری تفکیک زباله را شروع کرده، اما باید کسی را که در خیابان می‌ریزد بازخواست کنیم.",
+        "pronunciation": "il-ba-la-DĪ-ya BAD-at TIF-ṣil iz-BĀ-la, bas LĀ-zim ni-ḤĀ-sib ILLI YIR-mi bish-SHĀ-riʿ"
       },
       {
         "speaker": "partner",
         "ar": "شنو نسوي إحنا؟",
-        "fa": "ما چه کار کنیم؟"
+        "fa": "ما چه کار کنیم؟",
+        "pronunciation": "SHI-nu NIS-wi IḤ-na?"
       },
       {
         "speaker": "learner",
         "ar": "خلينا نتفق وية الجيران على يوم لتنظيف الشارع.",
-        "fa": "بیایید با همسایه‌ها روی روزی برای تمیز کردن خیابان توافق کنیم."
+        "fa": "بیایید با همسایه‌ها روی روزی برای تمیز کردن خیابان توافق کنیم.",
+        "pronunciation": "KHAY-li-na NIT-ti-fig WI-ya il-jī-RĀN ʿA-la YŌM li-tan-ẒĪF ish-SHĀ-riʿ"
       }
     ],
     "checks": [
@@ -2526,22 +2563,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "متى راح نسافر؟",
-        "fa": "کی سفر می‌کنیم؟"
+        "fa": "کی سفر می‌کنیم؟",
+        "pronunciation": "MĀ-ta RĀḥ ni-SĀ-fir?"
       },
       {
         "speaker": "learner",
         "ar": "بعد ما نخلص الشغل، راح نسافر ثلاثة أيام.",
-        "fa": "بعد از تمام شدن کار، سه روز سفر می‌کنیم."
+        "fa": "بعد از تمام شدن کار، سه روز سفر می‌کنیم.",
+        "pronunciation": "baʿd mā NIKH-liṣ ish-SHUGH-il, RĀḥ ni-SĀ-fir THA-LĀ-thit ay-YĀM"
       },
       {
         "speaker": "partner",
         "ar": "شنو نسوي هناك؟",
-        "fa": "آنجا چه کار کنیم؟"
+        "fa": "آنجا چه کار کنیم؟",
+        "pronunciation": "SHI-nu NIS-wi HNĀK?"
       },
       {
         "speaker": "learner",
         "ar": "أحب أزور الأسواق القديمة عشان أتعلم عن العادات.",
-        "fa": "دوست دارم بازارهای قدیمی را ببینم تا دربارهٔ آداب یاد بگیرم."
+        "fa": "دوست دارم بازارهای قدیمی را ببینم تا دربارهٔ آداب یاد بگیرم.",
+        "pronunciation": "A-ḥib A-ZŪR il-as-WĀG il-ga-DĪ-ma ʿA-shān at-ʿAL-lam ʿan il-ʿĀ-dāt"
       }
     ],
     "checks": [
@@ -2780,22 +2821,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو نسوي يوم الجمعة؟",
-        "fa": "جمعه چه کار کنیم؟"
+        "fa": "جمعه چه کار کنیم؟",
+        "pronunciation": "SHI-nu NIS-wi YŌM il-JUM-ʿa?"
       },
       {
         "speaker": "learner",
         "ar": "خلينا نحضر الحفلة باچر بدل ما نگعد بالبيت.",
-        "fa": "بیایید فردا به کنسرت برویم به‌جای اینکه خانه بنشینیم."
+        "fa": "بیایید فردا به کنسرت برویم به‌جای اینکه خانه بنشینیم.",
+        "pronunciation": "KHAY-li-na NIḤ-ḍar il-ḤAF-la BĀ-cher BAD-al mā NIG-ʿid bil-BĒT"
       },
       {
         "speaker": "partner",
         "ar": "تحب المسارح الصغيرة؟",
-        "fa": "تئاترهای کوچک را دوست داری؟"
+        "fa": "تئاترهای کوچک را دوست داری؟",
+        "pronunciation": "TḤIB il-ma-SĀ-riḥ iṣ-ṣa-GHĪ-ra?"
       },
       {
         "speaker": "learner",
         "ar": "أفضل المسارح الصغيرة لأنها أقرب للناس.",
-        "fa": "تئاترهای کوچک را ترجیح می‌دهم چون به مردم نزدیک‌ترند."
+        "fa": "تئاترهای کوچک را ترجیح می‌دهم چون به مردم نزدیک‌ترند.",
+        "pronunciation": "AF-ḍal il-ma-SĀ-riḥ iṣ-ṣa-GHĪ-ra li-AN-hā AG-rab lin-NĀS"
       }
     ],
     "checks": [
@@ -3024,22 +3069,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "أنا أفكر القرار صحيح.",
-        "fa": "من فکر می‌کنم تصمیم درست است."
+        "fa": "من فکر می‌کنم تصمیم درست است.",
+        "pronunciation": "A-na AF-kir il-ga-RĀR ṢA-ḥīḥ"
       },
       {
         "speaker": "learner",
         "ar": "أحترم رأيك، بس أشوف الموضوع من زاوية ثانية.",
-        "fa": "نظرت را محترم می‌شمارم، اما از زاویهٔ دیگری می‌بینم."
+        "fa": "نظرت را محترم می‌شمارم، اما از زاویهٔ دیگری می‌بینم.",
+        "pronunciation": "AḤ-ti-rim RAʾ-yak, bas A-shūf il-maw-ḌŪʿ min ZĀ-wya THĀ-nya"
       },
       {
         "speaker": "partner",
         "ar": "ليش؟",
-        "fa": "چرا؟"
+        "fa": "چرا؟",
+        "pronunciation": "LĒSH?"
       },
       {
         "speaker": "learner",
         "ar": "لما نختلف، الأحسن نرجع للأسباب مو للشخصيات.",
-        "fa": "وقتی اختلاف داریم، بهتر است به دلایل برگردیم نه شخصیت‌ها."
+        "fa": "وقتی اختلاف داریم، بهتر است به دلایل برگردیم نه شخصیت‌ها.",
+        "pronunciation": "LAM-ma NIKH-ti-lif, il-AḤ-san NIR-jiʿ lil-as-BĀB mū lish-shakh-ṣi-YĀT"
       }
     ],
     "checks": [
@@ -3260,22 +3309,26 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "الباب اللي انكسر تصليحه خلص؟",
-        "fa": "دری که شکست تعمیرش تمام شد؟"
+        "fa": "دری که شکست تعمیرش تمام شد؟",
+        "pronunciation": "il-BĀB ILLI in-KA-sar taṣ-LĪ-ḥuh KHAL-aṣ?"
       },
       {
         "speaker": "learner",
         "ar": "الباب اللي انكسر أمس تصليحه يخلص باچر.",
-        "fa": "دری که دیروز شکست، تعمیرش فردا تمام می‌شود."
+        "fa": "دری که دیروز شکست، تعمیرش فردا تمام می‌شود.",
+        "pronunciation": "il-BĀB ILLI in-KA-sar AMS taṣ-LĪ-ḥuh YIKH-liṣ BĀ-cher"
       },
       {
         "speaker": "partner",
         "ar": "گبل ما نتخذ قرار، شنو نسوي؟",
-        "fa": "قبل از تصمیم چه کنیم؟"
+        "fa": "قبل از تصمیم چه کنیم؟",
+        "pronunciation": "GIB-il mā NIT-ti-khidh ga-RĀR, SHI-nu NIS-wi?"
       },
       {
         "speaker": "learner",
         "ar": "گبل لا تتخذ قرار، استشر واحد تثق بيه.",
-        "fa": "پیش از تصمیم، با کسی که به او اعتماد داری مشورت کن."
+        "fa": "پیش از تصمیم، با کسی که به او اعتماد داری مشورت کن.",
+        "pronunciation": "GIB-il lā TIT-ta-khidh ga-RĀR, IS-ti-shir WĀ-ḥid TITH-ig BĪH"
       }
     ],
     "checks": [
@@ -3501,27 +3554,32 @@ export const IRAQI_B1_CONTENT: Readonly<Record<string, Pick<IraqiLesson, 'title'
       {
         "speaker": "partner",
         "ar": "شنو تغيّر بشغلك من أول سنة؟",
-        "fa": "از سال اول چه چیزی در کارت تغییر کرد؟"
+        "fa": "از سال اول چه چیزی در کارت تغییر کرد؟",
+        "pronunciation": "SHI-nu TGHĀY-yar bi-SHUGH-lak min AW-wal SA-na?"
       },
       {
         "speaker": "learner",
         "ar": "أول سنة چنت أخاف أحچي بالاجتماعات، بعدين تعلمت.",
-        "fa": "سال اول می‌ترسیدم در جلسه‌ها حرف بزنم، بعد یاد گرفتم."
+        "fa": "سال اول می‌ترسیدم در جلسه‌ها حرف بزنم، بعد یاد گرفتم.",
+        "pronunciation": "AW-wal SA-na CHINT A-KHĀf A-ḤI-chi bil-ij-ti-MĀ-ʿāt, baʿ-DĒN ti-ʿAL-lamt"
       },
       {
         "speaker": "partner",
         "ar": "شنو ساعدك؟",
-        "fa": "چه چیزی کمکت کرد؟"
+        "fa": "چه چیزی کمکت کرد؟",
+        "pronunciation": "SHI-nu SĀ-ʿa-dak?"
       },
       {
         "speaker": "learner",
         "ar": "اللي ساعدني إني چنت أسأل ولو چان السؤال بسيط.",
-        "fa": "چیزی که کمکم کرد این بود که می‌پرسیدم، حتی اگر سؤال ساده بود."
+        "fa": "چیزی که کمکم کرد این بود که می‌پرسیدم، حتی اگر سؤال ساده بود.",
+        "pronunciation": "ILLI SĀ-ʿad-ni INN-i CHINT AS-ʾal WA-law CHĀN is-su-ʾĀL ba-SĪT"
       },
       {
         "speaker": "partner",
         "ar": "وبالمستقبل؟",
-        "fa": "و در آینده؟"
+        "fa": "و در آینده؟",
+        "pronunciation": "w bil-MUS-tag-bil?"
       }
     ],
     "checks": [
