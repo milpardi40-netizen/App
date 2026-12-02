@@ -1,6 +1,7 @@
 name: Build requested APKs
 
 # rev 119: chat composer media tray, copy/edit menu, keyboard-safe message list
+# rev 120: flavour gate reports the exact failing check (annotation) and survives missing aapt
 # rev 118: level progress line reads the device first (no blank track on a slow network); «سنجش کوتاه» back to one tidy card with equal answer rows
 # rev 117: Pre-A1 English rewritten (80 graded sentences, real dialogues, aimed beginner checks) + card/SpeakCheck display fixes
 # rev 116: six local learning events + simpler Russian word flow (auto RU→FA→RU)
@@ -305,26 +306,19 @@ jobs:
         name: Verify this APK is the right flavour
         shell: bash
         run: |
-          python3 - <<'PY'
-          import json, os, re, subprocess, sys, zipfile
-          apk = os.environ['APK_NAME']
-          expected_pkg = os.environ['EXPECTED_PACKAGE']
-          expected_scope = os.environ['EXPECTED_SCOPE']
-          with zipfile.ZipFile(apk) as archive:
-              names = set(archive.namelist())
-              if 'AndroidManifest.xml' not in names or not any(n.endswith('classes.dex') for n in names):
-                  sys.exit(f'{apk}: structure validation failed')
-              if 'assets/index.android.bundle' not in names:
-                  sys.exit(f'{apk}: JS bundle missing')
-              bundle = archive.read('assets/index.android.bundle')
-          text = bundle.decode('utf-8', 'ignore')
-          if expected_scope not in text:
-              sys.exit(f'{apk}: inlined language scope {expected_scope!r} not found in the bundle')
-          others = [s for s in ('en,ru', 'en,de,fr,tr,es,ar,iq', 'en,fr,tr,es,de,ar,iq', 'en,tr') if s != expected_scope and s in text]
-          print(f'{apk}: expected_package={expected_pkg} scope={expected_scope} foreign_scopes={others}')
-          print(f'{apk}: standalone OK ({len(bundle)} bytes of JS)')
-          PY
-          python3 scripts/verify-scoped-apk.py "$APK_NAME"
+          check() {
+            local title="$1"; shift
+            if ! "$@" 2>&1 | tee /tmp/flavour-check.log; then
+              local msg
+              msg=$(tail -n 6 /tmp/flavour-check.log | tr '\n' ' ' | cut -c1-1200)
+              msg=${msg//'%'/'%25'}
+              msg=${msg//$'\r'/}
+              printf '::error title=%s::%s\n' "$title" "$msg"
+              exit 1
+            fi
+          }
+          check "Flavour header" python3 scripts/verify-apk-flavour.py "$APK_NAME"
+          check "Scoped payload" python3 scripts/verify-scoped-apk.py "$APK_NAME"
           ls -lh "$APK_NAME"
           sha256sum "$APK_NAME" | tee "$APK_NAME.sha256"
       - &upload

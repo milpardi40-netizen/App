@@ -55,9 +55,32 @@ with zipfile.ZipFile(apk) as z:
         assert digests[digest] == 1, f'Splash changed or duplicated: {digest} count={digests[digest]}'
     assert len(fonts) == 8, f'Expected eight used font faces: {len(fonts)}'
 # Native merged manifest: source configuration alone does not prove absence.
-sdk = Path(os.environ.get('ANDROID_HOME', os.environ.get('ANDROID_SDK_ROOT','/usr/local/lib/android/sdk')))
-aapt = sorted(sdk.glob('build-tools/*/aapt'))[-1]
-permissions = subprocess.check_output([str(aapt),'dump','permissions',str(apk)], text=True)
+sdk = Path(os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT') or '/usr/local/lib/android/sdk')
+
+
+def permission_dump():
+    """Read the merged manifest with whichever SDK tool the runner ships.
+
+    The image occasionally drops `aapt` from the newest build-tools, which used
+    to crash this gate with an opaque IndexError; try every known reader and
+    only fail when none of them is available.
+    """
+    errors = []
+    readers = (
+        ('build-tools/*/aapt', ('dump', 'permissions')),
+        ('build-tools/*/aapt2', ('dump', 'permissions')),
+        ('cmdline-tools/*/bin/apkanalyzer', ('manifest', 'permissions')),
+    )
+    for pattern, args in readers:
+        for tool in sorted(sdk.glob(pattern), reverse=True):
+            try:
+                return subprocess.check_output([str(tool), *args, str(apk)], text=True, stderr=subprocess.DEVNULL)
+            except Exception as exc:  # noqa: BLE001 - try the next reader
+                errors.append(f'{tool}: {exc}')
+    raise SystemExit('cannot inspect the merged manifest, no aapt/aapt2/apkanalyzer worked: ' + ' | '.join(errors[:3]))
+
+
+permissions = permission_dump()
 for permission in ['ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','ACCESS_BACKGROUND_LOCATION']:
     assert permission not in permissions, f'Location permission returned: {permission}'
 print(json.dumps({'apk':apk.name,'bytes':apk.stat().st_size,'scope':sorted(scope),'admin':admin,
