@@ -38,6 +38,63 @@ def fail(message: str) -> None:
     raise SystemExit("Iraqi B1 authoring error: " + message)
 
 
+PASSAGES = Path(__file__).parent / "skill-passages.json"
+
+
+def arabic_tokens(text: str) -> str:
+    return " ".join(re.findall(r"[\u0621-\u064A]+", strip(text)))
+
+
+def apply_passages(lessons: list) -> None:
+    """Replace the derived skill messages with the authored B1 passages.
+
+    The authored file stays the only writer of task text: every lesson has to be
+    covered exactly once, every task keeps three distinct choices with its answer
+    among them, and every passage has to recycle at least two of its own targets.
+    """
+    data = json.loads(PASSAGES.read_text(encoding="utf-8"))
+    overrides = {key: value for key, value in data.items() if not key.startswith("_")}
+    by_id = {lesson["id"]: lesson for lesson in lessons}
+    if set(overrides) != set(by_id):
+        fail("skill passages must cover exactly the authored lessons")
+
+    for lesson_id, lesson in by_id.items():
+        targets = {
+            arabic_tokens(word)
+            for sentence in lesson["sentences"]
+            for word, _meaning, _root in sentence["vocab"]
+        }
+        targets.discard("")
+        tasks = []
+        for kind in ("listening", "reading"):
+            task = overrides[lesson_id].get(kind)
+            if not task:
+                fail(f"{lesson_id}: missing {kind} passage")
+            for field in ("passage", "promptFa", "explanationFa"):
+                if not task.get(field):
+                    fail(f"{lesson_id}: {kind} is missing {field}")
+            choices = task["choices"]
+            if len(choices) != 3 or len(set(choices)) != 3:
+                fail(f"{lesson_id}: {kind} needs three distinct choices")
+            if task["answer"] not in choices:
+                fail(f"{lesson_id}: {kind} answer is not one of the choices")
+            passage = f" {arabic_tokens(task['passage'])} "
+            met = {target for target in targets if f" {target} " in passage}
+            if len(met) < 2:
+                fail(f"{lesson_id}: {kind} recycles {len(met)} target(s); at least two are required")
+            tasks.append(
+                {
+                    "kind": kind,
+                    "passage": task["passage"],
+                    "promptFa": task["promptFa"],
+                    "choices": list(choices),
+                    "correctIndex": choices.index(task["answer"]),
+                    "explanationFa": task["explanationFa"],
+                }
+            )
+        lesson["skills"] = tasks
+
+
 def teaching(lesson: dict) -> str:
     words = []
     seen = set()
@@ -64,6 +121,7 @@ def teaching(lesson: dict) -> str:
 
 def main() -> None:
     lessons = LESSONS_A + LESSONS_B
+    apply_passages(lessons)
     fixture = json.loads(FIXTURE.read_text())
     by_order = {row["order"]: row for row in fixture["lessons"]}
     if len(lessons) != 14:
