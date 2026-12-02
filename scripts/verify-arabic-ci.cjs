@@ -47,15 +47,30 @@ assert.ok(workflow.includes('npm run validate:arabic-ci'), 'the Arabic workflow 
 assert.ok(workflow.includes('npm ci --ignore-scripts'), 'the Arabic workflow must use a clean install');
 assert.ok(workflow.includes('node-version: 22'), 'the Arabic workflow must pin Node 22');
 
-// --- 4. The release builds run the same suite, so a broken course cannot ship.
+// --- 4. The release pipelines run the same suite, so a broken course cannot ship.
 for (const release of ['.github/workflows/android-build.yml', '.github/workflows/apk-learner.yml']) {
   const file = read(release);
   assert.ok(file.includes('npm run validate:arabic'), `${release} must run npm run validate:arabic before it builds`);
   const gateIndex = file.indexOf('npm run validate:arabic');
   // Everything that produces a binary starts after the Java/SDK step; the gates must run before it.
-  const packagingIndex = file.indexOf('name: Set up Java');
-  assert.ok(packagingIndex > -1, `${release} must set up Java somewhere`);
+  const packagingIndex = Math.min(
+    ...[file.indexOf('name: Set up Java'), file.indexOf('name: Generate native Android project'), file.indexOf('name: Build the release APK')]
+      .filter((index) => index > -1),
+  );
+  assert.ok(Number.isFinite(packagingIndex), `${release} must package something so the order can be checked`);
   assert.ok(gateIndex < packagingIndex, `${release} must run the Arabic gates before it packages anything`);
+}
+
+// `apk-requested.yml` shares its steps through YAML anchors, so the order lives in the `- *validate`
+// / `- *build` references, not in the step definitions: every build must follow its validate run.
+{
+  const release = '.github/workflows/apk-requested.yml';
+  const file = read(release);
+  assert.ok(file.includes('npm run validate:arabic'), `${release} must run npm run validate:arabic before it builds`);
+  const builds = (file.match(/^\s+- \*build$/gm) || []).length;
+  const ordered = (file.match(/^\s+- \*validate\n\s+- \*build$/gm) || []).length;
+  assert.ok(builds > 0, `${release} must build at least one APK`);
+  assert.equal(ordered, builds, `${release}: every *build must be preceded by *validate`);
 }
 
 // --- 5. The documentation describes the wiring, and the audit links it.
@@ -69,5 +84,5 @@ assert.ok(read('docs/ARABIC-CEFR-AUDIT-FA.md').includes('ARABIC-CI-FA'), 'the au
 
 console.log(
   `Arabic CI wiring passed: ${gateNames.length} gates chained into validate:arabic, ` +
-  `${workflowPath} runs them on pull requests touching Arabic content, and the two release builds run them before packaging.`,
+  `${workflowPath} runs them on pull requests touching Arabic content, and the three release pipelines run them before packaging.`,
 );

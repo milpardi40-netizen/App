@@ -285,6 +285,7 @@ jobs:
           npm run validate:dialogue-room
           npm run validate:conversation-home
           npm run validate:chat-media
+          npm run validate:arabic
       - &build
         name: Build the release APK
         shell: bash
