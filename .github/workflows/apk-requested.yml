@@ -1,5 +1,6 @@
 name: Build requested APKs
 
+# rev 119: chat composer media tray, copy/edit menu, keyboard-safe message list
 # rev 118: level progress line reads the device first (no blank track on a slow network); «سنجش کوتاه» back to one tidy card with equal answer rows
 # rev 117: Pre-A1 English rewritten (80 graded sentences, real dialogues, aimed beginner checks) + card/SpeakCheck display fixes
 # rev 116: six local learning events + simpler Russian word flow (auto RU→FA→RU)
@@ -281,6 +282,7 @@ jobs:
           npm run validate:operator-speech
           npm run validate:dialogue-room
           npm run validate:conversation-home
+          npm run validate:chat-media
       - &build
         name: Build the release APK
         shell: bash
