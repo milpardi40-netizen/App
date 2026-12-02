@@ -7,7 +7,7 @@
 ## ۱. یک فرمان، همهٔ گیت‌ها
 
 ```
-npm run validate:arabic      # ۱۴ گیت، هر دو گویش، Pre-A1 تا C1
+npm run validate:arabic      # ۱۵ گیت، هر دو گویش، Pre-A1 تا C1
 npm run validate:arabic-ci   # خودِ همین سیم‌کشی را می‌سنجد
 ```
 
@@ -22,6 +22,7 @@ npm run validate:arabic-ci   # خودِ همین سیم‌کشی را می‌س�
 | `validate:arabic-b2` / `-b2-cefr` | B2 هر دو گویش + ماتریس |
 | `validate:arabic-c1` / `-c1-cefr` | C1 هر دو گویش + ماتریس |
 | `validate:arabic-structure` | ۸ جمله در هر درس A1–C1، حجم مستند Pre-A1، مدل `pattern` |
+| `validate:arabic-volume` | حجم ورودی هر سطح: واژهٔ تجمعی، هدف‌ها، رشد پله‌ای — `docs/ARABIC-VOLUME-FA.md` |
 | `validate:arabic-speech` | صدا فقط TTS، متن ایمن برای موتور، اعلام صادقانه در UI |
 
 `validate:arabic-ci` سه چیز را شرط می‌کند:
