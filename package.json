@@ -116,6 +116,7 @@
     "build:arabic-c1-cefr": "node scripts/build-arabic-c1-cefr.cjs",
     "validate:arabic-structure": "node scripts/verify-arabic-structure.cjs",
     "validate:arabic-speech": "node scripts/verify-arabic-speech.cjs",
+    "validate:progress-restore": "node scripts/verify-progress-restore.mjs",
     "validate:account-progress": "node scripts/verify-account-progress.mjs",
     "validate:arabic": "npm run validate:arabic-prea1-cefr && npm run validate:iq-prea1 && npm run validate:arabic-a1 && npm run validate:arabic-a1-cefr && npm run validate:arabic-a2 && npm run validate:arabic-a2-cefr && npm run validate:arabic-b1 && npm run validate:arabic-b1-cefr && npm run validate:arabic-b2 && npm run validate:arabic-b2-cefr && npm run validate:arabic-c1 && npm run validate:arabic-c1-cefr && npm run validate:arabic-structure && npm run validate:arabic-volume && npm run validate:arabic-speech",
     "validate:arabic-volume": "node scripts/verify-arabic-volume.cjs",

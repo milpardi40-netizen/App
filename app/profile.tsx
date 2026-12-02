@@ -242,6 +242,7 @@ function ProfileEnabledScreen({ local }: { local: boolean }) {
             <>
               <LocalProfileSetup
                 pending={localProfile}
+                onRestore={() => router.push('/restore-progress' as never)}
                 onChanged={() => { setNotice(''); void load(); }}
                 onVerified={() => {
                   setNotice('پروفایل شما روی این دستگاه فعال شد.');
@@ -375,6 +376,7 @@ function ProfileEnabledScreen({ local }: { local: boolean }) {
                 onSync={() => void syncNow()}
                 onManage={() => router.push('/personal-sync' as never)}
                 onSignOut={confirmSignOut}
+                onRestore={() => router.push('/restore-progress' as never)}
               />
             </>
           )}
@@ -690,6 +692,7 @@ function AccountSection({
   onSync,
   onManage,
   onSignOut,
+  onRestore,
 }: {
   expanded: boolean;
   onToggleExpanded: () => void;
@@ -706,6 +709,7 @@ function AccountSection({
   onSync: () => void;
   onManage: () => void;
   onSignOut: () => void;
+  onRestore: () => void;
 }) {
   return (
     <Section icon={<Smartphone size={17} color={palette.forest} />} title="حساب و همگام‌سازی">
@@ -749,6 +753,8 @@ function AccountSection({
           {!local && <ActionRow icon={<Mail size={16} color={palette.forest} />} title="مدیریت ایمیل و ورود" subtitle="تغییر ایمیل، دریافت کد تازه" onPress={onManage} />}
           <ActionRow icon={<Layers size={16} color={palette.forest} />} title="حریم خصوصی" subtitle="فقط نام و ایمیل ذخیره می‌شود؛ محتوای تمرین‌ها خصوصی می‌ماند" />
 
+          {local && <ActionRow icon={<RefreshCw size={16} color={palette.forest} />} title="بازیابی پیشرفت با کد قبلی" subtitle="برای نصب تازه یا گوشی دیگر: ایمیل و کد شش‌رقمی قبلی" onPress={onRestore} />}
+
           <Pressable accessibilityRole="button" onPress={onSignOut} style={({ pressed }) => [styles.dangerButton, pressed && styles.pressed]}>
             <LogOut size={16} color={palette.danger} /><Text keepColor style={styles.dangerButtonText}>{local ? 'خروج از پروفایل' : 'خروج از حساب'}</Text>
           </Pressable>
@@ -761,7 +767,7 @@ function AccountSection({
 
 /* ───────────────────────── Local profile (no-login builds) ───────────────────────── */
 
-function LocalProfileSetup({ pending, onChanged, onVerified }: { pending: LocalProfile | null; onChanged: () => void; onVerified: () => void }) {
+function LocalProfileSetup({ pending, onChanged, onVerified, onRestore }: { pending: LocalProfile | null; onChanged: () => void; onVerified: () => void; onRestore: () => void }) {
   const [name, setName] = useState(pending?.fullName ?? '');
   const [email, setEmail] = useState(pending?.email ?? '');
   const [code, setCode] = useState('');
@@ -830,6 +836,10 @@ function LocalProfileSetup({ pending, onChanged, onVerified }: { pending: LocalP
             <Pressable accessibilityRole="button" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => void createCode()} style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}>
               {busy ? <ActivityIndicator size="small" color="#FFFFFF" /> : <Sparkles size={16} color="#FFFFFF" />}
               <Text keepColor style={styles.primaryButtonText}>ساخت کد ورود</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={onRestore} style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}>
+              <RefreshCw size={15} color={palette.forest} />
+              <Text style={styles.secondaryButtonText}>برنامه را از نو نصب کرده‌ام؛ پیشرفت قبلی را بازیابی کن</Text>
             </Pressable>
           </>
         ) : (
