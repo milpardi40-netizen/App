@@ -8,7 +8,7 @@
     "de": "7cfeb9805fded6ea460be8caaa113a88835380f5eb6334ef7e60ca6ed9dd38b4",
     "fr": "cc0aa384c879a25007ca9b2b2b8d47b70c258ff533ccec4a1b44a47d94fb2367",
     "es": "7f5878bc47e6afae876e74767c6af01fc2fa054049b0ead40a7f3559afb34a48",
-    "arPreA1": "6fd282f55250338e769f9329b8e39460a1d1d619dfee38aa1573b513c0747015"
+    "arPreA1": "d08bf9072879b26e80ce658cfea219e2dae296fde930b43a563d58812676d15b"
   },
   "core": [
     {
@@ -8035,5 +8035,5 @@
       ]
     }
   ],
-  "note": "Pre-A1 rewritten to Gulf Arabic (ar); the preA1 snapshot below is the historical MSA inventory that A1 was built from. The A1 guard now hashes Pre-A1 only for ar (added 2026-12-02): A2-C1 own their gates, so their scene-transliteration passes must not trip the A1 baseline."
+  "note": "Pre-A1 rewritten to Gulf Arabic (ar); the preA1 snapshot below is the historical MSA inventory that A1 was built from. The A1 guard now hashes Pre-A1 only for ar (added 2026-12-02): A2-C1 own their gates, so their scene-transliteration passes must not trip the A1 baseline. Re-baselined on 2026-12-02 (audit item 10): the Pre-A1 hash now ignores the `pattern` label, which the structure standard versions separately; the old pre-label hash 6fd282f5 and the new one describe the same 20 lessons and 189 sentences."
 }

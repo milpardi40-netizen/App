@@ -773,6 +773,9 @@ export default function IraqiLessonScreen() {
                 ) : null}
               </View>
               <IraqiSpeechRateControls showNormal={false} onPlay={rate => speak(current.ar, rate)} />
+              <Text style={styles.speechDisclosure}>
+                صدا با موتور گفتار دستگاه خوانده می‌شود؛ ضبط گویندهٔ عراقی نیست.
+              </Text>
               {!!audioNotice && (
                 <Text accessibilityLiveRegion="polite" style={styles.speechError}>
                   {audioNotice}
@@ -1593,6 +1596,16 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     lineHeight: 19,
     marginTop: 6,
+  },
+  speechDisclosure: {
+    fontFamily: Typography.fontFamily,
+    fontSize: Typography.sizes.xs,
+    fontWeight: '400',
+    color: Palette.muted,
+    textAlign: 'right',
+    writingDirection: 'rtl',
+    lineHeight: 17,
+    marginTop: Spacing.xs,
   },
   speechError: {
     fontFamily: Typography.fontFamily,

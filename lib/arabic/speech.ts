@@ -3,6 +3,7 @@ import { speechTagFor } from '@/lib/speechLanguage';
 import { stopRecorded } from '@/lib/content/packAudio';
 import { playPreferredRecording, playFallbackRecording, noteSpeechSuccess, noteSpeechFailure } from '@/lib/content/speechFallback';
 import { ensureRecordedAudio } from '@/lib/content/coreAudio';
+import { ttsSafeText } from '@/lib/arabic/ttsText';
 
 export const ARABIC_SPEECH_LOCALE = 'ar-AE';
 export const ARABIC_NORMAL_SPEECH_RATE = 1;
@@ -24,7 +25,9 @@ export function playArabicSpeech(
     onError?: () => void;
   },
 ) {
-  const trimmed = text.trim();
+  // Strip only the characters a speech engine misreads (kashida inside a word, zero-width and
+  // bidi controls) and collapse spacing; harakat stay so the vowels are read correctly.
+  const trimmed = ttsSafeText(text);
   if (!trimmed) {
     options?.onDone?.();
     return;

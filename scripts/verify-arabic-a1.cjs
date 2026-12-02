@@ -12,7 +12,11 @@ const introduced=require('../docs/arabic-a1-design/runtime/introduced-forms.json
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 (async()=>{
  const inventory=await loadInventory();
- for(const [lang,bank] of Object.entries(inventory))assert.equal(hash(lang==='ar'?bank.filter(l=>l.levelId===0):bank),before.protected[lang==='ar'?'arPreA1':lang],lang+': protected inventory');
+ // The pattern label is authored UI text, not protected inventory: it is versioned by
+ // validate:arabic-structure and docs/ARABIC-STRUCTURE-STANDARD-FA.md. Everything else here
+ // (ids, order, text, translations, vocabulary, dialogue, checks) must stay byte-identical.
+ const stripPatterns=v=>JSON.parse(JSON.stringify(v,(k,val)=>k==='pattern'?undefined:val));
+ for(const [lang,bank] of Object.entries(inventory))assert.equal(hash(lang==='ar'?stripPatterns(bank.filter(l=>l.levelId===0)):bank),before.protected[lang==='ar'?'arPreA1':lang],lang+': protected inventory');
  require('./helpers/approved-arabic-a1.cjs').verifyApprovedArabicA1(inventory.ar);
  const memory=new Map();globalThis.__arDisk=memory;globalThis.__arOS='web';
  const put=(k,v)=>{if(globalThis.__arFail===k)throw Error('Injected storage failure');memory.set(k,v)};

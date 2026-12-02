@@ -206,13 +206,13 @@ export const IRAQI_PRE_A1_PART1: IraqiLesson[] = [
       },
       {
         id: 'iq-prea1-02-s6',
-        ar: 'رُز وبَيــض وجِبن',
+        ar: 'رُز وبَيض وجِبن',
         fa: 'برنج، تخم‌مرغ و پنیر',
         pronunciation: 'RUZ wa BEID wa JIB-in',
         pattern: 'أسماء الأطعمة اليومية',
         vocabulary: [
           { word: 'رُز', meaning: 'برنج', root: 'ر ز ز', core: true },
-          { word: 'بَيــض', meaning: 'تخم‌مرغ', root: 'ب ي ض', core: true },
+          { word: 'بَيض', meaning: 'تخم‌مرغ', root: 'ب ي ض', core: true },
           { word: 'جِبن', meaning: 'پنیر', root: 'ج ب ن', core: true },
         ],
       },
@@ -467,7 +467,7 @@ export const IRAQI_PRE_A1_PART1: IraqiLesson[] = [
       },
       {
         id: 'iq-prea1-04-s3',
-        ar: 'رُز وبَيــض وجِبن وفَواكه',
+        ar: 'رُز وبَيض وجِبن وفَواكه',
         fa: 'برنج، تخم‌مرغ، پنیر و میوه‌ها',
         pronunciation: 'RUZ wa BEID wa JIB-in wu FA-wā-kih',
         pattern: 'أسماء الأطعمة الشائعة',
