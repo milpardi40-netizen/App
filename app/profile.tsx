@@ -201,6 +201,9 @@ function ProfileEnabledScreen({ local }: { local: boolean }) {
         setLocalProfile(null);
         return;
       }
+      // Push this device's progress to the account before the session disappears, so signing back
+      // in (here or on another phone) restores it instead of showing an empty course.
+      await syncPersonalLearningData().catch(() => undefined);
       const { error: authError } = await supabase.auth.signOut();
       if (authError) { setError('خروج از حساب انجام نشد. اتصال شبکه را بررسی کنید.'); return; }
       router.replace('/languages' as never);

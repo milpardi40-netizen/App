@@ -8,6 +8,7 @@ import {
   mergeRemotePronunciationMarks,
   type PronunciationMarks,
 } from './languages/pronunciationProgress';
+import { ACCOUNT_PROGRESS_KEY, collectAccountProgress, restoreAccountProgress, sameAccountProgress } from './accountProgress';
 
 const TABLE = 'learning_progress';
 const MAX_RETRIES = 4;
@@ -121,9 +122,20 @@ async function performSync(): Promise<PersonalSyncResult> {
     const mergedEnglish = { ...remoteEnglish, ...cloudSafeEnglish(englishExtras) };
 
     // Preserve legacy data for removed languages without reading or modifying it.
+    // Every other course keeps its progress on the device only; carry it with the account so a
+    // sign-out, a reinstall or a second phone restores the course instead of starting from zero.
+    // Restoring is a union merge inside each store, so a device that already learned more keeps
+    // its own progress and only gains what the account knows.
+    if (remoteLanguageProgress[ACCOUNT_PROGRESS_KEY] !== undefined
+      && remoteLanguageProgress[ACCOUNT_PROGRESS_KEY] !== null
+      && !sameAccountProgress(await collectAccountProgress(), remoteLanguageProgress[ACCOUNT_PROGRESS_KEY])) {
+      await restoreAccountProgress(remoteLanguageProgress[ACCOUNT_PROGRESS_KEY]);
+    }
+    const accountProgress = await collectAccountProgress();
+
     const cloudEnglishMarks = remotePronunciationProgress.en ?? {};
     const mergedEnglishMarks: PronunciationMarks = await mergeRemotePronunciationMarks('en', cloudEnglishMarks);
-    const mergedLanguages = { ...remoteLanguageProgress, en: mergedEnglish };
+    const mergedLanguages = { ...remoteLanguageProgress, en: mergedEnglish, [ACCOUNT_PROGRESS_KEY]: accountProgress };
     const mergedPronunciation = { ...remotePronunciationProgress, en: mergedEnglishMarks };
 
     const needsWrite = !row

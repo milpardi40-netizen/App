@@ -141,6 +141,11 @@ export async function verifyLearnerOtp(email: string, token: string, fullName = 
     if (updateError) throw updateError;
     await saveProfile(updated.user ?? user, cleanName);
   }
+  // The account now carries every course's progress; pull it in the background so the learner
+  // lands on their last lesson instead of an empty course. Failure keeps the device copy intact.
+  void import('./personalLearningSync')
+    .then(({ syncPersonalLearningData }) => syncPersonalLearningData())
+    .catch(() => undefined);
 }
 
 /** Completes the profile for an older verified account whose name is missing. */

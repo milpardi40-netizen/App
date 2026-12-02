@@ -141,6 +141,9 @@ function PersonalSyncEnabledScreen() {
     setBusy(true);
     setError('');
     try {
+      // Keep the account copy current before the session ends; a failed upload never blocks sign-out
+      // and never touches the local progress.
+      await syncPersonalLearningData().catch(() => undefined);
       const { error: authError } = await supabase.auth.signOut();
       if (authError) throw authError;
       setAccountEmail('');
