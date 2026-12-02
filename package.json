@@ -24,6 +24,7 @@
     "validate:logic": "node scripts/verify-app-logic.mjs",
     "validate:admin": "node scripts/verify-education-admin.mjs",
     "validate:russian": "node scripts/verify-russian-course.cjs",
+    "validate:russian-keywords": "node scripts/verify-russian-keywords.mjs",
     "validate:russian-travel": "python3 scripts/verify-russian-travel-review.py && node scripts/map-russian-travel-coverage.cjs && node scripts/verify-russian-travel.cjs && node scripts/verify-russian-travel-missions.cjs && node scripts/verify-russian-travel-english-template.cjs && node scripts/verify-russian-travel-experience.cjs && node scripts/verify-russian-travel-auto-mic.cjs && node scripts/verify-russian-travel-speech-handoff.cjs && node scripts/verify-russian-travel-typography.cjs && node scripts/verify-russian-travel-polish.cjs && node scripts/verify-russian-travel-linear.cjs && node scripts/verify-russian-travel-ui.cjs",
     "validate:russian-travel-book": "node scripts/verify-russian-travel-book-source.cjs && node scripts/verify-russian-travel-book.cjs && node scripts/verify-russian-travel-book-ui.cjs && node scripts/verify-russian-travel-source.cjs",
     "audit:russian-travel-source": "python3 scripts/audit-russian-travel-source.py",
@@ -90,7 +91,17 @@
     "validate:turkish-a1": "node scripts/verify-turkish-a1.cjs && node scripts/verify-turkish-a1-integration.cjs",
     "validate:spanish-a1": "node scripts/verify-spanish-a1.cjs && node scripts/verify-spanish-a1-integration.cjs",
     "validate:french-a1": "node scripts/verify-french-a1.cjs && node scripts/verify-french-a1-integration.cjs",
-    "validate:german-a1": "node scripts/verify-german-a1.cjs && node scripts/verify-german-a1-integration.cjs"
+    "validate:german-a1": "node scripts/verify-german-a1.cjs && node scripts/verify-german-a1-integration.cjs",
+    "validate:arabic-prea1-cefr": "node scripts/verify-arabic-prea1-cefr.cjs",
+    "validate:arabic-a1-cefr": "node scripts/verify-arabic-a1-cefr.cjs",
+    "build:arabic-a1": "python3 docs/arabic-a1-design/runtime/generate.py",
+    "build:iraqi-a1-skills": "node scripts/build-iraqi-a1-skills.cjs",
+    "build:arabic-a1-cefr": "node scripts/build-arabic-a1-cefr.cjs",
+    "validate:arabic-a2": "node scripts/verify-arabic-a2.cjs",
+    "validate:arabic-a2-cefr": "node scripts/verify-arabic-a2-cefr.cjs",
+    "build:arabic-a2": "python3 docs/arabic-a2-design/runtime/generate.py",
+    "build:iraqi-a2-skills": "node scripts/build-iraqi-a2-skills.cjs",
+    "build:arabic-a2-cefr": "node scripts/build-arabic-a2-cefr.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/beiruti": "^0.4.1",

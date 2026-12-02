@@ -47,10 +47,26 @@ const handlerHashes = {
       ts.forEachChild(node, visit);
     }
     visit(ast);
+    // Russian's vocabulary stage lives in its own component so the stage can be sentence-first; its
+    // microphone check is still the same SpeakCheck, so it counts towards the same three controls.
+    if (file === 'components/RussianLesson.tsx') {
+      const vocabularyAst = ts.createSourceFile(
+        'components/RussianKeyWordsStage.tsx',
+        fs.readFileSync('components/RussianKeyWordsStage.tsx', 'utf8'),
+        ts.ScriptTarget.Latest,
+        true,
+        ts.ScriptKind.TSX,
+      );
+      const countChecks = node => {
+        if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(vocabularyAst) === 'SpeakCheck') checks++;
+        ts.forEachChild(node, countChecks);
+      };
+      countChecks(vocabularyAst);
+    }
     // Only the assessment denominator inside `next` changed, not navigation/speech control flow.
     if (file === 'components/EnglishLessonRoute.tsx') handlers.next = handlers.next.replace('englishEvidenceFor(lesson).length', 'CORE_LESSON_EVIDENCE[lesson.id]?.length ?? 2');
-    // The Arabic A1 save stamps a content generation; navigation/speech logic is protected by the original hash.
-    if (file === 'components/arabic/ArabicLessonScreen.tsx') handlers.next = handlers.next.replace("        ...(isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),\n", '');
+    // The Arabic A1/A2 save stamps a content generation; navigation/speech logic is protected by the original hash.
+    if (file === 'components/arabic/ArabicLessonScreen.tsx') for (const key of Object.keys(handlers)) handlers[key] = handlers[key].replace(/^[ \t]*\.\.\.\(isArabicA[12]Core\(lesson\.id\) \? \{sampleRevision:.*?\}[^\n]*\n/gm, '');
     // Allow exactly the requested removal of the 7.5s narrator-to-microphone race.
     // Keep the original hash protecting EVERY other handler, stage and control.
     assert.ok(!handlers.speakForTarget.includes('setTimeout(armMic,'));

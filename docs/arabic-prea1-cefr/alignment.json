@@ -1,0 +1,323 @@
+{
+  "revision": "ar-prea1-gulf-cefr-v1",
+  "date": "2026-12-02",
+  "language": "ar",
+  "courseLabel": "عربی اماراتی — سطح ۰",
+  "variety": "عربی اماراتی (دبی / ابوظبی / شارجه) با آوانویسی لاتین آموزشی",
+  "cefrBand": "Pre-A1",
+  "descriptorBasis": "CEFR Companion Volume (2020) — چارچوب Pre-A1؛ متن توصیفگرها در این ماتریس بازنویسی فارسی است، نه نقل‌قول رسمی. CEFR ساعت آموزشی تعیین نمی‌کند و گونهٔ زبانی را استاندارد نمی‌کند.",
+  "alignmentType": "internal-alignment",
+  "certification": "none",
+  "nonClaims": [
+    "این ماتریس گواهی CEFR نیست و هیچ نهاد بیرونی آن را تأیید نکرده است.",
+    "هم‌ترازی روی مهارت (Pre-A1) است، نه روی یک گونهٔ استاندارد؛ برای لهجهٔ اماراتی استاندارد یا آزمون بین‌المللی وجود ندارد.",
+    "صدای دوره از موتور گفتار دستگاه می‌آید؛ بستهٔ صوتی ضبط‌شده و بازبینی گویشور بومی وجود ندارد.",
+    "آزمون‌های اپ خودارزیابی تک‌پاسخی‌اند و جای آزمون معتبر یا تعدیل‌کننده بیرونی را نمی‌گیرند."
+  ],
+  "descriptors": [
+    {
+      "code": "L.PRE.1",
+      "skill": "listening",
+      "fa": "درک پرسش‌ها و گفته‌های کوتاه و بسیار ساده، وقتی آهسته و روشن گفته شود و در صورت نیاز تکرار شود.",
+      "status": "covered",
+      "lessons": [
+        "ar-prea1-01-first-words-politeness",
+        "ar-prea1-06-simple-phrases-intro",
+        "ar-prea1-07-simple-phrases-requests",
+        "ar-prea1-12-simple-questions-who-what-where",
+        "ar-prea1-13-simple-questions-yesno-count-age",
+        "ar-prea1-17-everyday-shopping-food-directions",
+        "ar-prea1-18-short-conversations-social-home",
+        "ar-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "۲۰ آزمون شنیداری در ۲۰ درس؛ گزینه‌ها فقط از جمله‌های همان درس ساخته می‌شوند",
+        "جمله‌های شنیداری ۱ تا ۶ واژه‌اند و پخش آهسته/عادی دارد"
+      ]
+    },
+    {
+      "code": "R.PRE.1",
+      "skill": "reading",
+      "fa": "بازشناسی واژه‌ها و عبارت‌های آشنا در متن‌های بسیار کوتاه و تابلوهای روزمره.",
+      "status": "partial",
+      "lessons": [
+        "ar-prea1-02-first-words-core-nouns",
+        "ar-prea1-03-basic-family-home-objects",
+        "ar-prea1-04-food-colors-numbers-places",
+        "ar-prea1-05-adjectives-verbs-time-feelings",
+        "ar-prea1-08-word-pairs-nouns-adjectives",
+        "ar-prea1-14-basic-grammar-nouns-pronouns",
+        "ar-prea1-19-short-conversations-city-cafe-shop"
+      ],
+      "evidence": [
+        "۱۵ آزمون خواندن با تکیه بر مطابقت متن و معنی",
+        "همهٔ متن درس اعراب‌دار است؛ خواندن بی‌اعراب تمرین نمی‌شود (شکاف R-1)"
+      ]
+    },
+    {
+      "code": "SI.PRE.1",
+      "skill": "spoken-interaction",
+      "fa": "درک پرسش‌های ساده دربارهٔ خود و پاسخ دادن به آن‌ها.",
+      "status": "covered",
+      "lessons": [
+        "ar-prea1-06-simple-phrases-intro",
+        "ar-prea1-10-first-sentences-identity",
+        "ar-prea1-13-simple-questions-yesno-count-age",
+        "ar-prea1-16-everyday-people-family-home-class",
+        "ar-prea1-18-short-conversations-social-home"
+      ],
+      "evidence": [
+        "پرسش/پاسخ نام، مبدأ، محل زندگی، سن، داشتن",
+        "۵۶ نوبت گفت‌وگو در ۱۴ درس؛ ۶ درس واژه‌محور عمداً بی‌گفت‌وگو هستند"
+      ]
+    },
+    {
+      "code": "SI.PRE.2",
+      "skill": "spoken-interaction",
+      "fa": "به‌کاربردن شکل‌های مؤدبانهٔ سلام، تشکر، عذرخواهی و خداحافظی.",
+      "status": "covered",
+      "lessons": [
+        "ar-prea1-01-first-words-politeness",
+        "ar-prea1-06-simple-phrases-intro",
+        "ar-prea1-07-simple-phrases-requests",
+        "ar-prea1-19-short-conversations-city-cafe-shop",
+        "ar-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "شحالك / مشكور / يزاك الله خير / العفو / لو سمحت / في أمان الله",
+        "درخواست تعمیر مکالمه (ما فهمت، عيد، تكلم شوي شوي) در درس ۷"
+      ]
+    },
+    {
+      "code": "SI.PRE.3",
+      "skill": "spoken-interaction",
+      "fa": "پرسیدن و دادن اطلاعات ساده: قیمت، تعداد، مالکیت و خواسته.",
+      "status": "covered",
+      "lessons": [
+        "ar-prea1-12-simple-questions-who-what-where",
+        "ar-prea1-13-simple-questions-yesno-count-age",
+        "ar-prea1-17-everyday-shopping-food-directions",
+        "ar-prea1-19-short-conversations-city-cafe-shop"
+      ],
+      "evidence": [
+        "شكثر / كم عمرك / بكم / عندك…؟ / لمن…؟ با پاسخ کوتاه",
+        "خرید ساده با درهم در درس ۱۹"
+      ]
+    },
+    {
+      "code": "SI.PRE.4",
+      "skill": "spoken-interaction",
+      "fa": "فهمیدن و پیروی از دستور و مسیر کوتاه و ساده.",
+      "status": "partial",
+      "lessons": [
+        "ar-prea1-09-word-pairs-verbs-time-place",
+        "ar-prea1-12-simple-questions-who-what-where",
+        "ar-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "روح دغري، بعد المسجد، على اليمين",
+        "فقط یک مسیر کامل در درس ۲۰ وجود دارد (شکاف SI-2)"
+      ]
+    },
+    {
+      "code": "SP.PRE.1",
+      "skill": "spoken-production",
+      "fa": "تولید عبارت‌های ساده و عمدتاً جداافتاده دربارهٔ افراد و جاها.",
+      "status": "covered",
+      "lessons": [
+        "ar-prea1-03-basic-family-home-objects",
+        "ar-prea1-08-word-pairs-nouns-adjectives",
+        "ar-prea1-10-first-sentences-identity",
+        "ar-prea1-14-basic-grammar-nouns-pronouns",
+        "ar-prea1-16-everyday-people-family-home-class"
+      ],
+      "evidence": [
+        "معرفی خود و خانواده، توصیف وسیله با صفت، اشاره با هذا/هذي/هذول",
+        "گام سایه‌خوانی و اتاق گفت‌وگو برای هر جمله یک نوبت تولید می‌سازد"
+      ]
+    },
+    {
+      "code": "SP.PRE.2",
+      "skill": "spoken-production",
+      "fa": "سخن‌گفتن برای مخاطب جمع (ارائه).",
+      "status": "out-of-scope",
+      "lessons": [],
+      "evidence": [
+        "در Pre-A1 هدف برنامهٔ درسی نیست و هیچ تمرین ارائه‌ای در سطح وجود ندارد"
+      ]
+    },
+    {
+      "code": "W.PRE.1",
+      "skill": "writing",
+      "fa": "نوشتن واژه و عبارت سادهٔ جداافتاده.",
+      "status": "covered",
+      "lessons": [
+        "ar-prea1-01-first-words-politeness",
+        "ar-prea1-02-first-words-core-nouns",
+        "ar-prea1-03-basic-family-home-objects",
+        "ar-prea1-04-food-colors-numbers-places",
+        "ar-prea1-05-adjectives-verbs-time-feelings",
+        "ar-prea1-06-simple-phrases-intro",
+        "ar-prea1-07-simple-phrases-requests",
+        "ar-prea1-08-word-pairs-nouns-adjectives",
+        "ar-prea1-09-word-pairs-verbs-time-place",
+        "ar-prea1-10-first-sentences-identity",
+        "ar-prea1-11-first-sentences-actions-negation",
+        "ar-prea1-12-simple-questions-who-what-where",
+        "ar-prea1-13-simple-questions-yesno-count-age",
+        "ar-prea1-14-basic-grammar-nouns-pronouns",
+        "ar-prea1-15-basic-grammar-verbs-possessives-prepositions",
+        "ar-prea1-16-everyday-people-family-home-class",
+        "ar-prea1-17-everyday-shopping-food-directions",
+        "ar-prea1-18-short-conversations-social-home",
+        "ar-prea1-19-short-conversations-city-cafe-shop",
+        "ar-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "۲۰ آزمون نوشتاری؛ پذیرش پاسخ با و بدون اعراب",
+        "واژهٔ هدف هر ردیف از متن همان ردیف استخراج می‌شود"
+      ]
+    },
+    {
+      "code": "W.PRE.2",
+      "skill": "writing",
+      "fa": "تعامل نوشتاری برخط (پیام/چت).",
+      "status": "out-of-scope",
+      "lessons": [],
+      "evidence": [
+        "سطح هیچ تمرین پیام‌نویسی ندارد؛ افزودنش به ساختار ۲۰ درسی نیاز به تصمیم محصول دارد"
+      ]
+    },
+    {
+      "code": "MED.PRE.1",
+      "skill": "mediation",
+      "fa": "رساندن اطلاعات سادهٔ کوتاه به شخص سوم (قیمت، نشانی، نام).",
+      "status": "partial",
+      "lessons": [
+        "ar-prea1-17-everyday-shopping-food-directions",
+        "ar-prea1-19-short-conversations-city-cafe-shop",
+        "ar-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "بازگویی قیمت و مسیر در همان صحنه",
+        "هیچ تمرین میانجی‌گری مستقل با ارزیابی ندارد (شکاف MED-1)"
+      ]
+    },
+    {
+      "code": "PHON.PRE",
+      "skill": "phonology",
+      "fa": "کنترل آوایی در سطح Pre-A1.",
+      "status": "out-of-scope",
+      "lessons": [],
+      "evidence": [
+        "CEFR در این باند توصیفگر مستقل کنترل آوایی ندارد؛ تمرین تجزیه‌ای در کارگاه تلفظ جدا از این ماتریس است و هنوز نمونه‌هایش فصیح است"
+      ]
+    }
+  ],
+  "coverage": {
+    "lessons": 20,
+    "sentences": 189,
+    "targets": 163,
+    "checks": {
+      "listening": 20,
+      "reading": 15,
+      "writing": 20,
+      "grammar": 6
+    },
+    "checkTotal": 61,
+    "dialogueLines": 56,
+    "maxSentenceTokens": 6,
+    "minAvgTokens": 2.19,
+    "minAvgExposures": 2.34,
+    "declaredMinutes": 154
+  },
+  "bands": [
+    {
+      "band": "درس ۱ تا ۵ — واژه و آشنایی",
+      "maxTokens": 4,
+      "descriptors": [
+        "L.PRE.1",
+        "R.PRE.1",
+        "SI.PRE.2",
+        "SP.PRE.1",
+        "W.PRE.1"
+      ]
+    },
+    {
+      "band": "درس ۶ تا ۱۴ — عبارت و جملهٔ کوتاه",
+      "maxTokens": 6,
+      "descriptors": [
+        "SI.PRE.1",
+        "SI.PRE.3",
+        "SP.PRE.1",
+        "W.PRE.1"
+      ]
+    },
+    {
+      "band": "درس ۱۵ تا ۲۰ — جمله‌های ۵ تا ۶ واژه‌ای و جمع‌بندی",
+      "maxTokens": 6,
+      "descriptors": [
+        "SI.PRE.2",
+        "SI.PRE.3",
+        "SI.PRE.4",
+        "MED.PRE.1",
+        "W.PRE.1"
+      ]
+    }
+  ],
+  "openGaps": [
+    {
+      "id": "VOL-1",
+      "fa": "حجم: ۱۵۴ دقیقه محتوای اعلام‌شده و ۱۶۳ واژهٔ هدف؛ کمتر از یک سطح Pre-A1 متعارف.",
+      "severity": "high",
+      "status": "open"
+    },
+    {
+      "id": "AUD-1",
+      "fa": "صدای ضبط‌شده و بازبینی گویشور بومی وجود ندارد؛ صدا فقط TTS دستگاه با ar-AE است.",
+      "severity": "high",
+      "status": "open"
+    },
+    {
+      "id": "R-1",
+      "fa": "هیچ تمرین خواندن بی‌اعراب و هیچ آموزش خط/حروف در سطح نیست.",
+      "severity": "high",
+      "status": "open"
+    },
+    {
+      "id": "REC-1",
+      "fa": "میانگین برخورد هر واژه ۲٫۳۴ است و ۸۷ واژه تنها یک بار در متن می‌آید.",
+      "severity": "medium",
+      "status": "open"
+    },
+    {
+      "id": "SI-2",
+      "fa": "دستور/مسیر فقط در سه درس و با یک مسیر کامل تمرین می‌شود.",
+      "severity": "medium",
+      "status": "open"
+    },
+    {
+      "id": "MED-1",
+      "fa": "میانجی‌گری فقط بازگویی ضمنی است و تمرین مستقل با ارزیابی ندارد.",
+      "severity": "low",
+      "status": "open"
+    }
+  ],
+  "closedInThisPass": [
+    {
+      "id": "SYN-1",
+      "fa": "سقف طول جمله از ۴ به ۶ واژه رفت و ۱۴ جملهٔ ۵ واژه‌ای و بیشتر ساخته شد.",
+      "status": "closed"
+    },
+    {
+      "id": "REC-0",
+      "fa": "میانگین برخورد واژه از ۲٫۱۹ به ۲٫۳۴ رسید و واژه‌های تک‌برخورد از ۹۲ به ۸۷ کم شد.",
+      "status": "closed"
+    },
+    {
+      "id": "MAP-0",
+      "fa": "ماتریس توصیفگر→درس و بازرس خودکار همین سند ساخته شد؛ پیش از این هیچ سند هم‌ترازی برای Pre-A1 نبود.",
+      "status": "closed"
+    }
+  ]
+}

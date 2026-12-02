@@ -95,7 +95,7 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
         pattern: 'هذا + إضافة + رقم ترتيبي',
         vocabulary: [
           { word: 'الأولى', meaning: 'اولین', root: 'و ح د', core: true },
-          { word: 'النجف', meaning: 'نجف', root: 'ن ج ف', core: true },
+          { word: 'للنجف', meaning: 'به نجف', root: 'ن ج ف', core: true },
         ],
       },
       {

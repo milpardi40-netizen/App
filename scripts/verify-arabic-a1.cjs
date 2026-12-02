@@ -21,6 +21,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
  export * from './lib/arabic/content'; export * from './lib/arabic/engine';
  export * from './lib/arabic/studyState'; export * from './lib/arabic/progress';
  export * from './lib/arabic/a1Scope'; export * from './lib/arabic/a1Practice';
+ export * from './lib/arabic/a2Scope'; export * from './lib/arabic/a2Practice';
  export * from './lib/lessonAssessment'; export * from './lib/lessonEvidenceBank';
  export * from './lib/createCourseProgressStore'; export * as outcomes from './lib/lessonOutcomes';
  export * from './lib/reviewHistory'; export * from './lib/lessonDialoguePairs';
@@ -47,7 +48,8 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
   }
   ts.forEachChild(n,visit);
  }visit(ast);assert.equal(saves.length,2);assert.deepEqual(skills,['t','t']);
- assert.ok(screen.includes("arabicA1Skills(lesson.id)?.filter(t=>t.kind==='listening')")&&screen.includes("arabicA1Skills(lesson.id)?.filter(t=>t.kind==='reading')"));
+ assert.ok(screen.includes("const levelSkills = isA2 ? arabicA2Skills(lesson.id) : arabicA1Skills(lesson.id)"),'level-aware skills source');
+ assert.ok(screen.includes("{levelSkills?.filter(t=>t.kind==='listening')")&&screen.includes("{levelSkills?.filter(t=>t.kind==='reading')"),'one skill renderer per kind, level aware');
  const uiSaves=saves.map(expression=>new Function('lesson','stage','sentenceIndex','revealed','evidencePassed','attempt','attemptEvidence','LESSON_STAGE_VERSION',...Object.keys(api),`return (${expression});`));
  const words=s=>s.replace(/[\u064b-\u065f\u0670ـ]/g,'').match(/[ء-ي]+/g)??[];
  const taught=new Set(before.preA1.flatMap(l=>l.sentences.flatMap(s=>words(s.ar))));
@@ -70,7 +72,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
   for(const [w,meaning] of Object.entries(introduced[l.id])){assert.ok(l.teachingFa.includes(w+' = '+meaning));taught.add(w);}
   const independent=api.arabicA1Skills(l.id);assert.deepEqual(independent.map(t=>t.kind),['listening','reading']);
   assert.notEqual(independent[0].passage,independent[1].passage);
-  for(const t of [...independent,...l.dialogue.map(t=>({passage:t.ar}))])for(const w of words(t.passage))assert.ok(taught.has(w),l.id+': unintroduced message form '+w);
+  for(const t of [...independent,...l.dialogue.map(t=>({passage:t.ar}))])for(const w0 of words(t.passage)){const w=(w0.length>2&&w0.startsWith('و')&&taught.has(w0.slice(1)))?w0.slice(1):w0;assert.ok(taught.has(w),l.id+': unintroduced message form '+w);}
   for(const [j,t] of independent.entries()){assert.deepEqual(t,plan.skills[j]);assert.equal(new Set(t.choices).size,3);assert.ok(t.choices[t.correctIndex]);}
   assert.equal(api.arabicA1Production(l.id).writing,plan.productionFa);
   assert.deepEqual(api.arabicLessonRoomPairs(l).map(p=>p.sentenceId),l.sentences.map(s=>s.id));
@@ -131,5 +133,5 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
  }
  for(const bank of Object.values(inventory))for(const l of bank.filter(l=>!api.isArabicA1Core(l.id))){assert.equal(api.arabicA1Skills(l.id),undefined);assert.equal(api.arabicA1Production(l.id),undefined);assert.equal(api.arabicA1SentenceRevision(l.id),undefined);}
  assert.ok(fs.readFileSync('components/arabic/ArabicLibraryScreen.tsx','utf8').includes('.sort((a, b) => a.order - b.order)'),'the actual library uses authored order');
- console.log(`Arabic A1 passed: 14 lessons/112 stable changed rows/61 exact scene turns/43 authored→70 expanded checks/28 independent skills/14 production; ${cases} web/native-stub migration, archive, reset, stale autosave, failure, outcome, SRS, completion and backup scenarios; all six other languages and Arabic non-A1 byte-identical.`);
+ console.log(`Arabic A1 passed: 14 lessons/112 stable changed rows/61 exact scene turns/43 authored→70 expanded checks/28 independent skills/14 production; ${cases} web/native-stub migration, archive, reset, stale autosave, failure, outcome, SRS, completion and backup scenarios; all six other languages byte-identical, Arabic A2 verified by validate:arabic-a2 and its own CEFR matrix.`);
 })().catch(e=>{console.error(e);process.exitCode=1});

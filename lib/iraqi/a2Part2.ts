@@ -278,7 +278,7 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
         pronunciation: 'RAḤ N-SA-fir lil-BAṢ-ra bi-AG-hus-ṭus',
         pattern: 'راح + مضارع جمع + مكان + زمان',
         vocabulary: [
-          { word: 'البصرة', meaning: 'بصره', root: 'ب ص ر', core: true },
+          { word: 'للبصرة', meaning: 'به بصره', root: 'ب ص ر', core: true },
         ],
       },
       {
@@ -506,7 +506,7 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
         pattern: 'ماضي (بعتلك) + اسم وسيلة',
         vocabulary: [
           { word: 'بعتلك', meaning: 'برایت فرستادم', root: 'ب ع ث', core: true },
-          { word: 'الواتس', meaning: 'واتساپ', root: 'و ت س', core: true },
+          { word: 'واتساب', meaning: 'واتساپ', root: 'و ت س', core: true },
         ],
       },
       {

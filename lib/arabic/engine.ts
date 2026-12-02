@@ -31,7 +31,7 @@ export interface ArabicEngineStep {
 export const ARABIC_ENGINE_STEPS: readonly ArabicEngineStep[] = [
   { key: 'situation', title: 'موقعیت', subtitle: 'درک صحنه و نیاز ارتباطی واقعی' },
   { key: 'core-sentences', title: 'جمله‌های اصلی', subtitle: 'شنیدن، دیدن خط حرکات‌دار، معنی و تلفظ' },
-  { key: 'listening', title: 'شنیدن', subtitle: 'تمرین گوش و تشخیص جمله در عربی فصیح' },
+  { key: 'listening', title: 'شنیدن', subtitle: 'تمرین گوش و تشخیص جمله در عربی اماراتی' },
   { key: 'shadowing', title: 'سایه‌خوانی', subtitle: 'تکرار هم‌زمان و بررسی تلفظ عربی' },
   { key: 'sentence-building', title: 'ساخت جمله', subtitle: 'چینش راست‌به‌چپ واژه‌ها و درک ساختار جمله' },
   { key: 'vocabulary', title: 'واژگان از جمله', subtitle: 'یادگیری واژه و ریشه در متن واقعی' },
@@ -54,10 +54,10 @@ export const ARABIC_ENGINE_BLUEPRINT: readonly ArabicLevelBlueprint[] = [
   {
     levelId: 0,
     cefr: 'Pre-A1',
-    focus: 'حرکات کوتاه و بلند، حروف شمسی و قمری، سلام و معرفی',
-    readingGoal: 'خواندن واژه‌های حرکات‌دار بدون حدس و شناخت نشانه‌های تنوین و تشدید',
-    speakingGoal: 'ادای واضح حروف خاص عربی (ع، ح، خ، غ، ق) در عبارت‌های کوتاه',
-    grammarGoal: 'ضمایر منفصل پایه (أنا، أنتَ، أنتِ) و جملهٔ اسمی ساده',
+    focus: 'سلام و ادب اماراتی، واژه‌های روزمره، اشاره و جملهٔ کوتاه',
+    readingGoal: 'خواندن واژه‌های اماراتیِ حرکات‌دار و شناخت صورت‌های رایج مثل هذا/هذي و مب',
+    speakingGoal: 'ادای واژه‌های خلیجی با قِ /g/ (قهوة→gahwa) و ضمیرهای إنت/إنتي در عبارت کوتاه',
+    grammarGoal: 'ضمیرهای اماراتی (أنا، إنت، إنتي، هوّ، هيّ)، نفی با ما و مب و جملهٔ اسمی بدون فعل ربطی',
   },
   {
     levelId: 1,

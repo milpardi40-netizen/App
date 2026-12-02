@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>موکاپ واژگان از دل جمله</title>
+  <style>
+    @font-face {
+      font-family: Vazirmatn;
+      src: url('./assets/Vazirmatn-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Vazirmatn;
+      src: url('./assets/Vazirmatn-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Vazirmatn;
+      src: url('./assets/Vazirmatn-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url('./assets/Inter-SemiBold.ttf') format('truetype');
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url('./assets/Inter-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #18342d;
+      --muted: #718078;
+      --green: #175c49;
+      --green-2: #21775f;
+      --mint: #e5f3ed;
+      --paper: #f5f7f6;
+      --card: #ffffff;
+      --line: #e5eae7;
+      --amber: #d8862b;
+      --amber-soft: #fff4df;
+      --violet: #6c5ca8;
+      --violet-soft: #f0edfa;
+      --shadow: 0 10px 30px rgba(24, 52, 45, .07);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(60, 145, 116, .12), transparent 32%),
+        radial-gradient(circle at 90% 82%, rgba(216, 134, 43, .10), transparent 28%),
+        #eef2f0;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .presentation {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 64px;
+      padding: 42px;
+      direction: ltr;
+    }
+
+    .notes { width: 310px; direction: rtl; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(23, 92, 73, .14);
+      border-radius: 999px;
+      background: rgba(255,255,255,.65);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #2b9b76; box-shadow: 0 0 0 4px rgba(43,155,118,.12); }
+    .notes h1 { margin: 22px 0 12px; font-size: 34px; line-height: 1.45; letter-spacing: -.8px; }
+    .notes > p { margin: 0; color: #607169; font-size: 15px; line-height: 2; }
+    .note-list { display: grid; gap: 12px; margin-top: 28px; }
+    .note {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border: 1px solid rgba(24,52,45,.07);
+      border-radius: 16px;
+      background: rgba(255,255,255,.62);
+      color: #43584f;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+    .note-icon { flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 9px; background: var(--mint); color: var(--green); font-weight: 800; }
+    .prototype-label { margin-top: 24px; color: #87948e; font-size: 11px; }
+
+    .phone {
+      position: relative;
+      width: 402px;
+      height: 844px;
+      padding: 9px;
+      border-radius: 52px;
+      background: #18221f;
+      box-shadow: 0 40px 90px rgba(25,45,38,.23), 0 8px 24px rgba(25,45,38,.13), inset 0 0 0 1px rgba(255,255,255,.18);
+      direction: rtl;
+    }
+    .screen {
+      position: relative;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      border-radius: 43px;
+      background: var(--paper);
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+    .screen::-webkit-scrollbar { display: none; }
+    .notch {
+      position: absolute;
+      z-index: 30;
+      top: 17px;
+      left: 50%;
+      width: 104px;
+      height: 27px;
+      transform: translateX(-50%);
+      border-radius: 20px;
+      background: #18221f;
+      pointer-events: none;
+    }
+    .statusbar {
+      height: 43px;
+      padding: 10px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      background: #fff;
+      color: #1d302a;
+      font: 700 11px Inter, sans-serif;
+    }
+    .status-icons { display: flex; align-items: center; gap: 5px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 61px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid rgba(24,52,45,.06);
+      backdrop-filter: blur(16px);
+    }
+    .topbar-title { text-align: center; }
+    .topbar-title strong { display: block; font-size: 14px; font-weight: 800; }
+    .topbar-title span { display: block; margin-top: 2px; color: #89948f; font-size: 9px; }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(.96); }
+    .icon-btn svg { width: 19px; height: 19px; }
+
+    .hero { padding: 19px 19px 31px; background: #fff; }
+    .lesson-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .lesson-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 8px; background: var(--mint); color: var(--green); font-size: 10px; font-weight: 800; }
+    .lesson-number { color: #96a09b; font-size: 10px; }
+    .hero h2 { margin: 13px 0 5px; font-size: 21px; line-height: 1.55; letter-spacing: -.3px; }
+    .hero-subtitle { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 17px;
+      padding: 13px 4px;
+      border: 1px solid #e7ebe8;
+      border-radius: 16px;
+      background: #fafcfb;
+    }
+    .stat { text-align: center; border-left: 1px solid var(--line); }
+    .stat:last-child { border-left: 0; }
+    .stat strong { display: block; font-size: 19px; font-weight: 800; }
+    .stat span { display: block; margin-top: 2px; color: #849089; font-size: 9px; }
+    .stat.new strong { color: var(--green-2); }
+
+    .tools { position: relative; z-index: 3; margin: -15px 14px 0; }
+    .search {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 13px;
+      border: 1px solid rgba(24,52,45,.08);
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 9px 24px rgba(24,52,45,.09);
+    }
+    .search svg { width: 18px; height: 18px; color: #829088; flex: none; }
+    .search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 11px; }
+    .search input::placeholder { color: #97a19c; }
+    .search kbd { padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; color: #9aa49f; background: #fafbfa; font: 8px Inter, sans-serif; direction: ltr; }
+    .filters { display: flex; gap: 7px; margin-top: 12px; padding: 0 1px 3px; overflow-x: auto; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none;
+      padding: 8px 12px;
+      border: 1px solid #e0e6e2;
+      border-radius: 999px;
+      background: #fff;
+      color: #65736c;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { border-color: var(--green); background: var(--green); color: #fff; box-shadow: 0 5px 12px rgba(23,92,73,.17); }
+
+    .list-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 19px 10px; }
+    .list-head strong { font-size: 12px; }
+    .list-head span { color: #939d98; font-size: 9px; }
+    .cards { display: grid; gap: 12px; padding: 0 14px 176px; }
+    .word-card {
+      position: relative;
+      padding: 15px;
+      overflow: hidden;
+      border: 1px solid #e6ebe8;
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: opacity .2s, transform .2s;
+    }
+    .word-card.known { border-color: #a9d4c2; background: #fbfefc; }
+    .word-card.known::after {
+      content: '✓';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 31px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      border-radius: 0 0 13px 0;
+      background: var(--green);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .word-index { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-bottom: 7px; border-radius: 8px; background: #f0f3f1; color: #7d8983; font: 700 9px Inter, sans-serif; }
+    .word-line { display: flex; align-items: center; gap: 8px; direction: ltr; justify-content: flex-end; }
+    .word { font: 700 25px/1.25 Inter, sans-serif; letter-spacing: -.6px; color: #152d26; }
+    .word.seen { color: #66736d; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 7px; border-radius: 7px; font-size: 8px; font-weight: 800; white-space: nowrap; }
+    .badge.new { background: var(--mint); color: var(--green); }
+    .badge.review { background: #f0f2f1; color: #7c8781; }
+    .meaning { margin-top: 4px; color: #3f5048; font-size: 12px; font-weight: 700; }
+    .pos { color: #96a09a; font-size: 9px; font-weight: 400; }
+    .sound {
+      flex: none;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #cce1d8;
+      border-radius: 14px;
+      background: var(--mint);
+      color: var(--green);
+      cursor: pointer;
+    }
+    .sound svg { width: 19px; height: 19px; }
+    .sound.playing { background: var(--green); color: #fff; }
+    .example {
+      margin-top: 13px;
+      padding: 11px 12px;
+      border: 1px solid #ecefeb;
+      border-radius: 13px;
+      background: #f8faf9;
+    }
+    .example-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .example-en { direction: ltr; text-align: left; font: 600 12px/1.7 Inter, sans-serif; color: #294239; }
+    .example-en mark { padding: 0 2px; border-radius: 4px; background: #dcefe5; color: #126148; font-weight: 700; }
+    .example-fa { margin-top: 4px; color: #7d8983; font-size: 9px; line-height: 1.8; }
+    .mini-sound { flex: none; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 9px; background: #eaf0ed; color: #5f746a; cursor: pointer; }
+    .mini-sound svg { width: 14px; height: 14px; }
+    .occurrences { margin-top: 9px; }
+    .occurrence-toggle { display: flex; align-items: center; gap: 5px; padding: 0; border: 0; background: transparent; color: var(--green); font-size: 9px; font-weight: 800; cursor: pointer; }
+    .occurrence-toggle .chevron { transition: transform .2s; }
+    .occurrence-toggle.open .chevron { transform: rotate(180deg); }
+    .occurrence-list { display: none; margin-top: 9px; padding: 9px 11px; border-radius: 11px; background: #f3f7f5; }
+    .occurrence-list.open { display: grid; gap: 8px; }
+    .occurrence-item { direction: ltr; text-align: left; font: 600 10px/1.6 Inter, sans-serif; color: #53675d; }
+    .occurrence-item b { display: inline-block; width: 16px; color: #96a39c; font-size: 8px; }
+    .card-actions { display: flex; align-items: center; gap: 7px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #edf0ee; }
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 0 10px;
+      border: 1px solid #e0e6e2;
+      border-radius: 10px;
+      background: #fff;
+      color: #64736b;
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action svg { width: 13px; height: 13px; }
+    .action.known-action.active { border-color: #b8ddcb; background: var(--mint); color: var(--green); }
+    .action.review-action.active { border-color: #ecd4ae; background: var(--amber-soft); color: #a86618; }
+    .bookmark { margin-right: auto; width: 32px; padding: 0; }
+    .bookmark.active { border-color: #dcd5f0; background: var(--violet-soft); color: var(--violet); }
+    .bookmark.active svg { fill: currentColor; }
+    .empty { display: none; padding: 38px 20px; text-align: center; color: #89948f; font-size: 12px; line-height: 2; }
+
+    .bottom-area {
+      position: absolute;
+      z-index: 25;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(255,255,255,.96);
+      border-top: 1px solid rgba(24,52,45,.08);
+      box-shadow: 0 -10px 30px rgba(24,52,45,.06);
+      backdrop-filter: blur(18px);
+    }
+    .progress-row { padding: 10px 16px 9px; }
+    .progress-copy { display: flex; align-items: center; justify-content: space-between; font-size: 9px; }
+    .progress-copy strong { font-size: 10px; }
+    .progress-copy span { color: #89948f; }
+    .progress-track { height: 5px; margin-top: 7px; overflow: hidden; border-radius: 99px; background: #e8edea; }
+    .progress-fill { width: 38%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2a8a6b, #52ae83); transition: width .25s; }
+    .continue-btn {
+      position: absolute;
+      left: 15px;
+      top: -53px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--green);
+      color: white;
+      box-shadow: 0 8px 20px rgba(23,92,73,.25);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .continue-btn svg { width: 15px; height: 15px; }
+    .bottom-nav { height: 62px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 11px 9px; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; background: transparent; color: #97a19c; font-size: 8px; cursor: pointer; }
+    .nav-item svg { width: 19px; height: 19px; }
+    .nav-item.active { color: var(--green); font-weight: 800; }
+    .home-indicator { width: 112px; height: 4px; margin: 0 auto 5px; border-radius: 9px; background: #26372f; opacity: .85; }
+
+    .toast {
+      position: absolute;
+      z-index: 60;
+      right: 50%;
+      bottom: 148px;
+      max-width: 290px;
+      transform: translate(50%, 12px);
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: rgba(20,42,34,.93);
+      color: white;
+      box-shadow: 0 8px 24px rgba(0,0,0,.17);
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: .22s;
+    }
+    .toast.show { transform: translate(50%, 0); opacity: 1; }
+
+    @media (max-width: 940px) {
+      .presentation { display: block; padding: 0; background: #dfe6e2; }
+      .notes { display: none; }
+      .phone { width: 100%; max-width: 430px; height: 100vh; min-height: 700px; margin: auto; padding: 0; border-radius: 0; background: var(--paper); box-shadow: none; }
+      .screen { border-radius: 0; }
+      .notch { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.1 8a7 7 0 0 1 11.4-1L20 12M4 12l2.5 5a7 7 0 0 0 11.4-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4V4Zm16 0h-4a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h4V4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="5" y="5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 5V3h11a2 2 0 0 1 2 2v11" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <main class="presentation">
+    <aside class="notes">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>موکاپ تعاملی · نسخهٔ پیشنهادی</div>
+      <h1>واژگان از دل جمله،<br />این‌بار برای یادگرفتن.</h1>
+      <p>هر درس یک واژگان‌نامهٔ کامل و اختصاصی دارد؛ هر واژه یک بار، همراه همهٔ جمله‌هایی که در آن‌ها آمده است.</p>
+      <div class="note-list">
+        <div class="note"><span class="note-icon">۱</span><span>جست‌وجو و فیلترها واقعاً کار می‌کنند؛ «نشان‌شده» را هم امتحان کنید.</span></div>
+        <div class="note"><span class="note-icon">۲</span><span>روی «۳ کاربرد در درس» بزنید تا همهٔ جمله‌های همان واژه باز شوند.</span></div>
+        <div class="note"><span class="note-icon">۳</span><span>بلندگوها در مرورگر، تلفظ انگلیسی واژه و جمله را پخش می‌کنند.</span></div>
+        <div class="note"><span class="note-icon">۴</span><span>«بلدم» پیشرفت پایین صفحه را تغییر می‌دهد؛ داده‌های این نمونه فرضی‌اند.</span></div>
+      </div>
+      <div class="prototype-label">طراحی موبایل‌محور · RTL · English LTR</div>
+    </aside>
+
+    <section class="phone" aria-label="موکاپ موبایل صفحه واژگان درس">
+      <div class="notch"></div>
+      <div class="screen" id="screen">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="status-icons">
+            <svg width="15" height="11" viewBox="0 0 15 11"><path d="M1 8h2v2H1zM4 6h2v4H4zM7 4h2v6H7zM10 2h2v8h-2zM13 0h2v10h-2z" fill="currentColor"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 9.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM3.7 7.2a5.5 5.5 0 0 1 7.6 0l-1.3 1.4a3.7 3.7 0 0 0-5 0L3.7 7.2ZM.8 4.3a9.5 9.5 0 0 1 13.4 0l-1.3 1.4a7.7 7.7 0 0 0-10.8 0L.8 4.3Z" fill="currentColor"/></svg>
+            <svg width="21" height="10" viewBox="0 0 21 10"><rect x=".5" y=".5" width="17" height="9" rx="2" fill="none" stroke="currentColor"/><rect x="2" y="2" width="13" height="6" rx="1" fill="currentColor"/><path d="M19 3v4a2 2 0 0 0 0-4Z" fill="currentColor"/></svg>
+          </span>
+        </div>
+
+        <header class="topbar">
+          <button class="icon-btn" aria-label="بازگشت" onclick="toast('بازگشت به صفحهٔ درس')"><svg><use href="#i-back"/></svg></button>
+          <div class="topbar-title"><strong>واژگان از دل جمله</strong><span>واژگان‌نامهٔ اختصاصی درس</span></div>
+          <button class="icon-btn" aria-label="جست‌وجو" onclick="focusSearch()"><svg><use href="#i-search"/></svg></button>
+        </header>
+
+        <section class="hero">
+          <div class="lesson-meta"><span class="lesson-badge">A1 · زندگی روزمره</span><span class="lesson-number">درس ۱۲ از ۲۴</span></div>
+          <h2>روزمرگی‌ها و اطرافیان</h2>
+          <p class="hero-subtitle">همهٔ واژه‌های یکتای این درس، به ترتیب ظهور در جمله‌ها</p>
+          <div class="stats">
+            <div class="stat"><strong>۴۸</strong><span>واژهٔ یکتا</span></div>
+            <div class="stat new"><strong>۱۶</strong><span>جدید در این درس</span></div>
+            <div class="stat"><strong>۳۲</strong><span>از درس‌های قبل</span></div>
+          </div>
+        </section>
+
+        <section class="tools">
+          <label class="search">
+            <svg><use href="#i-search"/></svg>
+            <input id="search" type="search" placeholder="جست‌وجو در واژه، معنی یا ریشه…" aria-label="جست‌وجو در واژه‌های درس" />
+            <kbd>۴۸</kbd>
+          </label>
+          <div class="filters" role="tablist" aria-label="فیلتر واژه‌ها">
+            <button class="chip active" data-filter="all">همه · ۴۸</button>
+            <button class="chip" data-filter="new">جدید · ۱۶</button>
+            <button class="chip" data-filter="seen">مرور · ۳۲</button>
+            <button class="chip" data-filter="bookmarked">نشان‌شده</button>
+            <button class="chip" data-filter="review">نیاز به مرور</button>
+          </div>
+        </section>
+
+        <div class="list-head"><strong>واژه‌های درس</strong><span id="visibleCount">نمایش ۴ نمونه از ۴۸ واژه</span></div>
+
+        <section class="cards" id="cards">
+          <article class="word-card" data-kind="new" data-bookmarked="false" data-review="false" data-search="neighbor neighbour همسایه اسم">
+            <div class="card-top">
+              <div>
+                <span class="word-index">01</span>
+                <div class="word-line"><span class="badge new">جدید در این درس</span><span class="word">neighbor</span></div>
+                <div class="meaning">همسایه <span class="pos">· اسم</span></div>
+              </div>
+              <button class="sound" aria-label="شنیدن neighbor" onclick="speak('neighbor', this)"><svg><use href="#i-volume"/></svg></button>
+            </div>
+            <div class="example">
+              <div class="example-head">
+                <div class="example-en">My <mark>neighbor</mark> lives next door.</div>
+                <button class="mini-sound" aria-label="شنیدن جمله" onclick="speak('My neighbor lives next door.', this)"><svg><use href="#i-volume"/></svg></button>
+              </div>
+              <div class="example-fa">همسایه‌ام درِ خانهٔ بغلی زندگی می‌کند.</div>
+            </div>
+            <div class="occurrences">
+              <button class="occurrence-toggle" onclick="toggleOccurrences(this)">۳ کاربرد در این درس <svg class="chevron" width="12" height="12"><use href="#i-chevron"/></svg></button>
+              <div class="occurrence-list">
+                <div class="occurrence-item"><b>03</b>My neighbor lives next door.</div>
+                <div class="occurrence-item"><b>08</b>I often help my neighbor.</div>
+                <div class="occurrence-item"><b>14</b>This gift is for my neighbor.</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="action known-action" onclick="toggleKnown(this)"><svg><use href="#i-check"/></svg>بلدم</button>
+              <button class="action review-action" onclick="toggleReview(this)"><svg><use href="#i-refresh"/></svg>مرور دوباره</button>
+              <button class="action bookmark" aria-label="نشان‌کردن neighbor" onclick="toggleBookmark(this)"><svg><use href="#i-bookmark"/></svg></button>
+            </div>
+          </article>
+
+          <article class="word-card" data-kind="seen" data-bookmarked="false" data-review="false" data-search="usually معمولاً اغلب قید">
+            <div class="card-top">
+              <div>
+                <span class="word-index">02</span>
+                <div class="word-line"><span class="badge review">از درس‌های قبل</span><span class="word seen">usually</span></div>
+                <div class="meaning">معمولاً؛ اغلب <span class="pos">· قید</span></div>
+              </div>
+              <button class="sound" aria-label="شنیدن usually" onclick="speak('usually', this)"><svg><use href="#i-volume"/></svg></button>
+            </div>
+            <div class="example">
+              <div class="example-head">
+                <div class="example-en">I <mark>usually</mark> walk to work.</div>
+                <button class="mini-sound" aria-label="شنیدن جمله" onclick="speak('I usually walk to work.', this)"><svg><use href="#i-volume"/></svg></button>
+              </div>
+              <div class="example-fa">من معمولاً پیاده سر کار می‌روم.</div>
+            </div>
+            <div class="occurrences">
+              <button class="occurrence-toggle" onclick="toggleOccurrences(this)">۲ کاربرد در این درس <svg class="chevron" width="12" height="12"><use href="#i-chevron"/></svg></button>
+              <div class="occurrence-list">
+                <div class="occurrence-item"><b>05</b>I usually walk to work.</div>
+                <div class="occurrence-item"><b>11</b>We usually eat dinner at home.</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="action known-action" onclick="toggleKnown(this)"><svg><use href="#i-check"/></svg>بلدم</button>
+              <button class="action review-action" onclick="toggleReview(this)"><svg><use href="#i-refresh"/></svg>مرور دوباره</button>
+              <button class="action bookmark" aria-label="نشان‌کردن usually" onclick="toggleBookmark(this)"><svg><use href="#i-bookmark"/></svg></button>
+            </div>
+          </article>
+
+          <article class="word-card" data-kind="new" data-bookmarked="true" data-review="false" data-search="get up بیدار شدن بلند شدن عبارت فعلی">
+            <div class="card-top">
+              <div>
+                <span class="word-index">03</span>
+                <div class="word-line"><span class="badge new">جدید در این درس</span><span class="word">get up</span></div>
+                <div class="meaning">بیدار شدن؛ بلند شدن <span class="pos">· عبارت فعلی</span></div>
+              </div>
+              <button class="sound" aria-label="شنیدن get up" onclick="speak('get up', this)"><svg><use href="#i-volume"/></svg></button>
+            </div>
+            <div class="example">
+              <div class="example-head">
+                <div class="example-en">I <mark>get up</mark> at seven every day.</div>
+                <button class="mini-sound" aria-label="شنیدن جمله" onclick="speak('I get up at seven every day.', this)"><svg><use href="#i-volume"/></svg></button>
+              </div>
+              <div class="example-fa">من هر روز ساعت هفت بیدار می‌شوم.</div>
+            </div>
+            <div class="occurrences">
+              <button class="occurrence-toggle" onclick="toggleOccurrences(this)">۲ کاربرد در این درس <svg class="chevron" width="12" height="12"><use href="#i-chevron"/></svg></button>
+              <div class="occurrence-list">
+                <div class="occurrence-item"><b>02</b>I get up at seven every day.</div>
+                <div class="occurrence-item"><b>09</b>What time do you get up?</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="action known-action" onclick="toggleKnown(this)"><svg><use href="#i-check"/></svg>بلدم</button>
+              <button class="action review-action" onclick="toggleReview(this)"><svg><use href="#i-refresh"/></svg>مرور دوباره</button>
+              <button class="action bookmark active" aria-label="حذف نشان get up" onclick="toggleBookmark(this)"><svg><use href="#i-bookmark"/></svg></button>
+            </div>
+          </article>
+
+          <article class="word-card" data-kind="new" data-bookmarked="false" data-review="true" data-search="appointment قرار ملاقات وقت دکتر noun">
+            <div class="card-top">
+              <div>
+                <span class="word-index">04</span>
+                <div class="word-line"><span class="badge new">جدید در این درس</span><span class="word">appointment</span></div>
+                <div class="meaning">قرار ملاقات؛ وقتِ تعیین‌شده <span class="pos">· اسم</span></div>
+              </div>
+              <button class="sound" aria-label="شنیدن appointment" onclick="speak('appointment', this)"><svg><use href="#i-volume"/></svg></button>
+            </div>
+            <div class="example">
+              <div class="example-head">
+                <div class="example-en">I have a doctor's <mark>appointment</mark> tomorrow.</div>
+                <button class="mini-sound" aria-label="شنیدن جمله" onclick="speak(\"I have a doctor's appointment tomorrow.\", this)"><svg><use href="#i-volume"/></svg></button>
+              </div>
+              <div class="example-fa">من فردا وقت دکتر دارم.</div>
+            </div>
+            <div class="card-actions">
+              <button class="action known-action" onclick="toggleKnown(this)"><svg><use href="#i-check"/></svg>بلدم</button>
+              <button class="action review-action active" onclick="toggleReview(this)"><svg><use href="#i-refresh"/></svg>نیاز به مرور</button>
+              <button class="action bookmark" aria-label="نشان‌کردن appointment" onclick="toggleBookmark(this)"><svg><use href="#i-bookmark"/></svg></button>
+            </div>
+          </article>
+
+          <div class="empty" id="empty">واژه‌ای با این جست‌وجو یا فیلتر پیدا نشد.<br />فیلتر «همه» را انتخاب کنید.</div>
+        </section>
+
+        <div class="bottom-area">
+          <button class="continue-btn" onclick="continueReview()">واژهٔ بعدی<svg><use href="#i-next"/></svg></button>
+          <div class="progress-row">
+            <div class="progress-copy"><strong><span id="done">۱۸</span> از ۴۸ واژه مرور شده</strong><span id="percent">۳۸٪ پیشرفت</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+          </div>
+          <nav class="bottom-nav" aria-label="ناوبری اصلی">
+            <button class="nav-item"><svg><use href="#i-home"/></svg>خانه</button>
+            <button class="nav-item active"><svg><use href="#i-book"/></svg>مسیر درس</button>
+            <button class="nav-item"><svg><use href="#i-cards"/></svg>مرورها</button>
+            <button class="nav-item"><svg><use href="#i-user"/></svg>پروفایل</button>
+          </nav>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </section>
+  </main>
+
+  <script>
+    const fa = n => Number(n).toLocaleString('fa-IR');
+    let activeFilter = 'all';
+    let reviewed = 18;
+    let toastTimer;
+
+    function toast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function focusSearch() {
+      document.getElementById('search').focus();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('search').value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll('.word-card').forEach(card => {
+        const kindMatch = activeFilter === 'all'
+          || (activeFilter === 'new' && card.dataset.kind === 'new')
+          || (activeFilter === 'seen' && card.dataset.kind === 'seen')
+          || (activeFilter === 'bookmarked' && card.dataset.bookmarked === 'true')
+          || (activeFilter === 'review' && card.dataset.review === 'true');
+        const searchMatch = !query || card.dataset.search.toLowerCase().includes(query);
+        const show = kindMatch && searchMatch;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('visibleCount').textContent = `${fa(visible)} واژه در این نما`;
+      document.getElementById('empty').style.display = visible ? 'none' : 'block';
+    }
+
+    document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(item => item.classList.remove('active'));
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilters();
+    }));
+    document.getElementById('search').addEventListener('input', applyFilters);
+
+    function toggleOccurrences(button) {
+      button.classList.toggle('open');
+      button.nextElementSibling.classList.toggle('open');
+    }
+
+    function toggleBookmark(button) {
+      const card = button.closest('.word-card');
+      const active = card.dataset.bookmarked !== 'true';
+      card.dataset.bookmarked = String(active);
+      button.classList.toggle('active', active);
+      toast(active ? 'واژه نشان شد و در فیلتر «نشان‌شده» قرار گرفت.' : 'نشان واژه برداشته شد.');
+      applyFilters();
+    }
+
+    function toggleReview(button) {
+      const card = button.closest('.word-card');
+      const active = card.dataset.review !== 'true';
+      card.dataset.review = String(active);
+      button.classList.toggle('active', active);
+      button.lastChild.textContent = active ? 'نیاز به مرور' : 'مرور دوباره';
+      toast(active ? 'به فهرست مرور این درس اضافه شد.' : 'از فهرست مرور این درس حذف شد.');
+      applyFilters();
+    }
+
+    function toggleKnown(button) {
+      const card = button.closest('.word-card');
+      const active = !card.classList.contains('known');
+      card.classList.toggle('known', active);
+      button.classList.toggle('active', active);
+      reviewed = Math.max(0, Math.min(48, reviewed + (active ? 1 : -1)));
+      document.getElementById('done').textContent = fa(reviewed);
+      document.getElementById('percent').textContent = `${fa(Math.round(reviewed / 48 * 100))}٪ پیشرفت`;
+      document.getElementById('progress').style.width = `${reviewed / 48 * 100}%`;
+      toast(active ? 'آفرین! این واژه یادگرفته‌شده ثبت شد.' : 'وضعیت واژه به «در حال یادگیری» برگشت.');
+    }
+
+    function speak(text, button) {
+      if (!('speechSynthesis' in window)) {
+        toast('تلفظ در این مرورگر در دسترس نیست.');
+        return;
+      }
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = .82;
+      button.classList.add('playing');
+      utterance.onend = utterance.onerror = () => button.classList.remove('playing');
+      speechSynthesis.speak(utterance);
+    }
+
+    function continueReview() {
+      const first = [...document.querySelectorAll('.word-card')].find(card => card.style.display !== 'none');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('ادامه از اولین واژهٔ مرورنشده');
+    }
+  </script>
+</body>
+</html>

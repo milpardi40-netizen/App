@@ -1,0 +1,928 @@
+{
+  "revision": "ar-a2-gulf-iq-cefr-v1",
+  "generatedAt": "2026-12-02",
+  "alignmentType": "internal-alignment",
+  "certification": "none",
+  "descriptorBasis": "CEFR (2020) A2 illustrative descriptors and Companion Volume interaction/mediation/phonology scales; descriptor texts here are Persian paraphrases for curriculum design, not official quotes.",
+  "metricTool": "scripts/helpers/arabic-a1-cefr.cjs",
+  "claimFa": "این سند هم‌ترازی درونی برنامهٔ درسی A2 با توصیف‌گرهای CEFR است؛ گواهی، مدرک رسمی یا معادل آزمون نیست.",
+  "tracks": [
+    {
+      "id": "ar-a2-gulf",
+      "language": "ar",
+      "variety": "Emirati (Gulf) Arabic, Abu Dhabi/Dubai spoken register",
+      "level": "A2",
+      "contentRoot": "lib/arabic/a2.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 63,
+        "authoredChecks": 43,
+        "checksBySkill": {
+          "listening": 14,
+          "grammar": 9,
+          "writing": 14,
+          "reading": 6
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 109,
+        "avgSentenceTokens": 4.21,
+        "maxSentenceTokens": 8,
+        "targetExposureInSentences": 1.53,
+        "targetExposureInInput": 2.88,
+        "targetsNeverInSentences": 0,
+        "totalMinutes": 128
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-4",
+          "maxSentenceTokens": 8,
+          "noteFa": "عادت، روایت گذشته، آیندهٔ بَـ و سفر/هتل."
+        },
+        {
+          "band": "lessons 5-10",
+          "maxSentenceTokens": 8,
+          "noteFa": "مسیر، سلامت، کار، تحصیل، خرید و آب‌وهوا."
+        },
+        {
+          "band": "lessons 11-14",
+          "maxSentenceTokens": 8,
+          "noteFa": "سرگرمی، فناوری، تثبیت دستور و گفت‌وگوی پیوسته."
+        }
+      ],
+      "coverage": {
+        "covered": 11,
+        "partial": 3,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.A2.1",
+          "area": "listening",
+          "descriptorFa": "فهم جمله‌ها و واژه‌های پرکاربرد دربارهٔ حوزه‌های نزدیک (خانه، کار، خرید، سلامت، سفر کوتاه) در گفتار شمرده.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              4,
+              6,
+              7,
+              9
+            ],
+            "lessonIds": [
+              "ar-a2-01-lifestyle-habits-frequency",
+              "ar-a2-04-travel-tourism-hotel",
+              "ar-a2-06-health-doctor-symptoms",
+              "ar-a2-07-work-office-teamwork",
+              "ar-a2-09-shopping-returns-services"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.A2.2",
+          "area": "listening",
+          "descriptorFa": "فهم نکتهٔ اصلی یک پیام کوتاه یا اطلاعیه و برداشتن یک اطلاع مشخص از آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              3,
+              10,
+              12
+            ],
+            "lessonIds": [
+              "ar-a2-02-past-experiences-storytelling",
+              "ar-a2-03-future-plans-invitations",
+              "ar-a2-10-weather-nature-holidays",
+              "ar-a2-12-technology-communication-messages"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.A2.1",
+          "area": "reading",
+          "descriptorFa": "خواندن متن کوتاه و یافتن اطلاع مشخص (زمان، بها، شرط، مقصد) در آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              5,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "ar-a2-04-travel-tourism-hotel",
+              "ar-a2-05-city-transport-directions-guidance",
+              "ar-a2-09-shopping-returns-services",
+              "ar-a2-10-weather-nature-holidays"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.A2.2",
+          "area": "reading",
+          "descriptorFa": "فهم پیام یا ایمیل کوتاه و دستور کار و درخواست موجود در آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              12,
+              13
+            ],
+            "lessonIds": [
+              "ar-a2-07-work-office-teamwork",
+              "ar-a2-12-technology-communication-messages",
+              "ar-a2-13-grammar-consolidation-tenses-connectors"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A2.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "تبادل اطلاعات در موقعیت‌های روزمره: خرید و تعویض، هتل، مسیر، مطب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              5,
+              6,
+              9
+            ],
+            "lessonIds": [
+              "ar-a2-04-travel-tourism-hotel",
+              "ar-a2-05-city-transport-directions-guidance",
+              "ar-a2-06-health-doctor-symptoms",
+              "ar-a2-09-shopping-returns-services"
+            ],
+            "checkSkills": [
+              "listening",
+              "writing"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A2.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "شروع/ادامه/پایان یک گفت‌وگوی کوتاه، دعوت و قطعی کردن قرار.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "ar-a2-03-future-plans-invitations",
+              "ar-a2-11-leisure-sports-social-events",
+              "ar-a2-14-a2-extended-conversations-capstone"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A2.3",
+          "area": "spoken-interaction",
+          "descriptorFa": "بیان درخواست، شکایت یا توضیح مشکل و پاسخ دادن به آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              6,
+              9,
+              12
+            ],
+            "lessonIds": [
+              "ar-a2-06-health-doctor-symptoms",
+              "ar-a2-09-shopping-returns-services",
+              "ar-a2-12-technology-communication-messages"
+            ],
+            "checkSkills": [
+              "grammar",
+              "writing"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.A2.1",
+          "area": "spoken-production",
+          "descriptorFa": "توصیف پیوستهٔ تجربه، عادت و برنامه با پیوندهای سادهٔ زمان و ترتیب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              10
+            ],
+            "lessonIds": [
+              "ar-a2-01-lifestyle-habits-frequency",
+              "ar-a2-02-past-experiences-storytelling",
+              "ar-a2-03-future-plans-invitations",
+              "ar-a2-10-weather-nature-holidays"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.A2.2",
+          "area": "spoken-production",
+          "descriptorFa": "بیان نظر و دلیل کوتاه دربارهٔ یک موضوع آشنا.",
+          "status": "partial",
+          "noteFa": "تولید گفتاری دلیل‌محور خواسته شده است، اما ارائهٔ ضبط‌شده با سنجهٔ همتا ارزیابی نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              11,
+              13
+            ],
+            "lessonIds": [
+              "ar-a2-11-leisure-sports-social-events",
+              "ar-a2-13-grammar-consolidation-tenses-connectors"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.A2.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن یادداشت و پیام کوتاه دربارهٔ تجربه، برنامه و درخواست.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              3,
+              8,
+              11
+            ],
+            "lessonIds": [
+              "ar-a2-02-past-experiences-storytelling",
+              "ar-a2-03-future-plans-invitations",
+              "ar-a2-08-education-courses-enrollment",
+              "ar-a2-11-leisure-sports-social-events"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.A2.2",
+          "area": "written-production",
+          "descriptorFa": "نوشتن ایمیل یا پیام کوتاه هماهنگی/درخواست با سلام و پایان مناسب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              12,
+              14
+            ],
+            "lessonIds": [
+              "ar-a2-07-work-office-teamwork",
+              "ar-a2-12-technology-communication-messages",
+              "ar-a2-14-a2-extended-conversations-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.A2.1",
+          "area": "written-interaction",
+          "descriptorFa": "پاسخ نوشتاری کوتاه به پیام و ادامهٔ یک تبادل دو‌نوبتی.",
+          "status": "partial",
+          "noteFa": "پیام کوتاه هست، اما نوبت‌گیری نوشتاری دوطرفه سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              14
+            ],
+            "lessonIds": [
+              "ar-a2-12-technology-communication-messages",
+              "ar-a2-14-a2-extended-conversations-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.A2.1",
+          "area": "mediation",
+          "descriptorFa": "رساندن اطلاعات یک پیام کوتاه به شخص سوم و توضیح سادهٔ آن.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              14
+            ],
+            "lessonIds": [
+              "ar-a2-14-a2-extended-conversations-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "PHON.A2.1",
+          "area": "phonology",
+          "descriptorFa": "تلفظ قابل فهم واژه‌های روزمره و جای‌گیری تکیه در جملهٔ پرسشی و خبری.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "LING.A2.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد زمان‌های حال/گذشته/آیندهٔ نزدیک، پیوندهای علت و تضاد، جمع و تطابق در جمله‌های کوتاه.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              13
+            ],
+            "lessonIds": [
+              "ar-a2-01-lifestyle-habits-frequency",
+              "ar-a2-02-past-experiences-storytelling",
+              "ar-a2-03-future-plans-invitations",
+              "ar-a2-13-grammar-consolidation-tenses-connectors"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "سبک زندگی، عادت‌ها و قیدهای تکرار و حالت",
+        "روایت تجربه‌ها و اتفاقات گذشته",
+        "برنامه‌های آینده، دعوت دوستان و هماهنگی",
+        "سفر، گردشگری و رزرو هتل",
+        "تردد شهری، توضیح مسیر و راهنمایی دیگران",
+        "سلامت، مراجعه به پزشک و شرح علائم",
+        "کار، محیط شغلی و وظایف روزانه",
+        "تحصیل، ثبت‌نام در دوره و مهارت‌ها",
+        "خرید، تعویض کالا، مقایسه و خدمات",
+        "آب‌وهوا، طبیعت و برنامه‌ریزی تعطیلات",
+        "سرگرمی، ورزش، روابط اجتماعی و پیشنهادها",
+        "فناوری، ارتباطات و نوشتن پیام و ایمیل",
+        "تثبیت دستور A2: نفی زمان‌ها، ربط، جمع‌ها و تطابق",
+        "جمع‌بندی جامع مهارت‌های شنیداری، گفتاری، خواندن و نوشتن A2"
+      ]
+    },
+    {
+      "id": "iq-a2",
+      "language": "iq",
+      "variety": "Iraqi (Baghdadi) Arabic",
+      "level": "A2",
+      "contentRoot": "lib/iraqi/a2.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 65,
+        "authoredChecks": 43,
+        "checksBySkill": {
+          "reading": 14,
+          "listening": 13,
+          "grammar": 11,
+          "writing": 5
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 131,
+        "avgSentenceTokens": 3.97,
+        "maxSentenceTokens": 7,
+        "targetExposureInSentences": 1.26,
+        "targetExposureInInput": 1.79,
+        "targetsNeverInSentences": 0,
+        "totalMinutes": 128
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-4",
+          "maxSentenceTokens": 7,
+          "noteFa": "عادت، روایت گذشته، آینده و سفر/هتل با واژگان گفتاری عراقی."
+        },
+        {
+          "band": "lessons 5-10",
+          "maxSentenceTokens": 7,
+          "noteFa": "مسیر، سلامت، کار، تحصیل، خرید و آب‌وهوا."
+        },
+        {
+          "band": "lessons 11-14",
+          "maxSentenceTokens": 7,
+          "noteFa": "سرگرمی، فناوری، تثبیت دستور و جمع‌بندی گفت‌وگو."
+        }
+      ],
+      "coverage": {
+        "covered": 11,
+        "partial": 3,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.A2.1",
+          "area": "listening",
+          "descriptorFa": "فهم جمله‌ها و واژه‌های پرکاربرد دربارهٔ حوزه‌های نزدیک (خانه، کار، خرید، سلامت، سفر کوتاه) در گفتار شمرده.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              4,
+              6,
+              7,
+              9
+            ],
+            "lessonIds": [
+              "iq-a2-01-lifestyle-habits-frequency",
+              "iq-a2-04-travel-tourism-hotel",
+              "iq-a2-06-health-doctor-symptoms",
+              "iq-a2-07-work-office-teamwork",
+              "iq-a2-09-shopping-returns-services"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.A2.2",
+          "area": "listening",
+          "descriptorFa": "فهم نکتهٔ اصلی یک پیام کوتاه یا اطلاعیه و برداشتن یک اطلاع مشخص از آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              3,
+              10,
+              12
+            ],
+            "lessonIds": [
+              "iq-a2-02-past-experiences-storytelling",
+              "iq-a2-03-future-plans-invitations",
+              "iq-a2-10-weather-nature-holidays",
+              "iq-a2-12-technology-communication-messages"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.A2.1",
+          "area": "reading",
+          "descriptorFa": "خواندن متن کوتاه و یافتن اطلاع مشخص (زمان، بها، شرط، مقصد) در آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              5,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "iq-a2-04-travel-tourism-hotel",
+              "iq-a2-05-city-transport-directions-guidance",
+              "iq-a2-09-shopping-returns-services",
+              "iq-a2-10-weather-nature-holidays"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.A2.2",
+          "area": "reading",
+          "descriptorFa": "فهم پیام یا ایمیل کوتاه و دستور کار و درخواست موجود در آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              12,
+              13
+            ],
+            "lessonIds": [
+              "iq-a2-07-work-office-teamwork",
+              "iq-a2-12-technology-communication-messages",
+              "iq-a2-13-grammar-consolidation-tenses-connectors"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A2.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "تبادل اطلاعات در موقعیت‌های روزمره: خرید و تعویض، هتل، مسیر، مطب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              5,
+              6,
+              9
+            ],
+            "lessonIds": [
+              "iq-a2-04-travel-tourism-hotel",
+              "iq-a2-05-city-transport-directions-guidance",
+              "iq-a2-06-health-doctor-symptoms",
+              "iq-a2-09-shopping-returns-services"
+            ],
+            "checkSkills": [
+              "listening",
+              "writing"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A2.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "شروع/ادامه/پایان یک گفت‌وگوی کوتاه، دعوت و قطعی کردن قرار.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "iq-a2-03-future-plans-invitations",
+              "iq-a2-11-leisure-sports-social-events",
+              "iq-a2-14-a2-extended-conversations-capstone"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A2.3",
+          "area": "spoken-interaction",
+          "descriptorFa": "بیان درخواست، شکایت یا توضیح مشکل و پاسخ دادن به آن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              6,
+              9,
+              12
+            ],
+            "lessonIds": [
+              "iq-a2-06-health-doctor-symptoms",
+              "iq-a2-09-shopping-returns-services",
+              "iq-a2-12-technology-communication-messages"
+            ],
+            "checkSkills": [
+              "grammar",
+              "writing"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.A2.1",
+          "area": "spoken-production",
+          "descriptorFa": "توصیف پیوستهٔ تجربه، عادت و برنامه با پیوندهای سادهٔ زمان و ترتیب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              10
+            ],
+            "lessonIds": [
+              "iq-a2-01-lifestyle-habits-frequency",
+              "iq-a2-02-past-experiences-storytelling",
+              "iq-a2-03-future-plans-invitations",
+              "iq-a2-10-weather-nature-holidays"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.A2.2",
+          "area": "spoken-production",
+          "descriptorFa": "بیان نظر و دلیل کوتاه دربارهٔ یک موضوع آشنا.",
+          "status": "partial",
+          "noteFa": "تولید گفتاری دلیل‌محور خواسته شده است، اما ارائهٔ ضبط‌شده با سنجهٔ همتا ارزیابی نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              11,
+              13
+            ],
+            "lessonIds": [
+              "iq-a2-11-leisure-sports-social-events",
+              "iq-a2-13-grammar-consolidation-tenses-connectors"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.A2.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن یادداشت و پیام کوتاه دربارهٔ تجربه، برنامه و درخواست.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              3,
+              8,
+              11
+            ],
+            "lessonIds": [
+              "iq-a2-02-past-experiences-storytelling",
+              "iq-a2-03-future-plans-invitations",
+              "iq-a2-08-education-courses-enrollment",
+              "iq-a2-11-leisure-sports-social-events"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.A2.2",
+          "area": "written-production",
+          "descriptorFa": "نوشتن ایمیل یا پیام کوتاه هماهنگی/درخواست با سلام و پایان مناسب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              12,
+              14
+            ],
+            "lessonIds": [
+              "iq-a2-07-work-office-teamwork",
+              "iq-a2-12-technology-communication-messages",
+              "iq-a2-14-a2-extended-conversations-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.A2.1",
+          "area": "written-interaction",
+          "descriptorFa": "پاسخ نوشتاری کوتاه به پیام و ادامهٔ یک تبادل دو‌نوبتی.",
+          "status": "partial",
+          "noteFa": "پیام کوتاه هست، اما نوبت‌گیری نوشتاری دوطرفه سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              14
+            ],
+            "lessonIds": [
+              "iq-a2-12-technology-communication-messages",
+              "iq-a2-14-a2-extended-conversations-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.A2.1",
+          "area": "mediation",
+          "descriptorFa": "رساندن اطلاعات یک پیام کوتاه به شخص سوم و توضیح سادهٔ آن.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              14
+            ],
+            "lessonIds": [
+              "iq-a2-14-a2-extended-conversations-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "PHON.A2.1",
+          "area": "phonology",
+          "descriptorFa": "تلفظ قابل فهم واژه‌های روزمره و جای‌گیری تکیه در جملهٔ پرسشی و خبری.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "LING.A2.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد زمان‌های حال/گذشته/آیندهٔ نزدیک، پیوندهای علت و تضاد، جمع و تطابق در جمله‌های کوتاه.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              13
+            ],
+            "lessonIds": [
+              "iq-a2-01-lifestyle-habits-frequency",
+              "iq-a2-02-past-experiences-storytelling",
+              "iq-a2-03-future-plans-invitations",
+              "iq-a2-13-grammar-consolidation-tenses-connectors"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "سبک زندگی، عادت‌ها و تکرار",
+        "روایت تجربه‌ها و داستان‌گویی",
+        "برنامه‌های آینده و دعوت",
+        "سفر و گردشگری؛ رزرو هتل",
+        "تردد در شهر؛ راهنمایی مسیر",
+        "سلامت و پزشک؛ شرح علائم",
+        "کار، محیط شغلی و وظایف روزانه",
+        "تحصیل، ثبت‌نام در دوره و مهارت‌ها",
+        "خرید، تعویض کالا و خدمات",
+        "آب‌وهوا، طبیعت و تعطیلات",
+        "سرگرمی، ورزش و روابط اجتماعی",
+        "فناوری و ارتباطات؛ پیام و ایمیل",
+        "تثبیت دستور A2",
+        "جمع‌بندی A2"
+      ]
+    }
+  ],
+  "sharedOpenGaps": [
+    {
+      "id": "GAP-RECYCLE",
+      "fa": "بازیافت هدف‌های واژگانی در جمله‌های هر مسیر کمتر از ۲ بار است؛ در ورودی کامل بالاتر است.",
+      "targetFa": "رساندن میانگین روبه‌روشدن در جمله‌ها به ۲٫۰ در بازبینی بعد."
+    },
+    {
+      "id": "GAP-AUDIO",
+      "fa": "صوت ضبط‌شدهٔ انسانی برای هیچ‌یک از دو مسیر وجود ندارد؛ شنیدن با TTS و آوانویسی تمرین می‌شود.",
+      "targetFa": "افزودن دست‌کم یک نمونهٔ صوتی انسانی برای هر درس."
+    },
+    {
+      "id": "GAP-WRITE",
+      "fa": "تولید نوشتاری پیام و ایمیل هست، اما فرم استاندارد و نوبت‌گیری نوشتاری دوطرفه سنجیده نمی‌شود.",
+      "targetFa": "افزودن تکلیف فرم و پیام دوطرفه."
+    },
+    {
+      "id": "GAP-MED",
+      "fa": "میانجی‌گری (رساندن پیام به شخص سوم) طراحی نشده است.",
+      "targetFa": "افزودن یک تکلیف میانجی‌گری در درس ۱۴."
+    },
+    {
+      "id": "GAP-CHECK-IQ",
+      "fa": "در مسیر عراقی بررسی نوشتاری ۵ مورد و بررسی شنیداری ۱۳ مورد است؛ توزیع مهارت‌ها با مسیر اماراتی برابر نیست.",
+      "targetFa": "برابر کردن توزیع بررسی‌ها در بازبینی بعد، بدون تغییر شناسه‌های ثابت."
+    }
+  ],
+  "trackNotes": [
+    {
+      "track": "ar-a2-gulf",
+      "fa": "درس‌های ۱ تا ۱۴ بازنویسی شده‌اند؛ ۱۱۲ جمله، ۶۳ نوبت صحنه، ۴۳ بررسی، ۲۸ تکلیف مهارت و ۱۴ خواستهٔ تولید در گویش اماراتی."
+    },
+    {
+      "track": "iq-a2",
+      "fa": "متن عراقی موجود بود؛ تکلیف مهارت مستقل (۲۸) و تولید (۱۴) در این پاس ساخته و به صفحهٔ درس وصل شد. شش واژهٔ هدف که صورت چسبیده به حرف اضافه داشتند اصلاح شدند."
+    }
+  ],
+  "closedGaps": [
+    {
+      "id": "CLOSED-CORE-AR-A2",
+      "fa": "A2 عربی از فصیح به گویش اماراتی بازنویسی شد و همهٔ دارایی‌های تولیدشده دوباره ساخته شدند."
+    },
+    {
+      "id": "CLOSED-CORE-IQ-A2",
+      "fa": "مسیر عراقی A2 تکلیف مهارت و تولید نداشت؛ اکنون ۲۸ تکلیف و ۱۴ خواستهٔ تولید دارد."
+    }
+  ]
+}

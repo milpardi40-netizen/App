@@ -669,7 +669,7 @@ export const IRAQI_A2_PART1: IraqiLesson[] = [
         pronunciation: 'a-RID a-rooḥ lil-ṭa-BEEB',
         pattern: 'أريد + مكان رعاية',
         vocabulary: [
-          { word: 'الطبيب', meaning: 'پزشک', root: 'ط ب ب', core: true },
+          { word: 'للطبيب', meaning: 'به پزشک', root: 'ط ب ب', core: true },
         ],
       },
       {

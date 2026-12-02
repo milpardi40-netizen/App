@@ -4,7 +4,7 @@ import { stopRecorded } from '@/lib/content/packAudio';
 import { playPreferredRecording, playFallbackRecording, noteSpeechSuccess, noteSpeechFailure } from '@/lib/content/speechFallback';
 import { ensureRecordedAudio } from '@/lib/content/coreAudio';
 
-export const ARABIC_SPEECH_LOCALE = 'ar-SA';
+export const ARABIC_SPEECH_LOCALE = 'ar-AE';
 export const ARABIC_NORMAL_SPEECH_RATE = 1;
 export const ARABIC_SLOW_SPEECH_RATE = 0.55;
 export const ARABIC_NATURAL_SPEECH_RATE = 1.08;

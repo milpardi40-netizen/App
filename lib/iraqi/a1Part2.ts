@@ -64,7 +64,7 @@ export const IRAQI_A1_PART2: IraqiLesson[] = [
         pattern: 'هل + تحب + فعل + وياي',
         vocabulary: [
           { word: 'وياي', meaning: 'با هم', root: 'و ي ا', core: true },
-          { word: 'الكافيه', meaning: 'کافه', root: 'ك ف ي', core: true },
+          { word: 'للكافيه', meaning: 'به کافه', root: 'ك ف ي', core: true },
         ],
       },
       {
@@ -628,7 +628,7 @@ export const IRAQI_A1_PART2: IraqiLesson[] = [
         pattern: 'ماضي + مفعول',
         vocabulary: [
           { word: 'شفت', meaning: 'دیدم', root: 'ش و ف', core: true },
-          { word: 'المرقد', meaning: 'حرم/مرقد', root: 'ر ق د', core: true },
+          { word: 'للمرقد', meaning: 'به حرم/مرقد', root: 'ر ق د', core: true },
         ],
       },
       {

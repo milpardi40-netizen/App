@@ -158,7 +158,7 @@ export default function ArabicReviewScreen() {
               <>
                 <ReviewSpeakGate onSkip={skipSpeakingCard}
                   text={sentence.ar}
-                  locale="ar-SA"
+                  locale="ar-AE"
                   accent={Palette.success}
                   onResult={result => {
                     setSpokenScore(result.score);

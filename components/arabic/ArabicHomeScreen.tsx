@@ -126,8 +126,8 @@ export default function ArabicHomeScreen() {
 
           <HomeHero
             compact={compact}
-            title="عربی؛ زبان فرهنگ، گفت‌وگو و جهان معاصر"
-            description="عربی فصیح معاصر از Pre-A1 تا C1؛ با خط حرکات‌دار، ساخت جملهٔ راست‌به‌چپ و مکالمهٔ واقعی."
+            title="عربی اماراتی؛ زبان گفت‌وگوی دبی، ابوظبی و شارجه"
+            description="عربی اماراتیِ روزمره از Pre-A1؛ با خط حرکات‌دار، جملهٔ کوتاه و مکالمهٔ واقعی خیابان و کافه."
             tags={[{ icon: 'book', text: 'یادگیری جمله‌محور' }, { icon: 'sparkles', text: 'تمرین کوتاه روزانه', color: '#7EE0C2' }]}
             stampMain="AR"
             stampSub="LEARN"
@@ -252,6 +252,9 @@ export default function ArabicHomeScreen() {
                           {progressLabel(levelCounts[level.id])} · {toPersianDigits(metrics.sentenceCount)} جمله ·{' '}
                           {toPersianDigits(metrics.vocabularyCount)} واژهٔ یکتا
                         </Text>
+                        {level.id >= 1 && (
+                          <Text style={styles.levelStats}>فعلاً محتوای فصیح؛ بازنویسی اماراتی در راه است</Text>
+                        )}
                         <EnglishProgressTrack
                           value={levelCounts[level.id]?.percent ?? metrics.percent}
                           color={level.accent}

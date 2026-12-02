@@ -1,5 +1,7 @@
 import {arabicLessonRoomPairs, arabicA1RoomScene, arabicA1Production, arabicA1Skills} from '@/lib/arabic/a1Practice';
 import {isArabicA1Core, arabicA1SentenceRevision, ARABIC_A1_ASSESSMENT_REVISION, ARABIC_A1_ROOM_REVISION} from '@/lib/arabic/a1Scope';
+import {arabicA2LessonRoomPairs, arabicA2RoomScene, arabicA2Production, arabicA2Skills} from '@/lib/arabic/a2Practice';
+import {isArabicA2Core, arabicA2SentenceRevision, ARABIC_A2_ASSESSMENT_REVISION, ARABIC_A2_ROOM_REVISION} from '@/lib/arabic/a2Scope';
 import StarterA1Skill from '@/components/StarterA1Skill';
 import ProductionTask from '@/components/ProductionTask';
 import { speakOperator } from '@/lib/operatorSpeech';
@@ -73,6 +75,15 @@ export default function ArabicLessonScreen() {
   const { id, fromStart } = useLocalSearchParams<{ id?: string; fromStart?: string }>();
   const resolvedLesson = getArabicLesson(id);
   const lesson = resolvedLesson ?? ARABIC_LESSONS[0];
+  const isA2 = lesson.levelId === 2 && isArabicA2Core(lesson.id);
+  const isCoreLesson = !isA2 && isArabicA1Core(lesson.id);
+  const levelSkills = isA2 ? arabicA2Skills(lesson.id) : arabicA1Skills(lesson.id);
+  const levelSentenceRevision = isA2 ? arabicA2SentenceRevision(lesson.id) : arabicA1SentenceRevision(lesson.id);
+  const levelAssessmentRevision = isA2 ? ARABIC_A2_ASSESSMENT_REVISION : ARABIC_A1_ASSESSMENT_REVISION;
+  const levelRoomRevision = isA2 ? ARABIC_A2_ROOM_REVISION : isCoreLesson ? ARABIC_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined;
+  const levelProduction = isA2 ? arabicA2Production(lesson.id) : arabicA1Production(lesson.id);
+  const levelRoomScene = isA2 ? arabicA2RoomScene(lesson) : arabicA1RoomScene(lesson);
+  const levelRoomPairs = isA2 ? arabicA2LessonRoomPairs(lesson) : arabicLessonRoomPairs(lesson);
   const levelInfo = ARABIC_LEVELS.find(item => item.id === lesson?.levelId) ?? ARABIC_LEVELS[0];
 
   const [stage, setStage] = useState(0);
@@ -266,7 +277,7 @@ export default function ArabicLessonScreen() {
       !sessionError
     ) {
       void saveArabicLessonSession(lesson.id, {
-        ...(isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),
+        ...(isArabicA2Core(lesson.id) ? {sampleRevision:arabicA2SentenceRevision(lesson.id),checksRevision:ARABIC_A2_ASSESSMENT_REVISION} : isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),
         stageVersion: LESSON_STAGE_VERSION,
         stage,
         sentenceIndex,
@@ -488,7 +499,7 @@ export default function ArabicLessonScreen() {
       for (const sId of weak) await addArabicSentenceToReview(sId, lesson.id).catch(() => undefined);
 
       await saveArabicLessonSession(lesson.id, {
-        ...(isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),
+        ...(isArabicA2Core(lesson.id) ? {sampleRevision:arabicA2SentenceRevision(lesson.id),checksRevision:ARABIC_A2_ASSESSMENT_REVISION} : isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),
         stageVersion: LESSON_STAGE_VERSION,
         stage,
         sentenceIndex,
@@ -750,7 +761,7 @@ export default function ArabicLessonScreen() {
                 key={current.id}
                 onSkip={skipSpeakingSentence}
                 text={current.ar}
-                locale="ar-SA"
+                locale="ar-AE"
                 accent={Colors.success[400]}
                 autoStart={micReadyKey === `1:${current.id}`}
                 onResult={result => {
@@ -766,7 +777,7 @@ export default function ArabicLessonScreen() {
                 <Headphones size={34} color={Colors.primary[400]} />
               </View>
               <Text style={styles.stageTitle}>شنیدن جمله‌ها</Text>
-              {arabicA1Skills(lesson.id)?.filter(t=>t.kind==='listening').map(t=><StarterA1Skill key={`${lesson.id}-listening`} task={t} onSpeak={speak} foreignStyle={styles.listenArabic} />)}
+              {levelSkills?.filter(t=>t.kind==='listening').map(t=><StarterA1Skill key={`${lesson.id}-listening`} task={t} onSpeak={speak} foreignStyle={styles.listenArabic} />)}
 
               <View
                 style={{ width: '100%' }}
@@ -821,7 +832,7 @@ export default function ArabicLessonScreen() {
                   key={`shadow-${current.id}`}
                   onSkip={skipSpeakingSentence}
                   text={current.ar}
-                  locale="ar-SA"
+                  locale="ar-AE"
                   accent={Colors.success[400]}
                   autoStart={micReadyKey === `3:${current.id}`}
                   onResult={result => {
@@ -924,7 +935,7 @@ export default function ArabicLessonScreen() {
                     <SpeakCheck
                       compact
                       text={item.word}
-                      locale="ar-SA"
+                      locale="ar-AE"
                       accent={Colors.success[400]}
                       autoStart={micReadyKey === `5:${vocabIndex}:${item.word}`}
                       onSkip={() => {
@@ -973,7 +984,7 @@ export default function ArabicLessonScreen() {
                 }
               />
               {lesson.teachingFa ? <GrammarNoteCard title="نکتهٔ آموزشی درس" text={lesson.teachingFa} /> : null}
-              {arabicA1Skills(lesson.id)?.filter(t=>t.kind==='reading').map(t=><StarterA1Skill key={`${lesson.id}-reading`} task={t} onSpeak={speak} foreignStyle={styles.listenArabic} />)}
+              {levelSkills?.filter(t=>t.kind==='reading').map(t=><StarterA1Skill key={`${lesson.id}-reading`} task={t} onSpeak={speak} foreignStyle={styles.listenArabic} />)}
               {patterns.map((p, idx) => (
                 <GrammarPatternCard
                   key={`${p.pattern}-${idx}`}
@@ -999,7 +1010,7 @@ export default function ArabicLessonScreen() {
                       <SpeakDrill
                         key={`${lesson.id}-drill`}
                         items={lesson.sentences.map(s => ({ id: s.id, text: s.ar, fa: s.fa }))}
-                        locale="ar-SA"
+                        locale="ar-AE"
                         accent={Colors.success[400]}
                         onSpeak={(text, onDone) => speak(text, ARABIC_NORMAL_SPEECH_RATE, onDone)}
                         onFinish={result => {
@@ -1046,7 +1057,7 @@ export default function ArabicLessonScreen() {
           )}
 
 
-          {stage === 8 && isArabicA1Core(lesson.id) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={arabicA1Production(lesson.id)} contentRevision={arabicA1SentenceRevision(lesson.id)} levelLabel={isArabicA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenArabic} /> : null}
+          {stage === 8 && (isArabicA2Core(lesson.id) || isArabicA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 2 ? arabicA2Production(lesson.id) : arabicA1Production(lesson.id)} contentRevision={lesson.levelId === 2 ? arabicA2SentenceRevision(lesson.id) : arabicA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 2 ? 'A2' : isArabicA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenArabic} /> : null}
 
           {stage === 9 && (
             <LessonDialogueRoom
@@ -1056,12 +1067,12 @@ export default function ArabicLessonScreen() {
               lessonTitle={lesson.title}
               levelId={lesson.levelId}
               situation={lesson.situation}
-              contentRevision={isArabicA1Core(lesson.id) ? ARABIC_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined}
-              scene={arabicA1RoomScene(lesson)}
-          pairs={arabicLessonRoomPairs(lesson)}
-              locale="ar-SA"
+              contentRevision={lesson.levelId === 2 ? ARABIC_A2_ROOM_REVISION : isArabicA1Core(lesson.id) ? ARABIC_A1_ROOM_REVISION : lesson.levelId === 0 ? practicalRoomRevision(lesson.id) : undefined}
+              scene={lesson.levelId === 2 ? arabicA2RoomScene(lesson) : arabicA1RoomScene(lesson)}
+          pairs={lesson.levelId === 2 ? arabicA2LessonRoomPairs(lesson) : arabicLessonRoomPairs(lesson)}
+              locale="ar-AE"
               onSpeak={(text, onDone) => playArabicSpeech(text, { rate: ARABIC_NORMAL_SPEECH_RATE, onDone, onError: onDone })}
-              onSpeakOperator={(text, onDone) => speakOperator(text, 'ar-SA', 'ar', onDone)}
+              onSpeakOperator={(text, onDone) => speakOperator(text, 'ar-AE', 'ar', onDone)}
               onSpeakSlow={(text, onDone) => playArabicSpeech(text, { rate: ARABIC_SLOW_SPEECH_RATE, onDone, onError: onDone })}
             />
           )}

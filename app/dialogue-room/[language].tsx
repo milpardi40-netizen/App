@@ -95,7 +95,7 @@ async function resolveFor(language: string, lessonIdParam: string): Promise<Room
       const id = pickLessonId(ARABIC_LESSONS.map(lesson => lesson.id), completed, lessonIdParam);
       const lesson = ARABIC_LESSONS.find(item => item.id === id);
       if (!lesson) return null;
-      return { id: lesson.id, title: lesson.title, levelId: lesson.levelId, situation: lesson.situation, locale: 'ar-SA', lines: lesson.sentences.map(sentence => ({ text: sentence.ar, fa: sentence.fa })) };
+      return { id: lesson.id, title: lesson.title, levelId: lesson.levelId, situation: lesson.situation, locale: 'ar-AE', lines: lesson.sentences.map(sentence => ({ text: sentence.ar, fa: sentence.fa })) };
     }
     default:
       return null;

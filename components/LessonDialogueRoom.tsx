@@ -133,6 +133,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
   const savedRef = useRef(false);
   const [turn, setTurn] = useState(0);
   const activeSection = scene?.length && turn < scene.length ? 'dialogue' : pairs?.[Math.floor((turn - (scene?.length ?? 0)) / 2)]?.section;
+  const reviewCount = pairs?.filter(pair => pair.section === 'review').length ?? 0;
   const [results, setResults] = useState<Record<number, SpeakCheckResult>>({});
   const [pastRuns, setPastRuns] = useState<DialogueRun[]>([]);
 
@@ -416,6 +417,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
       {focused ? (phase === 'choose' ? <View style={styles.focusedHeading}>
         <Text style={styles.headerEyebrow}>تمرین مکالمه</Text>
         <Text style={styles.headerTitle}>{lessonTitle}</Text>
+        {scene?.length ? <Text style={styles.focusedMeta}>ابتدا مکالمهٔ پیوسته ({fa(scene.length)} نوبت)، سپس مرور {fa(reviewCount)} جملهٔ آموزشی.</Text> : null}
       </View> : null) : (
       <View style={styles.headerCard}>
         <View style={styles.roomHeading}>
@@ -441,6 +443,9 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
             <View style={[styles.focusedIcon, { backgroundColor: accent + '12' }]}><Headphones size={30} color={accent} /></View>
             <Text style={styles.focusedPrompt}>گوش بده و نوبت خودت پاسخ بده.</Text>
             <Text style={styles.focusedMeta}>{fa(lines.length)} نوبت · {exam ? 'حالت آزمون' : practicePath === 'guided' ? 'با راهنما' : 'با اشاره'}</Text>
+            <View style={styles.segmentRow}>
+              {(['operator', 'me'] as const).map(who => <Pressable key={who} accessibilityRole="button" accessibilityLabel={who === 'operator' ? 'اپراتور شروع می‌کند' : 'من شروع می‌کنم'} accessibilityState={{ selected: starter === who }} onPress={() => setStarter(who)} style={[styles.segment, starter === who && styles.segmentSelected]}><Text style={[styles.segmentText, starter === who && { color: accent }]}>{who === 'operator' ? 'اپراتور شروع می‌کند' : 'من شروع می‌کنم'}</Text></Pressable>)}
+            </View>
             {startControl}
             <Pressable accessibilityRole="button" accessibilityLabel="تنظیمات تمرین" accessibilityState={{ expanded: settingsOpen }} onPress={() => setSettingsOpen(value => !value)} style={styles.settingsToggle}>
               <Settings2 size={18} color={Palette.primaryDark} /><Text style={styles.settingsText}>تنظیمات تمرین</Text><ChevronDown size={16} color={Palette.primaryDark} style={settingsOpen ? { transform: [{ rotate: '180deg' }] } : undefined} />
@@ -487,7 +492,7 @@ export default function LessonDialogueRoom({ language, lessonId, contentRevision
             <Text style={styles.headerEyebrow}>{fa(Math.min(turn + 1, lines.length))} از {fa(lines.length)}</Text>
           </View>
           <View style={styles.sessionTrack}><View style={[styles.sessionFill, { backgroundColor: accent, width: `${lines.length ? Math.min(100, turn / lines.length * 100) : 0}%` }]} /></View>
-          {!focused && activeSection ? <Text style={styles.headerEyebrow}>{activeSection === 'dialogue' ? 'بخش اول · مکالمهٔ پیوسته' : 'بخش دوم · مرور همهٔ جمله‌های آموزشی'}</Text> : null}
+          {activeSection ? <Text style={styles.headerEyebrow}>{activeSection === 'dialogue' ? 'بخش اول · مکالمهٔ پیوسته' : 'بخش دوم · مرور همهٔ جمله‌های آموزشی'}</Text> : null}
           {exam ? <Text style={styles.headerEyebrow}>حالت آزمون · متن جمله‌ها پنهان است</Text> : null}
         </View>
       ) : null}

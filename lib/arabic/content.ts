@@ -82,9 +82,9 @@ export const ARABIC_LEVELS: readonly ArabicLevel[] = [
   {
     id: 0,
     cefr: 'Pre-A1',
-    title: 'سطح ۰ · پیش‌نیاز و پایه‌های خواندن و سلام',
+    title: 'سطح ۰ · پایه‌های اماراتی: سلام، واژه و جملهٔ کوتاه',
     arabicTitle: 'المستوى التمهيدي',
-    subtitle: 'آشنایی با حرکات کوتاه و بلند، حروف پایه، احوال‌پرسی و معرفی خیلی کوتاه',
+    subtitle: 'واژه‌های روزمرهٔ اماراتی، احوال‌پرسی، معرفی کوتاه و اولین جمله‌ها',
     accent: '#0F766E',
     accentSoft: '#CCFBF1',
   },
@@ -137,7 +137,7 @@ export const ARABIC_LEVELS: readonly ArabicLevel[] = [
 
 /**
  * Arabic curriculum lessons:
- * - Pre-A1 (levelId 0): 20 graded MSA lessons across 10 modules
+ * - Pre-A1 (levelId 0): 20 graded Gulf Arabic lessons across 10 modules
  * - A1 (levelId 1): 14 functional MSA lessons across 5 units
  * - A2 (levelId 2): 14 intermediate-starter MSA lessons across 4 units
  * - B1 (levelId 3): 14 independent MSA lessons across 5 units

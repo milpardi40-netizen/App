@@ -1,0 +1,979 @@
+{
+  "revision": "ar-a1-gulf-iq-cefr-v1",
+  "generatedAt": "2026-12-02",
+  "alignmentType": "internal-alignment",
+  "certification": "none",
+  "descriptorBasis": "CEFR (2020) A1 illustrative descriptors and Companion Volume interaction/phonology scales; descriptor texts here are Persian paraphrases for curriculum design, not official quotes.",
+  "metricTool": "scripts/helpers/arabic-a1-cefr.cjs",
+  "claimFa": "این سند هم‌ترازی درونی برنامهٔ درسی با توصیف‌گرهای A1 است؛ گواهی، مدرک رسمی یا معادل آزمون نیست.",
+  "tracks": [
+    {
+      "id": "ar-a1-gulf",
+      "language": "ar",
+      "variety": "Emirati (Gulf) Arabic, Abu Dhabi/Dubai spoken register",
+      "level": "A1",
+      "contentRoot": "lib/arabic/a1.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 61,
+        "authoredChecks": 43,
+        "checksBySkill": {
+          "listening": 14,
+          "grammar": 14,
+          "writing": 14,
+          "reading": 1
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 109,
+        "avgSentenceTokens": 3.15,
+        "maxSentenceTokens": 6,
+        "targetExposureInSentences": 1.48,
+        "targetExposureInInput": 2.61,
+        "targetsNeverInSentences": 1,
+        "totalMinutes": 116
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-4",
+          "maxSentenceTokens": 6,
+          "noteFa": "معرفی، خانواده، کار و خانه با جمله‌های کوتاه."
+        },
+        {
+          "band": "lessons 5-11",
+          "maxSentenceTokens": 6,
+          "noteFa": "روز، ساعت، خرید، مسیر و سفر با یک بند اطلاعاتی."
+        },
+        {
+          "band": "lessons 12-14",
+          "maxSentenceTokens": 6,
+          "noteFa": "خواسته/توانایی، گذشتهٔ اول‌شخص و گفت‌وگوی پیوسته."
+        }
+      ],
+      "coverage": {
+        "covered": 10,
+        "partial": 4,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.A1.1",
+          "area": "listening",
+          "descriptorFa": "فهم عبارات و واژه‌های بسیار پرکاربرد دربارهٔ خود، خانواده، خرید و محیط نزدیک وقتی آهسته و شمرده گفته شوند.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              8,
+              10
+            ],
+            "lessonIds": [
+              "ar-a1-01-personal-info-nationalities-languages",
+              "ar-a1-13-negation-questions-nominal-verbal",
+              "ar-a1-02-family-relatives-descriptions",
+              "ar-a1-03-jobs-studies-workplace",
+              "ar-a1-06-clock-days-months-dates",
+              "ar-a1-12-ability-wants-needs-hobbies",
+              "ar-a1-07-clothes-colors-shopping"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.A1.2",
+          "area": "listening",
+          "descriptorFa": "فهم اطلاعات مشخص (ساعت، بها، مقصد، شمارهٔ ایستگاه) در پیام کوتاه و گفتار روزمره.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              6,
+              8,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "ar-a1-05-daily-routine-present-conjugation",
+              "ar-a1-12-ability-wants-needs-hobbies",
+              "ar-a1-08-food-drinks-restaurant-orders",
+              "ar-a1-07-clothes-colors-shopping"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.A1.1",
+          "area": "reading",
+          "descriptorFa": "خواندن جمله‌ها و پیام‌های کوتاه آشنا با واژگان روزمره و یافتن معنای کلی.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              5,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-a1-01-personal-info-nationalities-languages",
+              "ar-a1-13-negation-questions-nominal-verbal",
+              "ar-a1-02-family-relatives-descriptions",
+              "ar-a1-04-home-furniture-prepositions",
+              "ar-a1-11-intro-past-tense-yesterday",
+              "ar-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.A1.2",
+          "area": "reading",
+          "descriptorFa": "یافتن یک اطلاع مشخص در متن کوتاه (چه کسی، کجا، چه ساعتی، چند).",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              6,
+              9,
+              10,
+              11
+            ],
+            "lessonIds": [
+              "ar-a1-05-daily-routine-present-conjugation",
+              "ar-a1-08-food-drinks-restaurant-orders",
+              "ar-a1-07-clothes-colors-shopping",
+              "ar-a1-09-city-places-directions-imperative"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A1.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "پرسش و پاسخ ساده دربارهٔ نام، ملیت، شهر، شغل، خانواده و درس.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "lessonIds": [
+              "ar-a1-01-personal-info-nationalities-languages",
+              "ar-a1-13-negation-questions-nominal-verbal",
+              "ar-a1-02-family-relatives-descriptions",
+              "ar-a1-03-jobs-studies-workplace"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A1.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "تعامل کوتاه و عملی در کافه، مغازه، مسیر و خرید بلیت با عبارت‌های آماده.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "ar-a1-06-clock-days-months-dates",
+              "ar-a1-12-ability-wants-needs-hobbies",
+              "ar-a1-08-food-drinks-restaurant-orders",
+              "ar-a1-07-clothes-colors-shopping"
+            ],
+            "checkSkills": [
+              "listening",
+              "writing"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A1.3",
+          "area": "spoken-interaction",
+          "descriptorFa": "نفی کردن، پرسیدن معنی و خواستن تکرار یا حرف زدن آهسته‌تر در صورت نفهمیدن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              13
+            ],
+            "lessonIds": [
+              "ar-a1-11-intro-past-tense-yesterday"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.A1.1",
+          "area": "spoken-production",
+          "descriptorFa": "توصیف سادهٔ خود، خانه، کار روزانه و خانواده در چند جملهٔ پیوسته.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "lessonIds": [
+              "ar-a1-01-personal-info-nationalities-languages",
+              "ar-a1-13-negation-questions-nominal-verbal",
+              "ar-a1-03-jobs-studies-workplace",
+              "ar-a1-04-home-furniture-prepositions"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.A1.2",
+          "area": "spoken-production",
+          "descriptorFa": "ارائهٔ کوتاه دربارهٔ یک موضوع آشنا برای شنوندهٔ آشنا در زمان کوتاه.",
+          "status": "partial",
+          "noteFa": "تولید گفتاری هر درس خواسته شده است، اما ارائهٔ ضبط‌شده با سنجهٔ زمان و همتا ارزیابی نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              14
+            ],
+            "lessonIds": [
+              "ar-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.A1.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن جمله‌ها و پیام کوتاه دربارهٔ خود، خانواده، کار و خرید با الگوی درس.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              5,
+              7,
+              8,
+              11
+            ],
+            "lessonIds": [
+              "ar-a1-01-personal-info-nationalities-languages",
+              "ar-a1-13-negation-questions-nominal-verbal",
+              "ar-a1-02-family-relatives-descriptions",
+              "ar-a1-04-home-furniture-prepositions",
+              "ar-a1-06-clock-days-months-dates",
+              "ar-a1-12-ability-wants-needs-hobbies",
+              "ar-a1-09-city-places-directions-imperative"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.A1.2",
+          "area": "written-production",
+          "descriptorFa": "پر کردن فرم ساده یا نوشتن پیام کوتاه با اطلاعات شخصی.",
+          "status": "partial",
+          "noteFa": "پیام کوتاه تمرین می‌شود، اما فرم استاندارد (نام/ملیت/شماره) در سامانه مدل نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              1
+            ],
+            "lessonIds": [
+              "ar-a1-01-personal-info-nationalities-languages"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.A1.1",
+          "area": "written-interaction",
+          "descriptorFa": "فرستادن پیام کوتاه و پاسخ دادن به پرسش ساده در گفت‌وگوی نوشتاری.",
+          "status": "partial",
+          "noteFa": "پیام کوتاه در تولید نوشتاری هست، اما نوبت‌گیری نوشتاری دوطرفه سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-a1-11-intro-past-tense-yesterday",
+              "ar-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.A1.1",
+          "area": "mediation",
+          "descriptorFa": "رساندن اطلاعات سادهٔ یک پیام کوتاه به شخص سوم.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              14
+            ],
+            "lessonIds": [
+              "ar-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "PHON.A1.1",
+          "area": "phonology",
+          "descriptorFa": "تلفظ قابل فهم واژه‌های روزمره و آهنگ پرسشی ساده.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش تلفظ با معیار آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "LING.A1.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد ساخت‌های پایه (جملهٔ اسمی، حال ساده، امر، گذشتهٔ اول‌شخص، پرسش و نفی) و واژگان روزمره.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-a1-01-personal-info-nationalities-languages",
+              "ar-a1-13-negation-questions-nominal-verbal",
+              "ar-a1-02-family-relatives-descriptions",
+              "ar-a1-03-jobs-studies-workplace",
+              "ar-a1-04-home-furniture-prepositions",
+              "ar-a1-05-daily-routine-present-conjugation",
+              "ar-a1-06-clock-days-months-dates",
+              "ar-a1-12-ability-wants-needs-hobbies",
+              "ar-a1-08-food-drinks-restaurant-orders",
+              "ar-a1-07-clothes-colors-shopping",
+              "ar-a1-09-city-places-directions-imperative",
+              "ar-a1-10-transport-trips-tickets",
+              "ar-a1-11-intro-past-tense-yesterday",
+              "ar-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "نام، ملیت و زبان؛ معرفی کوتاه",
+        "پرسش کوتاه، نفی و درخواست تکرار",
+        "خانواده؛ مالکیت و توصیف",
+        "شغل، درس و محل کار",
+        "خانه؛ وجود و جای وسایل",
+        "کارهای روز و مضارع ساده",
+        "ساعت، روز و یک تاریخ ساده",
+        "خواسته، نیاز، توانایی و دعوت",
+        "سفارش مرتبط در کافه",
+        "رنگ، اندازه و خرید لباس",
+        "مسیر کوتاه و دستور مؤدبانه",
+        "مقصد، ساعت حرکت و بلیت",
+        "دو کار دیروز؛ شروع ماضی",
+        "از آشنایی تا قرار؛ گفت‌وگوی پیوسته"
+      ]
+    },
+    {
+      "id": "iq-a1",
+      "language": "iq",
+      "variety": "Iraqi (Baghdadi) Arabic",
+      "level": "A1",
+      "contentRoot": "lib/iraqi/content.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 62,
+        "authoredChecks": 43,
+        "checksBySkill": {
+          "reading": 14,
+          "listening": 14,
+          "grammar": 11,
+          "writing": 4
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 139,
+        "avgSentenceTokens": 3.58,
+        "maxSentenceTokens": 9,
+        "targetExposureInSentences": 1.54,
+        "targetExposureInInput": 2.19,
+        "targetsNeverInSentences": 2,
+        "totalMinutes": 118
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-4",
+          "maxSentenceTokens": 9,
+          "noteFa": "معرفی، نفی و پرسش، خانواده، کار؛ جمله‌ها گاه دو بند کوتاه دارند."
+        },
+        {
+          "band": "lessons 5-11",
+          "maxSentenceTokens": 9,
+          "noteFa": "روز، ساعت، خرید، مسیر؛ واژگان گفتاری عراقی (مو، چان، هسه)."
+        },
+        {
+          "band": "lessons 12-14",
+          "maxSentenceTokens": 9,
+          "noteFa": "سفر، گذشته و جمع‌بندی گفت‌وگو."
+        }
+      ],
+      "coverage": {
+        "covered": 10,
+        "partial": 4,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.A1.1",
+          "area": "listening",
+          "descriptorFa": "فهم عبارات و واژه‌های بسیار پرکاربرد دربارهٔ خود، خانواده، خرید و محیط نزدیک وقتی آهسته و شمرده گفته شوند.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              4,
+              7,
+              8,
+              10
+            ],
+            "lessonIds": [
+              "iq-a1-01-personal-info-nationalities-languages",
+              "iq-a1-13-negation-questions-nominal-verbal",
+              "iq-a1-02-family-relatives-descriptions",
+              "iq-a1-03-jobs-studies-workplace",
+              "iq-a1-06-clock-days-months-dates",
+              "iq-a1-12-ability-wants-needs-hobbies",
+              "iq-a1-07-clothes-colors-shopping"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.A1.2",
+          "area": "listening",
+          "descriptorFa": "فهم اطلاعات مشخص (ساعت، بها، مقصد، شمارهٔ ایستگاه) در پیام کوتاه و گفتار روزمره.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              6,
+              8,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "iq-a1-05-daily-routine-present-conjugation",
+              "iq-a1-12-ability-wants-needs-hobbies",
+              "iq-a1-08-food-drinks-restaurant-orders",
+              "iq-a1-07-clothes-colors-shopping"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.A1.1",
+          "area": "reading",
+          "descriptorFa": "خواندن جمله‌ها و پیام‌های کوتاه آشنا با واژگان روزمره و یافتن معنای کلی.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              5,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-a1-01-personal-info-nationalities-languages",
+              "iq-a1-13-negation-questions-nominal-verbal",
+              "iq-a1-02-family-relatives-descriptions",
+              "iq-a1-04-home-furniture-prepositions",
+              "iq-a1-11-intro-past-tense-yesterday",
+              "iq-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.A1.2",
+          "area": "reading",
+          "descriptorFa": "یافتن یک اطلاع مشخص در متن کوتاه (چه کسی، کجا، چه ساعتی، چند).",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              6,
+              9,
+              10,
+              11
+            ],
+            "lessonIds": [
+              "iq-a1-05-daily-routine-present-conjugation",
+              "iq-a1-08-food-drinks-restaurant-orders",
+              "iq-a1-07-clothes-colors-shopping",
+              "iq-a1-09-city-places-directions-imperative"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A1.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "پرسش و پاسخ ساده دربارهٔ نام، ملیت، شهر، شغل، خانواده و درس.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "lessonIds": [
+              "iq-a1-01-personal-info-nationalities-languages",
+              "iq-a1-13-negation-questions-nominal-verbal",
+              "iq-a1-02-family-relatives-descriptions",
+              "iq-a1-03-jobs-studies-workplace"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A1.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "تعامل کوتاه و عملی در کافه، مغازه، مسیر و خرید بلیت با عبارت‌های آماده.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "lessonIds": [
+              "iq-a1-06-clock-days-months-dates",
+              "iq-a1-12-ability-wants-needs-hobbies",
+              "iq-a1-08-food-drinks-restaurant-orders",
+              "iq-a1-07-clothes-colors-shopping"
+            ],
+            "checkSkills": [
+              "listening",
+              "writing"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.A1.3",
+          "area": "spoken-interaction",
+          "descriptorFa": "نفی کردن، پرسیدن معنی و خواستن تکرار یا حرف زدن آهسته‌تر در صورت نفهمیدن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              13
+            ],
+            "lessonIds": [
+              "iq-a1-11-intro-past-tense-yesterday"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.A1.1",
+          "area": "spoken-production",
+          "descriptorFa": "توصیف سادهٔ خود، خانه، کار روزانه و خانواده در چند جملهٔ پیوسته.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "lessonIds": [
+              "iq-a1-01-personal-info-nationalities-languages",
+              "iq-a1-13-negation-questions-nominal-verbal",
+              "iq-a1-03-jobs-studies-workplace",
+              "iq-a1-04-home-furniture-prepositions"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.A1.2",
+          "area": "spoken-production",
+          "descriptorFa": "ارائهٔ کوتاه دربارهٔ یک موضوع آشنا برای شنوندهٔ آشنا در زمان کوتاه.",
+          "status": "partial",
+          "noteFa": "تولید گفتاری هر درس خواسته شده است، اما ارائهٔ ضبط‌شده با سنجهٔ زمان و همتا ارزیابی نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              14
+            ],
+            "lessonIds": [
+              "iq-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.A1.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن جمله‌ها و پیام کوتاه دربارهٔ خود، خانواده، کار و خرید با الگوی درس.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              5,
+              7,
+              8,
+              11
+            ],
+            "lessonIds": [
+              "iq-a1-01-personal-info-nationalities-languages",
+              "iq-a1-13-negation-questions-nominal-verbal",
+              "iq-a1-02-family-relatives-descriptions",
+              "iq-a1-04-home-furniture-prepositions",
+              "iq-a1-06-clock-days-months-dates",
+              "iq-a1-12-ability-wants-needs-hobbies",
+              "iq-a1-09-city-places-directions-imperative"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.A1.2",
+          "area": "written-production",
+          "descriptorFa": "پر کردن فرم ساده یا نوشتن پیام کوتاه با اطلاعات شخصی.",
+          "status": "partial",
+          "noteFa": "پیام کوتاه تمرین می‌شود، اما فرم استاندارد (نام/ملیت/شماره) در سامانه مدل نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              1
+            ],
+            "lessonIds": [
+              "iq-a1-01-personal-info-nationalities-languages"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.A1.1",
+          "area": "written-interaction",
+          "descriptorFa": "فرستادن پیام کوتاه و پاسخ دادن به پرسش ساده در گفت‌وگوی نوشتاری.",
+          "status": "partial",
+          "noteFa": "پیام کوتاه در تولید نوشتاری هست، اما نوبت‌گیری نوشتاری دوطرفه سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-a1-11-intro-past-tense-yesterday",
+              "iq-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.A1.1",
+          "area": "mediation",
+          "descriptorFa": "رساندن اطلاعات سادهٔ یک پیام کوتاه به شخص سوم.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              14
+            ],
+            "lessonIds": [
+              "iq-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "PHON.A1.1",
+          "area": "phonology",
+          "descriptorFa": "تلفظ قابل فهم واژه‌های روزمره و آهنگ پرسشی ساده.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش تلفظ با معیار آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "LING.A1.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد ساخت‌های پایه (جملهٔ اسمی، حال ساده، امر، گذشتهٔ اول‌شخص، پرسش و نفی) و واژگان روزمره.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-a1-01-personal-info-nationalities-languages",
+              "iq-a1-13-negation-questions-nominal-verbal",
+              "iq-a1-02-family-relatives-descriptions",
+              "iq-a1-03-jobs-studies-workplace",
+              "iq-a1-04-home-furniture-prepositions",
+              "iq-a1-05-daily-routine-present-conjugation",
+              "iq-a1-06-clock-days-months-dates",
+              "iq-a1-12-ability-wants-needs-hobbies",
+              "iq-a1-08-food-drinks-restaurant-orders",
+              "iq-a1-07-clothes-colors-shopping",
+              "iq-a1-09-city-places-directions-imperative",
+              "iq-a1-10-transport-trips-tickets",
+              "iq-a1-11-intro-past-tense-yesterday",
+              "iq-a1-14-a1-real-life-conversations-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "نام، ملیت و زبان؛ معرفی کوتاه",
+        "پرسش کوتاه، نفی و درخواست تکرار",
+        "خانواده؛ مالکیت و توصیف",
+        "شغل، درس و محل کار",
+        "خانه؛ وجود و جای وسایل",
+        "کارهای روز و مضارع ساده",
+        "ساعت، روز و یک تاریخ ساده",
+        "خواسته، نیاز، توانایی و دعوت",
+        "غذا و نوشیدنی؛ سفارش در رستوران",
+        "رنگ و اندازه؛ خرید لباس",
+        "شهر و مسیرها؛ دستور مؤدبانه",
+        "مقصد، ساعت حرکت و بلیت",
+        "ماضی سادهٔ اولیه؛ دیروز چه کردی؟",
+        "جمع‌بندی گفت‌وگوی واقعی A1"
+      ]
+    }
+  ],
+  "sharedOpenGaps": [
+    {
+      "id": "GAP-RECYCLE",
+      "fa": "بازیافت هدف‌های واژگانی در جمله‌های هر مسیر کمتر از ۲ بار است؛ در ورودی کامل (مکالمه، تکلیف مهارت و بازخورد) بالاتر است.",
+      "targetFa": "رساندن میانگین روبه‌روشدن در جمله‌ها به ۲٫۰ در بازبینی بعد."
+    },
+    {
+      "id": "GAP-AUDIO",
+      "fa": "صوت ضبط‌شدهٔ انسانی برای هیچ‌یک از دو مسیر وجود ندارد؛ شنیدن با TTS و آوانویسی تمرین می‌شود.",
+      "targetFa": "افزودن دست‌کم یک نمونهٔ صوتی انسانی برای هر درس."
+    },
+    {
+      "id": "GAP-FORM",
+      "fa": "فرم استاندارد و نوبت‌گیری نوشتاری دوطرفه مدل نشده است.",
+      "targetFa": "افزودن تکلیف فرم و پیام دوطرفه."
+    },
+    {
+      "id": "GAP-MED",
+      "fa": "میانجی‌گری (رساندن پیام به شخص سوم) طراحی نشده است.",
+      "targetFa": "افزودن یک تکلیف میانجی‌گری در درس ۱۴."
+    }
+  ],
+  "trackNotes": [
+    {
+      "track": "ar-a1-gulf",
+      "fa": "درس‌های ۱ تا ۱۴ بازنویسی شده‌اند؛ همهٔ ۱۱۲ جمله، ۶۱ نوبت صحنه، ۴۳ بررسی و ۲۸ تکلیف مهارت مستقل در گویش اماراتی است. خواندن به‌صورت بررسی درسی فقط در درس ۱۴ آمده و در تکلیف‌های مستقل هر ۱۴ درس پوشش دارد."
+    },
+    {
+      "track": "iq-a1",
+      "fa": "متن عراقی موجود بود؛ در این پاس، تکلیف‌های مهارت مستقل (۲۸) و تولید (۱۴) برای آن ساخته و به صفحهٔ درس وصل شد. بررسی نوشتاری فقط ۴ مورد است و باید در بازبینی بعد به ۱۴ برسد."
+    }
+  ],
+  "closedGaps": [
+    {
+      "id": "CLOSED-CORE-AR",
+      "fa": "A1 عربی از فصیح به گویش اماراتی بازنویسی شد و همهٔ دارایی‌های تولیدشده دوباره ساخته شدند."
+    },
+    {
+      "id": "CLOSED-CORE-IQ",
+      "fa": "مسیر عراقی تکلیف مهارت و تولید نداشت؛ اکنون ۲۸ تکلیف و ۱۴ خواستهٔ تولید دارد."
+    }
+  ]
+}

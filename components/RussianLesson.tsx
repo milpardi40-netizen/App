@@ -20,7 +20,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useIsFocused } from '@react-navigation/native';
 import * as Speech from '@/lib/courseSpeech';
-import { ArrowRight, ChevronLeft, Headphones, KeyRound, Mic2, RefreshCw, RotateCcw, Sparkles, Volume2 } from 'lucide-react-native';
+import { ArrowRight, ChevronLeft, Headphones, Mic2, RefreshCw, RotateCcw, Sparkles, Volume2 } from 'lucide-react-native';
 import ReadingFirstBlock from '@/components/ReadingFirstBlock';
 import ProductionTask from '@/components/ProductionTask';
 import LessonDialogueRoom from '@/components/LessonDialogueRoom';
@@ -49,7 +49,7 @@ import { ensureRecordedAudio } from '@/lib/content/coreAudio';
 import { narrationRate, type NarrationPace } from '@/lib/narration';
 import { Typography } from '@/lib/theme';
 import { buildKeyWordsCourse, keyWordsForLesson, type KeyWordsCourse, type KeyWordsLesson } from '@/lib/keyWords';
-import { KeyWordCard } from '@/components/KeyWordCard';
+import { RussianKeyWordsStage } from '@/components/RussianKeyWordsStage';
 import { shuffleChecks } from '@/lib/shuffleChecks';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import BlindListeningList from '@/components/BlindListeningList';
@@ -173,6 +173,9 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
   const lessonKeyWords = useMemo<KeyWordsLesson | undefined>(() => keyWordsForLesson(russianCourseKeyWords(), lesson.id), [lesson.id]);
   // Unique words of this lesson (first occurrence wins), in the order the lesson introduces them.
   const vocabulary = useMemo(() => lessonKeyWords?.words ?? [], [lessonKeyWords]);
+
+  // In-lesson «واژه‌های شاخص» stays minimal: one word at a time, large and quiet.
+  const [activeWordIndex, setActiveWordIndex] = useState(0);
   const grammarPatterns = lesson.sentences.flatMap(sentence => sentence.pattern ? [{ sentence, pattern: sentence.pattern }] : []);
   const bridgeRules = bridgeRulesForLesson(lesson.sentences, lesson.levelId === 0);
 
@@ -290,6 +293,12 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
     void playRussianSpeech(text, narrationRate('ru-RU', 'normal'), onDone, onDone);
   }, []);
 
+  // Entering the vocabulary stage always starts from the first word of the lesson.
+  useEffect(() => {
+    if (stage !== 5) return;
+    setActiveWordIndex(0);
+  }, [stage, lesson.id]);
+
   // Read the visible main sentence on entry, resume, and each sentence change (stage 1 & shadowing stage 3).
   useEffect(() => {
     if (!sessionReady || !current) return;
@@ -334,13 +343,21 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
 
   const [listenRun, setListenRun] = useState(0);
   const listenListOffsetRef = useRef(0);
-  const vocabListOffsetRef = useRef(0);
-  const vocabCardYsRef = useRef<Record<number, number>>({});
+  const vocabStageOffsetRef = useRef(0);
+  const vocabWordYsRef = useRef<Record<number, number>>({});
   const scrollToContentY = useCallback((contentY: number) => {
     const targetY = Math.max(0, lessonScrollOffset(contentOffsetRef.current + contentY - 16, Dimensions.get('window').width));
     lessonScrollRef.current?.scrollTo({ y: targetY, animated: true });
   }, []);
   const { scheduleOnPass, cancel: cancelSpeakingAdvance } = useSpeakAutoAdvance(`${lesson.id}:${stage}:${sentenceIndex}`);
+  /** Moves the sentence-first vocabulary stage to one word and keeps audio, mic and scroll in sync. */
+  const goToWord = useCallback((index: number) => {
+    if (!vocabulary.length || index < 0 || index >= vocabulary.length) return;
+    setActiveWordIndex(index);
+    scrollToContentY(vocabStageOffsetRef.current + (vocabWordYsRef.current[index] ?? 0) - 12);
+    const word = vocabulary[index].word;
+    speakForTarget(word, narrationRate('ru-RU', 'normal'), `5:${index}:${word}`);
+  }, [vocabulary, scrollToContentY, speakForTarget]);
   const skipSpeakingSentence = () => {
     cancelSpeakingAdvance();
     setMicReadyKey('');
@@ -622,75 +639,29 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
           );
         })()}
 
-        {stage === 5 && <View style={styles.centerStage}>
-          <View style={styles.bigIcon}><KeyRound size={34} color={Palette.warning} /></View>
-          <Text style={styles.stageTitle}>واژه‌های شاخص</Text>
-          {showHint && <Text style={styles.stageDesc}>فقط واژه‌های یکتای این درس — هر واژه یک بار؛ معنی، جنسیت، جملهٔ مثال و شمارهٔ «کلمهٔ جدیدِ دوره».</Text>}
-          {lessonKeyWords ? (
-            <View style={styles.vocabSummary}>
-              <View style={styles.vocabSummaryCell}>
-                <Text style={styles.vocabSummaryValue}>{fa(lessonKeyWords.uniqueCount)}</Text>
-                <Text style={styles.vocabSummaryLabel}>واژهٔ یکتا</Text>
-              </View>
-              <View style={styles.vocabSummaryRule} />
-              <View style={styles.vocabSummaryCell}>
-                <Text style={[styles.vocabSummaryValue, { color: Palette.success }]}>{fa(lessonKeyWords.newCount)}</Text>
-                <Text style={styles.vocabSummaryLabel}>کلمهٔ جدید</Text>
-              </View>
-              {lessonKeyWords.repeatCount > 0 ? <>
-                <View style={styles.vocabSummaryRule} />
-                <View style={styles.vocabSummaryCell}>
-                  <Text style={[styles.vocabSummaryValue, styles.vocabSummaryValueMuted]}>{fa(lessonKeyWords.repeatCount)}</Text>
-                  <Text style={styles.vocabSummaryLabel}>از درس قبلی</Text>
-                </View>
-              </> : null}
-            </View>
-          ) : null}
-          <View style={styles.vocabList} onLayout={event => { vocabListOffsetRef.current = event.nativeEvent.layout.y; }}>{vocabulary.map((word, vocabIndex) => {
-            const badge = lesson.levelId === 0 ? preA1GenderBadge(word.meaning) : null;
-            const genderNode = badge ? <View style={[styles.genderPill, { backgroundColor: badge.bg, borderColor: badge.border }]}><Text style={[styles.genderPillText, { color: badge.text }]}>{badge.label}</Text></View> : null;
-            return (
-              <View key={`${word.word}-${vocabIndex}`} onLayout={event => { vocabCardYsRef.current[vocabIndex] = event.nativeEvent.layout.y; }}>
-                <KeyWordCard
-                  index={vocabIndex + 1}
-                  word={word}
-                  accent={Palette.primary}
-                  accentSoft={Palette.primarySoft}
-                  badge={genderNode}
-                  onSpeakWord={text => speakForTarget(text, pace('normal'), `5:${vocabIndex}:${word.word}`)}
-                  onSpeakExample={text => speakForTarget(text, pace('normal'), null)}
-                  accessibilityPrefix={`واژهٔ ${vocabIndex + 1}: `}
-                  micSlot={
-                    <SpeakCheck
-                      compact
-                      text={word.word}
-                      locale="ru-RU"
-                      accent={Palette.success}
-                      autoStart={micReadyKey === `5:${vocabIndex}:${word.word}`}
-                      onSkip={() => {
-                        cancelSpeakingAdvance();
-                        setMicReadyKey('');
-                        if (vocabIndex < vocabulary.length - 1) {
-                          const nextWord = vocabulary[vocabIndex + 1];
-                          scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
-                          speakForTarget(nextWord.word, pace('normal'), `5:${vocabIndex + 1}:${nextWord.word}`);
-                        } else { void next(); }
-                      }}
-                      onResult={result => {
-                        if (vocabIndex < vocabulary.length - 1) {
-                          const nextWord = vocabulary[vocabIndex + 1];
-                          scheduleOnPass(result, () => {
-                            scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
-                            speakForTarget(nextWord.word, pace('normal'), `5:${vocabIndex + 1}:${nextWord.word}`);
-                          });
-                        }
-                      }}
-                    />
-                  }
-                />
-              </View>
-            );
-          })}</View>
+        {stage === 5 && <View style={styles.centerStage} onLayout={event => { vocabStageOffsetRef.current = event.nativeEvent.layout.y; }}>
+          <RussianKeyWordsStage
+            words={vocabulary}
+            activeIndex={activeWordIndex}
+            micReadyKey={micReadyKey}
+            newCount={lessonKeyWords?.newCount}
+            onWordLayout={(wordIndex, y) => { vocabWordYsRef.current[wordIndex] = y; }}
+            onActivate={index => goToWord(index)}
+            onSpeakWord={index => {
+              const word = vocabulary[index];
+              if (word) speakForTarget(word.word, pace('normal'), `5:${index}:${word.word}`);
+            }}
+            onSkipWord={() => {
+              cancelSpeakingAdvance();
+              setMicReadyKey('');
+              if (activeWordIndex < vocabulary.length - 1) goToWord(activeWordIndex + 1);
+              else void next();
+            }}
+            onPassWord={result => {
+              if (activeWordIndex < vocabulary.length - 1) scheduleOnPass(result, () => goToWord(activeWordIndex + 1));
+              else scheduleOnPass(result, () => { void next(); });
+            }}
+          />
           {lesson.levelId === 0 ? <RussianPreA1Everyday key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} /> : null}
         </View>}
 
