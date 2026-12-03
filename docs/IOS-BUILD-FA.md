@@ -26,6 +26,17 @@ gh workflow run ios-build.yml --ref <branch> -f flavour=five -f version_code=218
 ## پیش‌نیازهای داخل اپ (بررسی‌شده)
 `NSMicrophoneUsageDescription`، `NSSpeechRecognitionUsageDescription`، `NSFaceIDUsageDescription`، `NSPhotoLibraryUsageDescription` و `NSCameraUsageDescription` به‌صورت خودکار از پلاگین‌های Expo ساخته می‌شوند (`expo prebuild -p ios` تولیدشان می‌کند) — بدون این‌ها iOS هنگام استفاده از میکروفن اپ را می‌بندد.
 
+## اگر رانندهٔ macOS در دسترس نبود
+در این مخزن، جاب‌های `macos-*` بلافاصله و بدون گرفتن راننده لغو می‌شوند (اجرای ۴۷۰۷۸۰۶۶۵۰۷ و ۴۷۰۷۸۱۷۰۹۸۳: `runner=none`، چهار ثانیه). یعنی پلن/تنظیمات همین ریپازیتوری اجازهٔ macOS نمی‌دهد، نه اینکه ورک‌فلو ایراد داشته باشد. سه راه جایگزین:
+
+۱. **هر مک خودتان** (یا مک یکی از همکاران) — یک دستور، همان کاری که CI می‌کند:
+```
+./scripts/build-ios.sh five            # IPA بدون امضا
+TEAM=ABCDE12345 ./scripts/build-ios.sh five   # آرشیو امضاشده با تیم خودتان
+```
+۲. **EAS Build** (زیرساخت مک اکسپو، با حساب اپل خودتان): `npx eas-cli build -p ios --profile preview` — نیاز به `eas login` و Apple ID.
+۳. فعال‌کردن دقیقه‌های macOS در تنظیمات Billing سازمان، یا عمومی‌کردن ریپازیتوری؛ بعد از آن همان ورک‌فلو `Build iOS app` بدون تغییر کار می‌کند.
+
 ## محدودیت‌ها
 - iOS روی شبیه‌ساز/دستگاه به ترتیب امضا نیاز دارد؛ CI فقط آرشیو می‌کند.
 - اعلان‌های پوش iOS به پروفایل و entitlements (`aps-environment`) نیاز دارند؛ در بیلد بدون امضا فقط اعلان‌های محلی کار می‌کنند.
