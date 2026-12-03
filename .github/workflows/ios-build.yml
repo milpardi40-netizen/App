@@ -103,26 +103,34 @@ jobs:
         env:
           MILO_VERSION_CODE: ${{ steps.meta.outputs.code }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           export ${{ steps.meta.outputs.scope }}
           workspace=$(ls -d ios/*.xcworkspace | head -1)
           scheme=$(xcodebuild -workspace "$workspace" -list -json | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin)["workspace"]["schemes"][0])')
           echo "workspace=$workspace scheme=$scheme"
-          echo "scheme=$scheme" >> "$GITHUB_OUTPUT"
+          log="$RUNNER_TEMP/xcodebuild.log"
           xcodebuild \
             -workspace "$workspace" \
             -scheme "$scheme" \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -derivedDataPath "$RUNNER_TEMP/ios-build" \
+            -archivePath "$RUNNER_TEMP/Milo.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGN_ENTITLEMENTS="" \
             DEVELOPMENT_TEAM="" \
             ONLY_ACTIVE_ARCH=NO \
-            build | tee "$RUNNER_TEMP/xcodebuild.log" | tail -60
+            archive > "$log" 2>&1
+          rc=$?
+          tail -40 "$log"
+          if [ "$rc" -ne 0 ]; then
+            msg=$(grep -E "error:|The following build commands failed" -A3 "$log" | tail -20 | tr '\n' ' ')
+            echo "::error file=.github/workflows/ios-build.yml::xcodebuild archive failed: $msg"
+            exit "$rc"
+          fi
+          ls -la "$RUNNER_TEMP/Milo.xcarchive/Products/Applications"
 
       - name: Package the IPA
         id: pack
@@ -131,13 +139,9 @@ jobs:
           set -uo pipefail
           # Annotations reach the API even when logs do not, so every failure states its cause there.
           note() { echo "::error file=.github/workflows/ios-build.yml::$*"; }
-          echo "--- derived data ---"
-          ls -la "$RUNNER_TEMP/ios-build/Build/Products" 2>/dev/null || echo "(no Build/Products)"
-          roots="$RUNNER_TEMP/ios-build ios/build $HOME/Library/Developer/Xcode/DerivedData"
-          app=$(find $roots -maxdepth 9 -name '*.app' -path '*Release-iphoneos*' -print -quit 2>/dev/null || true)
-          [ -n "$app" ] || app=$(find $roots -maxdepth 9 -name '*.app' -print -quit 2>/dev/null || true)
+          app=$(find "$RUNNER_TEMP/Milo.xcarchive/Products" -maxdepth 3 -name '*.app' -print -quit 2>/dev/null || true)
           if [ -z "$app" ]; then
-            note "no .app found. products=[$(ls -la "$RUNNER_TEMP/ios-build/Build/Products" 2>&1 | tr '\n' ' ')] tree=[$(find $roots -maxdepth 5 -type d 2>/dev/null | head -25 | tr '\n' ' ')]"
+            note "no .app in the archive. products=[$(ls -la "$RUNNER_TEMP/Milo.xcarchive/Products" 2>&1 | tr '\n' ' ')]"
             exit 1
           fi
           echo "app=$app"
