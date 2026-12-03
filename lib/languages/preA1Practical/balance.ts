@@ -12,7 +12,7 @@ export function balanceSamples<T extends LearningSentence>(lessonId: string, ori
   if (!plan) return [...original];
   const make = (template: T, id: string, row: Row): T => ({
     ...template, id, text: row[0], fa: row[1], pronunciation: row[2],
-    vocabulary: [{ word: row[3], meaning: row[4] }], pattern: row[5],
+    vocabulary: [{ word: row[3], meaning: row[4] }], pattern: row[5] ?? template.pattern,
   });
   const result = original.flatMap((sentence, index) => {
     const parts = plan.split?.[String(index)];

@@ -359,6 +359,24 @@ export async function getCourseProgress(): Promise<CourseProgress> {
 }
 
 /** Reset the resume point to a lesson without touching any content (used by "start over from the beginner level"). */
+/**
+ * Merge progress that came back from the account's own row (restore on a new install) instead of a
+ * fetch for this identity. Same union merge as the sync read, so a device that already learned
+ * more keeps every lesson and only gains what the account knows.
+ */
+export async function mergeRemoteEnglishProgress(value: unknown): Promise<CourseProgress> {
+  const incoming = parseCourseProgressBackup(value);
+  return withCourseProgressLock(async () => {
+    const local = await readLocalProgress();
+    const merged = mergeSharedCourseProgress(local, incoming);
+    if (JSON.stringify(merged) !== JSON.stringify(local)) {
+      await writeRaw(JSON.stringify(merged));
+      notifyLearningChange();
+    }
+    return merged;
+  });
+}
+
 export async function setCurrentLesson(lessonId: string): Promise<CourseProgress> {
   return withCourseProgressLock(async () => {
     if (!ENGLISH_LEARNER_LESSONS.some(lesson => lesson.id === lessonId)) throw new Error('Unknown lesson for this course');

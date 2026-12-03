@@ -107,11 +107,11 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'learner', ar: 'أريد أتعلم شي جديد. عندكم دورات؟', fa: 'چیز جدیدی می‌خواهم یاد بگیرم؛ دوره دارید؟' },
-      { speaker: 'partner', name: 'موظف المركز', ar: 'إيي، عندنا دوره 6 اسابيع.', fa: 'بله، دورهٔ ۶ هفته‌ای داریم.' },
-      { speaker: 'learner', ar: 'الشهادة من هون؟', fa: 'گواهی از اینجا صادر می‌شود؟' },
-      { speaker: 'partner', name: 'موظف المركز', ar: 'إيي، ويوم السبت عندنا محاضرة افتتاحية.', fa: 'بله؛ و شنبه جلسهٔ افتتاحیه داریم.' },
-      { speaker: 'learner', ar: 'تمام، أسجل هسة.', fa: 'باشه، الان ثبت‌نام می‌کنم.' },
+      { speaker: 'learner', ar: 'أريد أتعلم شي جديد. عندكم دورات؟', fa: 'چیز جدیدی می‌خواهم یاد بگیرم؛ دوره دارید؟', pronunciation: 'rĪD at-ʿAL-lam SHI ja-DĪD. ʿIN-dkum daw-RĀT?' },
+      { speaker: 'partner', name: 'موظف المركز', ar: 'إيي، عندنا دوره 6 اسابيع.', fa: 'بله، دورهٔ ۶ هفته‌ای داریم.', pronunciation: 'Ē, ʿIN-dna DŌ-ra SIT-ta as-BĀ-bīʿ' },
+      { speaker: 'learner', ar: 'الشهادة من هون؟', fa: 'گواهی از اینجا صادر می‌شود؟', pronunciation: 'ish-sha-HĀ-da min hon?' },
+      { speaker: 'partner', name: 'موظف المركز', ar: 'إيي، ويوم السبت عندنا محاضرة افتتاحية.', fa: 'بله؛ و شنبه جلسهٔ افتتاحیه داریم.', pronunciation: 'Ē, w YŌM is-SABT ʿIN-dna mu-ḥĀ-ḍRA if-ti-TĀ-ḥiy-ya' },
+      { speaker: 'learner', ar: 'تمام، أسجل هسة.', fa: 'باشه، الان ثبت‌نام می‌کنم.', pronunciation: 'ta-MĀM, AS-jil HES-sa' },
     ],
     checks: [
       { id: 'iq-a2-08-c1', skill: 'reading', prompt: '«رسوم الدورة» یعنی؟', options: ['شهریهٔ دوره', 'گواهی دوره', 'برنامهٔ دوره', 'مکان دوره'], answers: ['شهریهٔ دوره'], explanation: '«رسوم» = شهریه/هزینه‌ها.' },
@@ -220,10 +220,10 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'learner', ar: 'أريد أرجع هذا، فيه خلل.', fa: 'می‌خواهم این را برگردانم؛ ایراد دارد.' },
-      { speaker: 'partner', name: 'صاحب المحل', ar: 'تفضل، ومعك الإيصال؟', fa: 'بفرمایید؛ رسید همراهتان است؟' },
-      { speaker: 'learner', ar: 'إيي، معاي الإيصال.', fa: 'بله، رسید همراهم است.' },
-      { speaker: 'partner', name: 'صاحب المحل', ar: 'نحسبها بعد المراجعة.', fa: 'بعد از بررسی حساب می‌کنیم.' },
+      { speaker: 'learner', ar: 'أريد أرجع هذا، فيه خلل.', fa: 'می‌خواهم این را برگردانم؛ ایراد دارد.', pronunciation: 'rĪD AR-jaʿ HA-tha, FĪ CHA-lal' },
+      { speaker: 'partner', name: 'صاحب المحل', ar: 'تفضل، ومعك الإيصال؟', fa: 'بفرمایید؛ رسید همراهتان است؟', pronunciation: 't-FAḌ-ḍal, w MA-ʿak il-ī-ṢĀL?' },
+      { speaker: 'learner', ar: 'إيي، معاي الإيصال.', fa: 'بله، رسید همراهم است.', pronunciation: 'Ē, ma-ʿĀy il-ī-ṢĀL' },
+      { speaker: 'partner', name: 'صاحب المحل', ar: 'نحسبها بعد المراجعة.', fa: 'بعد از بررسی حساب می‌کنیم.', pronunciation: 'ni-ḤSI-bha baʿd il-mu-RĀ-ja-ʿa' },
     ],
     checks: [
       { id: 'iq-a2-09-c1', skill: 'reading', prompt: '«الإيصال» یعنی؟', options: ['رسید', 'فاکتور خرید', 'کارت ملی', 'بیمه'], answers: ['رسید'], explanation: '«الإيصال» = رسید/رسیدنامه.' },
@@ -278,7 +278,7 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
         pronunciation: 'RAḤ N-SA-fir lil-BAṢ-ra bi-AG-hus-ṭus',
         pattern: 'راح + مضارع جمع + مكان + زمان',
         vocabulary: [
-          { word: 'البصرة', meaning: 'بصره', root: 'ب ص ر', core: true },
+          { word: 'للبصرة', meaning: 'به بصره', root: 'ب ص ر', core: true },
         ],
       },
       {
@@ -334,10 +334,10 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'الجار البغدادي', ar: 'الجو حار وايد بهذي الأيام.', fa: 'این روزها هوا خیلی گرم است.' },
-      { speaker: 'learner', ar: 'إيي، صيف ببغداد خمسين درجة.', fa: 'بله؛ تابستان بغداد پنجاه درجه است.' },
-      { speaker: 'partner', name: 'الجار البغدادي', ar: 'وتروح البصرة بأغسطس؟', fa: 'و در مرداد به بصره می‌روی؟' },
-      { speaker: 'learner', ar: 'إيي، راح نسفر للبصرة.', fa: 'بله؛ به بصره سفر می‌کنیم.' },
+      { speaker: 'partner', name: 'الجار البغدادي', ar: 'الجو حار وايد بهذي الأيام.', fa: 'این روزها هوا خیلی گرم است.', pronunciation: 'il-JŌ ḤĀR WĀ-yid bi-HĀ-thi il-ay-YĀM' },
+      { speaker: 'learner', ar: 'إيي، صيف ببغداد خمسين درجة.', fa: 'بله؛ تابستان بغداد پنجاه درجه است.', pronunciation: 'Ē, SĒF bi-BAGH-dād kham-SĪN DAR-ja' },
+      { speaker: 'partner', name: 'الجار البغدادي', ar: 'وتروح البصرة بأغسطس؟', fa: 'و در مرداد به بصره می‌روی؟', pronunciation: 'w trūḥ il-BAṣ-ra bi-UGH-us-ṭus?' },
+      { speaker: 'learner', ar: 'إيي، راح نسفر للبصرة.', fa: 'بله؛ به بصره سفر می‌کنیم.', pronunciation: 'Ē, RĀḥ ni-SĀ-fir lil-BAṣ-ra' },
     ],
     checks: [
       { id: 'iq-a2-10-c1', skill: 'reading', prompt: '«صيف» یعنی؟', options: ['تابستان', 'زمستان', 'بهار', 'پاییز'], answers: ['تابستان'], explanation: '«صيف» = تابستان.' },
@@ -447,10 +447,10 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'الأستاذ فهد', ar: 'تحب تلعب كورة اليوم؟', fa: 'دوست داری امروز فوتبال بازی کنی؟' },
-      { speaker: 'learner', ar: 'اي، الجو زين.', fa: 'بله؛ هوا خوبه.' },
-      { speaker: 'partner', name: 'الأستاذ فهد', ar: 'وعندنا حفلة بكرة أيضاً.', fa: 'و فردا هم جشن داریم.' },
-      { speaker: 'learner', ar: 'تيجي وياي؟', fa: 'با من می‌آیی؟' },
+      { speaker: 'partner', name: 'الأستاذ فهد', ar: 'تحب تلعب كورة اليوم؟', fa: 'دوست داری امروز فوتبال بازی کنی؟', pronunciation: 'TḤIB TIL-ʿab KŪ-ra il-YŌM?' },
+      { speaker: 'learner', ar: 'اي، الجو زين.', fa: 'بله؛ هوا خوبه.', pronunciation: 'Ē, il-JŌ ZĒN' },
+      { speaker: 'partner', name: 'الأستاذ فهد', ar: 'وعندنا حفلة بكرة أيضاً.', fa: 'و فردا هم جشن داریم.', pronunciation: 'w ʿIN-dna ḤAF-la BUK-ra AY-ḍan' },
+      { speaker: 'learner', ar: 'تيجي وياي؟', fa: 'با من می‌آیی؟', pronunciation: 'ti-JI wa-YĀI?' },
     ],
     checks: [
       { id: 'iq-a2-11-c1', skill: 'listening', prompt: '«تحب تلعب كورة؟» یعنی؟', options: ['دوست داری فوتبال بازی کنی؟', 'فوتبال دوست داری؟', 'فوتبال بازی کردی؟', 'فوتبال بازی نمی‌کنی؟'], answers: ['دوست داری فوتبال بازی کنی؟'], explanation: 'الگوی پیشنهاد با «تحب + فعل».' },
@@ -506,7 +506,7 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
         pattern: 'ماضي (بعتلك) + اسم وسيلة',
         vocabulary: [
           { word: 'بعتلك', meaning: 'برایت فرستادم', root: 'ب ع ث', core: true },
-          { word: 'الواتس', meaning: 'واتساپ', root: 'و ت س', core: true },
+          { word: 'واتساب', meaning: 'واتساپ', root: 'و ت س', core: true },
         ],
       },
       {
@@ -561,10 +561,10 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'الموظف', ar: 'الوايفاي عندنا بالمحل اكو مجاني؟', fa: 'اینجا وای‌فای رایگان هست؟' },
-      { speaker: 'learner', ar: 'إي، وأحب أعرف الكلمة السر.', fa: 'بله؛ دوست دارم رمزش را بدانم.' },
-      { speaker: 'partner', name: 'الموظف', ar: 'الكلمة السر عندي. وهم تكدر تكلمني.', fa: 'رمز پیش منه؛ هم می‌توانی با من تماس بگیری.' },
-      { speaker: 'learner', ar: 'بعتلك واتساب الآن.', fa: 'همین الان برایت واتساپ فرستادم.' },
+      { speaker: 'partner', name: 'الموظف', ar: 'الوايفاي عندنا بالمحل اكو مجاني؟', fa: 'اینجا وای‌فای رایگان هست؟', pronunciation: 'il-WĀY-fāy ʿIN-dna bil-MA-ḥal A-kū maj-JĀ-ni?' },
+      { speaker: 'learner', ar: 'إي، وأحب أعرف الكلمة السر.', fa: 'بله؛ دوست دارم رمزش را بدانم.', pronunciation: 'Ē, w A-ḥibb Aʿ-rif il-KIL-ma is-SIR' },
+      { speaker: 'partner', name: 'الموظف', ar: 'الكلمة السر عندي. وهم تكدر تكلمني.', fa: 'رمز پیش منه؛ هم می‌توانی با من تماس بگیری.', pronunciation: 'il-KIL-ma is-SIR ʿIN-di. w HUM TIG-dir tik-LIM-ni' },
+      { speaker: 'learner', ar: 'بعتلك واتساب الآن.', fa: 'همین الان برایت واتساپ فرستادم.', pronunciation: 'baʿ-TIT-lak WĀT-sāb il-ĀN' },
     ],
     checks: [
       { id: 'iq-a2-12-c1', skill: 'reading', prompt: '«النت بطيء وايد» یعنی؟', options: ['اینترنت خیلی کنده', 'اینترنت عالیه', 'اینترنت رایگانه', 'اینترنت خالیه'], answers: ['اینترنت خیلی کنده'], explanation: '«بطيء» = کند؛ «وايد» = خیلی.' },
@@ -674,10 +674,10 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'الأستاذ عباس', ar: 'ما فهمت؟', fa: 'نفهمیدی؟' },
-      { speaker: 'learner', ar: 'ما فهمت اللي قلت.', fa: 'نفهمیدم چی گفتی.' },
-      { speaker: 'partner', name: 'الأستاذ عباس', ar: 'اللي يريد يروح يروح.', fa: 'هر کی می‌خواد بره، بره.' },
-      { speaker: 'learner', ar: 'آه، فهمت هسه.', fa: 'آه؛ الان فهمیدم.' },
+      { speaker: 'partner', name: 'الأستاذ عباس', ar: 'ما فهمت؟', fa: 'نفهمیدی؟', pronunciation: 'mĀ FIH-imt?' },
+      { speaker: 'learner', ar: 'ما فهمت اللي قلت.', fa: 'نفهمیدم چی گفتی.', pronunciation: 'mĀ FIH-imt IL-li GILT' },
+      { speaker: 'partner', name: 'الأستاذ عباس', ar: 'اللي يريد يروح يروح.', fa: 'هر کی می‌خواد بره، بره.', pronunciation: 'IL-li yrĪD y-RŪḥ y-RŪḥ' },
+      { speaker: 'learner', ar: 'آه، فهمت هسه.', fa: 'آه؛ الان فهمیدم.', pronunciation: 'ĀH, FIH-imt HES-sa' },
     ],
     checks: [
       { id: 'iq-a2-13-c1', skill: 'grammar', prompt: 'نفی «دارم» در عراقی کدام است؟', options: ['مو عندي', 'ما عندي', 'لا عندي', 'بس عندي'], answers: ['مو عندي'], explanation: 'نفی «عندي» (مالکیت داشتن) با «مو» می‌آید — یعنی «ندارم»؛ «ما عندي» هم شنیده می‌شود ولی «مو عندي» رایج‌تر است.' },
@@ -788,12 +788,12 @@ export const IRAQI_A2_PART2: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'الجار في الغرفة', ar: 'قررت تسافر لو لا؟', fa: 'تصمیم گرفتی سفر کنی یا نه؟' },
-      { speaker: 'learner', ar: 'قررت أسافر لكربلاء الشهر الجاي.', fa: 'تصمیم گرفتم ماه آینده به کربلا سفر کنم.' },
-      { speaker: 'partner', name: 'الجار في الغرفة', ar: 'حجزت وين؟', fa: 'کجا رزرو کردی؟' },
-      { speaker: 'learner', ar: 'حجزت بالمبيت والفطور مشمول.', fa: 'با هتل و صبحانهٔ شامل رزرو کردم.' },
-      { speaker: 'partner', name: 'الجار في الغرفة', ar: 'أكيد راح تكون رحلة حلوة.', fa: 'حتماً سفر خوبی خواهد بود.' },
-      { speaker: 'learner', ar: 'أكيد!', fa: 'حتماً!' },
+      { speaker: 'partner', name: 'الجار في الغرفة', ar: 'قررت تسافر لو لا؟', fa: 'تصمیم گرفتی سفر کنی یا نه؟', pronunciation: 'gar-RART ti-SĀ-fir LAW LĀ?' },
+      { speaker: 'learner', ar: 'قررت أسافر لكربلاء الشهر الجاي.', fa: 'تصمیم گرفتم ماه آینده به کربلا سفر کنم.', pronunciation: 'gar-RART A-SĀ-fir li-KAR-ba-LĀ ish-SHAH-rib il-JĀ-y' },
+      { speaker: 'partner', name: 'الجار في الغرفة', ar: 'حجزت وين؟', fa: 'کجا رزرو کردی؟', pronunciation: 'ḤA-jazt WEIN?' },
+      { speaker: 'learner', ar: 'حجزت بالمبيت والفطور مشمول.', fa: 'با هتل و صبحانهٔ شامل رزرو کردم.', pronunciation: 'ḤA-jazt bil-MA-bēt wil-fu-ṬŌR mash-MŌL' },
+      { speaker: 'partner', name: 'الجار في الغرفة', ar: 'أكيد راح تكون رحلة حلوة.', fa: 'حتماً سفر خوبی خواهد بود.', pronunciation: 'a-KĪD RĀḥ ti-KŪn RIḤ-la ḤIL-wa' },
+      { speaker: 'learner', ar: 'أكيد!', fa: 'حتماً!', pronunciation: 'a-KĪD!' },
     ],
     checks: [
       { id: 'iq-a2-14-c1', skill: 'reading', prompt: '«قررت أسافر لكربلاء» یعنی؟', options: ['تصمیم گرفتم به کربلا سفر کنم', 'کربلا را دوست دارم', 'سفر به کربلا را دوست ندارم', 'اکنون در کربلا هستم'], answers: ['تصمیم گرفتم به کربلا سفر کنم'], explanation: '«قررت» = تصمیم گرفتم.' },

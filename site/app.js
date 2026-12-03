@@ -31,6 +31,41 @@
       const releases = await res.json();
       if (!Array.isArray(releases)) return;
 
+      const latestIos = releases.find(
+        (rel) =>
+          !rel.draft &&
+          Array.isArray(rel.assets) &&
+          rel.assets.some((asset) => asset.name.endsWith('.ipa')),
+      );
+      if (latestIos) {
+        const ipa = latestIos.assets.find((asset) => asset.name.endsWith('.ipa'));
+        if (ipa) {
+          document.querySelectorAll('[data-ios-ipa]').forEach((el) => {
+            el.setAttribute('href', ipa.browser_download_url);
+          });
+          document.querySelectorAll('[data-ios-ipa-name]').forEach((el) => {
+            el.textContent = ipa.name;
+          });
+          const buildMatch = String(latestIos.tag_name || ipa.name).match(/(\d+)(?=\D*$)/);
+          const iosMeta = [
+            buildMatch ? `بیلد ${toPersianDigits(buildMatch[1])}` : '',
+            formatMegabytes(ipa.size),
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          if (iosMeta) {
+            document.querySelectorAll('[data-ios-meta]').forEach((el) => {
+              el.textContent = iosMeta;
+            });
+          }
+        }
+        if (latestIos.html_url) {
+          document.querySelectorAll('[data-ios-page]').forEach((el) => {
+            el.setAttribute('href', latestIos.html_url);
+          });
+        }
+      }
+
       const latest = releases.find(
         (rel) =>
           !rel.draft &&

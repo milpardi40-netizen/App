@@ -1,38 +1,32 @@
 {
-  "ar-a1-01-personal-info-nationalities-languages": {},
-  "ar-a1-13-negation-questions-nominal-verbal": {
-    "معلم": "معلم؛ مرد"
+  "ar-a1-01-personal-info-nationalities-languages": {
+    "إنجليزي": "انگلیسی"
   },
-  "ar-a1-02-family-relatives-descriptions": {},
+  "ar-a1-13-negation-questions-nominal-verbal": {
+    "عافاك": "لطفاً؛ شکل گفتاری اماراتی",
+    "موظف": "کارمند"
+  },
+  "ar-a1-02-family-relatives-descriptions": {
+    "عندكم": "دارید؛ خطاب به جمع",
+    "أخت": "خواهر"
+  },
   "ar-a1-03-jobs-studies-workplace": {
-    "تعملين": "کار می‌کنی؛ خطاب به زن",
-    "يدرس": "درس می‌خواند؛ مرد"
+    "مديرك": "مدیرت؛ خطاب به مرد"
   },
   "ar-a1-04-home-furniture-prepositions": {},
   "ar-a1-05-daily-routine-present-conjugation": {
-    "وأنت": "و تو؛ پرسش متقابل"
+    "ترجع": "برمی‌گردی؛ خطاب به مرد"
   },
   "ar-a1-06-clock-days-months-dates": {
-    "كم": "چند/چه مقدار؛ در كم الساعة یعنی ساعت چند است",
-    "موعد": "وقت/قرار"
+    "ستة": "شش"
   },
-  "ar-a1-12-ability-wants-needs-hobbies": {
-    "حسنا": "بسیار خوب"
-  },
-  "ar-a1-08-food-drinks-restaurant-orders": {
-    "تريدين": "می‌خواهی؛ خطاب به زن",
-    "شاي": "چای؛ نام کالا در فهرست",
-    "قائمة": "فهرست/منو"
-  },
+  "ar-a1-12-ability-wants-needs-hobbies": {},
+  "ar-a1-08-food-drinks-restaurant-orders": {},
   "ar-a1-07-clothes-colors-shopping": {},
-  "ar-a1-09-city-places-directions-imperative": {
-    "المدرسة": "مدرسهٔ مشخص"
-  },
-  "ar-a1-10-transport-trips-tickets": {
-    "قريبة": "نزدیک؛ مؤنث"
-  },
-  "ar-a1-11-intro-past-tense-yesterday": {
-    "جديدا": "نو؛ صفتِ كتابًا در حالت نصب"
-  },
-  "ar-a1-14-a1-real-life-conversations-capstone": {}
+  "ar-a1-09-city-places-directions-imperative": {},
+  "ar-a1-10-transport-trips-tickets": {},
+  "ar-a1-11-intro-past-tense-yesterday": {},
+  "ar-a1-14-a1-real-life-conversations-capstone": {
+    "أيضا": "همچنین؛ قید افزودن"
+  }
 }

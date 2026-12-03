@@ -95,7 +95,7 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
         pattern: 'هذا + إضافة + رقم ترتيبي',
         vocabulary: [
           { word: 'الأولى', meaning: 'اولین', root: 'و ح د', core: true },
-          { word: 'النجف', meaning: 'نجف', root: 'ن ج ف', core: true },
+          { word: 'للنجف', meaning: 'به نجف', root: 'ن ج ف', core: true },
         ],
       },
       {
@@ -110,16 +110,17 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'زائر عراقي', ar: 'السَّلامُ عَلَيْكُم، منين انته؟', fa: 'سلام، اهل کجایی؟' },
-      { speaker: 'learner', ar: 'وعليكم السلام، اني من أصفهان، إيران.', fa: 'سلام، من از اصفهان، ایران هستم.' },
-      { speaker: 'partner', name: 'زائر عراقي', ar: 'شنو لغتك؟', fa: 'زبان تو چیه؟' },
-      { speaker: 'learner', ar: 'لغتي الفارسية بس أحچي عربية شويه.', fa: 'زبانم فارسی است ولی کمی عربی حرف می‌زنم.' },
-      { speaker: 'partner', name: 'زائر عراقي', ar: 'ما شاء الله، تزيد وتتعلم كل يوم.', fa: 'ماشاالله، روز به روز بیشتر یاد می‌گیری.' },
+      { speaker: 'partner', name: 'زائر عراقي', ar: 'السَّلامُ عَلَيْكُم، منين انته؟', fa: 'سلام، اهل کجایی؟', pronunciation: 'is-sa-LĀM ʿa-LEI-kum, mNEIN IN-ta?' },
+      { speaker: 'learner', ar: 'وعليكم السلام، اني من أصفهان، إيران.', fa: 'سلام، من از اصفهان، ایران هستم.', pronunciation: 'wa-ʿa-LEI-kum is-sa-LĀM, i-ni min iṣ-fa-HĀN, i-RĀN' },
+      { speaker: 'partner', name: 'زائر عراقي', ar: 'شنو لغتك؟', fa: 'زبان تو چیه؟', pronunciation: 'SHI-nu LUG-tak' },
+      { speaker: 'learner', ar: 'لغتي الفارسية بس أحچي عربية شويه.', fa: 'زبانم فارسی است ولی کمی عربی حرف می‌زنم.', pronunciation: 'LUG-ti l-fĀ-ri-siy-ya bas a-ICH-i ʿa-ra-BI-yya SHWEI-ya' },
+      { speaker: 'partner', name: 'زائر عراقي', ar: 'ما شاء الله، تزيد وتتعلم كل يوم.', fa: 'ماشاالله، روز به روز بیشتر یاد می‌گیری.', pronunciation: 'mĀ SHĀ allāh, tZĪD w-ti-TA-ʿallam kul YŌM' },
     ],
     checks: [
       { id: 'iq-a1-01-c1', skill: 'reading', prompt: '«اني من أصفهان» یعنی؟', options: ['من اهل اصفهانم', 'اصفهان دیدنی است', 'اصفهانی‌ها را دوست دارم', 'اصفهان کوچک است'], answers: ['من اهل اصفهانم'], explanation: '«اني من» = من اهل…' },
       { id: 'iq-a1-01-c2', skill: 'listening', prompt: '«لغتي الفارسية» یعنی؟', options: ['زبانم فارسی است', 'فارسی بلد نیستم', 'فارسی و عربی بلدم', 'زبان کشورم عربی است'], answers: ['زبانم فارسی است'], explanation: '«لغتي» = زبان من.' },
       { id: 'iq-a1-01-c3', skill: 'grammar', prompt: 'پرسش «زبان تو چیه؟» به عراقی کدام است؟', options: ['شنو لغتك؟', 'وين لغتك؟', 'بكم لغتك؟', 'منو لغتك؟'], answers: ['شنو لغتك؟'], explanation: '«شنو» = چه.' },
+      { id: 'iq-a1-01-c4', skill: 'writing', prompt: 'برای «در کربلا عربی یاد می‌گیرم» جملهٔ همین درس را به عراقی بنویس.', answers: ['أتعلم العربية بكربلاء'], explanation: 'أتعلم العربية بكربلاء — در کربلا عربی یاد می‌گیرم' },
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════
@@ -226,10 +227,10 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'رجل كبير بالعمر', ar: 'أكوللك عن السوق الكبير هون بالنجف …', fa: 'دارم دربارهٔ بازار بزرگ اینجا در نجف برایت می‌گویم…' },
-      { speaker: 'learner', ar: 'عيدها من فضلك، ما فهمت.', fa: 'ببخشید، تکرار کنید، نفهمیدم.' },
-      { speaker: 'partner', name: 'رجل كبير بالعمر', ar: 'أكوللك: السوق الكبير وين.', fa: 'می‌گویم: بازار بزرگ کجاست.' },
-      { speaker: 'learner', ar: 'إي، هسة فهمت، يعني هذا السوق؟', fa: 'بله، الان فهمیدم؛ یعنی این بازار؟' },
+      { speaker: 'partner', name: 'رجل كبير بالعمر', ar: 'أكوللك عن السوق الكبير هون بالنجف …', fa: 'دارم دربارهٔ بازار بزرگ اینجا در نجف برایت می‌گویم…', pronunciation: 'a-GŪ-lak ʿan is-SŪG il-ka-BĪR HŌN bin-NA-jaf' },
+      { speaker: 'learner', ar: 'عيدها من فضلك، ما فهمت.', fa: 'ببخشید، تکرار کنید، نفهمیدم.', pronunciation: 'ʿĪD-ha min FAḌ-lak, mĀ FIH-imt' },
+      { speaker: 'partner', name: 'رجل كبير بالعمر', ar: 'أكوللك: السوق الكبير وين.', fa: 'می‌گویم: بازار بزرگ کجاست.', pronunciation: 'a-GŪ-lak: is-SŪG il-ka-BĪR WEIN' },
+      { speaker: 'learner', ar: 'إي، هسة فهمت، يعني هذا السوق؟', fa: 'بله، الان فهمیدم؛ یعنی این بازار؟', pronunciation: 'Ē, HES-sa FIH-imt, YAʿ-ni HA-tha is-SŪG?' },
     ],
     checks: [
       { id: 'iq-a1-13-c1', skill: 'grammar', prompt: 'نفی «فکر می‌کنم» (فکر می‌کنم → نمی‌دانم) کدام است؟', options: ['ما أعرف', 'مو أعرف', 'لا أعرف', 'ماكو أعرف'], answers: ['ما أعرف'], explanation: 'نفی مضارع با «ما» می‌آید.' },
@@ -342,15 +343,16 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'المضيف', ar: 'هذا أخوي، وهذه أختي.', fa: 'این برادرم است، و این خواهرم.' },
-      { speaker: 'learner', ar: 'وهذا عمك؟', fa: 'و این عمویت است؟' },
-      { speaker: 'partner', name: 'المضيف', ar: 'لا، هذا خالي.', fa: 'نه، این دایی‌ام/خاله‌ام است. (خالي = دایی)' },
-      { speaker: 'learner', ar: 'خالك تاجر؟', fa: 'دایی‌ات تاجر است؟' },
+      { speaker: 'partner', name: 'المضيف', ar: 'هذا أخوي، وهذه أختي.', fa: 'این برادرم است، و این خواهرم.', pronunciation: 'HA-tha a-KHŪ-y, wa HĀ-thi UKH-ti' },
+      { speaker: 'learner', ar: 'وهذا عمك؟', fa: 'و این عمویت است؟', pronunciation: 'wa HA-tha ʿAM-mak?' },
+      { speaker: 'partner', name: 'المضيف', ar: 'لا، هذا خالي.', fa: 'نه، این دایی‌ام/خاله‌ام است. (خالي = دایی)', pronunciation: 'LĀ, HA-tha KHĀ-li' },
+      { speaker: 'learner', ar: 'خالك تاجر؟', fa: 'دایی‌ات تاجر است؟', pronunciation: 'KHĀ-lak TĀ-jir?' },
     ],
     checks: [
       { id: 'iq-a1-02-c1', skill: 'reading', prompt: '«عمي تاجر» یعنی؟', options: ['عمویم تاجر است', 'دوستم تاجر است', 'عمویم دکتر است', 'دایی‌ام تاجر است'], answers: ['عمویم تاجر است'], explanation: '«عمي» = عمو؛ «خالي» = دایی.' },
       { id: 'iq-a1-02-c2', skill: 'listening', prompt: '«خالي» در عراقی یعنی؟', options: ['دایی‌ام', 'خاله‌ام', 'عمّه‌ام', 'خواهرم'], answers: ['دایی‌ام'], explanation: '«خالي» = داییِ من. («خالتي» = خاله/عمه)' },
       { id: 'iq-a1-02-c3', skill: 'grammar', prompt: '«این خانهٔ پدرم است» به عراقی کدام است؟', options: ['هذا بيت أبويا', 'هذا بيت أخوي', 'هذا بيت أمي', 'هذا بيت أختي'], answers: ['هذا بيت أبويا'], explanation: '«أبويا» = پدرم.' },
+      { id: 'iq-a1-02-c4', skill: 'writing', prompt: 'برای «خاله‌ام در کاظمیه زندگی می‌کند» جملهٔ همین درس را به عراقی بنویس.', answers: ['خالتي ساكنة بالكاظمية'], explanation: 'خالتي ساكنة بالكاظمية — خاله‌ام در کاظمیه زندگی می‌کند' },
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════
@@ -454,10 +456,10 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'البائع في النجف', ar: 'وين تشتغل؟', fa: 'کجا کار می‌کنی؟' },
-      { speaker: 'learner', ar: 'اني طبيب أسنان بطهران.', fa: 'من دندان‌پزشک‌ام در تهران.' },
-      { speaker: 'partner', name: 'البائع في النجف', ar: 'دوامك إيمتى؟', fa: 'شیفتت چه وقتی است؟' },
-      { speaker: 'learner', ar: 'دوامي الصبح من ٨ ل ٢.', fa: 'شیفتم صبح است از ۸ تا ۲.' },
+      { speaker: 'partner', name: 'البائع في النجف', ar: 'وين تشتغل؟', fa: 'کجا کار می‌کنی؟', pronunciation: 'WEIN tish-TA-ghil?' },
+      { speaker: 'learner', ar: 'اني طبيب أسنان بطهران.', fa: 'من دندان‌پزشک‌ام در تهران.', pronunciation: 'i-ni ṭa-BEEB as-NĀN bi-ṭih-RĀN' },
+      { speaker: 'partner', name: 'البائع في النجف', ar: 'دوامك إيمتى؟', fa: 'شیفتت چه وقتی است؟', pronunciation: 'da-WĀ-mak ĒM-ta?' },
+      { speaker: 'learner', ar: 'دوامي الصبح من ٨ ل ٢.', fa: 'شیفتم صبح است از ۸ تا ۲.', pronunciation: 'da-WĀ-mi iṣ-ṣU-buḥ min thmĀ-nya la thnĒn' },
     ],
     checks: [
       { id: 'iq-a1-03-c1', skill: 'listening', prompt: '«وين تشتغل؟» یعنی؟', options: ['کجا کار می‌کنی؟', 'شغلت چیه؟', 'شیفتت چه وقتی؟', 'کجا زندگی می‌کنی؟'], answers: ['کجا کار می‌کنی؟'], explanation: '«تشتغل» = کار می‌کنی.' },
@@ -566,10 +568,10 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'learner', ar: 'وين الكنبه؟', fa: 'کاناپه کجاست؟' },
-      { speaker: 'partner', name: 'المضيف', ar: 'الكنبه ورا الطاولة.', fa: 'کاناپه پشت میز است.' },
-      { speaker: 'learner', ar: 'وتحته اكو شي؟', fa: 'زیرش چیزی هست؟' },
-      { speaker: 'partner', name: 'المضيف', ar: 'ماكو، كل شي بمكانه.', fa: 'نیست، همه‌چیز سر جایش است.' },
+      { speaker: 'learner', ar: 'وين الكنبه؟', fa: 'کاناپه کجاست؟', pronunciation: 'WEIN il-KAN-na-ba?' },
+      { speaker: 'partner', name: 'المضيف', ar: 'الكنبه ورا الطاولة.', fa: 'کاناپه پشت میز است.', pronunciation: 'il-KAN-na-ba WA-ra iṭ-ṬĀ-wi-la' },
+      { speaker: 'learner', ar: 'وتحته اكو شي؟', fa: 'زیرش چیزی هست؟', pronunciation: 'w-TAḤ-ta A-kū SHI?' },
+      { speaker: 'partner', name: 'المضيف', ar: 'ماكو، كل شي بمكانه.', fa: 'نیست، همه‌چیز سر جایش است.', pronunciation: 'MĀ-kū, kul SHI bi-ma-KĀ-na' },
     ],
     checks: [
       { id: 'iq-a1-04-c1', skill: 'reading', prompt: '«ماكو شي تحت الكنبه» یعنی؟', options: ['زیر کاناپه چیزی نیست', 'زیر کاناپه چیزی هست', 'کاناپه زیر میز است', 'کاناپه تمیز است'], answers: ['زیر کاناپه چیزی نیست'], explanation: '«ماكو» = نیست.' },
@@ -680,15 +682,16 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'partner', name: 'الأستاذ', ar: 'شنو تسوين كل يوم الصبح؟', fa: 'هر صبح چه می‌کنی؟' },
-      { speaker: 'learner', ar: 'أگعد من الساعة ٦ وآكل إفطاري.', fa: 'ساعت ۶ بیدار می‌شوم و صبحانه می‌خورم.' },
-      { speaker: 'partner', name: 'الأستاذ', ar: 'ووين تشتغل؟', fa: 'و کجا کار می‌کنی؟' },
-      { speaker: 'learner', ar: 'أوصل للشغل الساعة ٨.', fa: 'ساعت ۸ به محل کار می‌رسم.' },
+      { speaker: 'partner', name: 'الأستاذ', ar: 'شنو تسوين كل يوم الصبح؟', fa: 'هر صبح چه می‌کنی؟', pronunciation: 'SHI-nu TSŪ-wīn kul YŌM iṣ-ṣU-buḥ?' },
+      { speaker: 'learner', ar: 'أگعد من الساعة ٦ وآكل إفطاري.', fa: 'ساعت ۶ بیدار می‌شوم و صبحانه می‌خورم.', pronunciation: 'a-GʿOD min is-SĀ-ʿa SIT-ta w Ā-kul if-ṬĀ-ri' },
+      { speaker: 'partner', name: 'الأستاذ', ar: 'ووين تشتغل؟', fa: 'و کجا کار می‌کنی؟', pronunciation: 'w-WEIN tish-TA-ghil?' },
+      { speaker: 'learner', ar: 'أوصل للشغل الساعة ٨.', fa: 'ساعت ۸ به محل کار می‌رسم.', pronunciation: 'AW-ṣil lish-SHUGH-il is-SĀ-ʿa thmĀ-nya' },
     ],
     checks: [
       { id: 'iq-a1-05-c1', skill: 'reading', prompt: '«أگعد من النوم» یعنی؟', options: ['از خواب بیدار می‌شوم', 'می‌خوابم', 'به خواب می‌روم', 'خوابم می‌آید'], answers: ['از خواب بیدار می‌شوم'], explanation: '«أگعد» = برخاستن/بیدار شدن.' },
       { id: 'iq-a1-05-c2', skill: 'listening', prompt: '«أوصل للشغل الساعة ٨» یعنی؟', options: ['ساعت ۸ به محل کار می‌رسم', 'ساعت ۸ شروع به کار می‌کنم', 'ساعت ۸ بیدار می‌شوم', 'ساعت ۸ صبحانه می‌خورم'], answers: ['ساعت ۸ به محل کار می‌رسم'], explanation: '«أوصل» = می‌رسم.' },
       { id: 'iq-a1-05-c3', skill: 'grammar', prompt: 'ترتیب روز عراقی: بیداری → صبحانه → کار. کدام درست است؟', options: ['أگعد ← آكل ← أروح الشغل', 'أروح الشغل ← أگعد ← آكل', 'آكل ← أگعد ← أنام', 'أنام ← أروح ← أگعد'], answers: ['أگعد ← آكل ← أروح الشغل'], explanation: 'فرایند طبیعی روز.' },
+      { id: 'iq-a1-05-c4', skill: 'writing', prompt: 'برای «ساعت ۸ به محل کار می‌رسم» جملهٔ همین درس را به عراقی بنویس.', answers: ['أوصل للشغل الساعة ٨'], explanation: 'أوصل للشغل الساعة ٨ — ساعت ۸ به محل کار می‌رسم' },
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════
@@ -795,10 +798,10 @@ export const IRAQI_A1_PART1: IraqiLesson[] = [
       },
     ],
     dialogue: [
-      { speaker: 'learner', ar: 'الساعة كم هسة؟', fa: 'الان ساعت چنده؟' },
-      { speaker: 'partner', name: 'الصديق', ar: 'الساعة ستة ونص.', fa: 'ساعت شش و نیم است.' },
-      { speaker: 'learner', ar: 'موعدنا الساعة سبعة المغرب؟', fa: 'قرارمان ساعت هفت مغرب؟' },
-      { speaker: 'partner', name: 'الصديق', ar: 'أيوه، باچر إن شاء الله.', fa: 'بله، ان‌شاءالله فردا.' },
+      { speaker: 'learner', ar: 'الساعة كم هسة؟', fa: 'الان ساعت چنده؟', pronunciation: 'is-SĀ-ʿa kam HES-sa' },
+      { speaker: 'partner', name: 'الصديق', ar: 'الساعة ستة ونص.', fa: 'ساعت شش و نیم است.', pronunciation: 'is-SĀ-ʿa SIT-ta w NUṢ' },
+      { speaker: 'learner', ar: 'موعدنا الساعة سبعة المغرب؟', fa: 'قرارمان ساعت هفت مغرب؟', pronunciation: 'maw-ʿID-na is-SĀ-ʿa SAB-ʿa il-MAGH-rib?' },
+      { speaker: 'partner', name: 'الصديق', ar: 'أيوه، باچر إن شاء الله.', fa: 'بله، ان‌شاءالله فردا.', pronunciation: 'AY-wa, BĀ-chir in SHĀ allāh' },
     ],
     checks: [
       { id: 'iq-a1-06-c1', skill: 'reading', prompt: '«الساعة ستة ونص» یعنی؟', options: ['ساعت شش و نیم است', 'ساعت هفت است', 'ساعت پنج و نیم است', 'ساعت شش است'], answers: ['ساعت شش و نیم است'], explanation: '«نص» = نیم.' },

@@ -6,12 +6,12 @@ import plans from './arabic.json';
 import { practicalNotes, PRACTICAL_PRE_A1_REVISION, type PracticalPlan } from './model';
 
 const GRAMMAR: Record<string, readonly [string, string, readonly string[], string]> = {
-  'ar-prea1-02-first-words-core-nouns': ['کدام ضمیر یعنی «او (زن)»؟', 'هِيَ', ['هُوَ', 'أَنَا'], 'هي برای او (زن)، هو برای او (مرد) و أنا برای من است.'],
-  'ar-prea1-08-word-pairs-nouns-adjectives': ['کدام ترکیب برای «کیف نو» هماهنگ است؟', 'حَقِيبَةٌ جَدِيدَةٌ.', ['حَقِيبَةٌ جَدِيدٌ.', 'كِتَابٌ جَدِيدَةٌ.'], 'حقيبة مؤنث است و صفت آن جديدة می‌آید.'],
-  'ar-prea1-11-first-sentences-actions-negation': ['برای «نمی‌فهمم» کدام صورت درست است؟', 'لَا أَفْهَمُ.', ['أَنَا أَفْهَمُ.', 'أَعْرِفُ الْجَوَابَ.'], 'لا پیش از أفهم آن را منفی می‌کند.'],
-  'ar-prea1-14-basic-grammar-nouns-pronouns': ['برای اشاره به یک کیف کدام صورت هماهنگ است؟', 'هَذِهِ حَقِيبَةٌ.', ['هَذَا حَقِيبَةٌ.', 'هَذِهِ كِتَابٌ.'], 'حقيبة مؤنث است و با هذه می‌آید.'],
-  'ar-prea1-15-basic-grammar-verbs-possessives-prepositions': ['برای «او (مرد) می‌نویسد» کدام درست است؟', 'هُوَ يَكْتُبُ.', ['هُوَ أَكْتُبُ.', 'هُوَ تَكْتُبُ.'], 'با هو از يكتب استفاده می‌کنیم.'],
-  'ar-prea1-20-language-skills-capstone': ['برای «نام من» کدام ترکیب درست است؟', 'اِسْمِي', ['اسْمُكَ', 'اسْمُكِ'], 'پسوند ي به گوینده مربوط است؛ كَ/كِ به مخاطب مربوط‌اند.'],
+  'ar-prea1-02-first-words-core-nouns': ['کدام ضمیر در اماراتی برای «او (زن)» است؟', 'هِيَّ', ['هُوَّ', 'إِنْتَ'], 'هي برای زن و هو برای مرد است؛ إنت خطاب به مخاطب است.'],
+  'ar-prea1-08-word-pairs-nouns-adjectives': ['کدام ترکیب برای «کیف نو» در اماراتی درست است؟', 'شَنْطَةْ جَدِيدَةْ.', ['شَنْطَةْ جَدِيدْ.', 'كِتَابْ جَدِيدَةْ.'], 'شنطة مؤنث است و صفتش جدیدة می‌آید.'],
+  'ar-prea1-11-first-sentences-actions-negation': ['برای «نمی‌توانم» کدام صورت اماراتی درست است؟', 'مَا أَقْدِرْ.', ['مَا أَعْرَفْ.', 'مَا يْصِيرْ.'], 'ما + أقدر یعنی نمی‌توانم؛ ما أعرف یعنی نمی‌دانم و ما يصير یعنی نمی‌شود.'],
+  'ar-prea1-14-basic-grammar-nouns-pronouns': ['برای اشاره به «کیف» کدام صورت درست است؟', 'هَذِي شَنْطَةْ.', ['هَذَا شَنْطَةْ.', 'هَذِي كِتَابْ.'], 'شنطة مؤنث است و با هذي می‌آید؛ كتاب با هذا.'],
+  'ar-prea1-15-basic-grammar-verbs-possessives-prepositions': ['برای «دفترم» کدام صورت درست است؟', 'دَفْتَرِي', ['دَفْتَرَكْ', 'دَفْتَرْ'], 'پسوند ـي به گوینده و ـك به مخاطب اشاره دارد.'],
+  'ar-prea1-20-language-skills-capstone': ['برای «اسم من» کدام ترکیب درست است؟', 'اِسْمِي', ['اِسْمَكْ', 'اِسْمَهْ'], 'پسوند ـي برای گوینده است؛ ـك به مخاطب اشاره دارد.'],
 };
 export function enrichArabicPreA1(lesson: ArabicLesson): ArabicLesson {
   const plan = (plans as unknown as Record<string, PracticalPlan>)[lesson.id];
@@ -19,7 +19,7 @@ export function enrichArabicPreA1(lesson: ArabicLesson): ArabicLesson {
   let rows = plan.rows;
   let sentences = lesson.sentences.map((sentence, index) => {
     const row = rows[index];
-    return { ...sentence, ar: row[0], arPlain: row[0].replace(/[\u064B-\u065F\u0670]/g, ''), fa: row[1], pronunciation: row[2], pattern: index === 1 ? plan.pattern : undefined, vocabulary: [{ word: row[3], meaning: row[4], core: true as const }] };
+    return { ...sentence, ar: row[0], arPlain: row[0].replace(/[\u064B-\u065F\u0670]/g, ''), fa: row[1], pronunciation: row[2], pattern: plan.pattern, vocabulary: [{ word: row[3], meaning: row[4], core: true as const }] };
   });
   const dialogue = (plan.turns ?? []).map((index, turn) => ({ speaker: turn % 2 ? 'learner' as const : 'partner' as const, ar: rows[index][0], fa: rows[index][1], pronunciation: rows[index][2] }));
   sentences = balanceSamples(lesson.id, sentences.map(sentence => ({ ...sentence, text: sentence.ar }))).map(({ text, ...sentence }) => ({

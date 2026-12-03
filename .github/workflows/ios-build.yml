@@ -1,0 +1,204 @@
+name: Build iOS app
+
+# Produces an installable-but-unsigned iOS build on a macOS runner.
+#
+# Signing is the only step a CI runner cannot do for you: it needs your Apple ID (or a paid
+# developer account) and its certificate. The IPA below installs after it is signed with
+# Sideloadly / AltStore (free Apple ID, re-signed every 7 days), with Xcode, or with your own
+# distribution certificate. Nothing else about the app is reduced for iOS.
+
+on:
+  workflow_dispatch:
+    inputs:
+      flavour:
+        description: 'Which app: five (seven-language, no login) | english | login'
+        required: false
+        default: 'five'
+      version_code:
+        description: 'Build number for iOS (defaults to the workflow run number + 100)'
+        required: false
+        default: ''
+  push:
+    branches:
+      - arena/555c26bc-app
+    paths:
+      - '.github/workflows/ios-build.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # macOS 14 is retired. arm64 macOS runners are frequently over-subscribed on GitHub-hosted
+    # capacity ("job was not acquired by Runner … after multiple attempts"), so the Intel image is
+    # requested first; both ship Xcode 16 for Expo SDK 54.
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    env:
+      FLAVOUR: ${{ inputs.flavour || 'five' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Resolve build number and identifiers
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          code="${{ inputs.version_code }}"
+          if [ -z "$code" ]; then code=$(( GITHUB_RUN_NUMBER + 100 )); fi
+          case "$FLAVOUR" in
+            five)    scope='EXPO_PUBLIC_LEARNER_FIVE_NOLOGIN=true';    name='MiloLang' ;;
+            english) scope='EXPO_PUBLIC_LEARNER_ENGLISH_NOLOGIN=true'; name='MiloEnglish' ;;
+            login)   scope='EXPO_PUBLIC_LEARNER_LOGIN=true';           name='MiloLang' ;;
+            *) echo "Unknown flavour: $FLAVOUR"; exit 1 ;;
+          esac
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Build $FLAVOUR · iOS build number $code"
+
+      - name: Select the newest Xcode
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -d /Applications/Xcode*.app || true
+          latest=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$latest" ]; then sudo xcode-select -s "$latest"; fi
+          xcodebuild -version
+
+      - name: Install dependencies
+        shell: bash
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate the native iOS project
+        shell: bash
+        env:
+          MILO_VERSION_CODE: ${{ steps.meta.outputs.code }}
+        run: |
+          set -euo pipefail
+          export ${{ steps.meta.outputs.scope }}
+          npx expo prebuild --platform ios --no-install --clean
+          ls -la ios
+
+      - name: Install CocoaPods
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v pod >/dev/null 2>&1 || brew install cocoapods
+          pod --version
+          cd ios && pod install --repo-update
+
+      - name: Build the unsigned app
+        id: build
+        shell: bash
+        env:
+          MILO_VERSION_CODE: ${{ steps.meta.outputs.code }}
+        run: |
+          set -uo pipefail
+          export ${{ steps.meta.outputs.scope }}
+          workspace=$(ls -d ios/*.xcworkspace | head -1)
+          schemes=$(xcodebuild -workspace "$workspace" -list -json | /usr/bin/python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)["workspace"]["schemes"]))')
+          echo "::notice::workspace=$workspace schemes=$schemes"
+          # The app scheme is named after the project; never rely on list order.
+          scheme=$(echo "$schemes" | tr ' ' '\n' | grep -x "$(basename "$workspace" .xcworkspace)" || true)
+          [ -n "$scheme" ] || scheme=$(echo "$schemes" | awk '{print $1}')
+          echo "::notice::building scheme=$scheme"
+          log="$RUNNER_TEMP/xcodebuild.log"
+          xcodebuild \
+            -workspace "$workspace" \
+            -scheme "$scheme" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/ios-build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            DEVELOPMENT_TEAM="" \
+            ONLY_ACTIVE_ARCH=NO \
+            build > "$log" 2>&1
+          rc=$?
+          tail -30 "$log"
+          products=$(find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 2 2>/dev/null | tr '\n' ' ')
+          echo "::notice::products: ${products:-none}"
+          if [ "$rc" -ne 0 ]; then
+            msg=$(grep -E "error:" "$log" | head -6 | tr '\n' ' ')
+            echo "::error file=.github/workflows/ios-build.yml::xcodebuild failed (rc=$rc): ${msg:-see xcodebuild-log artifact}"
+            exit "$rc"
+          fi
+          find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 2 -name '*.app' > "$RUNNER_TEMP/app-path.txt"
+          if [ ! -s "$RUNNER_TEMP/app-path.txt" ]; then
+            echo "::error file=.github/workflows/ios-build.yml::build succeeded but produced no .app — products: $products"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/app-path.txt"
+
+      - name: Package the IPA
+        id: pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=$(head -1 "$RUNNER_TEMP/app-path.txt")
+          echo "app=$app"
+          rm -rf "$RUNNER_TEMP/Payload" && mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$app" "$RUNNER_TEMP/Payload/"
+          name="${{ steps.meta.outputs.name }}-ios-${{ steps.meta.outputs.code }}-unsigned.ipa"
+          ( cd "$RUNNER_TEMP" && /usr/bin/zip -qry "$name" Payload )
+          mv "$RUNNER_TEMP/$name" .
+          shasum -a 256 "$name" | awk '{print $1}' > "$name.sha256"
+          echo "ipa=$name" >> "$GITHUB_OUTPUT"
+          ls -lh "$name" "$name.sha256"
+          echo "::notice::packaged $name"
+
+      - name: Upload the IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pack.outputs.ipa }}
+          path: |
+            ${{ steps.pack.outputs.ipa }}
+            ${{ steps.pack.outputs.ipa }}.sha256
+          if-no-files-found: error
+
+      - name: Publish the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IPA: ${{ steps.pack.outputs.ipa }}
+        run: |
+          set -euo pipefail
+          tag="milo-ios-$(date -u +%Y%m%d%H%M)-${{ steps.meta.outputs.code }}"
+          cat > notes.md <<'EOF'
+          Unsigned iOS build of MiloLang (the same JavaScript bundle as the Android APKs).
+
+          **How to install** — an iOS app must be signed before a phone will run it; a CI runner cannot hold your Apple ID:
+          - **Sideloadly / AltStore** (Windows, macOS, Linux): drag the `.ipa`, sign in with a free Apple ID. The app then runs for 7 days and is re-signed automatically. Best for testing.
+          - **Xcode**: open the `.ipa` (or the project) and use your team in *Signing & Capabilities*, then run on the device.
+          - **Paid Apple Developer account**: re-sign with a distribution certificate for a 12-month build, or open the project and use `xcodebuild -exportArchive` with your export options.
+
+          Inside the archive: `Payload/<AppName>.app` with no embedded provisioning profile — that is expected for an unsigned build.
+          EOF
+          gh release create "$tag" "$IPA" "$IPA.sha256" \
+            --title "Milo iOS #${{ steps.meta.outputs.code }}" \
+            --notes-file notes.md \
+            --prerelease
+          echo "release=$tag" >> "$GITHUB_STEP_SUMMARY"
+          echo "Published $tag with $IPA"
+
+      - name: Keep the build log when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: |
+            ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore

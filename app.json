@@ -18,7 +18,9 @@
       "permissions": [
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECORD_AUDIO",
-        "android.permission.REQUEST_INSTALL_PACKAGES"
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
@@ -108,7 +110,22 @@
         }
       ],
       "expo-task-manager",
-      "expo-background-task"
+      "expo-background-task",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "برای ارسال عکس و ویدیو در گفتگو با مدیر، اجازه دسترسی به گالری را بدهید.",
+          "cameraPermission": "برای گرفتن عکس و ارسال آن در گفتگو، اجازه دسترسی به دوربین را بدهید.",
+          "microphonePermission": "برای ضبط ویدیو با صدا، اجازه دسترسی به میکروفن را بدهید."
+        }
+      ],
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": false,
+          "supportsPictureInPicture": false
+        }
+      ]
     ],
     "experiments": {
       "baseUrl": "/App",

@@ -1,0 +1,325 @@
+{
+  "revision": "iq-prea1-cefr-v1",
+  "date": "2026-12-02",
+  "language": "iq",
+  "courseLabel": "عربی عراقی — Pre-A1",
+  "variety": "عربی عراقی (بغدادی) با آوانویسی لاتین آموزشی",
+  "cefrBand": "Pre-A1",
+  "descriptorBasis": "CEFR (2020) Pre-A1 illustrative descriptors و Companion Volume؛ متن‌های فارسی بازنویسی برای طراحی برنامه‌اند، نه نقل‌قول رسمی.",
+  "alignmentType": "internal-alignment",
+  "certification": "none",
+  "nonClaims": [
+    "این ماتریس گواهی CEFR نیست و هیچ نهاد بیرونی آن را تأیید نکرده است.",
+    "هم‌ترازی روی مهارت (Pre-A1) است، نه روی یک گونهٔ استاندارد؛ برای لهجهٔ بغدادی استاندارد یا آزمون بین‌المللی وجود ندارد.",
+    "صدای دوره از موتور گفتار دستگاه می‌آید؛ بستهٔ صوتی ضبط‌شده و بازبینی گویشور بومی وجود ندارد.",
+    "آزمون‌های اپ خودارزیابی تک‌پاسخی‌اند و جای آزمون معتبر یا تعدیل‌کننده بیرون را نمی‌گیرند."
+  ],
+  "descriptors": [
+    {
+      "code": "L.PRE.1",
+      "skill": "listening",
+      "fa": "درک پرسش‌ها و گفته‌های کوتاه و بسیار ساده به لهجهٔ عراقی، وقتی آهسته و روشن گفته شود و در صورت نیاز تکرار شود.",
+      "status": "covered",
+      "lessons": [
+        "iq-prea1-01-first-words-politeness",
+        "iq-prea1-06-simple-phrases-intro",
+        "iq-prea1-07-simple-phrases-requests",
+        "iq-prea1-12-simple-questions-who-what-where",
+        "iq-prea1-13-simple-questions-yesno-count-age",
+        "iq-prea1-17-everyday-shopping-food-directions",
+        "iq-prea1-18-short-conversations-social-home",
+        "iq-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "۴۰ آزمون شنیداری در ۲۰ درس؛ گزینه‌ها از جمله‌های همان درس ساخته می‌شوند",
+        "جمله‌های شنیداری ۱ تا ۶ واژه‌اند و پخش آهسته/عادی دارند"
+      ]
+    },
+    {
+      "code": "R.PRE.1",
+      "skill": "reading",
+      "fa": "شناختن واژه و عبارت نوشتهٔ عراقی و دریافتن معنای جملهٔ کوتاه با کمک ترجمه و آوانویسی.",
+      "status": "covered",
+      "lessons": [
+        "iq-prea1-01-first-words-politeness",
+        "iq-prea1-03-basic-family-home-objects",
+        "iq-prea1-08-word-pairs-nouns-adjectives",
+        "iq-prea1-09-word-pairs-verbs-time-place",
+        "iq-prea1-12-simple-questions-who-what-where",
+        "iq-prea1-13-simple-questions-yesno-count-age",
+        "iq-prea1-17-everyday-shopping-food-directions",
+        "iq-prea1-19-short-conversations-city-cafe-shop",
+        "iq-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "۴۰ آزمون خواندن در ۲۰ درس؛ هر درس دو آزمون خواندن دارد",
+        "هر جمله ترجمهٔ فارسی و آوانویسی لاتین دارد"
+      ]
+    },
+    {
+      "code": "SI.PRE.1",
+      "skill": "spoken-interaction",
+      "fa": "سلام و احوال‌پرسی، معرفی خود و پاسخ به پرسش‌های سادهٔ طرف مقابل.",
+      "status": "covered",
+      "lessons": [
+        "iq-prea1-01-first-words-politeness",
+        "iq-prea1-06-simple-phrases-intro",
+        "iq-prea1-07-simple-phrases-requests",
+        "iq-prea1-16-everyday-people-family-home-class",
+        "iq-prea1-18-short-conversations-social-home"
+      ],
+      "evidence": [
+        "سلام و احوال‌پرسی عراقی (شلونك، عافیه) در درس ۱ و ۶",
+        "صحنهٔ چهار نوبته با آوانویسی در هر درس"
+      ]
+    },
+    {
+      "code": "SI.PRE.2",
+      "skill": "spoken-interaction",
+      "fa": "درخواست ساده، پرسیدن نام و شماره و پاسخ کوتاه با واژه‌های روزمرهٔ عراقی.",
+      "status": "covered",
+      "lessons": [
+        "iq-prea1-02-first-words-core-nouns",
+        "iq-prea1-10-first-sentences-identity",
+        "iq-prea1-11-first-sentences-actions-negation",
+        "iq-prea1-16-everyday-people-family-home-class",
+        "iq-prea1-18-short-conversations-social-home"
+      ],
+      "evidence": [
+        "جمله‌های هویتی و درخواستی درس ۱۰ و ۱۱",
+        "آزمون گرامر برای تشخیص ساختار درست"
+      ]
+    },
+    {
+      "code": "SI.PRE.3",
+      "skill": "spoken-interaction",
+      "fa": "خرید و سفارش ساده، پرسیدن قیمت و مکان، و واکنش کوتاه مؤدبانه.",
+      "status": "covered",
+      "lessons": [
+        "iq-prea1-07-simple-phrases-requests",
+        "iq-prea1-13-simple-questions-yesno-count-age",
+        "iq-prea1-17-everyday-shopping-food-directions",
+        "iq-prea1-19-short-conversations-city-cafe-shop"
+      ],
+      "evidence": [
+        "درس ۱۷ و ۱۹: بازار، کافه و مغازه",
+        "آزمون‌های خواندن همان درس با گزینه‌های محلی"
+      ]
+    },
+    {
+      "code": "SI.PRE.4",
+      "skill": "spoken-interaction",
+      "fa": "ادامه دادن گفت‌وگوی کوتاه و واکنش به گفتهٔ طرف مقابل بیش از یک نوبت.",
+      "status": "partial",
+      "lessons": [
+        "iq-prea1-18-short-conversations-social-home",
+        "iq-prea1-19-short-conversations-city-cafe-shop",
+        "iq-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "صحنهٔ authored چهار نوبته در هر درس",
+        "بازخورد گفتار فقط از موتور دستگاه می‌آید"
+      ]
+    },
+    {
+      "code": "SP.PRE.1",
+      "skill": "spoken-production",
+      "fa": "گفتن واژه و جملهٔ حفظ‌شده دربارهٔ خود، خانواده و وسایل خانه با تلفظ قابل فهم.",
+      "status": "covered",
+      "lessons": [
+        "iq-prea1-02-first-words-core-nouns",
+        "iq-prea1-04-food-colors-numbers-places",
+        "iq-prea1-05-adjectives-verbs-time-feelings",
+        "iq-prea1-10-first-sentences-identity",
+        "iq-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "جمله‌های الگویی هر درس با آوانویسی",
+        "مرحلهٔ تکرار در اتاق تمرین"
+      ]
+    },
+    {
+      "code": "SP.PRE.2",
+      "skill": "spoken-production",
+      "fa": "تولید گفتار آزاد دربارهٔ موضوع ناآشنا؛ در Pre-A1 سنجیده نمی‌شود.",
+      "status": "out-of-scope",
+      "lessons": [],
+      "evidence": [
+        "نیاز به ارزیاب انسانی دارد؛ در این سطح طراحی نشده است"
+      ]
+    },
+    {
+      "code": "W.PRE.1",
+      "skill": "writing",
+      "fa": "نوشتن واژه یا جملهٔ کوتاه با حروف عربی و کامل کردن جملهٔ ناقص.",
+      "status": "covered",
+      "lessons": [
+        "iq-prea1-01-first-words-politeness",
+        "iq-prea1-02-first-words-core-nouns",
+        "iq-prea1-03-basic-family-home-objects",
+        "iq-prea1-04-food-colors-numbers-places",
+        "iq-prea1-05-adjectives-verbs-time-feelings",
+        "iq-prea1-06-simple-phrases-intro",
+        "iq-prea1-07-simple-phrases-requests",
+        "iq-prea1-08-word-pairs-nouns-adjectives",
+        "iq-prea1-09-word-pairs-verbs-time-place",
+        "iq-prea1-10-first-sentences-identity",
+        "iq-prea1-11-first-sentences-actions-negation",
+        "iq-prea1-12-simple-questions-who-what-where",
+        "iq-prea1-13-simple-questions-yesno-count-age",
+        "iq-prea1-14-basic-grammar-nouns-pronouns",
+        "iq-prea1-15-basic-grammar-verbs-possessives-prepositions",
+        "iq-prea1-16-everyday-people-family-home-class",
+        "iq-prea1-17-everyday-shopping-food-directions",
+        "iq-prea1-18-short-conversations-social-home",
+        "iq-prea1-19-short-conversations-city-cafe-shop",
+        "iq-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "۲۱ آزمون نوشتاری؛ هر درس دست‌کم یک آزمون نوشتاری دارد",
+        "درس ۲۰ دو آزمون نوشتاری دارد"
+      ]
+    },
+    {
+      "code": "W.PRE.2",
+      "skill": "writing",
+      "fa": "نوشتن متن پیوسته یا نامه؛ در Pre-A1 سنجیده نمی‌شود.",
+      "status": "out-of-scope",
+      "lessons": [],
+      "evidence": [
+        "پیش‌نیاز آن جمله‌سازی A1 است؛ عمداً بیرون از دامنه ماند"
+      ]
+    },
+    {
+      "code": "MED.PRE.1",
+      "skill": "mediation",
+      "fa": "رساندن یک واژه یا جملهٔ کوتاه عراقی به فارسی برای شخص سوم.",
+      "status": "partial",
+      "lessons": [
+        "iq-prea1-11-first-sentences-actions-negation",
+        "iq-prea1-16-everyday-people-family-home-class",
+        "iq-prea1-20-language-skills-capstone"
+      ],
+      "evidence": [
+        "ترجمهٔ فارسی هر جمله به‌عنوان پشتیبان میانجی‌گری",
+        "تکلیف میانجی‌گری مستقل وجود ندارد"
+      ]
+    },
+    {
+      "code": "PHON.PRE",
+      "skill": "phonology",
+      "fa": "سنجش آوایی مستقل (تکیه، آهنگ)؛ در Pre-A1 سنجیده نمی‌شود و فقط آوانویسی راهنما هست.",
+      "status": "out-of-scope",
+      "lessons": [],
+      "evidence": [
+        "آوانویسی لاتین روی هر جمله هست، اما سنجش آوایی مستقل نیست"
+      ]
+    }
+  ],
+  "coverage": {
+    "lessons": 20,
+    "sentences": 172,
+    "targets": 227,
+    "checks": {
+      "reading": 40,
+      "listening": 40,
+      "writing": 21,
+      "grammar": 21
+    },
+    "checkTotal": 122,
+    "dialogueLines": 96,
+    "maxSentenceTokens": 6,
+    "minAvgTokens": 3,
+    "minAvgExposures": 2,
+    "declaredMinutes": 154
+  },
+  "bands": [
+    {
+      "band": "درس ۱ تا ۵ — واژه و آشنایی",
+      "maxTokens": 4,
+      "descriptors": [
+        "L.PRE.1",
+        "R.PRE.1",
+        "SI.PRE.1",
+        "SP.PRE.1",
+        "W.PRE.1"
+      ]
+    },
+    {
+      "band": "درس ۶ تا ۱۴ — عبارت و جملهٔ کوتاه",
+      "maxTokens": 6,
+      "descriptors": [
+        "SI.PRE.1",
+        "SI.PRE.2",
+        "SI.PRE.3",
+        "SP.PRE.1",
+        "W.PRE.1"
+      ]
+    },
+    {
+      "band": "درس ۱۵ تا ۲۰ — گفت‌وگوی کوتاه و جمع‌بندی",
+      "maxTokens": 6,
+      "descriptors": [
+        "SI.PRE.3",
+        "SI.PRE.4",
+        "MED.PRE.1",
+        "W.PRE.1"
+      ]
+    }
+  ],
+  "openGaps": [
+    {
+      "id": "VOL-1",
+      "status": "open",
+      "fa": "حجم Pre-A1 عراقی ۱۷۲ جمله است؛ مرجع داخلی روسی ۲۵۲ جمله دارد.",
+      "targetFa": "رساندن به ۲۲۰+ جمله بدون کاهش تنوع واژه."
+    },
+    {
+      "id": "AUD-1",
+      "status": "open",
+      "fa": "صوت انسانی ضبط‌شده وجود ندارد؛ شنیدن با TTS است.",
+      "targetFa": "یک نمونهٔ صوتی انسانی برای هر درس."
+    },
+    {
+      "id": "R-1",
+      "status": "open",
+      "fa": "خواندن عراقی ۴۰ آزمون دارد اما هیچ آزمون خواندنِ متن پیوسته (بیش از یک جمله) نیست.",
+      "targetFa": "افزودن یک متن دو جمله‌ای در درس ۱۸ تا ۲۰."
+    },
+    {
+      "id": "REC-1",
+      "status": "open",
+      "fa": "میانگین رویارویی واژه در جمله‌ها ۲٫۰۱ است؛ هدف ۲٫۳۴ مثل مسیر اماراتی.",
+      "targetFa": "افزودن تکرار در جمله‌های موجود، نه جملهٔ تازه."
+    },
+    {
+      "id": "SI-2",
+      "status": "open",
+      "fa": "گفت‌وگوی بیش از یک نوبت با بازخورد واقعی سنجیده نمی‌شود؛ فقط صحنهٔ authored هست.",
+      "targetFa": "افزودن یک تکلیف پاسخ‌گویی به نوبت دوم صحنه."
+    },
+    {
+      "id": "MED-1",
+      "status": "open",
+      "fa": "میانجی‌گری سنجیده نمی‌شود؛ فقط ترجمهٔ فارسی به‌عنوان پشتیبان هست.",
+      "targetFa": "یک تکلیف «این جمله را برای دوستت فارسی بگو» در درس ۲۰."
+    }
+  ],
+  "closedInThisPass": [
+    {
+      "id": "MAP-0",
+      "status": "closed",
+      "fa": "Pre-A1 عراقی هیچ ماتریس هم‌ترازی نداشت؛ این سند ساخته شد و در گیت `validate:arabic-prea1-cefr` بررسی می‌شود."
+    },
+    {
+      "id": "CHK-0",
+      "status": "closed",
+      "fa": "شمار آزمون‌های عراقی ۱۲۲ است و هر ۲۰ درس آزمون شنیداری و نوشتاری دارد؛ این شرط در گیت قفل شده است."
+    },
+    {
+      "id": "IDS-0",
+      "status": "closed",
+      "fa": "شناسهٔ همهٔ ۲۰ درس در ماتریس به محتوای زنده وصل است؛ تغییر شناسه گیت را قرمز می‌کند."
+    }
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "revision": "ar-b2-gulf-iq-cefr-v1",
+  "generatedAt": "2026-12-02",
+  "alignmentType": "internal-alignment",
+  "certification": "none",
+  "descriptorBasis": "CEFR (2020) B2 illustrative descriptors and Companion Volume interaction/mediation/phonology/sociolinguistic scales; descriptor texts here are Persian paraphrases for curriculum design, not official quotes.",
+  "metricTool": "scripts/helpers/arabic-a1-cefr.cjs",
+  "claimFa": "این سند هم‌ترازی درونی برنامهٔ درسی B2 با توصیف‌گرهای CEFR است؛ گواهی، مدرک رسمی یا معادل آزمون نیست.",
+  "tracks": [
+    {
+      "id": "ar-b2-gulf",
+      "language": "ar",
+      "variety": "Emirati (Gulf) Arabic, Abu Dhabi/Dubai spoken register",
+      "level": "B2",
+      "contentRoot": "lib/arabic/b2.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 56,
+        "dialogueTransliteratedTurns": 56,
+        "authoredChecks": 45,
+        "checksBySkill": {
+          "listening": 14,
+          "reading": 8,
+          "writing": 14,
+          "grammar": 9
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 255,
+        "avgSentenceTokens": 8.96,
+        "maxSentenceTokens": 14,
+        "targetExposureInSentences": 1.36,
+        "targetExposureInInput": 1.8,
+        "targetsNeverInSentences": 1,
+        "totalMinutes": 140
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-5",
+          "maxSentenceTokens": 14,
+          "noteFa": "موصولی، نقل قول، هدف، شرط و بودجه؛ جمله تا ۱۴ واژه."
+        },
+        {
+          "band": "lessons 6-10",
+          "maxSentenceTokens": 14,
+          "noteFa": "سلامت، رسانه، فناوری، محیط و سفر؛ جملهٔ مرکب با پیوند استدلالی."
+        },
+        {
+          "band": "lessons 11-14",
+          "maxSentenceTokens": 14,
+          "noteFa": "شهر و هنر، مخالفت محترمانه، تثبیت دستور و جمع‌بندی گزارش."
+        }
+      ],
+      "coverage": {
+        "covered": 11,
+        "partial": 4,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.B2.1",
+          "area": "listening",
+          "descriptorFa": "فهم گفتار نسبتاً طولانی و استدلال پیچیده دربارهٔ موضوع انتزاعی و تشخیص موضع و میزان قطعیت گوینده.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              6,
+              7,
+              14
+            ],
+            "lessonIds": [
+              "ar-b2-01-sociology-identity-global-shifts",
+              "ar-b2-02-media-literacy-critical-news",
+              "ar-b2-06-psychology-behavior-decision-making",
+              "ar-b2-07-higher-education-academic-research",
+              "ar-b2-14-b2-debate-argumentation-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.B2.2",
+          "area": "listening",
+          "descriptorFa": "دنبال کردن سخنرانی، مستند و بحث گروهی چندگوینده و جدا کردن نکتهٔ اصلی از جزئیات.",
+          "status": "partial",
+          "noteFa": "متن‌های شنیداری authored و تک‌گوینده‌اند؛ بحث طبیعی چندنفره در دسترس نیست.",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              10,
+              12,
+              14
+            ],
+            "lessonIds": [
+              "ar-b2-03-ai-science-tech-ethics",
+              "ar-b2-10-complex-negotiation-persuasion-conflict",
+              "ar-b2-12-institutional-correspondence-register",
+              "ar-b2-14-b2-debate-argumentation-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.B2.1",
+          "area": "reading",
+          "descriptorFa": "خواندن مقاله، گزارش و متن تحلیلی دربارهٔ موضوع معاصر و تشخیص ساختار استدلال و شواهد.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              7,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "ar-b2-02-media-literacy-critical-news",
+              "ar-b2-07-higher-education-academic-research",
+              "ar-b2-11-analytical-reports-evidence-synthesis",
+              "ar-b2-14-b2-debate-argumentation-capstone"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.B2.2",
+          "area": "reading",
+          "descriptorFa": "فهم مکاتبات و اسناد اداری و تشخیص لحن رسمی، تعهد و مهلت در آن‌ها.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              12
+            ],
+            "lessonIds": [
+              "ar-b2-08-civic-rights-law-public-policy",
+              "ar-b2-12-institutional-correspondence-register"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B2.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "شرکت فعال در بحث و مناظره، دفاع از موضع با دلیل و پاسخ به استدلال طرف مقابل.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              10,
+              14
+            ],
+            "lessonIds": [
+              "ar-b2-01-sociology-identity-global-shifts",
+              "ar-b2-10-complex-negotiation-persuasion-conflict",
+              "ar-b2-14-b2-debate-argumentation-capstone"
+            ],
+            "checkSkills": [
+              "grammar",
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B2.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "مذاکره دربارهٔ شرایط، دادن و گرفتن امتیاز و رسیدن به توافق روشن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              10
+            ],
+            "lessonIds": [
+              "ar-b2-04-economy-trade-business-management",
+              "ar-b2-10-complex-negotiation-persuasion-conflict"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B2.3",
+          "area": "spoken-interaction",
+          "descriptorFa": "بیان مخالفت محترمانه، پرسیدن دلیل و پیشنهاد گام‌به‌گام برای حل تعارض.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              9,
+              10,
+              13
+            ],
+            "lessonIds": [
+              "ar-b2-09-arts-literary-criticism-aesthetics",
+              "ar-b2-10-complex-negotiation-persuasion-conflict",
+              "ar-b2-13-grammar-b2-subjunctive-jussive-derivatives"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.B2.1",
+          "area": "spoken-production",
+          "descriptorFa": "ارائهٔ منظم گزارش یا تحلیل با ساختار روشن و نتیجه‌گیری مستدل.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              5,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "ar-b2-05-sustainability-climate-policy",
+              "ar-b2-11-analytical-reports-evidence-synthesis",
+              "ar-b2-14-b2-debate-argumentation-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.B2.2",
+          "area": "spoken-production",
+          "descriptorFa": "توضیح مزیت و عیب گزینه‌ها و رسیدن به توصیهٔ نهایی با ذکر محدودیت‌ها.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              4,
+              8
+            ],
+            "lessonIds": [
+              "ar-b2-03-ai-science-tech-ethics",
+              "ar-b2-04-economy-trade-business-management",
+              "ar-b2-08-civic-rights-law-public-policy"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.B2.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن گزارش تحلیلی یا متن استدلالی با ساختار، شواهد و نتیجه‌گیری.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              5,
+              7,
+              11
+            ],
+            "lessonIds": [
+              "ar-b2-05-sustainability-climate-policy",
+              "ar-b2-07-higher-education-academic-research",
+              "ar-b2-11-analytical-reports-evidence-synthesis"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.B2.2",
+          "area": "written-production",
+          "descriptorFa": "نوشتن نامه یا ایمیل رسمی با لحن مناسب، ارجاع، پیوست و درخواست روشن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              12
+            ],
+            "lessonIds": [
+              "ar-b2-08-civic-rights-law-public-policy",
+              "ar-b2-12-institutional-correspondence-register"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.B2.1",
+          "area": "written-interaction",
+          "descriptorFa": "تبادل نوشتاری رسمی چندنوبتی و پیگیری درخواست تا حصول پاسخ.",
+          "status": "partial",
+          "noteFa": "پاسخ authored هست، اما تبادل نوشتاری دوطرفه با همتا سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              13
+            ],
+            "lessonIds": [
+              "ar-b2-12-institutional-correspondence-register",
+              "ar-b2-13-grammar-b2-subjunctive-jussive-derivatives"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.B2.1",
+          "area": "mediation",
+          "descriptorFa": "خلاصه کردن گزارش یا بحث برای شخص سوم و رساندن نکتهٔ اصلی به زبان روشن.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری سنجیده‌شده در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              11,
+              14
+            ],
+            "lessonIds": [
+              "ar-b2-11-analytical-reports-evidence-synthesis",
+              "ar-b2-14-b2-debate-argumentation-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "teacher-led summary prompt"
+            ]
+          }
+        },
+        {
+          "id": "PHON.B2.1",
+          "area": "phonology",
+          "descriptorFa": "آهنگ استدلال، مکث و تکیهٔ تأکید در گفتار پیوسته به‌گونه‌ای که موضع گوینده روشن باشد.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "SOC.B2.1",
+          "area": "sociolinguistic",
+          "descriptorFa": "انتخاب لحن رسمی، اداری یا دوستانه بر اساس مخاطب و موقعیت و نگه داشتن آن در کل متن.",
+          "status": "partial",
+          "noteFa": "تفاوت لحن آموزش داده می‌شود، اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              12
+            ],
+            "lessonIds": [
+              "ar-b2-08-civic-rights-law-public-policy",
+              "ar-b2-12-institutional-correspondence-register"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "LING.B2.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد وجه التزامی و مجزوم، مجهول و اسم مفعول، افعال مشتق و پیوندهای استدلالی در جملهٔ مرکب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              11,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-b2-07-higher-education-academic-research",
+              "ar-b2-11-analytical-reports-evidence-synthesis",
+              "ar-b2-13-grammar-b2-subjunctive-jussive-derivatives",
+              "ar-b2-14-b2-debate-argumentation-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "جامعه‌شناسی، هویت فرهنگی و تحولات معاصر",
+        "سواد رسانه‌ای، خواندن نقادانهٔ خبر و تشخیص خبر جعلی",
+        "هوش مصنوعی، علم و اخلاق فناوری",
+        "اقتصاد، تجارت و مدیریت کسب‌وکار",
+        "پایداری، اقلیم و سیاست‌گذاری محیطی",
+        "روان‌شناسی رفتار و تصمیم‌گیری",
+        "آموزش عالی، پژوهش دانشگاهی و استناد",
+        "حقوق شهروندی، قانون و سیاست عمومی",
+        "هنر، نقد ادبی و زیبایی‌شناسی",
+        "مذاکرهٔ پیچیده، متقاعدسازی و حل تعارض",
+        "گزارش تحلیلی، ترکیب شواهد و خلاصهٔ مدیریتی",
+        "مکاتبات اداری و ثبت رسمی",
+        "دستور B2: وجه التزامی، مجزوم و افعال مشتق",
+        "جمع‌بندی B2: مناظره، استدلال و جمع‌بندی"
+      ]
+    },
+    {
+      "id": "iq-b2",
+      "language": "iq",
+      "variety": "Iraqi (Baghdadi) Arabic",
+      "level": "B2",
+      "contentRoot": "lib/iraqi/b2.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 56,
+        "dialogueTransliteratedTurns": 56,
+        "authoredChecks": 48,
+        "checksBySkill": {
+          "reading": 14,
+          "listening": 13,
+          "grammar": 13,
+          "writing": 8
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 258,
+        "avgSentenceTokens": 8.64,
+        "maxSentenceTokens": 14,
+        "targetExposureInSentences": 1.34,
+        "targetExposureInInput": 1.72,
+        "targetsNeverInSentences": 0,
+        "totalMinutes": 140
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-5",
+          "maxSentenceTokens": 14,
+          "noteFa": "اللي، چان + مضارع، هدف، شرط و بودجه؛ جمله تا ۱۴ واژه."
+        },
+        {
+          "band": "lessons 6-10",
+          "maxSentenceTokens": 14,
+          "noteFa": "صحة، إعلام، تكنولوجيا، بيئة وسفر بلهجة بغدادية."
+        },
+        {
+          "band": "lessons 11-14",
+          "maxSentenceTokens": 14,
+          "noteFa": "مدينة وفن، اعتراض مهذب، تثبيت گرامر وجمع‌بندی."
+        }
+      ],
+      "coverage": {
+        "covered": 11,
+        "partial": 4,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.B2.1",
+          "area": "listening",
+          "descriptorFa": "فهم گفتار نسبتاً طولانی و استدلال پیچیده دربارهٔ موضوع انتزاعی و تشخیص موضع و میزان قطعیت گوینده.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              2,
+              6,
+              7,
+              14
+            ],
+            "lessonIds": [
+              "iq-b2-01-sociology-identity-global-shifts",
+              "iq-b2-02-media-literacy-critical-news",
+              "iq-b2-06-psychology-behavior-decision-making",
+              "iq-b2-07-higher-education-academic-research",
+              "iq-b2-14-b2-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.B2.2",
+          "area": "listening",
+          "descriptorFa": "دنبال کردن سخنرانی، مستند و بحث گروهی چندگوینده و جدا کردن نکتهٔ اصلی از جزئیات.",
+          "status": "partial",
+          "noteFa": "متن‌های شنیداری authored و تک‌گوینده‌اند؛ بحث طبیعی چندنفره در دسترس نیست.",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              10,
+              12,
+              14
+            ],
+            "lessonIds": [
+              "iq-b2-03-ai-science-tech-ethics",
+              "iq-b2-10-complex-negotiation-persuasion-conflict",
+              "iq-b2-12-formal-correspondence-business-etiquette",
+              "iq-b2-14-b2-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.B2.1",
+          "area": "reading",
+          "descriptorFa": "خواندن مقاله، گزارش و متن تحلیلی دربارهٔ موضوع معاصر و تشخیص ساختار استدلال و شواهد.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              7,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "iq-b2-02-media-literacy-critical-news",
+              "iq-b2-07-higher-education-academic-research",
+              "iq-b2-11-analytical-reports-evidence-synthesis",
+              "iq-b2-14-b2-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.B2.2",
+          "area": "reading",
+          "descriptorFa": "فهم مکاتبات و اسناد اداری و تشخیص لحن رسمی، تعهد و مهلت در آن‌ها.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              12
+            ],
+            "lessonIds": [
+              "iq-b2-08-civic-rights-law-public-policy",
+              "iq-b2-12-formal-correspondence-business-etiquette"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B2.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "شرکت فعال در بحث و مناظره، دفاع از موضع با دلیل و پاسخ به استدلال طرف مقابل.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              10,
+              14
+            ],
+            "lessonIds": [
+              "iq-b2-01-sociology-identity-global-shifts",
+              "iq-b2-10-complex-negotiation-persuasion-conflict",
+              "iq-b2-14-b2-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar",
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B2.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "مذاکره دربارهٔ شرایط، دادن و گرفتن امتیاز و رسیدن به توافق روشن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              10
+            ],
+            "lessonIds": [
+              "iq-b2-04-economy-trade-business-management",
+              "iq-b2-10-complex-negotiation-persuasion-conflict"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.B2.3",
+          "area": "spoken-interaction",
+          "descriptorFa": "بیان مخالفت محترمانه، پرسیدن دلیل و پیشنهاد گام‌به‌گام برای حل تعارض.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              9,
+              10,
+              13
+            ],
+            "lessonIds": [
+              "iq-b2-09-arts-literary-criticism-aesthetics",
+              "iq-b2-10-complex-negotiation-persuasion-conflict",
+              "iq-b2-13-grammar-b2-passive-participles-channels"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.B2.1",
+          "area": "spoken-production",
+          "descriptorFa": "ارائهٔ منظم گزارش یا تحلیل با ساختار روشن و نتیجه‌گیری مستدل.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              5,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "iq-b2-05-sustainability-climate-policy",
+              "iq-b2-11-analytical-reports-evidence-synthesis",
+              "iq-b2-14-b2-integrated-skills-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.B2.2",
+          "area": "spoken-production",
+          "descriptorFa": "توضیح مزیت و عیب گزینه‌ها و رسیدن به توصیهٔ نهایی با ذکر محدودیت‌ها.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              4,
+              8
+            ],
+            "lessonIds": [
+              "iq-b2-03-ai-science-tech-ethics",
+              "iq-b2-04-economy-trade-business-management",
+              "iq-b2-08-civic-rights-law-public-policy"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.B2.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن گزارش تحلیلی یا متن استدلالی با ساختار، شواهد و نتیجه‌گیری.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              5,
+              7,
+              11
+            ],
+            "lessonIds": [
+              "iq-b2-05-sustainability-climate-policy",
+              "iq-b2-07-higher-education-academic-research",
+              "iq-b2-11-analytical-reports-evidence-synthesis"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.B2.2",
+          "area": "written-production",
+          "descriptorFa": "نوشتن نامه یا ایمیل رسمی با لحن مناسب، ارجاع، پیوست و درخواست روشن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              12
+            ],
+            "lessonIds": [
+              "iq-b2-08-civic-rights-law-public-policy",
+              "iq-b2-12-formal-correspondence-business-etiquette"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.B2.1",
+          "area": "written-interaction",
+          "descriptorFa": "تبادل نوشتاری رسمی چندنوبتی و پیگیری درخواست تا حصول پاسخ.",
+          "status": "partial",
+          "noteFa": "پاسخ authored هست، اما تبادل نوشتاری دوطرفه با همتا سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              13
+            ],
+            "lessonIds": [
+              "iq-b2-12-formal-correspondence-business-etiquette",
+              "iq-b2-13-grammar-b2-passive-participles-channels"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.B2.1",
+          "area": "mediation",
+          "descriptorFa": "خلاصه کردن گزارش یا بحث برای شخص سوم و رساندن نکتهٔ اصلی به زبان روشن.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری سنجیده‌شده در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [
+              11,
+              14
+            ],
+            "lessonIds": [
+              "iq-b2-11-analytical-reports-evidence-synthesis",
+              "iq-b2-14-b2-integrated-skills-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "teacher-led summary prompt"
+            ]
+          }
+        },
+        {
+          "id": "PHON.B2.1",
+          "area": "phonology",
+          "descriptorFa": "آهنگ استدلال، مکث و تکیهٔ تأکید در گفتار پیوسته به‌گونه‌ای که موضع گوینده روشن باشد.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "SOC.B2.1",
+          "area": "sociolinguistic",
+          "descriptorFa": "انتخاب لحن رسمی، اداری یا دوستانه بر اساس مخاطب و موقعیت و نگه داشتن آن در کل متن.",
+          "status": "partial",
+          "noteFa": "تفاوت لحن آموزش داده می‌شود، اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              12
+            ],
+            "lessonIds": [
+              "iq-b2-08-civic-rights-law-public-policy",
+              "iq-b2-12-formal-correspondence-business-etiquette"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "LING.B2.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد وجه التزامی و مجزوم، مجهول و اسم مفعول، افعال مشتق و پیوندهای استدلالی در جملهٔ مرکب.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              11,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-b2-07-higher-education-academic-research",
+              "iq-b2-11-analytical-reports-evidence-synthesis",
+              "iq-b2-13-grammar-b2-passive-participles-channels",
+              "iq-b2-14-b2-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "جامعه‌شناسی، هویت فرهنگی و تحولات امروز",
+        "سواد رسانه‌ای و خواندن نقادانهٔ خبر",
+        "هوش مصنوعی، علم و اخلاق تکنولوژی",
+        "اقتصاد، تجارت و مدیریت کسب‌وکار",
+        "پایداری، اقلیم و سیاست محیطی",
+        "روان‌شناسی رفتار و تصمیم‌گیری",
+        "آموزش عالی، پژوهش و استناد",
+        "حقوق شهروندی، قانون و سیاست عمومی",
+        "هنر، نقد ادبی و زیبایی‌شناسی",
+        "مذاکرهٔ پیچیده، متقاعدسازی و حل تعارض",
+        "گزارش تحلیلی، ترکیب شواهد و خلاصهٔ مدیریتی",
+        "مکاتبات رسمی و آداب اداری",
+        "دستور B2: مجهول، اسم مفعول و افعال مشتق",
+        "جمع‌بندی B2: مناظره، استدلال و مهارت‌های یکپارچه"
+      ]
+    }
+  ],
+  "sharedOpenGaps": [
+    {
+      "id": "GAP-RECYCLE",
+      "fa": "میانگین رویارویی هدف‌های واژگانی در جمله‌های هر مسیر ۱٫۳۱ (اماراتی) و ۱٫۳۲ (عراقی) است؛ در همهٔ ورودی بالاتر می‌رود اما به ۲ نمی‌رسد.",
+      "targetFa": "رساندن میانگین رویارویی در جمله‌ها به ۲٫۰ در بازبینی بعد، بدون افزودن جملهٔ تازه."
+    },
+    {
+      "id": "GAP-AUDIO",
+      "fa": "صوت انسانی ضبط‌شده برای هیچ‌کدام از دو مسیر وجود ندارد؛ شنیدن با TTS و آوانویسی تمرین می‌شود.",
+      "targetFa": "افزودن دست‌کم یک نمونهٔ صوتی انسانی برای هر درس."
+    },
+    {
+      "id": "GAP-WRITE-IQ",
+      "fa": "در مسیر عراقی تنها ۳ بررسی نوشتاری از ۴۳ بررسی هست (شنیداری ۱۳، گرامر ۱۳، خواندن ۱۴)؛ توزیع با مسیر اماراتی (۱۴ نوشتاری) برابر نیست.",
+      "targetFa": "برابر کردن توزیع بدون تغییر شناسه‌های ثابت بررسی‌ها."
+    },
+    {
+      "id": "GAP-DISCUSS",
+      "fa": "بحث چندگوینده و گفتار طبیعی برای توصیف‌گر «دنبال کردن بحث طولانی» ساخته نشده است؛ متن‌ها authored و کوتاه‌اند.",
+      "targetFa": "افزودن دو فایل گفت‌وگوی چندنفره با پرسش استدلالی."
+    },
+    {
+      "id": "GAP-MED",
+      "fa": "میانجی‌گری (خلاصه کردن متن برای شخص سوم) طراحی و سنجیده نشده است.",
+      "targetFa": "افزودن یک تکلیف میانجی‌گری در درس ۱۴."
+    },
+    {
+      "id": "GAP-REGISTER",
+      "fa": "لحن رسمی/دوستانه آموزش داده می‌شود اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+      "targetFa": "افزودن یک بررسی انتخاب لحن برای هر مسیر."
+    }
+  ],
+  "trackNotes": [
+    {
+      "track": "ar-b2-gulf",
+      "fa": "درس‌های ۱ تا ۱۴ از فصیح به گویش اماراتی بازنویسی شدند: ۱۱۲ جمله، ۵۶ نوبت صحنه، ۴۳ بررسی، ۲۸ تکلیف مهارت، ۱۴ خواستهٔ تولید و ۲۲۰ هدف واژگانی."
+    },
+    {
+      "track": "iq-b2",
+      "fa": "متن بغدادی موجود پایه بود؛ همهٔ جمله‌ها، صحنه‌ها و بررسی‌ها بازنویسی و تکلیف مهارت و تولید افزوده شد: ۲۲۰ هدف واژگانی."
+    }
+  ],
+  "closedGaps": [
+    {
+      "id": "CLOSED-CORE-AR-B2",
+      "fa": "B2 عربی از فصیح به گویش اماراتی بازنویسی شد و همهٔ دارایی‌های تولیدشده دوباره ساخته شدند."
+    },
+    {
+      "id": "CLOSED-CORE-IQ-B2",
+      "fa": "مسیر عراقی B2 تکلیف مهارت، تولید و بررسی ساخت‌یافته نداشت؛ اکنون ۲۸ تکلیف و ۱۴ خواستهٔ تولید دارد."
+    },
+    {
+      "id": "CLOSED-PRODUCTION-UI",
+      "fa": "مرحلهٔ تولید و اتاق گفت‌وگو در هر دو صفحهٔ درس، سطح B2 را از روی levelId تشخیص می‌دهند."
+    }
+  ]
+}

@@ -530,7 +530,7 @@ export default function ArabicVocabularyScreen() {
             <SpeakCheck
               key={`${word.id}-recall`}
               text={practiceText}
-              locale="ar-SA"
+              locale="ar-AE"
               accent={C.primary}
               title={hasArabicSentence(word) ? 'جملهٔ عربی را بگو' : 'واژهٔ عربی را بگو'}
               autoStart={recallMicReady}

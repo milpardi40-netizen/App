@@ -36,7 +36,7 @@ export interface RealAssessmentSpeakCheckProps {
   compact?: boolean;
   onResult?: (result: { score: number }) => void;
 }
-const SPEAK_LOCALE: Record<'en' | 'ru' | 'ar' | 'iq', string> = { en: 'en-US', ru: 'ru-RU', ar: 'ar-SA', iq: 'ar-IQ' };
+const SPEAK_LOCALE: Record<'en' | 'ru' | 'ar' | 'iq', string> = { en: 'en-US', ru: 'ru-RU', ar: 'ar-AE', iq: 'ar-IQ' };
 const LESSON_PATH: Record<'en' | 'ru' | 'ar' | 'iq', string> = { en: '/course/lesson', ru: '/learn/ru/lesson', ar: '/learn/ar/lesson', iq: '/learn/iq/lesson' };
 const VOCAB_PATH: Record<'en' | 'ru' | 'ar' | 'iq', string> = { en: '/learn/en/vocabulary', ru: '/learn/ru/vocabulary', ar: '/learn/ar/vocabulary', iq: '/learn/iq/vocabulary' };
 const sameFocus = (a: RealAssessmentFocus, b: RealAssessmentFocus) =>

@@ -70,3 +70,7 @@ content-packs/core-audio-index.json
 
 # Isolated per-distribution build inputs; never authoring sources or release artifacts
 .milo-build/
+
+# Python bytecode
+__pycache__/
+*.pyc

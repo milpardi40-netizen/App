@@ -59,6 +59,13 @@ export default function LanguagesHome() {
   const tiny = width < 370;
 
   useEffect(() => { void ensureOpenLearnerRegistered(); }, []);
+  // One account restore per launch: progress finished on another device (or before a reinstall)
+  // is merged into this device before any course screen reads it.
+  useEffect(() => {
+    void import('@/lib/personalLearningSync')
+      .then(({ syncPersonalLearningData }) => syncPersonalLearningData())
+      .catch(() => undefined);
+  }, []);
   useFocusEffect(useCallback(() => {
     const stops = [
       prefetchLater(['de', 'fr', 'es'].some(isLanguageEnabled) ? [() => import('@/components/routes/NewCourseHomeScreen')] : [], 900),

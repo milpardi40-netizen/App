@@ -16,16 +16,43 @@ export interface RealContact {
   lastSeen: string | null;
 }
 
+/** Everyone in a thread can send text, voice notes, photos, video, files and stickers. */
+export type DirectMessageType = 'text' | 'voice' | 'system' | 'image' | 'video' | 'file' | 'sticker';
+
+/** Attachment kinds that are uploaded to the private media bucket. */
+export type ChatAttachmentKind = 'image' | 'video' | 'file';
+
 export interface DirectMessage {
   id: string;
   conversationId: string;
   senderId: string;
-  type: 'text' | 'voice' | 'system';
+  type: DirectMessageType;
   body: string | null;
   mediaPath: string | null;
   readAt: string | null;
   createdAt: string;
+  /** Original file name, kept for the download chip. */
+  mediaName?: string | null;
+  mediaMime?: string | null;
+  mediaSize?: number | null;
+  /** Set when the sender rewrote the text of the message. */
+  editedAt?: string | null;
 }
+
+/** Private bucket for photos, video and files. Voice notes keep their own bucket. */
+export const CHAT_MEDIA_BUCKET = 'chat-media';
+export const CHAT_VOICE_BUCKET = 'chat-voice';
+export const CHAT_ATTACHMENT_LIMIT_BYTES = 24 * 1024 * 1024;
+
+export const CHAT_ATTACHMENT_LABEL: Record<DirectMessageType, string> = {
+  text: 'پیام',
+  voice: 'پیام صوتی',
+  system: '',
+  image: '📷 عکس',
+  video: '🎬 ویدیو',
+  file: '📎 فایل',
+  sticker: 'استیکر',
+};
 
 /** Learners use the anonymous/learner session; the manager APK uses the manager session. */
 function chatDb() {
@@ -233,11 +260,15 @@ function mapMessage(row: any): DirectMessage {
     id: row.id,
     conversationId: row.conversation_id,
     senderId: row.sender_id,
-    type: row.message_type,
+    type: row.message_type as DirectMessageType,
     body: row.body,
     mediaPath: row.media_path,
     readAt: row.read_at,
     createdAt: row.created_at,
+    mediaName: row.media_name ?? null,
+    mediaMime: row.media_mime ?? null,
+    mediaSize: typeof row.media_size === 'number' ? row.media_size : null,
+    editedAt: row.edited_at ?? null,
   };
 }
 
@@ -271,6 +302,134 @@ export async function sendTextMessage(conversationId: string, body: string): Pro
  * are never rendered as chat content. The push trigger only announces a new
  * message without leaking the marker body.
  */
+/**
+ * Database without the media migration: the raw Postgres error is useless to a
+ * learner, so every attachment path explains the one-paste fix instead.
+ */
+const CHAT_MEDIA_SETUP_HINT = 'برای ارسال عکس، ویدیو و فایل یک‌بار فایل SETUP-CHAT-MEDIA-ONCE.sql را در Supabase اجرا کنید.';
+
+function friendlyAttachmentError(error: { message?: string; code?: string } | null | undefined, fallback: string): string {
+  const message = error?.message || '';
+  if (/message_type_check|violates check constraint|chat-media|bucket not found|not found/i.test(message)) return CHAT_MEDIA_SETUP_HINT;
+  if (/row-level security|permission denied/i.test(message)) return 'اجازهٔ ارسال این فایل در این گفتگو وجود ندارد.';
+  if (/exceeded the maximum allowed size|too large/i.test(message)) return 'حجم فایل بیش از حد مجاز است (۲۴ مگابایت).';
+  return message ? readableSupabaseError(error as never) : fallback;
+}
+
+/** Random suffix keeps two uploads in the same millisecond apart. */
+function mediaSuffix(): string {
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+const MIME_TO_EXTENSION: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/gif': 'gif',
+  'image/heic': 'heic',
+  'video/mp4': 'mp4',
+  'video/quicktime': 'mov',
+  'video/webm': 'webm',
+  'audio/mpeg': 'mp3',
+  'audio/mp4': 'm4a',
+  'application/pdf': 'pdf',
+  'application/zip': 'zip',
+  'text/plain': 'txt',
+};
+
+function extensionForMedia(name: string | undefined, mime: string): string {
+  const fromName = (name || '').split('.').pop()?.toLowerCase();
+  if (fromName && /^[a-z0-9]{1,5}$/.test(fromName)) return fromName;
+  return MIME_TO_EXTENSION[mime] || 'bin';
+}
+
+/**
+ * The metadata columns arrive with the media migration. Until it is applied the
+ * insert is retried without them so sending keeps working on an older database.
+ */
+async function insertMessageRow(payload: Record<string, unknown>): Promise<DirectMessage> {
+  const first = await chatDb().from('messages').insert(payload).select('*').single();
+  if (!first.error && first.data) return mapMessage(first.data);
+  const message = first.error?.message || '';
+  if (/media_name|media_mime|media_size|edited_at|schema cache/i.test(message)) {
+    const slim = { ...payload };
+    delete slim.media_name;
+    delete slim.media_mime;
+    delete slim.media_size;
+    delete slim.edited_at;
+    const second = await chatDb().from('messages').insert(slim).select('*').single();
+    if (!second.error && second.data) return mapMessage(second.data);
+    throw new Error(friendlyAttachmentError(second.error, 'ارسال پیام ممکن نشد.'));
+  }
+  throw new Error(friendlyAttachmentError(first.error, 'ارسال پیام ممکن نشد.'));
+}
+
+/** Uploads a photo, video or file to the private bucket and posts it into the thread. */
+export async function sendMediaMessage(
+  conversationId: string,
+  input: { uri: string; kind: ChatAttachmentKind; name?: string; mime?: string; size?: number; caption?: string },
+): Promise<DirectMessage> {
+  const user = await ensureChatIdentity();
+  const mime = input.mime || (input.kind === 'image' ? 'image/jpeg' : input.kind === 'video' ? 'video/mp4' : 'application/octet-stream');
+  const response = await fetch(input.uri);
+  if (!response.ok) throw new Error('فایل خوانده نشد.');
+  const buffer = await response.arrayBuffer();
+  if (!buffer.byteLength) throw new Error('فایل خالی است.');
+  if (buffer.byteLength > CHAT_ATTACHMENT_LIMIT_BYTES) throw new Error('حجم فایل باید کمتر از ۲۴ مگابایت باشد.');
+
+  const name = input.name || `${input.kind}-${mediaSuffix()}.${extensionForMedia(undefined, mime)}`;
+  const mediaPath = `${conversationId}/${user.id}/${mediaSuffix()}-${Math.random().toString(36).slice(2, 6)}.${extensionForMedia(name, mime)}`;
+  const { error: uploadError } = await chatDb().storage
+    .from(CHAT_MEDIA_BUCKET)
+    .upload(mediaPath, buffer, { contentType: mime, upsert: false });
+  if (uploadError) throw new Error(friendlyAttachmentError(uploadError, 'بارگذاری فایل ممکن نشد.'));
+
+  try {
+    return await insertMessageRow({
+      conversation_id: conversationId,
+      sender_id: user.id,
+      message_type: input.kind,
+      body: (input.caption || '').trim() || CHAT_ATTACHMENT_LABEL[input.kind],
+      media_path: mediaPath,
+      media_name: name,
+      media_mime: mime,
+      media_size: buffer.byteLength,
+    });
+  } catch (error) {
+    await chatDb().storage.from(CHAT_MEDIA_BUCKET).remove([mediaPath]);
+    throw error;
+  }
+}
+
+/** Stickers and emoji boards travel as their own message type so they render large. */
+export async function sendStickerMessage(conversationId: string, sticker: string): Promise<DirectMessage> {
+  const user = await ensureChatIdentity();
+  const clean = sticker.trim();
+  if (!clean) throw new Error('استیکر خالی است.');
+  return insertMessageRow({
+    conversation_id: conversationId,
+    sender_id: user.id,
+    message_type: 'sticker',
+    body: clean,
+  });
+}
+
+/** Rewriting keeps the original row (and its position) and stamps the edit time. */
+export async function editTextMessage(messageId: string, body: string): Promise<DirectMessage> {
+  await ensureChatIdentity();
+  const clean = body.trim();
+  if (!clean) throw new Error('پیام خالی است.');
+  const editedAt = new Date().toISOString();
+  const first = await chatDb().from('messages').update({ body: clean, edited_at: editedAt }).eq('id', messageId).select('*').single();
+  if (!first.error && first.data) return mapMessage(first.data);
+  if (/edited_at|schema cache/i.test(first.error?.message || '')) {
+    const second = await chatDb().from('messages').update({ body: clean }).eq('id', messageId).select('*').single();
+    if (!second.error && second.data) return { ...mapMessage(second.data), editedAt };
+    throw new Error(readableSupabaseError(second.error));
+  }
+  throw new Error(readableSupabaseError(first.error));
+}
+
 export async function sendSystemMessage(conversationId: string, body: string): Promise<DirectMessage> {
   const user = await ensureChatIdentity();
   const clean = body.trim();
@@ -328,7 +487,7 @@ export async function sendVoiceMessage(
   const { error: uploadError } = await chatDb().storage
     .from('chat-voice')
     .upload(mediaPath, audio, { contentType: extension === 'webm' ? 'audio/webm' : 'audio/mp4', upsert: false });
-  if (uploadError) throw new Error(readableSupabaseError(uploadError));
+  if (uploadError) throw new Error(friendlyAttachmentError(uploadError, 'بارگذاری فایل ممکن نشد.'));
 
   const { data, error } = await chatDb()
     .from('messages')
@@ -348,11 +507,17 @@ export async function sendVoiceMessage(
   return mapMessage(data);
 }
 
-export async function getVoiceMessageUrl(mediaPath: string): Promise<string> {
+/** Signed URL for a voice note, photo, video or file. Links expire after an hour. */
+export async function getChatMediaUrl(mediaPath: string, type: DirectMessageType = 'voice'): Promise<string> {
   await ensureChatIdentity();
-  const { data, error } = await chatDb().storage.from('chat-voice').createSignedUrl(mediaPath, 60 * 60);
+  const bucket = type === 'voice' ? CHAT_VOICE_BUCKET : CHAT_MEDIA_BUCKET;
+  const { data, error } = await chatDb().storage.from(bucket).createSignedUrl(mediaPath, 60 * 60);
   if (error || !data?.signedUrl) throw new Error(readableSupabaseError(error));
   return data.signedUrl;
+}
+
+export function getVoiceMessageUrl(mediaPath: string): Promise<string> {
+  return getChatMediaUrl(mediaPath, 'voice');
 }
 
 export async function currentChatUserId(): Promise<string | null> {
@@ -442,15 +607,24 @@ export async function updateSupportRequestStatus(
 export function subscribeToMessages(
   conversationId: string,
   onMessage: (message: DirectMessage) => void,
+  /** Optional live refresh for edits made by either side. */
+  onUpdate?: (message: DirectMessage) => void,
 ): RealtimeChannel {
-  return chatDb()
+  const channel = chatDb()
     .channel(`messages:${conversationId}`)
     .on(
       'postgres_changes',
       { event: 'INSERT', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversationId}` },
       (payload) => onMessage(mapMessage(payload.new)),
-    )
-    .subscribe();
+    );
+  if (onUpdate) {
+    channel.on(
+      'postgres_changes',
+      { event: 'UPDATE', schema: 'public', table: 'messages', filter: `conversation_id=eq.${conversationId}` },
+      (payload) => onUpdate(mapMessage(payload.new)),
+    );
+  }
+  return channel.subscribe();
 }
 
 export async function unsubscribeFromMessages(channel: RealtimeChannel | null): Promise<void> {

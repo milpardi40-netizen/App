@@ -8,12 +8,19 @@ const digest = value => crypto.createHash('sha256').update(JSON.stringify(value)
 // 2026-11-29: the level-end celebration CTA now opens «مرور کامل سطح» (mode: 'review') instead of the
 // removed warm-up; no speech, microphone or navigation control flow changed — the pinned digest rolls
 // forward for that one route string only (Russian, Turkish, Starter, English). Arabic untouched.
+// 2026-12-02: the English screen stopped opening an `expo-audio` recorder at mount (the only component in
+// the app that did, for stages that never record) and its now-unreachable recorder-only handlers were
+// deleted; the single visible change inside a pinned handler is «رد شو»/«مرحلهٔ قبل» no longer asking a
+// recorder that is never recording whether it is recording. `restartListening` keeps its full flow.
+// 2026-12-02 (Arabic): the digest was left behind by 7b60314 (device-TTS policy), which routes both
+// speech modules through `lib/arabic/ttsText.ts`; only the Arabic narration handlers moved, and
+// `validate:arabic-speech` already pins that model. Rolled forward so this gate is green again.
 const handlerHashes = {
   'components/RussianLesson.tsx': '9f372da865e89d9ba09741ca041b5964509797cafd32bf9d962a87942ae62976',
   'components/TurkishLesson.tsx': '9579c019fdc5766b44d96906e33d89657153bddbf4d2881e28b6a952740b6c2f',
   'components/StarterLesson.tsx': '6477814c4a6c9e3922a8dabaffd8df3064c3b35c9a72109c4af07c9084e49481',
-  'components/EnglishLessonRoute.tsx': 'b5a5d735ac06d7e9abfb43d48b70dbe246775729b03e3c93547382f7abd97243',
-  'components/arabic/ArabicLessonScreen.tsx': 'e85544ddf2316dcf6e8e8c00f678f9b9a55ca687be73f975cb182d821427163d',
+  'components/EnglishLessonRoute.tsx': '5edfdc0033ab186dd58ea9022d5cf92395770c899c59260e414501efd7f5b60d',
+  'components/arabic/ArabicLessonScreen.tsx': '72413dbcddda0c1cb7820859209b91264a6f06f1f8e4366a8998dfae792fd361',
 };
 (async () => {
   const result = await esbuild.build({ stdin: { contents: `export {SENTENCE_LESSONS as en} from './lib/courseContent';export {RUSSIAN_LESSONS as ru} from './lib/languages/russian';export {TURKISH_LESSONS as tr} from './lib/languages/turkish';export {ARABIC_LESSONS as ar} from './lib/arabic/content';export {NEW_COURSES} from './lib/languages/newCourses';`, resolveDir: process.cwd() }, bundle: true, platform: 'node', format: 'cjs', write: false, plugins: [{ name: 'content-only', setup(build) {
@@ -47,10 +54,26 @@ const handlerHashes = {
       ts.forEachChild(node, visit);
     }
     visit(ast);
+    // Russian's vocabulary stage lives in its own component so the stage can be sentence-first; its
+    // microphone check is still the same SpeakCheck, so it counts towards the same three controls.
+    if (file === 'components/RussianLesson.tsx') {
+      const vocabularyAst = ts.createSourceFile(
+        'components/RussianKeyWordsStage.tsx',
+        fs.readFileSync('components/RussianKeyWordsStage.tsx', 'utf8'),
+        ts.ScriptTarget.Latest,
+        true,
+        ts.ScriptKind.TSX,
+      );
+      const countChecks = node => {
+        if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(vocabularyAst) === 'SpeakCheck') checks++;
+        ts.forEachChild(node, countChecks);
+      };
+      countChecks(vocabularyAst);
+    }
     // Only the assessment denominator inside `next` changed, not navigation/speech control flow.
     if (file === 'components/EnglishLessonRoute.tsx') handlers.next = handlers.next.replace('englishEvidenceFor(lesson).length', 'CORE_LESSON_EVIDENCE[lesson.id]?.length ?? 2');
-    // The Arabic A1 save stamps a content generation; navigation/speech logic is protected by the original hash.
-    if (file === 'components/arabic/ArabicLessonScreen.tsx') handlers.next = handlers.next.replace("        ...(isArabicA1Core(lesson.id) ? {sampleRevision:arabicA1SentenceRevision(lesson.id),checksRevision:ARABIC_A1_ASSESSMENT_REVISION} : {}),\n", '');
+    // The Arabic A1/A2 save stamps a content generation; navigation/speech logic is protected by the original hash.
+    if (file === 'components/arabic/ArabicLessonScreen.tsx') for (const key of Object.keys(handlers)) handlers[key] = handlers[key].replace(/^[ \t]*\.\.\.\(isArabic(?:A1|A2|B1|B2)Core\(lesson\.id\) \? \{sampleRevision:.*?\}[^\n]*\n/gm, '');
     // Allow exactly the requested removal of the 7.5s narrator-to-microphone race.
     // Keep the original hash protecting EVERY other handler, stage and control.
     assert.ok(!handlers.speakForTarget.includes('setTimeout(armMic,'));

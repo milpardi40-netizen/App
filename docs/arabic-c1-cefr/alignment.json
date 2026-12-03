@@ -1,0 +1,977 @@
+{
+  "revision": "ar-c1-gulf-iq-cefr-v1",
+  "generatedAt": "2026-12-02",
+  "alignmentType": "internal-alignment",
+  "certification": "none",
+  "descriptorBasis": "CEFR (2020) C1 illustrative descriptors and Companion Volume interaction/mediation/phonology/strategies scales; descriptor texts here are Persian paraphrases for curriculum design, not official quotes.",
+  "metricTool": "scripts/helpers/arabic-a1-cefr.cjs",
+  "claimFa": "این سند هم‌ترازی درونی برنامهٔ درسی C1 با توصیف‌گرهای CEFR است؛ گواهی، مدرک رسمی یا معادل آزمون نیست.",
+  "tracks": [
+    {
+      "id": "ar-c1-gulf",
+      "language": "ar",
+      "variety": "Emirati (Gulf) Arabic, Abu Dhabi/Dubai spoken register",
+      "level": "C1",
+      "contentRoot": "lib/arabic/c1.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 56,
+        "authoredChecks": 56,
+        "checksBySkill": {
+          "listening": 14,
+          "reading": 14,
+          "grammar": 14,
+          "writing": 14
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 220,
+        "avgSentenceTokens": 16.29,
+        "maxSentenceTokens": 23,
+        "targetExposureInSentences": 0.96,
+        "targetExposureInInput": 1.11,
+        "targetsNeverInSentences": 16,
+        "totalMinutes": 169
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-5",
+          "maxSentenceTokens": 23,
+          "noteFa": "فلسفه، جامعه، روان، اقتصاد و حقوق؛ جملهٔ چندبندی با پیوند استدلالی."
+        },
+        {
+          "band": "lessons 6-10",
+          "maxSentenceTokens": 23,
+          "noteFa": "سیاست، علم و هوش مصنوعی، رسانه، اقتصاد سبز و ادبیات؛ جمله تا ۲۳ واژه."
+        },
+        {
+          "band": "lessons 11-14",
+          "maxSentenceTokens": 23,
+          "noteFa": "دفاع دانشگاهی، مکاتبهٔ اجرایی، گرامر پیچیده و جمع‌بندی سطح."
+        }
+      ],
+      "coverage": {
+        "covered": 9,
+        "partial": 6,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.C1.1",
+          "area": "listening",
+          "descriptorFa": "فهم گفتار نسبتاً طولانی و پیچیده دربارهٔ موضوع انتزاعی و تشخیص موضع، پیش‌فرض و میزان قطعیت گوینده.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              6,
+              7,
+              14
+            ],
+            "lessonIds": [
+              "ar-c1-01-philosophy-epistemology-ethics",
+              "ar-c1-06-politics-geopolitics-international-relations",
+              "ar-c1-07-science-ai-digital-transformation",
+              "ar-c1-14-c1-integrated-four-skills-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.C1.2",
+          "area": "listening",
+          "descriptorFa": "دنبال کردن سخنرانی، مستند و بحث چندگوینده و جدا کردن نکتهٔ اصلی از جزئیات و از نظر شخصی گوینده.",
+          "status": "partial",
+          "noteFa": "متن‌های شنیداری authored و تک‌گوینده‌اند؛ بحث طبیعی چندنفره در دسترس نیست.",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              10,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "ar-c1-03-psychology-cognition-human-agency",
+              "ar-c1-10-literature-criticism-aesthetics",
+              "ar-c1-11-academic-research-defense-lecture",
+              "ar-c1-14-c1-integrated-four-skills-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.C1.1",
+          "area": "reading",
+          "descriptorFa": "خواندن متن‌های بلند و دشوار (مقاله، گزارش، متن ادبی) و تشخیص ساختار استدلال و رابطهٔ بخش‌ها.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              7,
+              10,
+              14
+            ],
+            "lessonIds": [
+              "ar-c1-02-sociology-culture-civilization-identity",
+              "ar-c1-07-science-ai-digital-transformation",
+              "ar-c1-10-literature-criticism-aesthetics",
+              "ar-c1-14-c1-integrated-four-skills-capstone"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.C1.2",
+          "area": "reading",
+          "descriptorFa": "فهم متن تخصصی و رسمی (حقوقی، اقتصادی، سیاسی) و تشخیص لحن، تعهد و مهلت.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              5,
+              6,
+              12
+            ],
+            "lessonIds": [
+              "ar-c1-04-macroeconomics-financial-systems-policy",
+              "ar-c1-05-public-law-jurisprudence-governance",
+              "ar-c1-06-politics-geopolitics-international-relations",
+              "ar-c1-12-executive-negotiation-formal-correspondence"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.C1.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "شرکت فعال در بحث یا مناظره و دفاع از موضع با استدلال، شاهد و پاسخ به نقد طرف مقابل.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              10,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "ar-c1-01-philosophy-epistemology-ethics",
+              "ar-c1-10-literature-criticism-aesthetics",
+              "ar-c1-11-academic-research-defense-lecture",
+              "ar-c1-14-c1-integrated-four-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar",
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.C1.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "مذاکره و تغییر لحن یا سطح صراحت بر اساس مخاطب، بدون از دست دادن موضع.",
+          "status": "partial",
+          "noteFa": "خواستهٔ تولید هست، اما شریک گفتار برای سنجش مذاکرهٔ واقعی وجود ندارد.",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              12
+            ],
+            "lessonIds": [
+              "ar-c1-04-macroeconomics-financial-systems-policy",
+              "ar-c1-12-executive-negotiation-formal-correspondence"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.C1.1",
+          "area": "spoken-production",
+          "descriptorFa": "ارائهٔ منظم و روشن دربارهٔ موضوع پیچیده با ساختار، مثال و نتیجه‌گیری مستدل.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              5,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "ar-c1-05-public-law-jurisprudence-governance",
+              "ar-c1-11-academic-research-defense-lecture",
+              "ar-c1-14-c1-integrated-four-skills-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.C1.2",
+          "area": "spoken-production",
+          "descriptorFa": "توضیح دقیق موضوع تخصصی و روشن کردن ابهام یا محدودیت آن برای شنوندهٔ غیرمتخصص.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              9,
+              13
+            ],
+            "lessonIds": [
+              "ar-c1-07-science-ai-digital-transformation",
+              "ar-c1-09-sustainability-ecology-strategic-management",
+              "ar-c1-13-grammar-c1-mastery-rhetoric-syntax"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.C1.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن متن تحلیلی یا گزارش با ساختار، شواهد، دیدگاه مخالف و نتیجه‌گیری.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              4,
+              5,
+              14
+            ],
+            "lessonIds": [
+              "ar-c1-02-sociology-culture-civilization-identity",
+              "ar-c1-04-macroeconomics-financial-systems-policy",
+              "ar-c1-05-public-law-jurisprudence-governance",
+              "ar-c1-14-c1-integrated-four-skills-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.C1.2",
+          "area": "written-production",
+          "descriptorFa": "نوشتن نامه یا مکاتبهٔ اجرایی با لحن مناسب، ارجاع دقیق و درخواست روشن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              12
+            ],
+            "lessonIds": [
+              "ar-c1-08-media-discourse-propaganda-critique",
+              "ar-c1-12-executive-negotiation-formal-correspondence"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.C1.1",
+          "area": "written-interaction",
+          "descriptorFa": "تبادل نوشتاری چندنوبتی با طرف مقابل و پیگیری درخواست تا رسیدن به پاسخ.",
+          "status": "partial",
+          "noteFa": "پاسخ authored هست، اما تبادل نوشتاری دوطرفه با همتا سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              13
+            ],
+            "lessonIds": [
+              "ar-c1-12-executive-negotiation-formal-correspondence",
+              "ar-c1-13-grammar-c1-mastery-rhetoric-syntax"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.C1.1",
+          "area": "mediation",
+          "descriptorFa": "خلاصه کردن متن یا بحث پیچیده برای شخص سوم و رساندن نکتهٔ اصلی به زبان روشن.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری سنجیده‌شده در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "teacher-led summary prompt"
+            ]
+          }
+        },
+        {
+          "id": "PHON.C1.1",
+          "area": "phonology",
+          "descriptorFa": "آهنگ، مکث و تکیهٔ تأکید در گفتار پیوسته به‌گونه‌ای که موضع و تردید گوینده روشن باشد.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "SOC.C1.1",
+          "area": "sociolinguistic",
+          "descriptorFa": "انتخاب آگاهانهٔ لحن رسمی، اداری، دانشگاهی یا محاوره‌ای بر اساس مخاطب و نگه داشتن آن.",
+          "status": "partial",
+          "noteFa": "تفاوت لحن آموزش داده می‌شود، اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              10,
+              12
+            ],
+            "lessonIds": [
+              "ar-c1-08-media-discourse-propaganda-critique",
+              "ar-c1-10-literature-criticism-aesthetics",
+              "ar-c1-12-executive-negotiation-formal-correspondence"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "LING.C1.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد ساختارهای پیچیده: جملهٔ چندبندی، مجهول، شرط خلاف واقع، ساخت‌های تأکیدی و پیوندهای استدلالی.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              11,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-c1-07-science-ai-digital-transformation",
+              "ar-c1-11-academic-research-defense-lecture",
+              "ar-c1-13-grammar-c1-mastery-rhetoric-syntax",
+              "ar-c1-14-c1-integrated-four-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "STRAT.C1.1",
+          "area": "strategies",
+          "descriptorFa": "تشخیص شکاف فهم، بازپرسیدن، بازگویی به زبان خود و ادامهٔ گفتار یا نوشتار بدون شکستن انسجام.",
+          "status": "partial",
+          "noteFa": "راهبردها آموزش داده می‌شوند، اما رفتار واقعی زبان‌آموز در گفتار آزاد سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              13,
+              14
+            ],
+            "lessonIds": [
+              "ar-c1-13-grammar-c1-mastery-rhetoric-syntax",
+              "ar-c1-14-c1-integrated-four-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "فلسفه، معرفت‌شناسی و اخلاق کاربردی",
+        "جامعه‌شناسی تحلیلی، هویت تمدنی و دگرگونی‌های ساختاری",
+        "روان‌شناسی عمیق، عاملیت انسانی و سازوکارهای شناختی",
+        "اقتصاد کلان، نظام‌های مالی و تحلیل سیاست‌های پولی",
+        "حقوق عمومی، اصول دادرسی و ضمانت‌های قانونی",
+        "سیاست، ژئوپلیتیک و پویایی روابط بین‌الملل",
+        "علوم نوین، هوش مصنوعی و دگرگونی زیست‌بوم دیجیتال",
+        "تحلیل گفتمان رسانه‌ای، کنایه و معانی ضمنی در اخبار",
+        "توسعهٔ پایدار، اقتصاد زیست‌محیطی و راهبرد سازمانی",
+        "ادبیات، نقد زیبایی‌شناختی و تفاوت سبک‌های نوشتاری",
+        "سخنرانی دانشگاهی، دفاع از پژوهش و نقد علمی محترمانه",
+        "مذاکرهٔ راهبردی، دفاع از تصمیم سازمانی و مکاتبات عالی",
+        "تثبیت دستور C1: نواسخ، قصر و حصر، تأکید لفظی/معنوی و بازنویسی سبکی",
+        "جمع‌بندی چهارمهارتی C1: مقالهٔ تحلیلی، مناظرهٔ عمیق و نتیجه‌گیری مستدل"
+      ]
+    },
+    {
+      "id": "iq-c1",
+      "language": "iq",
+      "variety": "Iraqi (Baghdadi) Arabic",
+      "level": "C1",
+      "contentRoot": "lib/iraqi/c1.ts",
+      "metrics": {
+        "lessons": 14,
+        "sentences": 112,
+        "sentencesPerLesson": 8,
+        "dialogueTurns": 56,
+        "authoredChecks": 56,
+        "checksBySkill": {
+          "listening": 14,
+          "reading": 14,
+          "grammar": 14,
+          "writing": 14
+        },
+        "independentSkillTasks": 28,
+        "independentSkillsByKind": {
+          "listening": 14,
+          "reading": 14
+        },
+        "productionPrompts": 14,
+        "vocabularyTargets": 309,
+        "avgSentenceTokens": 14.89,
+        "maxSentenceTokens": 19,
+        "targetExposureInSentences": 1.33,
+        "targetExposureInInput": 1.85,
+        "targetsNeverInSentences": 2,
+        "totalMinutes": 169
+      },
+      "sentenceCeilings": [
+        {
+          "band": "lessons 1-5",
+          "maxSentenceTokens": 19,
+          "noteFa": "فلسفه، جامعه، روان، اقتصاد و حقوق به لهجهٔ بغدادی با چ، بس، مو، بحيث."
+        },
+        {
+          "band": "lessons 6-10",
+          "maxSentenceTokens": 19,
+          "noteFa": "سیاست، إعلام، تكنولوجيا، بيئة وأدب؛ جملهٔ چندبندی تا ۱۹ واژه."
+        },
+        {
+          "band": "lessons 11-14",
+          "maxSentenceTokens": 19,
+          "noteFa": "مناقشة أكاديمية، مراسلات إدارية، گرامر و جمع‌بندی پایانی."
+        }
+      ],
+      "coverage": {
+        "covered": 9,
+        "partial": 6,
+        "out-of-scope": 1
+      },
+      "descriptors": [
+        {
+          "id": "L.C1.1",
+          "area": "listening",
+          "descriptorFa": "فهم گفتار نسبتاً طولانی و پیچیده دربارهٔ موضوع انتزاعی و تشخیص موضع، پیش‌فرض و میزان قطعیت گوینده.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              6,
+              7,
+              14
+            ],
+            "lessonIds": [
+              "iq-c1-01-philosophy-epistemology-najaf",
+              "iq-c1-06-geopolitics-iraq-region",
+              "iq-c1-07-science-ai-civilizational-challenges",
+              "iq-c1-14-c1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "L.C1.2",
+          "area": "listening",
+          "descriptorFa": "دنبال کردن سخنرانی، مستند و بحث چندگوینده و جدا کردن نکتهٔ اصلی از جزئیات و از نظر شخصی گوینده.",
+          "status": "partial",
+          "noteFa": "متن‌های شنیداری authored و تک‌گوینده‌اند؛ بحث طبیعی چندنفره در دسترس نیست.",
+          "evidence": {
+            "lessonOrders": [
+              3,
+              10,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "iq-c1-03-psychology-cognitive-behavior",
+              "iq-c1-10-modern-arabic-literature-iraqi-poetry",
+              "iq-c1-11-academic-defense-presentation",
+              "iq-c1-14-c1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "listening"
+            ],
+            "independentTasks": "listening",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.C1.1",
+          "area": "reading",
+          "descriptorFa": "خواندن متن‌های بلند و دشوار (مقاله، گزارش، متن ادبی) و تشخیص ساختار استدلال و رابطهٔ بخش‌ها.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              7,
+              10,
+              14
+            ],
+            "lessonIds": [
+              "iq-c1-02-sociology-social-structures-iraq",
+              "iq-c1-07-science-ai-civilizational-challenges",
+              "iq-c1-10-modern-arabic-literature-iraqi-poetry",
+              "iq-c1-14-c1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "R.C1.2",
+          "area": "reading",
+          "descriptorFa": "فهم متن تخصصی و رسمی (حقوقی، اقتصادی، سیاسی) و تشخیص لحن، تعهد و مهلت.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              5,
+              6,
+              12
+            ],
+            "lessonIds": [
+              "iq-c1-04-macroeconomics-oil-development",
+              "iq-c1-05-law-jurisprudence-legal-systems",
+              "iq-c1-06-geopolitics-iraq-region",
+              "iq-c1-12-executive-correspondence-leadership"
+            ],
+            "checkSkills": [
+              "reading"
+            ],
+            "independentTasks": "reading",
+            "production": false,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.C1.1",
+          "area": "spoken-interaction",
+          "descriptorFa": "شرکت فعال در بحث یا مناظره و دفاع از موضع با استدلال، شاهد و پاسخ به نقد طرف مقابل.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              1,
+              10,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "iq-c1-01-philosophy-epistemology-najaf",
+              "iq-c1-10-modern-arabic-literature-iraqi-poetry",
+              "iq-c1-11-academic-defense-presentation",
+              "iq-c1-14-c1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar",
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SI.C1.2",
+          "area": "spoken-interaction",
+          "descriptorFa": "مذاکره و تغییر لحن یا سطح صراحت بر اساس مخاطب، بدون از دست دادن موضع.",
+          "status": "partial",
+          "noteFa": "خواستهٔ تولید هست، اما شریک گفتار برای سنجش مذاکرهٔ واقعی وجود ندارد.",
+          "evidence": {
+            "lessonOrders": [
+              4,
+              12
+            ],
+            "lessonIds": [
+              "iq-c1-04-macroeconomics-oil-development",
+              "iq-c1-12-executive-correspondence-leadership"
+            ],
+            "checkSkills": [
+              "listening",
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.C1.1",
+          "area": "spoken-production",
+          "descriptorFa": "ارائهٔ منظم و روشن دربارهٔ موضوع پیچیده با ساختار، مثال و نتیجه‌گیری مستدل.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              5,
+              11,
+              14
+            ],
+            "lessonIds": [
+              "iq-c1-05-law-jurisprudence-legal-systems",
+              "iq-c1-11-academic-defense-presentation",
+              "iq-c1-14-c1-integrated-skills-capstone"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "SP.C1.2",
+          "area": "spoken-production",
+          "descriptorFa": "توضیح دقیق موضوع تخصصی و روشن کردن ابهام یا محدودیت آن برای شنوندهٔ غیرمتخصص.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              9,
+              13
+            ],
+            "lessonIds": [
+              "iq-c1-07-science-ai-civilizational-challenges",
+              "iq-c1-09-green-economy-energy-transition",
+              "iq-c1-13-grammar-c1-complex-structures"
+            ],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.C1.1",
+          "area": "written-production",
+          "descriptorFa": "نوشتن متن تحلیلی یا گزارش با ساختار، شواهد، دیدگاه مخالف و نتیجه‌گیری.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              2,
+              4,
+              5,
+              14
+            ],
+            "lessonIds": [
+              "iq-c1-02-sociology-social-structures-iraq",
+              "iq-c1-04-macroeconomics-oil-development",
+              "iq-c1-05-law-jurisprudence-legal-systems",
+              "iq-c1-14-c1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "W.C1.2",
+          "area": "written-production",
+          "descriptorFa": "نوشتن نامه یا مکاتبهٔ اجرایی با لحن مناسب، ارجاع دقیق و درخواست روشن.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              12
+            ],
+            "lessonIds": [
+              "iq-c1-08-media-discourse-analysis",
+              "iq-c1-12-executive-correspondence-leadership"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "WI.C1.1",
+          "area": "written-interaction",
+          "descriptorFa": "تبادل نوشتاری چندنوبتی با طرف مقابل و پیگیری درخواست تا رسیدن به پاسخ.",
+          "status": "partial",
+          "noteFa": "پاسخ authored هست، اما تبادل نوشتاری دوطرفه با همتا سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              12,
+              13
+            ],
+            "lessonIds": [
+              "iq-c1-12-executive-correspondence-leadership",
+              "iq-c1-13-grammar-c1-complex-structures"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "MED.C1.1",
+          "area": "mediation",
+          "descriptorFa": "خلاصه کردن متن یا بحث پیچیده برای شخص سوم و رساندن نکتهٔ اصلی به زبان روشن.",
+          "status": "out-of-scope",
+          "noteFa": "تکلیف میانجی‌گری سنجیده‌شده در این نسخه طراحی نشده است.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "teacher-led summary prompt"
+            ]
+          }
+        },
+        {
+          "id": "PHON.C1.1",
+          "area": "phonology",
+          "descriptorFa": "آهنگ، مکث و تکیهٔ تأکید در گفتار پیوسته به‌گونه‌ای که موضع و تردید گوینده روشن باشد.",
+          "status": "partial",
+          "noteFa": "آوانویسی و بازخورد گفتاری هست، اما سنجش آوایی مستقل انجام نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [],
+            "lessonIds": [],
+            "checkSkills": [],
+            "independentTasks": null,
+            "production": false,
+            "artifacts": [
+              "pronunciation field on every sentence",
+              "speaking checks"
+            ]
+          }
+        },
+        {
+          "id": "SOC.C1.1",
+          "area": "sociolinguistic",
+          "descriptorFa": "انتخاب آگاهانهٔ لحن رسمی، اداری، دانشگاهی یا محاوره‌ای بر اساس مخاطب و نگه داشتن آن.",
+          "status": "partial",
+          "noteFa": "تفاوت لحن آموزش داده می‌شود، اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+          "evidence": {
+            "lessonOrders": [
+              8,
+              10,
+              12
+            ],
+            "lessonIds": [
+              "iq-c1-08-media-discourse-analysis",
+              "iq-c1-10-modern-arabic-literature-iraqi-poetry",
+              "iq-c1-12-executive-correspondence-leadership"
+            ],
+            "checkSkills": [
+              "writing"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "LING.C1.1",
+          "area": "linguistic-range",
+          "descriptorFa": "کاربرد ساختارهای پیچیده: جملهٔ چندبندی، مجهول، شرط خلاف واقع، ساخت‌های تأکیدی و پیوندهای استدلالی.",
+          "status": "covered",
+          "evidence": {
+            "lessonOrders": [
+              7,
+              11,
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-c1-07-science-ai-civilizational-challenges",
+              "iq-c1-11-academic-defense-presentation",
+              "iq-c1-13-grammar-c1-complex-structures",
+              "iq-c1-14-c1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        },
+        {
+          "id": "STRAT.C1.1",
+          "area": "strategies",
+          "descriptorFa": "تشخیص شکاف فهم، بازپرسیدن، بازگویی به زبان خود و ادامهٔ گفتار یا نوشتار بدون شکستن انسجام.",
+          "status": "partial",
+          "noteFa": "راهبردها آموزش داده می‌شوند، اما رفتار واقعی زبان‌آموز در گفتار آزاد سنجیده نمی‌شود.",
+          "evidence": {
+            "lessonOrders": [
+              13,
+              14
+            ],
+            "lessonIds": [
+              "iq-c1-13-grammar-c1-complex-structures",
+              "iq-c1-14-c1-integrated-skills-capstone"
+            ],
+            "checkSkills": [
+              "grammar"
+            ],
+            "independentTasks": null,
+            "production": true,
+            "artifacts": []
+          }
+        }
+      ],
+      "lessonTitlesFa": [
+        "فلسفه و معرفت‌شناسی در سنت حوزهٔ نجف",
+        "جامعه‌شناسی عراق: قبیله، دولت و ملت",
+        "روان‌شناسی شناختی: مغز، سوگیری و تصمیم",
+        "اقتصاد کلان عراق: نفت، رانت و توسعه",
+        "نظام حقوقی عراق: فقه، قانون مدنی و دادرسی",
+        "ژئوپلیتیک عراق: میان ایران، ترکیه و خلیج",
+        "علم و هوش مصنوعی: پرسش‌های تمدنی",
+        "تحلیل گفتمان رسانه‌ای: کنایه و معنای ضمنی",
+        "اقتصاد سبز و گذار انرژی در عراق",
+        "ادبیات عرب مدرن و شعر عراقی",
+        "دفاع آکادمیک و ارائهٔ علمی",
+        "مکاتبات اجرایی و رهبری سازمانی",
+        "تثبیت دستور C1: ساختارهای پیچیده",
+        "جمع‌بندی C1: مناظره و نوشتار تحلیلی"
+      ]
+    }
+  ],
+  "sharedOpenGaps": [
+    {
+      "id": "GAP-RECYCLE",
+      "fa": "میانگین رویارویی هدف‌های واژگانی در جمله‌های هر مسیر پایین است؛ هدف‌های تازه یک‌بار دیده می‌شوند.",
+      "targetFa": "رساندن میانگین رویارویی در جمله‌ها به ۲٫۰ در بازبینی بعد، بدون افزودن جملهٔ تازه."
+    },
+    {
+      "id": "GAP-AUDIO",
+      "fa": "صوت انسانی ضبط‌شده برای هیچ‌کدام از دو مسیر وجود ندارد؛ شنیدن با TTS و آوانویسی تمرین می‌شود.",
+      "targetFa": "افزودن دست‌کم یک نمونهٔ صوتی انسانی برای هر درس."
+    },
+    {
+      "id": "GAP-DISCUSS",
+      "fa": "بحث چندگوینده و گفتار طبیعی برای توصیف‌گر «دنبال کردن بحث طولانی» ساخته نشده است.",
+      "targetFa": "افزودن دو فایل گفت‌وگوی چندنفره با پرسش استدلالی."
+    },
+    {
+      "id": "GAP-MED",
+      "fa": "میانجی‌گری (خلاصه کردن متن برای شخص سوم) طراحی و سنجیده نشده است.",
+      "targetFa": "افزودن یک تکلیف میانجی‌گری در درس ۱۴."
+    },
+    {
+      "id": "GAP-REGISTER",
+      "fa": "لحن رسمی/دوستانه آموزش داده می‌شود اما بازخورد خودکار برای انتخاب لحن وجود ندارد.",
+      "targetFa": "افزودن یک بررسی انتخاب لحن برای هر مسیر."
+    },
+    {
+      "id": "GAP-NEVER",
+      "fa": "شماری از هدف‌های واژگانی در هیچ جمله‌ای به کار نرفته‌اند و فقط در فهرست واژه دیده می‌شوند.",
+      "targetFa": "هر هدف واژگانی باید در دست‌کم یک جمله بیاید؛ بررسی خودکار افزوده شد."
+    }
+  ],
+  "trackNotes": [
+    {
+      "track": "ar-c1-gulf",
+      "fa": "درس‌های ۱ تا ۱۴ سطح C1 اماراتی متن، صحنه، بررسی، تکلیف مهارت و خواستهٔ تولید دارند: ۱۱۲ جمله، ۵۶ نوبت صحنه، ۵۶ بررسی متوازن و ۲۲۰ هدف واژگانی."
+    },
+    {
+      "track": "iq-c1",
+      "fa": "مسیر عراقی C1 از نو نوشته شد: میانگین ۱۴٫۸۹ واژه در جمله به‌جای ۵٫۵ پیشین؛ ۱۱۲ جمله، ۵۶ بررسی متوازن (۱۴ در هر مهارت)، ۲۸ تکلیف مهارت و ۳۰۹ هدف واژگانی."
+    }
+  ],
+  "closedGaps": [
+    {
+      "id": "CLOSED-CORE-IQ-C1",
+      "fa": "C1 عراقی از جمله‌های کوتاه و ساده‌تر از B2 به متن چندبندی هم‌تراز با C1 اماراتی بازنویسی شد."
+    },
+    {
+      "id": "CLOSED-CHECKS-IQ-C1",
+      "fa": "شمار بررسی‌های عراقی از ۵۶ نامتوازن به ۵۶ بررسی متوازن (۱۴ شنیداری، ۱۴ خواندن، ۱۴ گرامر، ۱۴ نوشتاری) رسید."
+    },
+    {
+      "id": "CLOSED-CEFR-C1",
+      "fa": "سطح C1 هیچ سند هم‌ترازی و هیچ دروازهٔ خودکار نداشت؛ اکنون alignment.json و دو اسکریپت بررسی دارد."
+    },
+    {
+      "id": "CLOSED-PRODUCTION-UI",
+      "fa": "مرحلهٔ تولید و اتاق گفت‌وگو در هر دو صفحهٔ درس، سطح C1 را از روی levelId تشخیص می‌دهند."
+    }
+  ]
+}

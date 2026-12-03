@@ -1,0 +1,441 @@
+{
+  "generatedFrom": "lib/iraqi/a2.ts (stable Iraqi A2 inventory)",
+  "lessons": [
+    {
+      "id": "iq-a2-01-lifestyle-habits-frequency",
+      "order": 1,
+      "title": "سبک زندگی، عادت‌ها و تکرار",
+      "sentenceIds": [
+        "iq-a2-01-s1",
+        "iq-a2-01-s2",
+        "iq-a2-01-s3",
+        "iq-a2-01-s4",
+        "iq-a2-01-s5",
+        "iq-a2-01-s6",
+        "iq-a2-01-s7",
+        "iq-a2-01-s8"
+      ],
+      "dialogueLength": 5,
+      "checks": [
+        {
+          "id": "iq-a2-01-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-01-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-01-c3",
+          "skill": "grammar"
+        },
+        {
+          "id": "iq-a2-01-c4",
+          "skill": "writing"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-02-past-experiences-storytelling",
+      "order": 2,
+      "title": "روایت تجربه‌ها و داستان‌گویی",
+      "sentenceIds": [
+        "iq-a2-02-s1",
+        "iq-a2-02-s2",
+        "iq-a2-02-s3",
+        "iq-a2-02-s4",
+        "iq-a2-02-s5",
+        "iq-a2-02-s6",
+        "iq-a2-02-s7",
+        "iq-a2-02-s8"
+      ],
+      "dialogueLength": 5,
+      "checks": [
+        {
+          "id": "iq-a2-02-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-02-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-02-c3",
+          "skill": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-03-future-plans-invitations",
+      "order": 3,
+      "title": "برنامه‌های آینده و دعوت",
+      "sentenceIds": [
+        "iq-a2-03-s1",
+        "iq-a2-03-s2",
+        "iq-a2-03-s3",
+        "iq-a2-03-s4",
+        "iq-a2-03-s5",
+        "iq-a2-03-s6",
+        "iq-a2-03-s7",
+        "iq-a2-03-s8"
+      ],
+      "dialogueLength": 5,
+      "checks": [
+        {
+          "id": "iq-a2-03-c1",
+          "skill": "grammar"
+        },
+        {
+          "id": "iq-a2-03-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-03-c3",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-03-c4",
+          "skill": "writing"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-04-travel-tourism-hotel",
+      "order": 4,
+      "title": "سفر و گردشگری؛ رزرو هتل",
+      "sentenceIds": [
+        "iq-a2-04-s1",
+        "iq-a2-04-s2",
+        "iq-a2-04-s3",
+        "iq-a2-04-s4",
+        "iq-a2-04-s5",
+        "iq-a2-04-s6",
+        "iq-a2-04-s7",
+        "iq-a2-04-s8"
+      ],
+      "dialogueLength": 5,
+      "checks": [
+        {
+          "id": "iq-a2-04-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-04-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-04-c3",
+          "skill": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-05-city-transport-directions-guidance",
+      "order": 5,
+      "title": "تردد در شهر؛ راهنمایی مسیر",
+      "sentenceIds": [
+        "iq-a2-05-s1",
+        "iq-a2-05-s2",
+        "iq-a2-05-s3",
+        "iq-a2-05-s4",
+        "iq-a2-05-s5",
+        "iq-a2-05-s6",
+        "iq-a2-05-s7",
+        "iq-a2-05-s8"
+      ],
+      "dialogueLength": 5,
+      "checks": [
+        {
+          "id": "iq-a2-05-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-05-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-05-c3",
+          "skill": "writing"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-06-health-doctor-symptoms",
+      "order": 6,
+      "title": "سلامت و پزشک؛ شرح علائم",
+      "sentenceIds": [
+        "iq-a2-06-s1",
+        "iq-a2-06-s2",
+        "iq-a2-06-s3",
+        "iq-a2-06-s4",
+        "iq-a2-06-s5",
+        "iq-a2-06-s6",
+        "iq-a2-06-s7",
+        "iq-a2-06-s8"
+      ],
+      "dialogueLength": 5,
+      "checks": [
+        {
+          "id": "iq-a2-06-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-06-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-06-c3",
+          "skill": "grammar"
+        },
+        {
+          "id": "iq-a2-06-c4",
+          "skill": "writing"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-07-work-office-teamwork",
+      "order": 7,
+      "title": "کار، محیط شغلی و وظایف روزانه",
+      "sentenceIds": [
+        "iq-a2-07-s1",
+        "iq-a2-07-s2",
+        "iq-a2-07-s3",
+        "iq-a2-07-s4",
+        "iq-a2-07-s5",
+        "iq-a2-07-s6",
+        "iq-a2-07-s7",
+        "iq-a2-07-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-a2-07-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-07-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-07-c3",
+          "skill": "writing"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-08-education-courses-enrollment",
+      "order": 8,
+      "title": "تحصیل، ثبت‌نام در دوره و مهارت‌ها",
+      "sentenceIds": [
+        "iq-a2-08-s1",
+        "iq-a2-08-s2",
+        "iq-a2-08-s3",
+        "iq-a2-08-s4",
+        "iq-a2-08-s5",
+        "iq-a2-08-s6",
+        "iq-a2-08-s7",
+        "iq-a2-08-s8"
+      ],
+      "dialogueLength": 5,
+      "checks": [
+        {
+          "id": "iq-a2-08-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-08-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-08-c3",
+          "skill": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-09-shopping-returns-services",
+      "order": 9,
+      "title": "خرید، تعویض کالا و خدمات",
+      "sentenceIds": [
+        "iq-a2-09-s1",
+        "iq-a2-09-s2",
+        "iq-a2-09-s3",
+        "iq-a2-09-s4",
+        "iq-a2-09-s5",
+        "iq-a2-09-s6",
+        "iq-a2-09-s7",
+        "iq-a2-09-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-a2-09-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-09-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-09-c3",
+          "skill": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-10-weather-nature-holidays",
+      "order": 10,
+      "title": "آب‌وهوا، طبیعت و تعطیلات",
+      "sentenceIds": [
+        "iq-a2-10-s1",
+        "iq-a2-10-s2",
+        "iq-a2-10-s3",
+        "iq-a2-10-s4",
+        "iq-a2-10-s5",
+        "iq-a2-10-s6",
+        "iq-a2-10-s7",
+        "iq-a2-10-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-a2-10-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-10-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-10-c3",
+          "skill": "writing"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-11-leisure-sports-social-events",
+      "order": 11,
+      "title": "سرگرمی، ورزش و روابط اجتماعی",
+      "sentenceIds": [
+        "iq-a2-11-s1",
+        "iq-a2-11-s2",
+        "iq-a2-11-s3",
+        "iq-a2-11-s4",
+        "iq-a2-11-s5",
+        "iq-a2-11-s6",
+        "iq-a2-11-s7",
+        "iq-a2-11-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-a2-11-c1",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-11-c2",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-11-c3",
+          "skill": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-12-technology-communication-messages",
+      "order": 12,
+      "title": "فناوری و ارتباطات؛ پیام و ایمیل",
+      "sentenceIds": [
+        "iq-a2-12-s1",
+        "iq-a2-12-s2",
+        "iq-a2-12-s3",
+        "iq-a2-12-s4",
+        "iq-a2-12-s5",
+        "iq-a2-12-s6",
+        "iq-a2-12-s7",
+        "iq-a2-12-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-a2-12-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-12-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-12-c3",
+          "skill": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-13-grammar-consolidation-tenses-connectors",
+      "order": 13,
+      "title": "تثبیت دستور A2",
+      "sentenceIds": [
+        "iq-a2-13-s1",
+        "iq-a2-13-s2",
+        "iq-a2-13-s3",
+        "iq-a2-13-s4",
+        "iq-a2-13-s5",
+        "iq-a2-13-s6",
+        "iq-a2-13-s7",
+        "iq-a2-13-s8"
+      ],
+      "dialogueLength": 4,
+      "checks": [
+        {
+          "id": "iq-a2-13-c1",
+          "skill": "grammar"
+        },
+        {
+          "id": "iq-a2-13-c2",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-13-c3",
+          "skill": "writing"
+        }
+      ]
+    },
+    {
+      "id": "iq-a2-14-a2-extended-conversations-capstone",
+      "order": 14,
+      "title": "جمع‌بندی A2",
+      "sentenceIds": [
+        "iq-a2-14-s1",
+        "iq-a2-14-s2",
+        "iq-a2-14-s3",
+        "iq-a2-14-s4",
+        "iq-a2-14-s5",
+        "iq-a2-14-s6",
+        "iq-a2-14-s7",
+        "iq-a2-14-s8"
+      ],
+      "dialogueLength": 6,
+      "checks": [
+        {
+          "id": "iq-a2-14-c1",
+          "skill": "reading"
+        },
+        {
+          "id": "iq-a2-14-c2",
+          "skill": "listening"
+        },
+        {
+          "id": "iq-a2-14-c3",
+          "skill": "grammar"
+        },
+        {
+          "id": "iq-a2-14-c4",
+          "skill": "writing"
+        }
+      ]
+    }
+  ]
+}

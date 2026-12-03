@@ -11,6 +11,7 @@ const bridge = read('components/ChatNotificationBridge.tsx');
 const notifications = read('lib/chatNotifications.ts');
 const adminPush = read('lib/adminPush.ts');
 const navigation = read('components/AppBottomNav.tsx');
+const navShell = read('components/LanguageBottomNav.tsx');
 const migration = read('supabase/migrations/202610140001_chat_push_notifications.sql');
 const outbox = read('supabase/migrations/202610180001_chat_push_outbox.sql');
 const setupSql = read('supabase/SETUP-CHAT-PUSH-ONCE.sql');
@@ -70,7 +71,7 @@ check(/onForegroundEvent/.test(bridge) && /incrementChatUnreadCount/.test(bridge
 check(/if \(!isSupabaseConfigured\(\)\) return/.test(bridge)
   && /Platform\.OS === 'web'/.test(bridge), 'Web keeps the in-app banner path while native badge and OS listeners stay guarded');
 check(/Platform\.OS !== 'web' && !Device\.isDevice/.test(notifications), 'Web starts Supabase Realtime without requiring a physical native device');
-check(/chatNotificationState/.test(navigation) && /item\.path === '\/conversations' && chatUnreadCount > 0/.test(navigation), 'conversation tab displays the unread counter');
+check(/LanguageBottomNav/.test(navigation) && /chatNotificationState/.test(navShell) && /item\.path === '\/conversations' && chatUnreadCount > 0/.test(navShell), 'conversation tab displays the unread counter');
 check(/requestPermissionsAsync/.test(notifications) && /PERMISSION_PROMPTED_KEY/.test(notifications)
   && /فقط یک‌بار/.test(notifications), 'notification permission is requested politely no more than once');
 check(/supabase functions deploy chat-push/.test(setupDoc)

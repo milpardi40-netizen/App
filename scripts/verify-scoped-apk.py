@@ -46,20 +46,66 @@ with zipfile.ZipFile(apk) as z:
             scan_count += 1
         if name.endswith(('.ttf','.otf')):
             font = audit.font_name(value)
-            fonts.append(font)
+            fonts.append((name, font))
             assert font.get('postscript') not in ['Inter-ExtraBold','Beiruti-Black'], font
     for lang, digest in arts.items():
         assert (digests[digest] > 0) == (lang in scope), f'Wrong language artwork payload: {lang}'
     assert scan_count == (236 if 'ru' in scope else 0), f'Wrong source scan count: {scan_count}'
     for digest in splash:
         assert digests[digest] == 1, f'Splash changed or duplicated: {digest} count={digests[digest]}'
-    assert len(fonts) == 8, f'Expected eight used font faces: {len(fonts)}'
+    # Only the app's own type families are allowed to reach the APK, and only the
+    # eight faces the layout loads. A native dependency may ship a UI font of its
+    # own (media3 / image-cropper do); that is a library asset, reported below,
+    # not a curriculum payload regression.
+    families = ('Inter', 'Beiruti', 'Vazirmatn', 'Lalezar')
+    expected_faces = {'Inter-Regular', 'Inter-SemiBold', 'Inter-Bold', 'Beiruti-Regular',
+                      'Beiruti-Medium', 'Beiruti-Bold', 'Vazirmatn-Medium', 'Vazirmatn-Bold'}
+    face_of = {ps for _, font in fonts for ps in [font.get('postscript') or '']}
+    app_faces = sorted(f for f in face_of if f and f.startswith(families))
+    library_fonts = sorted(f for f in face_of if f and f not in expected_faces)
+    app_entries = [font.get('postscript') or '' for _, font in fonts if (font.get('postscript') or '').startswith(families)]
+    assert len(app_entries) == 8, (
+        f'Expected eight app font faces, got {len(app_entries)}: {app_faces}'
+        f' (library fonts: {library_fonts})'
+    )
+    if set(app_faces) != expected_faces:
+        raise AssertionError(
+            'Wrong app font faces, unexpected=' + str(sorted(set(app_faces) - expected_faces))
+            + ' missing=' + str(sorted(expected_faces - set(app_faces)))
+        )
 # Native merged manifest: source configuration alone does not prove absence.
-sdk = Path(os.environ.get('ANDROID_HOME', os.environ.get('ANDROID_SDK_ROOT','/usr/local/lib/android/sdk')))
-aapt = sorted(sdk.glob('build-tools/*/aapt'))[-1]
-permissions = subprocess.check_output([str(aapt),'dump','permissions',str(apk)], text=True)
+sdk = Path(os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT') or '/usr/local/lib/android/sdk')
+
+
+def permission_dump():
+    """Read the merged manifest with whichever SDK tool the runner ships.
+
+    The image occasionally drops `aapt` from the newest build-tools, which used
+    to crash this gate with an opaque IndexError; try every known reader and
+    only fail when none of them is available.
+    """
+    errors = []
+    readers = (
+        ('build-tools/*/aapt', ('dump', 'permissions')),
+        ('build-tools/*/aapt2', ('dump', 'permissions')),
+        ('cmdline-tools/*/bin/apkanalyzer', ('manifest', 'permissions')),
+    )
+    for pattern, args in readers:
+        for tool in sorted(sdk.glob(pattern), reverse=True):
+            try:
+                return subprocess.check_output([str(tool), *args, str(apk)], text=True, stderr=subprocess.DEVNULL)
+            except Exception as exc:  # noqa: BLE001 - try the next reader
+                errors.append(f'{tool}: {exc}')
+    raise SystemExit(
+        f'cannot inspect the merged manifest under {sdk} '
+        '(tried build-tools/*/aapt, build-tools/*/aapt2, cmdline-tools/*/bin/apkanalyzer): '
+        + (' | '.join(errors[:3]) or 'none of them are installed')
+    )
+
+
+permissions = permission_dump()
 for permission in ['ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','ACCESS_BACKGROUND_LOCATION']:
     assert permission not in permissions, f'Location permission returned: {permission}'
 print(json.dumps({'apk':apk.name,'bytes':apk.stat().st_size,'scope':sorted(scope),'admin':admin,
-                  'compressedBundle':True,'fontFaces':len(fonts),'sourcePages':scan_count,
+                  'compressedBundle':True,'fontFaces':len(app_faces),'libraryFonts':library_fonts,'sourcePages':scan_count,
                   'originalSplashHashesRetainedOnce':5,'sixPayloadCategories':'PASS'}))
