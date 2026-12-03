@@ -33,7 +33,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-14
+    # macOS 14 is retired on GitHub-hosted runners; `macos-latest` tracks the supported image.
+    runs-on: macos-latest
     timeout-minutes: 90
     env:
       FLAVOUR: ${{ inputs.flavour || 'five' }}
