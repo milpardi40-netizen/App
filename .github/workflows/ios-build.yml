@@ -33,8 +33,10 @@ concurrency:
 
 jobs:
   build:
-    # macOS 14 is retired on GitHub-hosted runners; `macos-latest` tracks the supported image.
-    runs-on: macos-latest
+    # macOS 14 is retired. arm64 macOS runners are frequently over-subscribed on GitHub-hosted
+    # capacity ("job was not acquired by Runner … after multiple attempts"), so the Intel image is
+    # requested first; both ship Xcode 16 for Expo SDK 54.
+    runs-on: macos-15-intel
     timeout-minutes: 90
     env:
       FLAVOUR: ${{ inputs.flavour || 'five' }}
