@@ -129,7 +129,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          app=$(ls -d "$RUNNER_TEMP"/ios-build/Build/Products/Release-iphoneos/*.app | head -1)
+          # The archive products can sit under a different intermediate folder depending on the
+          # Xcode version, so locate the bundle instead of assuming one path.
+          find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 3 -name '*.app' -print || true
+          app=$(find "$RUNNER_TEMP/ios-build/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' -print -quit)
+          if [ -z "$app" ]; then app=$(find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 3 -name '*.app' -print -quit); fi
+          if [ -z "$app" ]; then echo "no .app produced by the build"; find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 3 -type d | head -40; exit 1; fi
           echo "app=$app"
           rm -rf "$RUNNER_TEMP/Payload" && mkdir -p "$RUNNER_TEMP/Payload"
           cp -R "$app" "$RUNNER_TEMP/Payload/"
