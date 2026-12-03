@@ -129,22 +129,20 @@ jobs:
         shell: bash
         run: |
           set -uo pipefail
-          # Xcode decides where Release products land (derived data vs ios/build), so search every
-          # plausible root instead of assuming one path.
+          # Annotations reach the API even when logs do not, so every failure states its cause there.
+          note() { echo "::error file=.github/workflows/ios-build.yml::$*"; }
           echo "--- derived data ---"
           ls -la "$RUNNER_TEMP/ios-build/Build/Products" 2>/dev/null || echo "(no Build/Products)"
           roots="$RUNNER_TEMP/ios-build ios/build $HOME/Library/Developer/Xcode/DerivedData"
           app=$(find $roots -maxdepth 9 -name '*.app' -path '*Release-iphoneos*' -print -quit 2>/dev/null || true)
+          [ -n "$app" ] || app=$(find $roots -maxdepth 9 -name '*.app' -print -quit 2>/dev/null || true)
           if [ -z "$app" ]; then
-            app=$(find $roots -maxdepth 9 -name '*.app' -print -quit 2>/dev/null || true)
-          fi
-          if [ -z "$app" ]; then
-            echo "no .app produced by the build — trees:"
-            find $roots -maxdepth 5 -type d 2>/dev/null | head -60
+            note "no .app found. products=[$(ls -la "$RUNNER_TEMP/ios-build/Build/Products" 2>&1 | tr '\n' ' ')] tree=[$(find $roots -maxdepth 5 -type d 2>/dev/null | head -25 | tr '\n' ' ')]"
             exit 1
           fi
           echo "app=$app"
           set -e
+          trap 'note "packaging failed: $BASH_COMMAND"' ERR
           rm -rf "$RUNNER_TEMP/Payload" && mkdir -p "$RUNNER_TEMP/Payload"
           cp -R "$app" "$RUNNER_TEMP/Payload/"
           name="${{ steps.meta.outputs.name }}-ios-${{ steps.meta.outputs.code }}-unsigned.ipa"
@@ -153,6 +151,7 @@ jobs:
           shasum -a 256 "$name" | awk '{print $1}' > "$name.sha256"
           echo "ipa=$name" >> "$GITHUB_OUTPUT"
           ls -lh "$name" "$name.sha256"
+          echo "::notice::packaged $name"
 
       - name: Upload the IPA artifact
         uses: actions/upload-artifact@v4
