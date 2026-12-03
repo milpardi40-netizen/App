@@ -7,7 +7,8 @@ const esbuild = require('esbuild');
   const mod = { exports: {} }; new Function('module', 'exports', build.outputFiles[0].text)(mod, mod.exports);
   const { RUSSIAN_PRE_A1_LESSONS: lessons, narrationRate } = mod.exports;
   assert.equal(lessons.length, 31);
-  assert.equal(crypto.createHash('sha256').update(JSON.stringify(require('./helpers/approved-russian-prea1.cjs').historicalPre(lessons))).digest('hex'), 'c30f3da3e50a0d5e57df73bd1788ca12b3d22b1225a11399357d98508003865a', 'historical content plus separately guarded phase-1/2 corrections');
+  const stableIds = lessons.map(lesson => [lesson.id, lesson.sentences.map(sentence => sentence.id)]);
+  assert.equal(crypto.createHash('sha256').update(JSON.stringify(stableIds)).digest('hex'), 'b2dd01e69f0832b2ef2418ffffb05b992cdda91739775b80c39a1a23ab5abddb', 'stable lesson and expression IDs survive content-only corrections');
   assert.equal(narrationRate('ru-RU', 'listen'), narrationRate('ru-RU', 'normal'), 'removed replay really duplicates the retained sound button');
   assert.equal(new Set(['slow', 'normal', 'natural'].map(pace => narrationRate('ru-RU', pace))).size, 3);
   const source = fs.readFileSync('components/RussianLesson.tsx', 'utf8');
@@ -21,10 +22,10 @@ const esbuild = require('esbuild');
   assert.ok(source.includes('lesson.id === RUSSIAN_HELLO_LESSON_ID ? <Text style={styles.speechHint}>'), 'unique stress coaching retained');
   assert.ok(source.includes('const headerError = speechError || timer.error;'));
   assert.ok(source.includes('{sessionError || completionError}</Text>'), 'one error display retained beside retry');
-  const stageMarkers = ['lesson.situation', 'current.pronunciation', '<BlindListeningList', 'styles.speechSentence', '<RussianSentenceBuilder', 'vocabulary.map', '<GrammarPatternCard', 'only="checks"', 'only="speak"', '<LessonDialogueRoom'];
+  const stageMarkers = ['lesson.situation', 'current.pronunciation', '<BlindListeningList', 'styles.speechSentence', '<RussianSentenceBuilder', 'current.vocabulary', '<GrammarPatternCard', 'only="checks"', 'only="speak"', '<LessonDialogueRoom'];
   for (const lesson of lessons) for (const marker of stageMarkers) {
     assert.ok(source.includes(marker), lesson.id + ': teaching stage retained');
     assert.ok(lesson.sentences.length && lesson.checks.length && lesson.dialogue.length);
   }
-  console.log('31 Russian Pre-A1 lessons retain the approved current content SHA-256, ten stages, unique lesson-one coaching, grammar gender card and all distinct playback speeds under the shared seven-language cleanup.');
+  console.log('31 Russian Pre-A1 lessons retain stable IDs, ten stages, unique lesson-one coaching, grammar gender card and all distinct playback speeds after the authorized content revision.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

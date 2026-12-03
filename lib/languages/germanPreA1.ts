@@ -9,12 +9,12 @@ import type { StarterLesson } from './newCourses';
  * engine plays as sentence lessons, and the same greeting or object was taught twice. Reading the
  * level felt like several courses interleaved.
  *
- * The twenty-one lessons below replace that band with one sequence: contact → name → short answers →
- * politeness → numbers → objects → states → possession → needs → family → possessive articles →
- * description → colours → classroom → origin → home → asking where → café → clock → week → review.
- * Every lesson is a real sentence lesson: eight complete sentences, four alternating dialogue turns,
- * and three checks. Each check asks about one sentence of that lesson in Persian and offers four
- * sentences of that same lesson, so nothing outside the lesson can appear as an option.
+ * The twenty-one lessons keep their published lesson and sentence IDs. Lessons 6–21 use the existing
+ * word/chunk units where appropriate: independent vocabulary comes first, and any fixed phrase examples
+ * are grouped separately in the same stable lesson shell. Every base lesson retains eight slots; the
+ * pre-existing supplemental balance IDs remain in their original positions for progress compatibility.
+ * The European practical overlay still creates dialogue turns for every lesson, so mixed/word lists stay
+ * in that published shell rather than being falsely tagged with a lesson-level mode that implies no dialogue.
  *
  * The lesson ids (`de-pre-1` … `de-pre-21`) and the sentence ids (`de-preN-sM`) are the ones the
  * level already published, so saved completion, the current lesson, review cards and the A1 bridge
@@ -73,6 +73,23 @@ function lesson(
       explanationFa,
     })),
   };
+}
+
+function wordOrChunkLesson(
+  number: number,
+  meta: Meta,
+  rows: readonly Row[],
+  dialogue: readonly [number, number, number, number] = [0, 1, 2, 3],
+): StarterLesson {
+  const targets = [0, 3, 6] as const;
+  const choiceSets = [[1, 2, 3, 4], [4, 5, 6, 7], [7, 8, 1, 2]] as const;
+  const checks: [Check, Check, Check] = targets.map((target, index) => [
+    `«${rows[target][1]}» به آلمانی کدام واژه یا عبارت است؟`,
+    choiceSets[index],
+    0,
+    `${rows[target][0]} یعنی ${rows[target][1]}.`,
+  ]) as unknown as [Check, Check, Check];
+  return lesson(number, meta, rows, dialogue, checks);
 }
 
 export const GERMAN_PRE_A1: readonly StarterLesson[] = [
@@ -211,435 +228,326 @@ export const GERMAN_PRE_A1: readonly StarterLesson[] = [
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     6,
     {
-      title: 'این چیست؟',
-      subtitle: 'اشیا و واژه‌های کلاس',
-      situation: 'به اشیای روی میز اشاره می‌کنید و نامشان را می‌پرسید.',
-      teachingFa:
-        '«Was ist das hier?» پرسش «این چیست؟» است و پاسخ با «Das ist ein …» می‌آید. اسم‌های آلمانی با حرف بزرگ نوشته می‌شوند و جنس خودشان را دارند: der Tisch، die Tasche، das Handy.',
+      title: 'اشیای روزمره',
+      subtitle: 'اسم‌های مستقل',
+      situation: 'چند نام مستقل برای وسایل معمولی را می‌شنوید و با معنی فارسی آن‌ها آشنا می‌شوید.',
+      teachingFa: 'هر ردیف یک نام مستقل و معنی فارسی آن است؛ واژه‌ها را جداگانه یاد بگیرید.',
     },
     [
-      r('Was ist das hier?', 'این چیست؟', 'واس ایست داس هیر', 'Was', 'چه'),
-      r('Das ist ein Tisch aus Holz.', 'این یک میز چوبی است.', 'داس ایست آین تیش آوس هولتس', 'Tisch', 'میز'),
-      r('Ist das ein Handy?', 'این یک گوشی است؟', 'ایست داس آین هندی', 'Handy', 'گوشی'),
-      r('Nein, das ist ein Telefon.', 'نه، این یک تلفن است.', 'ناین، داس ایست آین تِلِفون', 'Telefon', 'تلفن'),
-      r('Das ist keine Tasche, das ist ein Koffer.', 'این کیف دستی نیست، این یک چمدان است.', 'داس ایست کاینِه تاشِه، داس ایست آین کوفِر', 'Koffer', 'چمدان'),
-      r('Wie heißt das auf Deutsch?', 'این به آلمانی چه می‌شود؟', 'وی هایست داس آوف دویچ', 'Deutsch', 'زبان آلمانی'),
-      r('Das ist ein Schlüssel.', 'این یک کلید است.', 'داس ایست آین شلوسِل', 'Schlüssel', 'کلید'),
-      r('Der Stuhl ist aus Metall.', 'صندلی از فلز است.', 'دِر شتول ایست آوس مِتال', 'Stuhl', 'صندلی'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله نام آلمانی یک چیز را می‌پرسد؟', [6, 1, 7, 8], 0, 'Wie heißt das auf Deutsch? یعنی این به آلمانی چه می‌شود؟'],
-      ['کدام جمله می‌گوید «این کیف دستی نیست، این یک چمدان است»؟', [5, 2, 4, 3], 0, 'keine Tasche یعنی کیف دستی نیست؛ Koffer یعنی چمدان.'],
-      ['کدام جمله می‌گوید صندلی از فلز است؟', [8, 2, 7, 6], 0, 'Stuhl یعنی صندلی و Metall یعنی فلز.'],
+      r('Tisch', 'میز', 'تیش', 'Tisch', 'میز'),
+      r('Tasche', 'کیف', 'تاشِه', 'Tasche', 'کیف'),
+      r('Handy', 'گوشی همراه', 'هَندی', 'Handy', 'گوشی همراه'),
+      r('Telefon', 'تلفن', 'تِلِفون', 'Telefon', 'تلفن'),
+      r('Koffer', 'چمدان', 'کُفِر', 'Koffer', 'چمدان'),
+      r('Schlüssel', 'کلید', 'شلوسِل', 'Schlüssel', 'کلید'),
+      r('Stuhl', 'صندلی', 'شتول', 'Stuhl', 'صندلی'),
+      r('Lampe', 'چراغ', 'لامپِه', 'Lampe', 'چراغ'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     7,
     {
-      title: 'من هستم؛ حالت من',
-      subtitle: 'خبر دادن از خود',
-      situation: 'می‌گویید خسته‌اید یا بیمار نیستید، و از حال مخاطب می‌پرسید.',
-      teachingFa:
-        'با «Ich bin» هم هویت و هم حالت را می‌گویید: Ich bin Studentin، Ich bin müde. برای منفی‌کردن همان جمله کافی است nicht پیش از صفت بیاید: Ich bin nicht krank.',
+      title: 'حالت و احساس',
+      subtitle: 'صفت‌های ساده',
+      situation: 'واژه‌های ساده‌ای برای چند حالت و احساس را جداگانه می‌آموزید.',
+      teachingFa: 'این‌ها صفت‌های مستقل‌اند؛ فقط خود واژه و معنی آن را مرور کنید.',
     },
     [
-      r('Ich bin heute sehr müde.', 'من امروز خیلی خسته‌ام.', 'ایش بین هویتِه زِر میودِه', 'müde', 'خسته'),
-      r('Fühlst du dich krank?', 'احساس می‌کنی بیمار هستی؟', 'فولست دو میش کرانک', 'krank', 'بیمار'),
-      r('Nein, ich bin nicht krank.', 'نه، من بیمار نیستم.', 'ناین، ایش بین نیشت کرانک', 'nicht', 'نه؛ منفی‌ساز'),
-      r('Dann geh heute früh ins Bett.', 'پس امروز زود بخواب.', 'دان گِه هویتِه فریو اینس بِت', 'früh', 'زود'),
-      r('Ich bin den ganzen Tag im Büro.', 'من تمام روز در دفتر هستم.', 'ایش بین دِن گانتسِن تاک ایم بورو', 'Büro', 'دفتر'),
-      r('Ich bin heute Abend zu Hause.', 'من امروز عصر در خانه هستم.', 'ایش بین هویتِه آبِنت تسو هاوزِه', 'Hause', 'خانه'),
-      r('Ich bin sehr froh.', 'من خیلی خوشحالم.', 'ایش بین زِر فرو', 'froh', 'خوشحال'),
-      r('Wir sind heute zusammen hier.', 'ما امروز با هم اینجاییم.', 'ویر زینت هویتِه تسوزامِن هیر', 'zusammen', 'با هم'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله می‌گوید «من خسته‌ام»؟', [1, 7, 5, 2], 0, 'müde یعنی خسته؛ froh یعنی خوشحال.'],
-      ['کدام جمله می‌پرسد «احساس می‌کنی بیمار هستی؟»', [2, 1, 3, 6], 0, 'krank یعنی بیمار و fühlst dich یعنی احساس می‌کنی.'],
-      ['کدام جمله می‌گوید «امروز عصر در خانه هستم»؟', [6, 5, 8, 4], 0, 'zu Hause یعنی در خانه و heute Abend یعنی امروز عصر.'],
+      r('müde', 'خسته', 'مودِه', 'müde', 'خسته'),
+      r('krank', 'بیمار', 'کرانک', 'krank', 'بیمار'),
+      r('froh', 'خوشحال', 'فرو', 'froh', 'خوشحال'),
+      r('ruhig', 'آرام', 'روهیگ', 'ruhig', 'آرام'),
+      r('traurig', 'غمگین', 'تراوریگ', 'traurig', 'غمگین'),
+      r('fit', 'سرحال', 'فیت', 'fit', 'سرحال'),
+      r('hungrig', 'گرسنه', 'هونگریگ', 'hungrig', 'گرسنه'),
+      r('durstig', 'تشنه', 'دورستیگ', 'durstig', 'تشنه'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     8,
     {
-      title: 'داشتن',
-      subtitle: 'چیزهایی که دارم',
-      situation: 'می‌گویید چه دارید و چه ندارید: وقت، پرسش، پول یا اتاق.',
-      teachingFa:
-        '«Ich habe …» یعنی دارم و «Ich habe kein …» یعنی ندارم. پیش از اسم خنثی مثل Geld یا Zimmer «kein» می‌آید و پیش از اسم مذکر «keinen»: Ich habe keinen Stift.',
+      title: 'وسایل و چیزهای روزمره',
+      subtitle: 'واژه‌های کاربردی',
+      situation: 'چند واژهٔ پایه برای چیزهای روزمره را به‌صورت مستقل یاد می‌گیرید.',
+      teachingFa: 'این درس فهرستی از واژه‌های مستقل است؛ هر واژه را با معنی فارسی‌اش جفت کنید.',
     },
     [
-      r('Hast du heute Zeit für mich?', 'امروز برای من وقت داری؟', 'هاست دو هویتِه تسایت فیور میش', 'Zeit', 'وقت'),
-      r('Ja, ich habe jetzt Zeit.', 'بله، الان وقت دارم.', 'یا، ایش هابِه یِتست تسایت', 'jetzt', 'الان'),
-      r('Ich habe eine Frage zum Kurs.', 'یک پرسش دربارهٔ دوره دارم.', 'ایش هابِه آینِه فراگِه تسوم کورس', 'Frage', 'پرسش'),
-      r('Natürlich, frag mich einfach.', 'البته، فقط از من بپرس.', 'ناتورلیش، فراک میش آینفاخ', 'frag', 'بپرس'),
-      r('Ich habe kein Geld dabei.', 'من پول همراهم ندارم.', 'ایش هابِه کاین گِلت دابای', 'Geld', 'پول'),
-      r('Haben Sie noch ein Zimmer frei?', 'اتاق آزاد هم دارید؟', 'هابِن زی نوخ آین تسیمِر فرای', 'Zimmer', 'اتاق'),
-      r('Wir haben heute Unterricht.', 'ما امروز کلاس داریم.', 'ویر هابِن هویتِه اونتریشت', 'Unterricht', 'کلاس'),
-      r('Ich habe einen Hund zu Hause.', 'من در خانه یک سگ دارم.', 'ایش هابِه آینِن هوند تسو هاوزِه', 'Hund', 'سگ'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله یعنی «الان وقت دارم»؟', [2, 1, 7, 4], 0, 'jetzt یعنی الان و Zeit یعنی وقت.'],
-      ['کدام جمله اتاق آزاد می‌خواهد؟', [6, 7, 5, 8], 0, 'Zimmer یعنی اتاق و frei یعنی آزاد.'],
-      ['کدام جمله یعنی «پول همراهم ندارم»؟', [5, 8, 3, 2], 0, 'kein Geld یعنی هیچ پولی؛ dabei یعنی همراه.'],
+      r('Zeit', 'وقت', 'تسایت', 'Zeit', 'وقت'),
+      r('Geld', 'پول', 'گِلت', 'Geld', 'پول'),
+      r('Frage', 'پرسش', 'فراگِه', 'Frage', 'پرسش'),
+      r('Zimmer', 'اتاق', 'تسیمِر', 'Zimmer', 'اتاق'),
+      r('Buch', 'کتاب', 'بوخ', 'Buch', 'کتاب'),
+      r('Uhr', 'ساعت', 'اور', 'Uhr', 'ساعت'),
+      r('Stift', 'خودکار', 'شتفت', 'Stift', 'خودکار'),
+      r('Wasser', 'آب', 'واسِر', 'Wasser', 'آب'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     9,
     {
-      title: 'نیاز داشتن',
-      subtitle: 'درخواست کمک و بلیت',
-      situation: 'در ایستگاه یا کلاس می‌گویید به چه چیزی نیاز دارید و چه چیزی لازم ندارید.',
-      teachingFa:
-        '«Ich brauche …» یعنی نیاز دارم. «nur» یعنی فقط و «nicht» جمله را منفی می‌کند: Das brauche ich nicht. «der nächste Zug» یعنی قطار بعدی.',
+      title: 'کمک و رفت‌وآمد',
+      subtitle: 'واژه‌های ضروری',
+      situation: 'نام چند چیز و مکان کاربردی را در رفت‌وآمد و درخواست کمک می‌آموزید.',
+      teachingFa: 'هر مورد یک واژهٔ مستقل است؛ این درس صرف فعل یا ساختن عبارت با مصدر ندارد.',
     },
     [
-      r('Ich brauche Hilfe beim Umzug.', 'برای اسباب‌کشی کمک لازم دارم.', 'ایش براوخِه هیلْفِه بایم اومتسوگ', 'Umzug', 'اسباب‌کشی'),
-      r('Ja, ich brauche Hilfe mit dem Formular.', 'بله، برای فرم کمک لازم دارم.', 'یا، ایش براوخِه هیلْفِه میت دِم فورمو‌لار', 'Formular', 'فرم'),
-      r('Ich brauche eine Fahrkarte nach Bonn.', 'من بلیتی به بن لازم دارم.', 'ایش براوخِه آینِه فارکارتِه ناخ بُن', 'Fahrkarte', 'بلیت'),
-      r('Wann fährt der nächste Zug?', 'قطار بعدی چه زمانی حرکت می‌کند؟', 'وان فِرت دِر نِکستِه تسوگ', 'nächste', 'بعدی'),
-      r('Ich brauche nur ein Taxi.', 'من فقط تاکسی لازم دارم.', 'ایش براوخِه نور آین تاکسی', 'nur', 'فقط'),
-      r('Das brauche ich nicht.', 'به آن نیاز ندارم.', 'داس براوخِه ایش نیشت', 'nicht', 'نه؛ منفی‌ساز'),
-      r('Wir brauchen noch zwei Stühle.', 'ما هنوز دو صندلی لازم داریم.', 'ویر براوخِن نوخ تسوای شتولِه', 'noch', 'هنوز'),
-      r('Hier haben wir alles, was wir brauchen.', 'اینجا هر چیزی که لازم داریم هست.', 'هیر هابِن ویر آلِس، واس ویر براوخِن', 'alles', 'همه‌چیز'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله یعنی «بلیتی به بن لازم دارم»؟', [3, 5, 7, 2], 0, 'Fahrkarte یعنی بلیت و nach Bonn یعنی به بن.'],
-      ['کدام جمله می‌گوید برای اسباب‌کشی کمک لازم دارد؟', [1, 2, 7, 8], 0, 'Umzug یعنی اسباب‌کشی و brauche Hilfe یعنی کمک لازم دارم.'],
-      ['کدام جمله نیاز را رد می‌کند؟', [6, 5, 7, 1], 0, 'nicht در پایان جمله آن را منفی می‌کند: به آن نیاز ندارم.'],
+      r('Hilfe', 'کمک', 'هِلفِه', 'Hilfe', 'کمک'),
+      r('Formular', 'فرم', 'فورمولار', 'Formular', 'فرم'),
+      r('Fahrkarte', 'بلیت', 'فارکارتِه', 'Fahrkarte', 'بلیت'),
+      r('Zug', 'قطار', 'تسوگ', 'Zug', 'قطار'),
+      r('Taxi', 'تاکسی', 'تاکسی', 'Taxi', 'تاکسی'),
+      r('Bahnhof', 'ایستگاه قطار', 'بانهوف', 'Bahnhof', 'ایستگاه قطار'),
+      r('Arzt', 'پزشک', 'آرتست', 'Arzt', 'پزشک'),
+      r('Gepäck', 'بار و وسایل سفر', 'گِپِک', 'Gepäck', 'بار و وسایل سفر'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     10,
     {
       title: 'خانوادهٔ من',
-      subtitle: 'افراد نزدیک',
-      situation: 'عکس خانواده را نشان می‌دهید و هر نفر را با یک جمله معرفی می‌کنید.',
-      teachingFa:
-        'اعضای خانواده را با یک جملهٔ کوتاه معرفی کنید: Meine Mutter heißt Zohre. برای «با ما زندگی می‌کند» می‌گوییم wohnt bei uns.',
+      subtitle: 'نام افراد نزدیک',
+      situation: 'نام اعضای خانواده را مستقل از جمله‌های معرفی تمرین می‌کنید.',
+      teachingFa: 'این درس فقط اسم‌های مستقل اعضای خانواده را مرور می‌کند؛ هر مورد را با معنی‌اش بشناسید.',
     },
     [
-      r('Meine Mutter heißt Zohre.', 'مادر من زهره نام دارد.', 'ماینِه موتِر هایست زُهرِه', 'Mutter', 'مادر'),
-      r('Mein Vater arbeitet in Bonn.', 'پدر من در بن کار می‌کند.', 'ماین فاتِر آربایتِت این بُن', 'Vater', 'پدر'),
-      r('Ich habe zwei Brüder.', 'من دو برادر دارم.', 'ایش هابِه تسوای برودِر', 'Brüder', 'برادرها'),
-      r('Meine Schwester studiert in Bonn.', 'خواهر من در بن درس می‌خواند.', 'ماینِه شوِستِر شتودیرت این بُن', 'Schwester', 'خواهر'),
-      r('Meine Familie ist klein.', 'خانوادهٔ من کوچک است.', 'ماینِه فامیلیِه ایست کلاین', 'Familie', 'خانواده'),
-      r('Mein Sohn ist sechs Jahre alt.', 'پسر من شش سال دارد.', 'ماین زون ایست زکس یارِه آلت', 'Sohn', 'پسر'),
-      r('Meine Tochter geht zur Schule.', 'دختر من به مدرسه می‌رود.', 'ماینِه تُختِر گِت تسور شولِه', 'Tochter', 'دختر'),
-      r('Meine Großmutter wohnt bei uns.', 'مادربزرگ من با ما زندگی می‌کند.', 'ماینِه گروسموتِر وونت بای اونس', 'Großmutter', 'مادربزرگ'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله مادر را معرفی می‌کند؟', [1, 4, 5, 6], 0, 'Mutter یعنی مادر و heißt یعنی نام دارد.'],
-      ['کدام جمله می‌گوید پدرم در بن کار می‌کند؟', [2, 4, 5, 8], 0, 'Vater یعنی پدر و arbeitet یعنی کار می‌کند.'],
-      ['کدام جمله می‌گوید مادربزرگ با ما زندگی می‌کند؟', [8, 7, 3, 5], 0, 'Großmutter یعنی مادربزرگ و bei uns یعنی با ما.'],
+      r('Mutter', 'مادر', 'موتِر', 'Mutter', 'مادر'),
+      r('Vater', 'پدر', 'فاتِر', 'Vater', 'پدر'),
+      r('Bruder', 'برادر', 'برودِر', 'Bruder', 'برادر'),
+      r('Schwester', 'خواهر', 'شوِستِر', 'Schwester', 'خواهر'),
+      r('Eltern', 'والدین', 'اِلترن', 'Eltern', 'والدین'),
+      r('Kind', 'کودک', 'کیند', 'Kind', 'کودک'),
+      r('Sohn', 'پسر', 'زون', 'Sohn', 'پسر'),
+      r('Tochter', 'دختر', 'تُختِر', 'Tochter', 'دختر'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     11,
     {
-      title: 'مال من، مال تو',
-      subtitle: 'mein و meine',
-      situation: 'وسایل خودتان و دیگران را با مالکیت مشخص می‌کنید و وسیلهٔ گم‌شده را می‌جویید.',
-      teachingFa:
-        'پیش از اسم مذکر یا خنثی «mein» و پیش از اسم مؤنث «meine» می‌آید: mein Rucksack، meine Brille. برای «مال تو» dein/deine و برای «مال او» sein/ihr است.',
+      title: 'خوراکی‌ها و نوشیدنی‌ها',
+      subtitle: 'واژه‌های پایه',
+      situation: 'نام چند خوراکی و نوشیدنی رایج را جداگانه می‌آموزید.',
+      teachingFa: 'این جایگاه با واژه‌های مستقل و مفید برای مبتدی جایگزین شده است؛ جمله یا دستور مالکیت در آن آموزش داده نمی‌شود.',
     },
     [
-      r('Das ist mein Rucksack.', 'این کوله‌پشتی من است.', 'داس ایست ماین روکساک', 'Rucksack', 'کوله‌پشتی'),
-      r('Wo ist meine Brille?', 'عینک من کجاست؟', 'وو ایست ماینِه بریلِه', 'Brille', 'عینک'),
-      r('Ist das dein Handy?', 'این گوشی تو است؟', 'ایست داس داین هندی', 'dein', 'مال تو'),
-      r('Nein, das ist ihr Handy.', 'نه، این گوشی او است.', 'ناین، داس ایست ایر هندی', 'ihr', 'مال او'),
-      r('Meine Schuhe sind neu.', 'کفش‌های من نو هستند.', 'ماینِه شووِه زینت نوی', 'Schuhe', 'کفش‌ها'),
-      r('Sein Auto ist alt.', 'ماشین او کهنه است.', 'زاین آوتو ایست آلت', 'sein', 'مال او (مرد)'),
-      r('Unser Haus ist nicht groß.', 'خانهٔ ما بزرگ نیست.', 'اونزِر هاوس ایست نیشت گروس', 'unser', 'مال ما'),
-      r('Eure Tasche steht dort.', 'کیف شما آنجاست.', 'اویرِه تاشِه شتِت دورت', 'eure', 'مال شما'),
-    ],
-    [0, 2, 3, 1],
-    [
-      ['کدام جمله مالکیت «مال تو» را می‌پرسد؟', [3, 1, 4, 8], 0, 'dein مال تو است؛ ihr مال او.'],
-      ['کدام جمله می‌گوید کفش‌های من نو هستند؟', [5, 2, 6, 7], 0, 'Schuhe یعنی کفش‌ها و neu یعنی نو.'],
-      ['کدام جمله می‌گوید خانهٔ ما بزرگ نیست؟', [7, 6, 8, 1], 0, 'unser یعنی مال ما و nicht groß یعنی بزرگ نیست.'],
+      r('Brot', 'نان', 'بروت', 'Brot', 'نان'),
+      r('Wasser', 'آب', 'واسِر', 'Wasser', 'آب'),
+      r('Milch', 'شیر', 'میلش', 'Milch', 'شیر'),
+      r('Apfel', 'سیب', 'آپفِل', 'Apfel', 'سیب'),
+      r('Kaffee', 'قهوه', 'کافِه', 'Kaffee', 'قهوه'),
+      r('Tee', 'چای', 'تِه', 'Tee', 'چای'),
+      r('Käse', 'پنیر', 'کِزِه', 'Käse', 'پنیر'),
+      r('Suppe', 'سوپ', 'زوپِه', 'Suppe', 'سوپ'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     12,
     {
       title: 'توصیف ساده',
-      subtitle: 'بزرگ، کوچک، نو، کهنه',
-      situation: 'اتاق، وسیله یا غذایی را با صفت‌های ساده توصیف می‌کنید.',
-      teachingFa:
-        'صفت پس از فعل می‌آید و تغییر نمی‌کند: Das Zimmer ist klein. برای پیوند دو ویژگی «und» و برای تضاد «aber» به کار می‌رود: alt, aber stabil.',
+      subtitle: 'صفت‌های مستقل',
+      situation: 'چند صفت پرکاربرد را به‌شکل واژه‌های جداگانه می‌بینید.',
+      teachingFa: 'صفت‌ها در این درس مستقل‌اند؛ شکل‌های صرف‌شده یا هماهنگی صفت و اسم آموزش داده نمی‌شود.',
     },
     [
-      r('Wie ist dein neues Zimmer?', 'اتاق جدیدت چطور است؟', 'وی ایست داین نویِس تسیمِر', 'Zimmer', 'اتاق'),
-      r('Mein Zimmer ist klein, aber hell.', 'اتاق من کوچک است، اما روشن.', 'ماین تسیمِر ایست کلاین، آبِر هِل', 'hell', 'روشن'),
-      r('Der Tisch ist alt, aber stabil.', 'میز کهنه است، اما محکم.', 'دِر تیش ایست آلت، آبِر شتابیل', 'stabil', 'محکم'),
-      r('Diese Tasche ist sehr teuer.', 'این کیف خیلی گران است.', 'دیزِه تاشِه ایست زِر تویِر', 'teuer', 'گران'),
-      r('Das Buch ist interessant.', 'کتاب جالب است.', 'داس بوخ ایست اینترِسانت', 'interessant', 'جالب'),
-      r('Die Suppe ist heiß.', 'سوپ داغ است.', 'دی زوپِه ایست هایس', 'heiß', 'داغ'),
-      r('Der Weg ist lang und schmal.', 'راه طولانی و باریک است.', 'دِر وِگ ایست لانگ اوند شمال', 'lang', 'طولانی'),
-      r('Diese Übung ist leicht.', 'این تمرین آسان است.', 'دیزِه اوبونگ ایست لایشت', 'leicht', 'آسان'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله می‌گوید «اتاق من کوچک است، اما روشن»؟', [2, 3, 6, 8], 0, 'klein یعنی کوچک و hell یعنی روشن.'],
-      ['کدام جمله می‌گوید «این کیف خیلی گران است»؟', [4, 5, 6, 7], 0, 'Tasche یعنی کیف و teuer یعنی گران.'],
-      ['کدام جمله تضاد را نشان می‌دهد؟', [3, 2, 5, 8], 0, 'aber یعنی اما؛ میز کهنه است اما محکم.'],
+      r('groß', 'بزرگ', 'گروس', 'groß', 'بزرگ'),
+      r('klein', 'کوچک', 'کلاین', 'klein', 'کوچک'),
+      r('neu', 'نو', 'نوی', 'neu', 'نو'),
+      r('alt', 'قدیمی', 'آلت', 'alt', 'قدیمی'),
+      r('schön', 'زیبا', 'شون', 'schön', 'زیبا'),
+      r('teuer', 'گران', 'تویِر', 'teuer', 'گران'),
+      r('billig', 'ارزان', 'بیلیگ', 'billig', 'ارزان'),
+      r('hell', 'روشن', 'هِل', 'hell', 'روشن'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     13,
     {
       title: 'رنگ‌ها',
-      subtitle: 'رنگ اشیا و لباس',
-      situation: 'رنگ وسیله‌ای را می‌پرسید و رنگ لباس و چیزهای اطراف را می‌گویید.',
-      teachingFa:
-        'پرسش رنگ: Welche Farbe hat deine Tasche? پاسخ با «… ist rot/schwarz» می‌آید. صفت رنگ پس از فعل ثابت می‌ماند و پیش از اسم پایانه می‌گیرد: die grüne Jacke.',
+      subtitle: 'نام رنگ‌ها',
+      situation: 'نام چند رنگ پرکاربرد را جداگانه تمرین می‌کنید.',
+      teachingFa: 'هر مورد یک نام رنگ مستقل است؛ آن را همان‌طور که نوشته شده با معنی‌اش یاد بگیرید.',
     },
     [
-      r('Welche Farbe hat deine Tasche?', 'کیف تو چه رنگی است؟', 'وِلشِه فاربِه هات داینِه تاشِه', 'Farbe', 'رنگ'),
-      r('Meine Tasche ist schwarz.', 'کیف من سیاه است.', 'ماینِه تاشِه ایست شوارتس', 'schwarz', 'سیاه'),
-      r('Das Auto ist rot.', 'ماشین قرمز است.', 'داس آوتو ایست روت', 'rot', 'قرمز'),
-      r('Die Blume ist gelb.', 'گل زرد است.', 'دی بلومِه ایست گِلب', 'gelb', 'زرد'),
-      r('Der Himmel ist heute blau.', 'آسمان امروز آبی است.', 'دِر هیمِل ایست هویتِه بلاو', 'blau', 'آبی'),
-      r('Ich möchte die grüne Jacke.', 'ژاکت سبز را می‌خواهم.', 'ایش مِشتِه دی گرونِه یاکِه', 'grün', 'سبز'),
-      r('Das Hemd ist weiß und sauber.', 'پیراهن سفید و تمیز است.', 'داس هِمت ایست وایس اوند زاوبِر', 'weiß', 'سفید'),
-      r('Die Schuhe sind braun.', 'کفش‌ها قهوه‌ای هستند.', 'دی شووِه زینت براون', 'braun', 'قهوه‌ای'),
-    ],
-    [0, 1, 6, 7],
-    [
-      ['کدام جمله رنگ را می‌پرسد؟', [1, 2, 3, 8], 0, 'Welche Farbe یعنی چه رنگی؛ بقیه جمله‌ها رنگ را می‌گویند.'],
-      ['کدام جمله می‌گوید آسمان امروز آبی است؟', [5, 4, 7, 6], 0, 'Himmel یعنی آسمان و blau یعنی آبی.'],
-      ['کدام جمله از یک لباس و رنگش می‌گوید؟', [6, 7, 8, 3], 0, 'Jacke یعنی ژاکت؛ صفت grüne رنگ آن را می‌گوید.'],
+      r('rot', 'قرمز', 'روت', 'rot', 'قرمز'),
+      r('blau', 'آبی', 'بلاو', 'blau', 'آبی'),
+      r('grün', 'سبز', 'گرون', 'grün', 'سبز'),
+      r('gelb', 'زرد', 'گِلب', 'gelb', 'زرد'),
+      r('schwarz', 'سیاه', 'شوارتس', 'schwarz', 'سیاه'),
+      r('weiß', 'سفید', 'وایس', 'weiß', 'سفید'),
+      r('braun', 'قهوه‌ای', 'براون', 'braun', 'قهوه‌ای'),
+      r('grau', 'خاکستری', 'گراو', 'grau', 'خاکستری'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     14,
     {
       title: 'در کلاس',
-      subtitle: 'کمک خواستن',
-      situation: 'چیزی را نفهمیده‌اید و مؤدبانه می‌خواهید آهسته‌تر یا دوباره گفته شود.',
-      teachingFa:
-        '«Ich verstehe … nicht» یعنی نمی‌فهمم. برای درخواست تکرار: Sagen Sie das bitte noch einmal. «langsamer» یعنی آهسته‌تر و «lauter» یعنی بلندتر.',
+      subtitle: 'اسم‌ها و عبارت‌های ثابت',
+      situation: 'چند اسم مربوط به کلاس و سپس چند عبارت کوتاه و آماده را مرور می‌کنید.',
+      teachingFa: 'ردیف‌های نخست اسم‌های مستقل کلاس‌اند؛ ردیف‌های پایانی عبارت‌های آماده برای درخواست تکرار و کمک‌اند. آن‌ها را به‌صورت یکپارچه به خاطر بسپارید.',
     },
     [
-      r('Ich verstehe diese Frage nicht.', 'این پرسش را نمی‌فهمم.', 'ایش فِرشتِه دیزِه فراگِه نیشت', 'verstehe', 'می‌فهمم'),
-      r('Kein Problem, ich erkläre sie noch einmal.', 'اشکالی ندارد، یک بار دیگر توضیحش می‌دهم.', 'کاین پروبلِم، ایش اِرکلِرِه زی نوخ آینمال', 'erkläre', 'توضیح می‌دهم'),
-      r('Sprechen Sie bitte etwas langsamer.', 'لطفاً کمی آهسته‌تر صحبت کنید.', 'شپرِشِن زی بیتِه اِتواس لانگزامِر', 'langsamer', 'آهسته‌تر'),
-      r('Ja, ich spreche jetzt langsamer.', 'بله، الان آهسته‌تر صحبت می‌کنم.', 'یا، ایش شپرِشِه یِتست لانگزامِر', 'spreche', 'صحبت می‌کنم'),
-      r('Was bedeutet dieses Wort?', 'این واژه یعنی چه؟', 'واس بِدویتِت دیزِس وُرت', 'bedeutet', 'معنی می‌دهد'),
-      r('Ich schreibe das Wort ins Heft.', 'واژه را در دفتر می‌نویسم.', 'ایش شرایبِه داس وُرت اینس هِفت', 'Heft', 'دفتر'),
-      r('Der Lehrer erklärt die Grammatik.', 'معلم دستور زبان را توضیح می‌دهد.', 'دِر لِرِر اِرکلِرت دی گراماتیک', 'Grammatik', 'دستور زبان'),
-      r('Jetzt verstehe ich alles.', 'حالا همه‌چیز را می‌فهمم.', 'یِتست فِرشتِه ایش آلِس', 'alles', 'همه‌چیز'),
+      r('Stift', 'خودکار', 'شتفت', 'Stift', 'خودکار'),
+      r('Buch', 'کتاب', 'بوخ', 'Buch', 'کتاب'),
+      r('Heft', 'دفتر', 'هِفت', 'Heft', 'دفتر'),
+      r('Tafel', 'تختهٔ کلاس', 'تافِل', 'Tafel', 'تختهٔ کلاس'),
+      r('Frage', 'پرسش', 'فراگِه', 'Frage', 'پرسش'),
+      r('Noch einmal, bitte.', 'یک بار دیگر، لطفاً.', 'نوخ آینمال، بیتِه', 'Noch einmal, bitte.', 'یک بار دیگر، لطفاً'),
+      r('Langsamer, bitte.', 'آهسته‌تر، لطفاً.', 'لانگزامِر، بیتِه', 'Langsamer, bitte.', 'آهسته‌تر، لطفاً'),
+      r('Ich verstehe.', 'متوجه می‌شوم.', 'ایش فِرشتِه', 'Ich verstehe.', 'متوجه می‌شوم'),
     ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله یعنی «نمی‌فهمم»؟', [1, 4, 5, 8], 0, 'verstehe … nicht یعنی نمی‌فهمم.'],
-      ['کدام جمله معنی یک واژه را می‌پرسد؟', [5, 6, 7, 1], 0, 'bedeutet یعنی معنی می‌دهد و Wort یعنی واژه.'],
-      ['کدام جمله می‌خواهد آهسته‌تر صحبت کنند؟', [3, 4, 2, 6], 0, 'langsamer یعنی آهسته‌تر؛ Sprechen Sie bitte etwas langsamer درخواست مؤدبانه است.'],
-    ],
+    [5, 6, 5, 7],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     15,
     {
-      title: 'اهل کجا هستی؟',
-      subtitle: 'کشور و شهر',
-      situation: 'دربارهٔ زادگاه خودتان و کشورهای دیگران حرف می‌زنید.',
-      teachingFa:
-        '«Woher kommen Sie?» مبدأ را می‌پرسد و پاسخ «Ich komme aus …» است. برای کشورهایی که حرف تعریف دارند: aus dem Iran، aus der Türkei.',
+      title: 'کشورها',
+      subtitle: 'نام کشورها',
+      situation: 'نام چند کشور را به‌تنهایی می‌آموزید، بدون جملهٔ معرفی یا توضیح دستوری.',
+      teachingFa: 'این‌ها فقط نام کشورها هستند؛ شکل دستوری معرفی خود یا گفتن مبدأ در این درس نیست.',
     },
     [
-      r('Woher kommen Sie, Frau Weber?', 'اهل کجا هستید، خانم وبر؟', 'ووهِر کومِن زی، فراو وِبِر', 'Woher', 'از کجا'),
-      r('Ich komme aus Köln.', 'من اهل کلن هستم.', 'ایش کومِه آوس کولن', 'Köln', 'کلن'),
-      r('Kommst du aus dem Iran?', 'تو اهل ایران هستی؟', 'کومست دو آوس دِم ایران', 'Iran', 'ایران'),
-      r('Ja, ich komme aus Teheran.', 'بله، من اهل تهران هستم.', 'یا، ایش کومِه آوس تِهران', 'Teheran', 'تهران'),
-      r('Meine Eltern kommen aus dem Iran.', 'پدر و مادرم اهل ایران هستند.', 'ماینِه اِلترن کومِن آوس دِم ایران', 'Eltern', 'والدین'),
-      r('Deutschland ist mein neues Land.', 'آلمان کشور جدید من است.', 'دویچلانت ایست ماین نویِس لانت', 'Land', 'کشور'),
-      r('Er kommt aus der Türkei.', 'او اهل ترکیه است.', 'اِر کومت آوس دِر تورکای', 'Türkei', 'ترکیه'),
-      r('Wir kommen alle aus verschiedenen Ländern.', 'ما همه از کشورهای مختلف می‌آییم.', 'ویر کومِن آلِه آوس فِرشیدنِن لِرنْدِرن', 'verschiedenen', 'مختلف'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله مبدأ را می‌پرسد؟', [1, 2, 6, 7], 0, 'Woher یعنی از کجا.'],
-      ['کدام جمله می‌گوید «من اهل کلن هستم»؟', [2, 4, 3, 6], 0, 'komme aus یعنی اهلِ … هستم؛ wohne in یعنی در … زندگی می‌کنم.'],
-      ['کدام جمله دربارهٔ کشور والدین می‌گوید؟', [5, 7, 8, 3], 0, 'Eltern یعنی والدین و kommen aus یعنی اهلِ … هستند.'],
+      r('Deutschland', 'آلمان', 'دویچلانت', 'Deutschland', 'آلمان'),
+      r('Iran', 'ایران', 'ایران', 'Iran', 'ایران'),
+      r('Österreich', 'اتریش', 'اُستِرایش', 'Österreich', 'اتریش'),
+      r('Schweiz', 'سوئیس', 'شوایتس', 'Schweiz', 'سوئیس'),
+      r('Türkei', 'ترکیه', 'تورکای', 'Türkei', 'ترکیه'),
+      r('Frankreich', 'فرانسه', 'فرانکرایش', 'Frankreich', 'فرانسه'),
+      r('Spanien', 'اسپانیا', 'شپانیِن', 'Spanien', 'اسپانیا'),
+      r('Italien', 'ایتالیا', 'ایتالیِن', 'Italien', 'ایتالیا'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     16,
     {
-      title: 'کجا زندگی می‌کنی؟',
+      title: 'خانه و محل زندگی',
       subtitle: 'خانه و محله',
-      situation: 'می‌گویید کجا زندگی می‌کنید و آپارتمان‌تان چه شکلی است.',
-      teachingFa:
-        '«Ich wohne in …» برای محل زندگی است. «bei» یعنی نزدِ کسی: Sie wohnt bei ihrer Familie. تعداد اتاق: Die Wohnung hat drei Zimmer.',
+      situation: 'واژه‌های مستقل مربوط به خانه و محل زندگی را مرور می‌کنید.',
+      teachingFa: 'این درس واژه‌های مستقل خانه و محل زندگی را می‌آموزد؛ فعل و صرف آن در اینجا هدف نیست.',
     },
     [
-      r('Wo wohnst du zurzeit?', 'فعلاً کجا زندگی می‌کنی؟', 'وو وونست دو تسور تسایت', 'zurzeit', 'فعلاً'),
-      r('Ich wohne in einem kleinen Zimmer.', 'در یک اتاق کوچک زندگی می‌کنم.', 'ایش وونِه این آینِم کلاینِن تسیمِر', 'wohne', 'زندگی می‌کنم'),
-      r('Sie wohnt bei ihrer Familie.', 'او با خانواده‌اش زندگی می‌کند.', 'زی وونت بای ایرِر فامیلیِه', 'bei', 'نزدِ'),
-      r('Wir wohnen im Zentrum.', 'ما در مرکز شهر زندگی می‌کنیم.', 'ویر وونِن ایم تسِنتروم', 'Zentrum', 'مرکز شهر'),
-      r('Er wohnt nicht mehr in Bonn.', 'او دیگر در بن زندگی نمی‌کند.', 'اِر وونت نیشت مِر این بُن', 'mehr', 'دیگر'),
-      r('Meine Wohnung ist im dritten Stock.', 'آپارتمان من در طبقهٔ سوم است.', 'ماینِه وونونگ ایست ایم دریْتِن شتوک', 'Wohnung', 'آپارتمان'),
-      r('Die Wohnung hat drei Zimmer.', 'آپارتمان سه اتاق دارد.', 'دی وونونگ هات درای تسیمِر', 'drei', 'سه'),
-      r('Seit wann wohnst du hier?', 'از چه زمانی اینجا زندگی می‌کنی؟', 'زایت وان وونست دو هیر', 'seit', 'از زمانی'),
-    ],
-    [0, 1, 5, 6],
-    [
-      ['کدام جمله محل زندگی را می‌پرسد؟', [1, 2, 4, 8], 0, 'Wo wohnst du یعنی کجا زندگی می‌کنی؛ جملهٔ چهارم مدت زمان را می‌پرسد.'],
-      ['کدام جمله طبقهٔ آپارتمان را می‌گوید؟', [6, 7, 5, 2], 0, 'Stock یعنی طبقه و dritten یعنی سوم.'],
-      ['کدام جمله می‌گوید «او دیگر در بن زندگی نمی‌کند»؟', [5, 3, 7, 6], 0, 'nicht mehr یعنی دیگر نه.'],
+      r('Haus', 'خانه', 'هاوس', 'Haus', 'خانه'),
+      r('Wohnung', 'آپارتمان', 'وونونگ', 'Wohnung', 'آپارتمان'),
+      r('Zimmer', 'اتاق', 'تسیمِر', 'Zimmer', 'اتاق'),
+      r('Stadt', 'شهر', 'شتات', 'Stadt', 'شهر'),
+      r('Dorf', 'روستا', 'دورف', 'Dorf', 'روستا'),
+      r('Zentrum', 'مرکز شهر', 'تسِنتروم', 'Zentrum', 'مرکز شهر'),
+      r('Adresse', 'نشانی', 'آدرِسِه', 'Adresse', 'نشانی'),
+      r('Nachbarschaft', 'محله', 'ناخبارشافت', 'Nachbarschaft', 'محله'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     17,
     {
-      title: 'کجاست؟',
-      subtitle: 'نشانی کوتاه',
-      situation: 'جای دستشویی، ایستگاه یا داروخانه را می‌پرسید و مسیر کوتاه می‌گیرید.',
-      teachingFa:
-        'پرسش جا: Wo ist …? پاسخ کوتاه با hier (اینجا) و dort (آنجا) یا با حرف اضافهٔ جا: hinter der Schule، neben dem Supermarkt.',
+      title: 'مکان و جهت‌ها',
+      subtitle: 'واژه‌های مکانی مستقل',
+      situation: 'چند واژهٔ ساده برای مکان و جهت را به‌صورت جداگانه یاد می‌گیرید.',
+      teachingFa: 'هر ردیف یک واژهٔ مستقل است؛ این درس پرسش مکانی، حرف اضافه یا الگوی پاسخ مکانی ندارد.',
     },
     [
-      r('Wo ist die Toilette?', 'دستشویی کجاست؟', 'وو ایست دی تویلِتِه', 'Toilette', 'دستشویی'),
-      r('Sie ist gleich dort links.', 'همان آنجا، سمت چپ است.', 'زی ایست گلایخ دورت لینکس', 'links', 'چپ'),
-      r('Ist der Bahnhof weit von hier?', 'ایستگاه قطار از اینجا دور است؟', 'ایست دِر بانهوف وایت فون هیر', 'weit', 'دور'),
-      r('Nein, er ist ganz nah.', 'نه، خیلی نزدیک است.', 'ناین، اِر ایست گانتس نا', 'nah', 'نزدیک'),
-      r('Das Café ist hinter der Schule.', 'کافه پشت مدرسه است.', 'داس کافِه ایست هینتِر دِر شولِه', 'hinter', 'پشت'),
-      r('Die Apotheke ist neben dem Supermarkt.', 'داروخانه کنار سوپرمارکت است.', 'دی آپوتِکِه ایست نِبِن دِم زوپِرمارکت', 'Apotheke', 'داروخانه'),
-      r('Hier ist mein Platz, dort ist dein Platz.', 'اینجا جای من است، آنجا جای تو.', 'هیر ایست ماین پلاتس، دورت ایست داین پلاتس', 'dort', 'آنجا'),
-      r('Gehen Sie geradeaus und dann rechts.', 'مستقیم بروید و سپس به راست.', 'گِئِن زی گِرادِآوس اوند دان رِشتس', 'geradeaus', 'مستقیم'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله جای دستشویی را می‌پرسد؟', [1, 2, 3, 7], 0, 'Wo ist یعنی کجاست و Toilette یعنی دستشویی.'],
-      ['کدام جمله می‌گوید داروخانه کنار سوپرمارکت است؟', [6, 5, 7, 4], 0, 'Apotheke یعنی داروخانه و neben یعنی کنار.'],
-      ['کدام جمله مسیر را نشان می‌دهد؟', [8, 2, 4, 5], 0, 'Gehen Sie geradeaus und dann rechts یعنی مستقیم بروید و سپس به راست.'],
+      r('hier', 'اینجا', 'هیر', 'hier', 'اینجا'),
+      r('dort', 'آنجا', 'دورت', 'dort', 'آنجا'),
+      r('links', 'سمت چپ', 'لینکس', 'links', 'سمت چپ'),
+      r('rechts', 'سمت راست', 'رِشتس', 'rechts', 'سمت راست'),
+      r('geradeaus', 'مستقیم', 'گِرادِآوس', 'geradeaus', 'مستقیم'),
+      r('nah', 'نزدیک', 'نا', 'nah', 'نزدیک'),
+      r('weit', 'دور', 'وایت', 'weit', 'دور'),
+      r('Mitte', 'وسط', 'میتِه', 'Mitte', 'وسط'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     18,
     {
       title: 'در کافه',
-      subtitle: 'سفارش و صورت‌حساب',
-      situation: 'در کافه نوشیدنی و کیک سفارش می‌دهید و صورت‌حساب می‌خواهید.',
-      teachingFa:
-        'کارمند کافه می‌پرسد «Möchten Sie etwas trinken?» و شما با «Ich möchte …» سفارش می‌دهید. برای پرداخت: Die Rechnung bitte. «getrennt» یعنی جدا و «zusammen» یعنی با هم.',
+      subtitle: 'واژه‌ها و عبارت‌های ثابت',
+      situation: 'واژه‌های رایج کافه را با چند عبارت آماده و قابل استفاده کنار هم مرور می‌کنید.',
+      teachingFa: 'ابتدا نام خوراکی‌ها و نوشیدنی‌ها می‌آیند؛ سپس سه عبارت ثابت کافه. عبارت‌ها را یک‌جا یاد بگیرید؛ صرف فعل یا دستور سفارش آموزش داده نمی‌شود.',
     },
     [
-      r('Möchten Sie etwas trinken?', 'چیزی برای نوشیدن میل دارید؟', 'مِشتِن زی اِتواس ترینکِن', 'trinken', 'نوشیدن'),
-      r('Ich möchte einen Tee mit Milch.', 'چای با شیر می‌خواهم.', 'ایش مِشتِه آینِن تِه میت میلش', 'Tee', 'چای'),
-      r('Möchten Sie auch etwas essen?', 'چیزی هم برای خوردن می‌خواهید؟', 'مِشتِن زی آوخ اِتواس اِسِن', 'essen', 'خوردن'),
-      r('Ja, ein Stück Kuchen bitte.', 'بله، یک تکه کیک لطفاً.', 'یا، آین شتوک کوخِن بیتِه', 'Kuchen', 'کیک'),
-      r('Der Kuchen ist heute frisch.', 'کیک امروز تازه است.', 'دِر کوخِن ایست هویتِه فریش', 'frisch', 'تازه'),
-      r('Die Rechnung bitte, ich muss gehen.', 'صورت‌حساب لطفاً، باید بروم.', 'دی رِشنونگ بیتِه، ایش موس گِئِن', 'Rechnung', 'صورت‌حساب'),
-      r('Getrennt oder zusammen?', 'جدا یا با هم؟', 'گِترِنت اودِر تسوزامِن', 'getrennt', 'جدا'),
-      r('Das macht sechs Euro fünfzig.', 'می‌شود شش یورو و پنجاه.', 'داس ماخت زکس اویو فونفتسیش', 'Euro', 'یورو'),
+      r('Kaffee', 'قهوه', 'کافِه', 'Kaffee', 'قهوه'),
+      r('Tee', 'چای', 'تِه', 'Tee', 'چای'),
+      r('Wasser', 'آب', 'واسِر', 'Wasser', 'آب'),
+      r('Kuchen', 'کیک', 'کوخِن', 'Kuchen', 'کیک'),
+      r('Rechnung', 'صورت‌حساب', 'رِشنونگ', 'Rechnung', 'صورت‌حساب'),
+      r('Einen Kaffee, bitte.', 'یک قهوه، لطفاً.', 'آینِن کافِه، بیتِه', 'Einen Kaffee, bitte.', 'یک قهوه، لطفاً'),
+      r('Ein Wasser, bitte.', 'یک آب، لطفاً.', 'آین واسِر، بیتِه', 'Ein Wasser, bitte.', 'یک آب، لطفاً'),
+      r('Die Rechnung, bitte.', 'صورت‌حساب، لطفاً.', 'دی رِشنونگ، بیتِه', 'Die Rechnung, bitte.', 'صورت‌حساب، لطفاً'),
     ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله سفارش می‌گیرد؟', [1, 2, 6, 7], 0, 'Möchten Sie etwas trinken یعنی چیزی برای نوشیدن میل دارید.'],
-      ['کدام جمله سفارش را می‌دهد؟', [2, 3, 6, 8], 0, 'Ich möchte یعنی می‌خواهم؛ Tee mit Milch یعنی چای با شیر.'],
-      ['کدام جمله صورت‌حساب می‌خواهد؟', [6, 7, 8, 5], 0, 'Rechnung یعنی صورت‌حساب.'],
-    ],
+    [5, 6, 7, 5],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     19,
     {
       title: 'ساعت و وقت',
-      subtitle: 'قرار ساده',
-      situation: 'ساعت را می‌پرسید و زمان قطار یا قرار را می‌گویید.',
-      teachingFa:
-        'پرسش ساعت: Wie spät ist es? پاسخ: Es ist kurz nach acht. برای زمان قرار «um» می‌آید: um neun Uhr، um halb zehn، um Viertel nach sechs.',
+      subtitle: 'ساعت‌های ساده',
+      situation: 'پرسش سادهٔ ساعت و چند زمان کامل و پرکاربرد را می‌آموزید.',
+      teachingFa: 'برای آغاز، فقط عبارت پرسش ساعت و چند زمان کامل را به‌صورت واحدهای آماده مرور کنید؛ ساعت‌های کسری و الگوهای پیچیده لازم نیست.',
     },
     [
-      r('Wie spät ist es jetzt?', 'الان ساعت چند است؟', 'وی شپِت ایست اِس یِتست', 'spät', 'دیر / گذشته'),
-      r('Es ist kurz nach acht.', 'کمی بعد از هشت است.', 'اِس ایست کورتس ناخ آخت', 'acht', 'هشت'),
-      r('Der Zug fährt um neun Uhr.', 'قطار ساعت نه حرکت می‌کند.', 'دِر تسوگ فِرت اوم نوین اور', 'Zug', 'قطار'),
-      r('Ich bin um halb zehn dort.', 'ساعت نه‌ونیم آنجا هستم.', 'ایش بین اوم هالپ تسین دورت', 'halb', 'نیم'),
-      r('Das Treffen beginnt um Viertel nach sechs.', 'جلسه ساعت شش‌وربع شروع می‌شود.', 'داس تِرِفِن بگینت اوم فیرتِل ناخ زکس', 'Viertel', 'ربع'),
-      r('Der Kurs endet um zwölf Uhr.', 'دوره ساعت دوازده تمام می‌شود.', 'دِر کورس اِندِت اوم تسوِلف اور', 'endet', 'تمام می‌شود'),
-      r('Ich komme in zehn Minuten.', 'ده دقیقهٔ دیگر می‌رسم.', 'ایش کومِه این تسین مینوتِن', 'Minuten', 'دقیقه‌ها'),
-      r('Wir sind sehr früh hier.', 'ما خیلی زود اینجاییم.', 'ویر زینت زِر فریو هیر', 'früh', 'زود'),
-    ],
-    [0, 1, 2, 3],
-    [
-      ['کدام جمله ساعت را می‌پرسد؟', [1, 2, 5, 7], 0, 'Wie spät ist es یعنی ساعت چند است.'],
-      ['کدام جمله می‌گوید «ساعت نه‌ونیم آنجا هستم»؟', [4, 2, 3, 6], 0, 'halb zehn یعنی نه‌ونیم، یعنی نیم ساعت پیش از ده.'],
-      ['کدام جمله زمان شروع جلسه را می‌گوید؟', [5, 6, 7, 2], 0, 'beginnt یعنی شروع می‌شود و Viertel nach sechs یعنی شش‌وربع.'],
+      r('Wie spät ist es?', 'ساعت چند است؟', 'وی شپِت ایست اِس', 'Wie spät ist es?', 'ساعت چند است؟'),
+      r('acht Uhr', 'ساعت هشت', 'آخت اور', 'acht Uhr', 'ساعت هشت'),
+      r('neun Uhr', 'ساعت نه', 'نوین اور', 'neun Uhr', 'ساعت نه'),
+      r('zehn Uhr', 'ساعت ده', 'تسین اور', 'zehn Uhr', 'ساعت ده'),
+      r('zwölf Uhr', 'ساعت دوازده', 'تسوِلف اور', 'zwölf Uhr', 'ساعت دوازده'),
+      r('morgens', 'صبح‌ها', 'مورگِنس', 'morgens', 'صبح‌ها'),
+      r('mittags', 'ظهرها', 'میتاکس', 'mittags', 'ظهرها'),
+      r('abends', 'عصرها', 'آبِنتس', 'abends', 'عصرها'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     20,
     {
       title: 'روزهای هفته',
-      subtitle: 'برنامهٔ هفته',
-      situation: 'روز کلاس و قرارهای هفته را می‌گویید و از روز فردا می‌پرسید.',
-      teachingFa:
-        'روزهای هفته با «am» می‌آیند: am Montag، am Freitag. برای آخر هفته «das Wochenende» است. «morgen» (فردا) با «der Morgen» (صبح) فرق دارد.',
+      subtitle: 'نام روزها',
+      situation: 'هفت روز هفته و واژهٔ آخر هفته را جداگانه مرور می‌کنید.',
+      teachingFa: 'هر ردیف نام یک روز یا آخر هفته است؛ فعلاً واژه‌ها را مستقل از جمله تمرین کنید.',
     },
     [
-      r('Welcher Tag ist morgen?', 'فردا چه روزی است؟', 'وِلشِر تاک ایست مورگِن', 'Welcher', 'کدام'),
-      r('Morgen ist Mittwoch, glaube ich.', 'فردا چهارشنبه است، فکر می‌کنم.', 'مورگِن ایست میت‌وُخ، گلاوبِه ایش', 'Mittwoch', 'چهارشنبه'),
-      r('Am Wochenende habe ich frei.', 'آخر هفته آزادم.', 'آم وُخِن‌اِندِه هابِه ایش فرای', 'Wochenende', 'آخر هفته'),
-      r('Und am Freitag?', 'و جمعه؟', 'اوند آم فرایتاک', 'Freitag', 'جمعه'),
-      r('Am Freitag arbeiten wir nicht.', 'جمعه کار نمی‌کنیم.', 'آم فرایتاک آربایتِن ویر نیشت', 'arbeiten', 'کار می‌کنیم'),
-      r('Hast du am Dienstag Zeit?', 'سه‌شنبه وقت داری؟', 'هاست دو آم دینستاک تسایت', 'Dienstag', 'سه‌شنبه'),
-      r('Am Samstag gehen wir ins Kino.', 'شنبه به سینما می‌رویم.', 'آم زامستاک گِئِن ویر اینس کینو', 'Samstag', 'شنبه'),
-      r('Der Sonntag ist mein freier Tag.', 'یکشنبه روز آزاد من است.', 'دِر زونتاک ایست ماین فرایِر تاک', 'Sonntag', 'یکشنبه'),
-    ],
-    [0, 1, 4, 5],
-    [
-      ['کدام جمله روز فردا را می‌پرسد؟', [1, 2, 3, 8], 0, 'Welcher Tag ist morgen یعنی فردا چه روزی است.'],
-      ['کدام جمله می‌گوید جمعه کار نمی‌کنیم؟', [5, 3, 6, 7], 0, 'Freitag یعنی جمعه و arbeiten wir nicht یعنی کار نمی‌کنیم.'],
-      ['کدام جمله می‌گوید آخر هفته آزادم؟', [3, 2, 7, 8], 0, 'Wochenende یعنی آخر هفته و frei یعنی آزاد.'],
+      r('Montag', 'دوشنبه', 'مونتاگ', 'Montag', 'دوشنبه'),
+      r('Dienstag', 'سه‌شنبه', 'دینستاک', 'Dienstag', 'سه‌شنبه'),
+      r('Mittwoch', 'چهارشنبه', 'میت‌وُخ', 'Mittwoch', 'چهارشنبه'),
+      r('Donnerstag', 'پنجشنبه', 'دونِرشتاک', 'Donnerstag', 'پنجشنبه'),
+      r('Freitag', 'جمعه', 'فرایتاک', 'Freitag', 'جمعه'),
+      r('Samstag', 'شنبه', 'زامستاک', 'Samstag', 'شنبه'),
+      r('Sonntag', 'یکشنبه', 'زونتاگ', 'Sonntag', 'یکشنبه'),
+      r('Wochenende', 'آخر هفته', 'وُخِن‌اِندِه', 'Wochenende', 'آخر هفته'),
     ],
   ),
 
-  lesson(
+  wordOrChunkLesson(
     21,
     {
       title: 'مرور پایانی',
-      subtitle: 'یک روز کامل',
-      situation: 'سلام، معرفی، خانواده، خرید و خداحافظی را در جمله‌های تازه کنار هم می‌گذارید.',
-      teachingFa:
-        'این درس جمله‌های تازه می‌آورد که آموخته‌های پیشین را کنار هم می‌گذارد؛ تکرار جملهٔ درس‌های قبل نیست و سنجش رسمی سطح هم نیست.',
+      subtitle: 'واژه‌ها و عبارت‌های آشنا',
+      situation: 'چند واژه و عبارت ثابت از درس‌های پیشین را بدون ساخت جمله مرور می‌کنید.',
+      teachingFa: 'این مرور فقط واژه‌ها و عبارت‌های آموخته‌شده را می‌سنجد؛ تمرین دستور زبان یا جمله‌سازی نیست.',
     },
     [
-      r('Guten Tag, ich heiße Sara und wohne in Bonn.', 'روز بخیر، اسم من سارا است و در بن زندگی می‌کنم.', 'گوتِن تاک، ایش هایسِه سارا اوند وونِه این بُن', 'wohne', 'زندگی می‌کنم'),
-      r('Ich komme aus dem Iran und lerne Deutsch.', 'من اهل ایران هستم و آلمانی یاد می‌گیرم.', 'ایش کومِه آوس دِم ایران اوند لِرنِه دویچ', 'lerne', 'یاد می‌گیرم'),
-      r('Meine Eltern sind freundlich, und wir wohnen zusammen.', 'والدین من مهربان‌اند و ما با هم زندگی می‌کنیم.', 'ماینِه اِلترن زینت فروینتلیش، اوند ویر وونِن تسوزامِن', 'Eltern', 'والدین'),
-      r('Am Montag brauche ich ein Taxi zum Bahnhof.', 'دوشنبه به یک تاکسی تا ایستگاه نیاز دارم.', 'آم مونتاک براوخِه ایش آین تاکسی تسوم بانهوف', 'Taxi', 'تاکسی'),
-      r('Der Kaffee ist heiß, und der Kuchen ist frisch.', 'قهوه داغ است و کیک تازه.', 'دِر کافِه ایست هایس، اوند دِر کوخِن ایست فریش', 'heiß', 'داغ'),
-      r('Wie viel kostet die Fahrt zum Zentrum?', 'سفر به مرکز شهر چقدر می‌شود؟', 'وی فیل کوستِت دی فارت تسوم تسِنتروم', 'Fahrt', 'سفر'),
-      r('Ich verstehe die Frage, aber ich brauche mehr Zeit.', 'پرسش را می‌فهمم، اما وقت بیشتری لازم دارم.', 'ایش فِرشتِه دی فراگِه، آبِر ایش براوخِه مِر تسایت', 'Zeit', 'وقت'),
-      r('Bis morgen, und vielen Dank für alles!', 'تا فردا، و برای همه‌چیز خیلی ممنون!', 'بیس مورگِن، اوند فیلِن دانک فیور آلِس', 'Dank', 'تشکر'),
+      r('Mutter', 'مادر', 'موتِر', 'Mutter', 'مادر'),
+      r('Bahnhof', 'ایستگاه قطار', 'بانهوف', 'Bahnhof', 'ایستگاه قطار'),
+      r('blau', 'آبی', 'بلاو', 'blau', 'آبی'),
+      r('Montag', 'دوشنبه', 'مونتاگ', 'Montag', 'دوشنبه'),
+      r('Guten Tag!', 'روز بخیر!', 'گوتِن تاک', 'Guten Tag!', 'روز بخیر'),
+      r('Auf Wiedersehen!', 'خداحافظ!', 'آوف ویدِرزِهِن', 'Auf Wiedersehen!', 'خداحافظ'),
+      r('Noch einmal, bitte.', 'یک بار دیگر، لطفاً.', 'نوخ آینمال، بیتِه', 'Noch einmal, bitte.', 'یک بار دیگر، لطفاً'),
+      r('Kaffee, bitte.', 'قهوه، لطفاً.', 'کافِه، بیتِه', 'Kaffee, bitte.', 'قهوه، لطفاً'),
     ],
-    [0, 3, 4, 7],
-    [
-      ['کدام جمله معرفی کامل با نام و شهر است؟', [1, 2, 3, 4], 0, 'این جمله هم نام و هم شهر را می‌گوید.'],
-      ['کدام جمله می‌گوید دوشنبه به تاکسی تا ایستگاه نیاز دارم؟', [4, 5, 6, 7], 0, 'brauche یعنی نیاز دارم و zum Bahnhof یعنی تا ایستگاه.'],
-      ['کدام جمله قیمت را می‌پرسد؟', [6, 5, 7, 8], 0, 'Wie viel kostet یعنی چقدر می‌شود.'],
-    ],
+    [4, 5, 6, 7],
   ),
 ];

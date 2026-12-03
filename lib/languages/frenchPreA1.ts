@@ -198,8 +198,8 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     6,
     {
-      title: 'اشیا و اشاره',
-      subtitle: 'این چیست؟',
+      title: 'اشیای روزمره',
+      subtitle: 'نام وسایل آشنا',
       situation: 'به اشیای اطراف اشاره می‌کنید، نامشان را می‌پرسید و می‌گویید کجا هستند.',
       teachingFa:
         '«Qu’est-ce que c’est ?» یعنی «این چیست؟» و پاسخ کوتاه آن «C’est …» است. برای چند چیز «Ce sont …» می‌گوییم. حرف تعریف معین (le, la, les) چیز شناخته‌شده را نشان می‌دهد.',
@@ -242,8 +242,8 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     8,
     {
-      title: 'داشتن و نداشتن',
-      subtitle: 'چی دارم و چی ندارم',
+      title: 'وسایل و نیازهای روزمره',
+      subtitle: 'واژه‌های مستقل',
       situation: 'می‌گویید چه دارید، چه ندارید و از طرف مقابل می‌پرسید.',
       teachingFa:
         '«J’ai» یعنی «دارم» و «Tu as» یعنی «داری». در منفی، حرف تعریف نامعین به «de» تبدیل می‌شود: «Je n’ai pas d’argent». «avoir … ans» برای گفتن سن است.',
@@ -264,8 +264,8 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     9,
     {
-      title: 'نیاز و خواستن',
-      subtitle: 'به چه چیزی نیاز دارم',
+      title: 'نیازهای روزمره',
+      subtitle: 'واژه‌ها و عبارت کوتاه',
       situation: 'نیازها و خواسته‌های ساده را می‌گویید و مؤدبانه درخواست می‌کنید.',
       teachingFa:
         '«J’ai besoin de …» یعنی «به … نیاز دارم»؛ پس از de حرف تعریف اغلب حذف یا کوتاه می‌شود. «Je voudrais» شکل مؤدبانهٔ «می‌خواهم» است و از «Je veux» نرم‌تر است.',
@@ -308,8 +308,8 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     11,
     {
-      title: 'ضمیرهای ملکی',
-      subtitle: 'مال من، مال تو',
+      title: 'واژه‌های روزمره',
+      subtitle: 'مرور اسم‌های مستقل',
       situation: 'می‌گویید چیزی مال شما، مال مخاطب یا مال دیگری است.',
       teachingFa:
         'mon / ma / mes با اسم همراه می‌شوند و با جنسیت و شمار اسم هماهنگ‌اند، نه با گوینده. ton / ta / tes برای «مال تو» و son / sa / ses برای «مال او» است. notre و votre برای «مال ما/شما» و leur برای «مال آن‌ها» است.',
@@ -353,7 +353,7 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
     13,
     {
       title: 'رنگ‌ها',
-      subtitle: 'چه رنگی است؟',
+      subtitle: 'واژه‌های رنگ',
       situation: 'رنگ چیزها و لباس‌ها را می‌گویید.',
       teachingFa:
         'رنگ‌ها صفت‌اند و با اسم هماهنگ می‌شوند: «un ciel bleu»، «une robe verte». برخی رنگ‌ها از اسم گرفته شده‌اند و تغییر نمی‌کنند، مانند orange. برای پرسش «Quelle est la couleur ?» می‌گوییم.',
@@ -397,7 +397,7 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
     15,
     {
       title: 'اصل و ملیت',
-      subtitle: 'اهل کجا هستی؟',
+      subtitle: 'نام کشور و ملیت',
       situation: 'دربارهٔ کشور، شهر و زبانی که صحبت می‌کنید گفت‌وگو می‌کنید.',
       teachingFa:
         '«Je viens de …» برای اصل و زادگاه است و «J’habite à …» برای محل زندگی. «Je suis iranien» (مرد) و «Je suis iranienne» (زن) با جنسیت هماهنگ می‌شود. «depuis» یعنی «از … تا حالا».',
@@ -419,7 +419,7 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
     16,
     {
       title: 'خانه و اتاق‌ها',
-      subtitle: 'اجاره و وسایل خانه',
+      subtitle: 'واژه‌های خانه و اتاق',
       situation: 'خانه یا آپارتمانی را توصیف می‌کنید و دربارهٔ اجاره و اتاق‌ها می‌پرسید.',
       teachingFa:
         '«Il y a» برای گفتن «وجود دارد» است. اتاق‌ها: «la chambre» اتاق خواب، «la cuisine» آشپزخانه، «la salle de bain» حمام. «le loyer» اجارهٔ ماهانه است.',
@@ -440,8 +440,8 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     17,
     {
-      title: 'پرسیدن مکان',
-      subtitle: 'کجاست؟',
+      title: 'مکان‌های آشنا',
+      subtitle: 'نام جاهای روزمره',
       situation: 'در شهر جایی را می‌پرسید و پاسخ کوتاه می‌شنوید.',
       teachingFa:
         '«Où est … ?» یعنی «… کجاست؟». «à droite» راست، «à gauche» چپ، «tout droit» مستقیم و «au fond» انتها است. برای فاصله «loin» (دور) و «près» (نزدیک) به کار می‌رود.',
@@ -485,7 +485,7 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
     19,
     {
       title: 'ساعت و زمان',
-      subtitle: 'ساعت چند است؟',
+      subtitle: 'واژه‌های سادهٔ زمان',
       situation: 'ساعت را می‌پرسید و زمان قرار یا حرکت را می‌گویید.',
       teachingFa:
         '«Quelle heure est-il ?» یعنی «ساعت چند است؟». «et demie» نیم، «et quart» ربع و «pile» سرِ ساعت است. برای ساعت‌های بعدازظهر «du soir» می‌گوییم.',
@@ -507,7 +507,7 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
     20,
     {
       title: 'روزهای هفته',
-      subtitle: 'امروز و فردا',
+      subtitle: 'نام روزها و زمان',
       situation: 'روز هفته را می‌گویید و برای روزهای آینده قرار می‌گذارید.',
       teachingFa:
         'نام روزها در فرانسوی با حرف کوچک نوشته می‌شود: lundi, mardi, mercredi… «Aujourd’hui» امروز، «demain» فردا و «la semaine prochaine» هفتهٔ آینده است. «du lundi au vendredi» یعنی از دوشنبه تا جمعه.',
@@ -529,7 +529,7 @@ export const FRENCH_PRE_A1: readonly StarterLesson[] = [
     21,
     {
       title: 'مرور پایانی',
-      subtitle: 'یک برخورد کامل',
+      subtitle: 'مرور واژه‌ها و عبارت‌ها',
       situation: 'در یک برخورد کوتاه خودتان را معرفی می‌کنید، جای زندگی را می‌گویید و درخواست تکرار می‌کنید.',
       teachingFa:
         'این درس همان موقعیت‌های پیشین را در یک گفت‌وگو کنار هم می‌آورد: سلام، نام، محل زندگی، زبان و درخواست تکرار. هیچ جمله‌ای تکراری نیست؛ اگر لازم بود به درس‌های پیش برگردید.',

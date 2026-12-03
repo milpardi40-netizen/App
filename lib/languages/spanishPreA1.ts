@@ -9,12 +9,12 @@ import type { StarterLesson } from './newCourses';
  * libro?», «La cuenta, por favor.», «De nada.»). A beginner met them twice: once as Pre-A1, then again
  * as A1.
  *
- * The twenty-one lessons below replace that band with one sequence: contact and goodbye → name and
- * spelling → short answers → politeness and requests → numbers → objects → states → having → needs →
- * family → possessives → description → colours → classroom → origin → home → asking where → café →
- * clock → week → review. Every lesson is a real sentence lesson: eight complete sentences, four
- * alternating dialogue turns, and three checks drawn only from that same lesson. No sentence of this
- * band appears in any A1-or-higher lesson and no sentence appears twice inside the band.
+ * The twenty-one lessons below keep the same stable sequence and slots: contact → names → short replies →
+ * politeness → independent numbers → objects and demonstratives → feelings vocabulary → personal items →
+ * fixed needs requests → family → personal-information words → standalone adjectives → colours → classroom →
+ * countries and nationalities → home → public places → café chunks → simple time → weekdays → review.
+ * Practical examples and notes are authored in `preA1Practical/european.json`; appended examples live in
+ * `preA1Practical/balance.json`. Both layers preserve the published lesson and sentence IDs.
  *
  * The lesson ids (`es-pre-1` … `es-pre-21`) and the sentence ids (`es-preN-sM`) are the ones the level
  * already published, so saved completion, the current lesson and existing review cards keep pointing
@@ -177,7 +177,7 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
     5,
     {
       title: 'عددها',
-      subtitle: 'شمارش و عدد در جمله',
+      subtitle: 'عددهای مستقل',
       situation: 'عددها را در جمله به کار می‌برید: تعداد، سن، شمارهٔ خانه و قیمت.',
       teachingFa:
         'عددهای یک تا ده را با صدای بلند تکرار کنید. «Hay» یعنی «وجود دارد» و «Cuesta» یعنی «قیمتش … است». عدد یک پیش از اسم مذکر «un» و پیش از اسم مؤنث «una» می‌شود.',
@@ -198,8 +198,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     6,
     {
-      title: 'اشیا و اشاره',
-      subtitle: 'این چیست؟',
+      title: 'اشیا و واژه‌های اشاره',
+      subtitle: 'واژه‌های مستقل',
       situation: 'به اشیای اطراف اشاره می‌کنید، نامشان را می‌پرسید و می‌گویید کجا هستند.',
       teachingFa:
         '«¿Qué es esto?» یعنی «این چیست؟» و پاسخ کوتاه آن «Es …» است. برای چند چیز «Son …» می‌گوییم. حرف تعریف معین (el, la, los, las) چیز شناخته‌شده را نشان می‌دهد.',
@@ -242,8 +242,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     8,
     {
-      title: 'داشتن و نداشتن',
-      subtitle: 'چی دارم و چی ندارم',
+      title: 'وسایل شخصی',
+      subtitle: 'چیزهای روزمره',
       situation: 'می‌گویید چه دارید، چه ندارید و از طرف مقابل می‌پرسید.',
       teachingFa:
         '«Tengo» یعنی «دارم» و «Tienes» یعنی «داری». «tener … años» برای گفتن سن است. برای پول همراه «llevar dinero» طبیعی‌تر از «tener» است.',
@@ -264,8 +264,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     9,
     {
-      title: 'نیاز و خواستن',
-      subtitle: 'به چه چیزی نیاز دارم',
+      title: 'درخواست‌های ضروری',
+      subtitle: 'عبارت‌های ثابت',
       situation: 'نیازها و خواسته‌های ساده را می‌گویید و مؤدبانه درخواست می‌کنید.',
       teachingFa:
         '«Necesito …» یعنی «نیاز دارم»؛ «Necesito un médico» بدون حرف اضافه می‌آید. «Quisiera» شکل مؤدبانهٔ «می‌خواهم» است و از «Quiero» نرم‌تر است.',
@@ -308,8 +308,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     11,
     {
-      title: 'ضمیرهای ملکی',
-      subtitle: 'مال من، مال تو',
+      title: 'واژه‌های اطلاعات شخصی',
+      subtitle: 'واژه‌های فرم و تماس',
       situation: 'می‌گویید چیزی مال شما، مال مخاطب یا مال دیگری است.',
       teachingFa:
         'mi / tu / su با اسم همراه می‌شوند و با شمار اسم هماهنگ‌اند: mi libro / mis libros. nuestro / vuestro با جنسیت و شمار اسم تغییر می‌کنند. «su» هم «مال او» است هم «مال شما».',
@@ -330,8 +330,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     12,
     {
-      title: 'توصیف آدم و چیز',
-      subtitle: 'بزرگ، کوچک، آرام',
+      title: 'صفات مستقل',
+      subtitle: 'واژه‌های توصیفی',
       situation: 'شهر، خانه و آدم‌ها را با صفت‌های ساده توصیف می‌کنید.',
       teachingFa:
         'صفت در اسپانیایی معمولاً پس از اسم می‌آید: «una casa bonita». صفت با اسم در جنسیت و شمار هماهنگ می‌شود: alto / alta / altos. «bastante» یعنی «نسبتاً/کافی».',
@@ -353,7 +353,7 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
     13,
     {
       title: 'رنگ‌ها',
-      subtitle: 'چه رنگی است؟',
+      subtitle: 'نام رنگ‌ها',
       situation: 'رنگ چیزها و لباس‌ها را می‌گویید.',
       teachingFa:
         'رنگ‌ها صفت‌اند و با اسم هماهنگ می‌شوند: «el cielo azul»، «las flores rosas». برخی رنگ‌ها تغییر نمی‌کنند، مانند «verde». برای پرسش «¿De qué color es?» می‌گوییم.',
@@ -374,8 +374,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     14,
     {
-      title: 'در کلاس درس',
-      subtitle: 'گوش کن و تکرار کن',
+      title: 'واژگان کلاس',
+      subtitle: 'نام وسایل کلاس',
       situation: 'در کلاس از معلم می‌خواهید آهسته‌تر بگوید و دربارهٔ واژه‌ها می‌پرسید.',
       teachingFa:
         'فعل‌های دستوری کلاس در حالت امری می‌آیند: «Abran», «Escriban», «Escuchen». برای درخواست مؤدبانه «¿Puede repetir?» به کار می‌رود. «¿Cómo se dice … ?» یعنی «… چه می‌شود؟».',
@@ -396,8 +396,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     15,
     {
-      title: 'اصل و ملیت',
-      subtitle: 'اهل کجا هستی؟',
+      title: 'کشورها و ملیت‌ها',
+      subtitle: 'نام‌های جغرافیایی',
       situation: 'دربارهٔ کشور، شهر و زبانی که صحبت می‌کنید گفت‌وگو می‌کنید.',
       teachingFa:
         '«Soy de …» برای اصل و زادگاه است و «Vivo en …» برای محل زندگی. «desde hace dos años» یعنی «دو سال است که». ملیت با جنسیت هماهنگ می‌شود: iraní برای هر دو، italiano / italiana.',
@@ -419,7 +419,7 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
     16,
     {
       title: 'خانه و اتاق‌ها',
-      subtitle: 'اجاره و وسایل خانه',
+      subtitle: 'واژگان خانه',
       situation: 'خانه یا آپارتمانی را توصیف می‌کنید و دربارهٔ اجاره و اتاق‌ها می‌پرسید.',
       teachingFa:
         '«Hay» برای گفتن «وجود دارد» است. اتاق‌ها: «la habitación» اتاق، «la cocina» آشپزخانه، «el baño» حمام. «el alquiler» اجارهٔ ماهانه است.',
@@ -440,8 +440,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     17,
     {
-      title: 'پرسیدن مکان',
-      subtitle: 'کجاست؟',
+      title: 'مکان‌های عمومی',
+      subtitle: 'نام مکان‌ها و واژه‌های مکانی',
       situation: 'در شهر جایی را می‌پرسید و پاسخ کوتاه می‌شنوید.',
       teachingFa:
         '«¿Dónde está … ?» یعنی «… کجاست؟». «a la derecha» راست، «a la izquierda» چپ و «al fondo» انتها است. برای فاصله «lejos» (دور) و «cerca» (نزدیک) به کار می‌رود.',
@@ -463,7 +463,7 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
     18,
     {
       title: 'در کافه',
-      subtitle: 'سفارش و پرداخت',
+      subtitle: 'واژه‌ها و سفارش‌های آماده',
       situation: 'در کافه چیزی سفارش می‌دهید، قیمت می‌پرسید و صورتحساب می‌خواهید.',
       teachingFa:
         '«Quisiera …» درخواست مؤدبانه است. «La cuenta» صورتحساب است و «el servicio incluido» یعنی حق سرویس در صورت‌حساب آمده. برای پرسیدن قیمت «¿Cuánto cuesta?» می‌گوییم.',
@@ -484,8 +484,8 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
   lesson(
     19,
     {
-      title: 'ساعت و زمان',
-      subtitle: 'ساعت چند است؟',
+      title: 'ساعت‌های ساده',
+      subtitle: 'ساعت‌های کامل',
       situation: 'ساعت را می‌پرسید و زمان قرار یا حرکت را می‌گویید.',
       teachingFa:
         '«¿Qué hora es?» یعنی «ساعت چند است؟». «y media» نیم، «y cuarto» ربع و «en punto» سرِ ساعت است. برای ساعت‌های بعدازظهر «de la tarde» می‌گوییم.',
@@ -507,7 +507,7 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
     20,
     {
       title: 'روزهای هفته',
-      subtitle: 'امروز و فردا',
+      subtitle: 'واژه‌های تقویم',
       situation: 'روز هفته را می‌گویید و برای روزهای آینده قرار می‌گذارید.',
       teachingFa:
         'نام روزها در اسپانیایی با حرف کوچک نوشته می‌شود: lunes, martes, miércoles… «Hoy» امروز، «mañana» فردا و «la semana que viene» هفتهٔ آینده است. «desde … hasta …» یعنی «از … تا …».',
@@ -529,7 +529,7 @@ export const SPANISH_PRE_A1: readonly StarterLesson[] = [
     21,
     {
       title: 'مرور پایانی',
-      subtitle: 'یک برخورد کامل',
+      subtitle: 'واژگان و عبارت‌های آشنا',
       situation: 'در یک برخورد کوتاه خودتان را معرفی می‌کنید، جای زندگی را می‌گویید و درخواست تکرار می‌کنید.',
       teachingFa:
         'این درس همان موقعیت‌های پیشین را در یک گفت‌وگو کنار هم می‌آورد: سلام، نام، محل زندگی، زبان و درخواست تکرار. هیچ جمله‌ای تکراری نیست؛ اگر لازم بود به درس‌های پیش برگردید.',

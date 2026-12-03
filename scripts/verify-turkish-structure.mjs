@@ -300,16 +300,20 @@ check(preA1ModeCounts.words === 112 && preA1ModeCounts.chunks === 40 && preA1Mod
 const standalonePreA1Words = preA1Lessons.filter(lesson => lesson.learningMode === 'words').flatMap(lesson => lesson.sentences);
 check(standalonePreA1Words.every(sentence => sentence.vocabulary.length === 1 && sentence.vocabulary[0].word.toLocaleLowerCase('tr-TR') === sentence.text.toLocaleLowerCase('tr-TR')) && new Set(standalonePreA1Words.map(sentence => sentence.text.toLocaleLowerCase('tr-TR'))).size === 112, 'Every standalone word is individually tagged and unique before phrase lessons');
 check(preA1Lessons.map(lesson => lesson.title).join('|') === [
-  'واژه‌های نخستین و پاسخ‌های کوتاه', 'ضمیرها و اسم‌های پایه', 'فعل‌ها به شکل پایه', 'صفت‌ها و رنگ‌های پایه',
+  'واژه‌های نخستین و پاسخ‌های کوتاه', 'اشخاص و اسم‌های پایه', 'خوراکی‌های پایهٔ بیشتر', 'صفت‌ها و رنگ‌های پایه',
   'عددهای صفر تا هفت', 'عددهای هشت تا ده و روزهای هفته', 'خوراکی‌ها و نوشیدنی‌های پایه', 'خانواده و خویشاوندان نزدیک',
-  'مکان‌های روزمره', 'وسایل خانه و اشیای روزمره', 'نام، کشور و زبان', 'جایگاه و جهت‌های ساده', 'تقویم و زمان روز', 'واژه‌های پرسشی و پیونددهنده',
+  'مکان‌های روزمره', 'وسایل خانه و اشیای روزمره', 'نام، کشور و زبان', 'جهت‌های پایه', 'تقویم و زمان روز', 'واژه‌های پرسشی و ادب',
   'دو واژه کنار هم', 'فعل در ترکیب کوتاه', 'ترکیب‌های کوتاه برای معرفی خود', 'ترکیب‌های عددی و زمانی', 'درخواست مؤدبانه و مسیر کوتاه',
   'جمله‌های نخست برای آشنایی', 'توصیف‌های ساده و خانواده', 'پرسش و پاسخ دربارهٔ اشیا', 'درخواست‌های ساده در کافه', 'روز، ساعت و زمان نزدیک', 'گفت‌وگوی نخست؛ واژه تا مسیر',
 ].join('|'), 'Pre-A1 provides a broad word-first progression before chunks and sentences');
 check(preA1Lessons[0].sentences.every(sentence => sentence.pattern?.startsWith('واژهٔ مستقل')), 'The first lesson starts with individual everyday words, not prebuilt phrases');
-check(preA1Lessons[1].sentences.some(sentence => sentence.pattern?.includes('ضمیر')) && preA1Lessons[1].sentences.some(sentence => sentence.pattern?.includes('اسم')), 'The second lesson explicitly separates pronouns and nouns');
-check(preA1Lessons[2].sentences.every(sentence => sentence.pattern?.startsWith('فعل')), 'The third lesson teaches verbs as isolated infinitives');
-check(preA1Lessons[3].sentences.some(sentence => sentence.pattern?.startsWith('صفت')) && preA1Lessons[3].sentences.some(sentence => sentence.pattern?.startsWith('قید')), 'The fourth lesson teaches adjectives and adverbs as isolated words');
+check(preA1Lessons[1].sentences.every(sentence => sentence.pattern?.startsWith('اسم مستقل')) && !preA1Lessons[1].sentences.some(sentence => ['Ben', 'Sen', 'O', 'Biz', 'Siz', 'Onlar'].includes(sentence.text)), 'The second lesson contains independent person nouns and no pronouns');
+check(preA1Lessons[2].sentences.every(sentence => sentence.pattern?.startsWith('اسم مستقل')) && preA1Lessons[2].sentences.every(sentence => !/(mek|mak)$/i.test(sentence.text)), 'The third lesson repurposes the old verb slot for nouns, with no infinitives');
+check(preA1Lessons[3].sentences.every(sentence => sentence.pattern?.startsWith('صفت مستقل')), 'The fourth lesson contains adjectives and colors only, with no adverbs');
+check(preA1Lessons[10].sentences.every(sentence => sentence.pattern?.includes('مستقل')) && preA1Lessons[10].sentences.some(sentence => sentence.text === 'İran') && preA1Lessons[10].sentences.some(sentence => sentence.text === 'Türkçe'), 'The eleventh lesson keeps standalone name, country, nationality, and language vocabulary');
+check(preA1Lessons[11].sentences.every(sentence => !['Burada', 'Orada', 'Nerede', 'Düz'].includes(sentence.text) && /^(صفت مستقل|اسم مستقل)/.test(sentence.pattern ?? '')), 'The twelfth lesson contains independent directions and distance words, without locative adverbs');
+check(preA1Lessons[13].sentences.every(sentence => sentence.text !== 'Ve' && sentence.text !== 'Sonra' && !sentence.pattern?.includes('حرف ربط')) && ['Ne', 'Kim', 'Nasıl', 'Kaç', 'Hangi', 'Nerede'].every(word => preA1Lessons[13].sentences.some(sentence => sentence.text === word)), 'The fourteenth lesson retains standalone useful question words and removes conjunctions');
+check(preA1Lessons.slice(14).every(lesson => lesson.learningMode === 'chunks' || lesson.learningMode === 'sentences'), 'Lessons 15–25 stay in the existing chunk- and sentence-based tracks');
 
 // 3. Exact 182 A1 + A2 + B1 lessons & 1456 sentences content quality
 const foundationLessons = turkish.TURKISH_LESSONS.filter(lesson => lesson.levelId === 1 && lesson.id.startsWith('tr-l1-'));

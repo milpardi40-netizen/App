@@ -17,7 +17,7 @@ interface PracticalPlan {
   intent: readonly [prompt: string, correct: string, ...wrong: [string, string, string]];
 }
 
-export const RUSSIAN_PRE_A1_PRACTICAL_REVISION = 'ru-pre-a1-practical-v6';
+export const RUSSIAN_PRE_A1_PRACTICAL_REVISION = 'ru-pre-a1-practical-v7';
 
 /** Each plan is individually authored, keyed by stable lesson ID (not display order). */
 export const RUSSIAN_PRE_A1_PRACTICAL: Record<string, PracticalPlan> = {
@@ -567,25 +567,133 @@ const CONTEXT_WORDS = [
 ] as const;
 const fold = (text: string) => text.toLowerCase().replace(/\u0301/g, '').replace(/ё/g, 'е');
 
+/** These lessons teach reusable chunks or sentence patterns; their examples stay out of the word bank. */
+const PHRASE_TRACK_ONLY = new Set([
+  'ru-pre-13-greeting-name-phrases', 'ru-pre-14-polite-phrases',
+  'ru-pre-17-sentences-be-have', 'ru-pre-18-sentences-verbs',
+]);
+/** Static, independently authored word inventories replace the former grammar-focused samples. */
+const AUTHORITATIVE_WORD_LESSONS = new Set([
+  'ru-pre-02-i-you-this-that', 'ru-pre-03-family-home', 'ru-pre-04-food-study-daily', 'ru-pre-05-pronouns-family',
+  'ru-pre-06-people-objects', 'ru-pre-07-food-drinks', 'ru-pre-08-animals-colors',
+  'ru-pre-09-numbers', 'ru-pre-10-days-places', 'ru-pre-11-adjectives', 'ru-pre-12-verbs',
+  'ru-pre-15-combos-pronoun-demo', 'ru-pre-16-combos-adj-verb', 'ru-pre-19-questions-basic',
+  'ru-pre-20-questions-whose-yesno-count', 'ru-pre-21-daily-identity-family-age',
+  'ru-pre-22-daily-likes-needs-wants', 'ru-pre-23-daily-descriptions',
+  'ru-pre-29-numbers-teens', 'ru-pre-30-question-words-2', 'ru-pre-31-more-descriptions',
+]);
+const DIALOGUE_WORDS: Record<string, Set<string>> = {
+  'ru-pre-24-conv-greeting-intro': new Set(['али', 'амир', 'иран', 'студент']),
+  'ru-pre-25-conv-family-home': new Set(['дом', 'папа', 'брат', 'мама', 'сестра', 'стол', 'класс']),
+  'ru-pre-26-conv-objects': new Set(['текст', 'карандаш', 'рюкзак', 'ключ', 'телефон', 'класс', 'стол']),
+  'ru-pre-27-conv-food-shopping': new Set(['хлеб', 'сыр', 'кофе', 'мед', 'суп', 'чай', 'сок']),
+  'ru-pre-28-conv-classroom': new Set(['учебник', 'карандаш', 'текст', 'урок', 'книга', 'ручка']),
+};
+const QUESTION_WORDS = new Set(['что', 'кто', 'где', 'как', 'когда', 'почему', 'какой', 'сколько', 'зачем']);
+const REVIEWED_TITLES: Record<string, string> = {
+  'ru-pre-13-greeting-name-phrases': 'عبارت‌های سلام، احوال‌پرسی و آشنایی',
+  'ru-pre-14-polite-phrases': 'عبارت‌های ثابت: ادب، کمک و تکرار',
+  'ru-pre-17-sentences-be-have': 'جمله‌های کاربردی: مکان و اشیا',
+  'ru-pre-18-sentences-verbs': 'جمله‌های کاربردی روزمره',
+  'ru-pre-24-conv-greeting-intro': 'مکالمه: سلام، احوال‌پرسی و آشنایی',
+  'ru-pre-25-conv-family-home': 'مکالمه: خانواده و خانه',
+  'ru-pre-26-conv-objects': 'مکالمه: اشیا و مکان',
+  'ru-pre-27-conv-food-shopping': 'مکالمه: غذا و خرید ساده',
+  'ru-pre-28-conv-classroom': 'مکالمه: گفت‌وگو در کلاس',
+};
+const REVIEWED_COPY: Record<string, { goal: string; scene: string; tip: string }> = {
+  'ru-pre-02-i-you-this-that': { goal: 'مکان‌ها و اسم‌های ساده را جداگانه بشناسم.', scene: 'چند واژهٔ مستقل برای مکان و اشیای روزمره می‌بینی.', tip: 'این جایگاه بانک واژگان مستقل است؛ ضمیرها و ساخت جمله جزو هدف این درس نیستند.' },
+  'ru-pre-03-family-home': { goal: 'نام اعضای خانواده و وسایل خانه را یاد بگیرم.', scene: 'اسم‌های مستقل دربارهٔ خانواده، خانه و میز را تمرین می‌کنی.', tip: 'هر اسم را جداگانه با معنی فارسی‌اش یاد بگیر؛ جنس دستوری آموزش داده نمی‌شود.' },
+  'ru-pre-04-food-study-daily': { goal: 'واژه‌های چای، نان، متن و مداد را مرور کنم.', scene: 'اسم‌های مستقل خوراکی‌ها و وسایل مطالعه را می‌بینی.', tip: 'نام هر خوراکی یا وسیله را جداگانه یاد بگیر؛ برچسب جنس دستوری یا ساخت دستوری در این درس نیست.' },
+  'ru-pre-05-pronouns-family': { goal: 'نام اعضای نزدیک خانواده را یاد بگیرم.', scene: 'واژه‌های مستقل خویشاوندی را مرور می‌کنی.', tip: 'تمرکز درس فقط بر اسم‌های خانواده است؛ ضمیرهای شخصی از بانک واژگان حذف شده‌اند.' },
+  'ru-pre-06-people-objects': { goal: 'نام چند شخص و وسیلهٔ روزمره را یاد بگیرم.', scene: 'اسم‌های مستقل افراد و اشیای ساده را می‌بینی.', tip: 'اسم‌ها را با معنی‌شان یاد بگیر؛ برچسب یا آموزش جنس دستوری نداریم.' },
+  'ru-pre-07-food-drinks': { goal: 'نام خوراکی‌ها و نوشیدنی‌های پایه را یاد بگیرم.', scene: 'چند اسم مستقل از خوراکی‌ها و نوشیدنی‌ها را تمرین می‌کنی.', tip: 'واژه‌ها مستقل‌اند؛ این درس جنس دستوری اسم را آموزش نمی‌دهد.' },
+  'ru-pre-08-animals-colors': { goal: 'نام چند حیوان و رنگ را یاد بگیرم.', scene: 'حیوان‌ها و رنگ‌های پرکاربرد را به‌صورت واژه‌های جداگانه می‌بینی.', tip: 'نام حیوان و رنگ را مستقل یاد بگیر؛ ترکیب صفت و اسم یا جنس دستوری هدف این درس نیست.' },
+  'ru-pre-09-numbers': { goal: 'عددهای صفر تا ده را بشناسم.', scene: 'عددها را جداگانه می‌شنوی و تکرار می‌کنی.', tip: 'تمرین فقط روی عددهای مستقل است؛ عدد با اسم ترکیب نمی‌شود.' },
+  'ru-pre-10-days-places': { goal: 'روزهای هفته و چند مکان را بشناسم.', scene: 'هفت روز کامل هفته و نام چند مکان را مرور می‌کنی.', tip: 'روزها و مکان‌ها واژه‌های مستقل‌اند؛ هیچ برچسب جنس دستوری به آن‌ها داده نمی‌شود.' },
+  'ru-pre-11-adjectives': { goal: 'چند صفت پایه را یاد بگیرم.', scene: 'صفت‌ها را جداگانه می‌شنوی و معنی می‌کنی.', tip: 'شکل پایهٔ هر صفت را مستقل تمرین کن؛ تطابق و جنس دستوری آموزش داده نمی‌شود.' },
+  'ru-pre-12-verbs': { goal: 'واژه‌های کلاس و نوشت‌افزار را یاد بگیرم.', scene: 'اسم‌های مستقل مربوط به کلاس و نوشتن را می‌بینی.', tip: 'این جایگاه واژگانِ اسم‌محور است؛ فعل‌ها از بانک واژگان این درس حذف شده‌اند.' },
+  'ru-pre-13-greeting-name-phrases': { goal: 'عبارت‌های آمادهٔ سلام و آشنایی را در گفت‌وگو به کار ببرم.', scene: 'عبارت‌های خوشامد، احوال‌پرسی و آشنایی را به‌صورت یک‌جا تمرین می‌کنی.', tip: 'این محتوا در مسیر عبارت و جمله است؛ جمله‌ها مثال گفتاری‌اند، نه مدخل‌های بانک واژگان.' },
+  'ru-pre-14-polite-phrases': { goal: 'عبارت‌های ثابت برای ادب، کمک و تکرار را تمرین کنم.', scene: 'چند جملهٔ آماده برای موقعیت‌های ساده را می‌شنوی و تکرار می‌کنی.', tip: 'عبارت‌ها را یک واحد کاربردی ببین؛ این بخش جمله‌محور است و مدخل‌هایش وارد بانک واژگان نمی‌شوند.' },
+  'ru-pre-15-combos-pronoun-demo': { goal: 'واژه‌های مستقل افراد، اشیا، عددها و صفت‌ها را مرور کنم.', scene: 'بانک واژگان این جایگاه شامل کلمات جداگانه است.', tip: 'ضمیر، مالکیت و عدد+اسم از بانک واژگان حذف شده‌اند؛ نمونه‌های جمله‌ای در مسیر عبارت‌ها باقی می‌مانند.' },
+  'ru-pre-16-combos-adj-verb': { goal: 'اسم‌ها و صفت‌های ساده را جداگانه مرور کنم.', scene: 'چند واژهٔ خانه، کلاس و توصیف را می‌بینی.', tip: 'ترکیب اسم و صفت، فعل و قید در بانک واژگان این درس نیست؛ مثال‌ها در مسیر عبارت و جمله می‌مانند.' },
+  'ru-pre-17-sentences-be-have': { goal: 'جمله‌های کوتاه دربارهٔ مکان و اشیا را به‌صورت عبارت آماده بشنوم.', scene: 'نمونه‌های کوتاه دربارهٔ خانه، کلاس و اشیا در مسیر جمله‌محور قرار دارند.', tip: 'این درس عبارت و جمله تمرین می‌کند؛ نمونه‌هایش مدخل بانک واژگان مستقل نیستند.' },
+  'ru-pre-18-sentences-verbs': { goal: 'جمله‌های روزمره را به‌صورت عبارت آماده تمرین کنم.', scene: 'نمونه‌های جمله‌ای در مسیر گفت‌وگو و کاربرد قرار دارند.', tip: 'این بخش جمله‌محور است؛ عبارت‌های آن به‌عنوان واژهٔ مستقل فهرست نمی‌شوند.' },
+  'ru-pre-19-questions-basic': { goal: 'چند واژهٔ پرسشی را جداگانه یاد بگیرم.', scene: 'واژه‌های پرسشی مستقل را می‌بینی؛ نمونهٔ جمله در بخش گفت‌وگو می‌ماند.', tip: 'بانک این درس فقط مدخل‌های پرسشی مستقل دارد؛ ساخت پرسش و پاسخ در این بخش آموزش داده نمی‌شود.' },
+  'ru-pre-20-questions-whose-yesno-count': { goal: 'اسم‌های مستقل خانه، وسایل و خوراکی‌ها را مرور کنم.', scene: 'واژه‌های کاربردی را جداگانه می‌شنوی و معنی می‌کنی.', tip: 'ساخت پرسش، مالکیت و ترکیب عدد و اسم از بانک واژگان این درس حذف شده است.' },
+  'ru-pre-21-daily-identity-family-age': { goal: 'نام‌ها و اسم‌های پایهٔ خانواده، سن و ملیت را بشناسم.', scene: 'نام، کشور، خانواده و واژه‌های مربوط به سن و ملیت را مستقل مرور می‌کنی.', tip: 'این درس اسم‌های مستقل دارد؛ دستور معرفی خود یا بیان سن آموزش داده نمی‌شود.' },
+  'ru-pre-22-daily-likes-needs-wants': { goal: 'اسم‌های مستقل خوراکی‌ها و وسایل را یاد بگیرم.', scene: 'واژه‌های روزمره را بدون ساخت جمله تمرین می‌کنی.', tip: 'فعل، مالکیت و ساختار نیاز در بانک این درس وجود ندارد.' },
+  'ru-pre-23-daily-descriptions': { goal: 'اسم‌ها و صفت‌های پایه را به‌صورت مستقل مرور کنم.', scene: 'واژه‌های اشیا، افراد و توصیف‌های ساده را می‌بینی.', tip: 'اسم‌ها و صفت‌ها مستقل‌اند؛ جنس دستوری و تطابق صفت و اسم موضوع درس نیست.' },
+  'ru-pre-24-conv-greeting-intro': { goal: 'عبارت‌های سلام و آشنایی را در یک گفت‌وگوی کوتاه تمرین کنم.', scene: 'نمونه‌های گفتاری برای آشنایی در مسیر جمله‌محور قرار دارند.', tip: 'این درس مکالمه است؛ عبارت‌ها و جمله‌ها از بانک واژگان جدا شده‌اند و فقط واژه‌های مستقل مفید در آن می‌مانند.' },
+  'ru-pre-25-conv-family-home': { goal: 'گفت‌وگوی کوتاهی دربارهٔ خانواده و خانه بشنوم.', scene: 'عبارت‌های مربوط به خانه و اعضای خانواده در مسیر مکالمه تمرین می‌شوند.', tip: 'جمله‌ها نمونهٔ گفت‌وگو هستند؛ نام‌های مستقل خانواده و خانه در بانک واژگان می‌مانند.' },
+  'ru-pre-26-conv-objects': { goal: 'گفت‌وگوی کوتاهی دربارهٔ اشیا و مکان بشنوم.', scene: 'عبارت‌های مربوط به اشیا و جای آن‌ها در مسیر مکالمه قرار دارند.', tip: 'دیالوگ‌ها به مسیر جمله‌محور تعلق دارند؛ فقط اسم‌های مستقل و مفید در بانک واژگان می‌مانند.' },
+  'ru-pre-27-conv-food-shopping': { goal: 'عبارت‌های خرید خوراکی را در گفت‌وگو تمرین کنم.', scene: 'نمونه‌های سفارش و خرید در مسیر مکالمه تمرین می‌شوند.', tip: 'دیالوگ‌ها و درخواست‌های آماده جمله‌محورند؛ نام خوراکی‌ها به‌صورت مستقل در بانک می‌ماند.' },
+  'ru-pre-28-conv-classroom': { goal: 'گفت‌وگوی کوتاه کلاس را بشنوم و تمرین کنم.', scene: 'عبارت‌های کلاس در مسیر مکالمه قرار دارند.', tip: 'نمونه‌های گفتاری از واژه‌های مستقل جدا هستند؛ فقط اسم‌های مفید کلاس در بانک واژگان می‌مانند.' },
+  'ru-pre-29-numbers-teens': { goal: 'عددهای یازده تا بیست را به‌صورت مستقل تمرین کنم.', scene: 'عددهای این بازه را جداگانه می‌شنوی و تکرار می‌کنی.', tip: 'این بخش فقط عددها را آموزش می‌دهد؛ نه ترکیب عدد و اسم، نه ساخت بیان سن.' },
+  'ru-pre-30-question-words-2': { goal: 'واژه‌های پرسشی بیشتری را جداگانه یاد بگیرم.', scene: 'مدخل‌های پرسشی مستقل را می‌بینی؛ جمله‌های پرسشی در بانک نیستند.', tip: 'این درس واژه‌محور است، نه آموزش ساختار سؤال یا توافق صفت با اسم.' },
+  'ru-pre-31-more-descriptions': { goal: 'نام رنگ‌ها و چند شغل را یاد بگیرم.', scene: 'رنگ‌ها و اسم‌های شغل به‌صورت واژه‌های مستقل آمده‌اند.', tip: 'ضمیرها از جمله «он» حذف شده‌اند؛ رنگ‌ها و اسم شغل‌ها جداگانه تمرین می‌شوند.' },
+};
+const EDITORIAL_DIALOGUES: Record<string, readonly Line[]> = {
+  'ru-pre-02-i-you-this-that': [['Здесь или там?', 'اینجا یا آنجا؟', 'زْدِس ایلی تام؟'], ['Здесь, пожалуйста.', 'اینجا، لطفاً.', 'زْدِس، پاژالُیْسْتا.'], ['Дом или класс?', 'خانه یا کلاس؟', 'دُم ایلی کْلاس؟'], ['Дом, спасибо.', 'خانه، ممنون.', 'دُم، سپاسیبا.']],
+  'ru-pre-05-pronouns-family': [['Мама и папа.', 'مادر و پدر.', 'ماما ای پاپا.'], ['Брат и сестра.', 'برادر و خواهر.', 'بْرات ای سیسترا.'], ['Дедушка и бабушка.', 'پدربزرگ و مادربزرگ.', 'دِدوشکا ای بابوشکا.'], ['Семья.', 'خانواده.', 'سیمْیا.']],
+  'ru-pre-06-people-objects': [['Друг или брат?', 'دوست یا برادر؟', 'دْروک ایلی بْرات؟'], ['Друг, студент.', 'دوست، دانشجو.', 'دْروک، سْتودِنت.'], ['Телефон или ключ?', 'تلفن یا کلید؟', 'تیلیفُن ایلی کْلیوچ؟'], ['Ключ, спасибо.', 'کلید، ممنون.', 'کْلیوچ، سپاسیبا.']],
+  'ru-pre-08-animals-colors': [['Кошка, собака.', 'گربه، سگ.', 'کُشکا، ساباکا.'], ['Лев, тигр.', 'شیر، ببر.', 'لِف، تیگْر.'], ['Красный, зелёный.', 'قرمز، سبز.', 'کْراسنی، زیلیُنی.'], ['Белый, чёрный.', 'سفید، سیاه.', 'بِلی، چُرنی.']],
+  'ru-pre-09-numbers': [['Один, два, три.', 'یک، دو، سه.', 'آدین، دْوا، تْری.'], ['Четыре, пять, шесть.', 'چهار، پنج، شش.', 'چیتیرِه، پیات، شِست.'], ['Семь, восемь.', 'هفت، هشت.', 'سِم، وُسیم.'], ['Девять, десять.', 'نه، ده.', 'دِویت، دِسیت.']],
+  'ru-pre-10-days-places': [['Понедельник, вторник.', 'دوشنبه، سه‌شنبه.', 'پانیدِلْنیک، فْتُرْنیک.'], ['Среда, четверг.', 'چهارشنبه، پنجشنبه.', 'سْریدا، چیتْویرْک.'], ['Пятница, суббота.', 'جمعه، شنبه.', 'پیاتنیتسا، سوبّاتا.'], ['Воскресенье.', 'یکشنبه.', 'واسکریسِنْیه.']],
+  'ru-pre-12-verbs': [['Книга и текст.', 'کتاب و متن.', 'کْنیگا ای تِکْست.'], ['Карандаш и ручка.', 'مداد و خودکار.', 'کاراندَش ای روچکا.'], ['Тетрадь, пожалуйста.', 'دفتر، لطفاً.', 'تِتْراد، پاژالُیْسْتا.'], ['Класс.', 'کلاس.', 'کْلاس.']],
+  'ru-pre-20-questions-whose-yesno-count': [['Дом, стол.', 'خانه، میز.', 'دُم، سْتُل.'], ['Ключ, рюкзак.', 'کلید، کوله‌پشتی.', 'کْلیوچ، ریوکْزاک.'], ['Чай, хлеб.', 'چای، نان.', 'چای، خْلِپ.'], ['Текст, телефон.', 'متن، تلفن.', 'تِکْست، تیلیفُن.']],
+  'ru-pre-21-daily-identity-family-age': [['Али, Амир.', 'علی، امیر.', 'علی، امیر.'], ['Иран, Россия.', 'ایران، روسیه.', 'ایران، راسیا.'], ['Папа, брат.', 'پدر، برادر.', 'پاپا، بْرات.'], ['Год, возраст.', 'سال، سن.', 'گُت، وُزْرَست.']],
+  'ru-pre-22-daily-likes-needs-wants': [['Чай, кофе.', 'چای، قهوه.', 'چای، کُفِه.'], ['Телефон, ключ.', 'تلفن، کلید.', 'تیلیفُن، کْلیوچ.'], ['Карандаш, текст.', 'مداد، متن.', 'کاراندَش، تِکْست.'], ['Сахар.', 'شکر.', 'ساخار.']],
+  'ru-pre-29-numbers-teens': [['Одиннадцать, двенадцать.', 'یازده، دوازده.', 'آدینادات، دْوینادات.'], ['Тринадцать, четырнадцать.', 'سیزده، چهارده.', 'تْرینادات، چیتیرنادسات.'], ['Пятнадцать, шестнадцать.', 'پانزده، شانزده.', 'پیتنادسات، شیسْتْنادسات.'], ['Семнадцать, восемнадцать, девятнадцать, двадцать.', 'هفده، هجده، نوزده، بیست.', 'سیمْنادسات، واسیمْنادسات، دیویتْنادسات، دْواتْسات.']],
+  'ru-pre-30-question-words-2': [['Когда? Какой?', 'چه‌وقت؟ کدام؟', 'کاگدا؟ کاکُی؟'], ['Почему? Зачем?', 'چرا؟ برای چه؟', 'پاچیمو؟ زاچِم؟'], ['Что? Кто?', 'چی؟ کی؟', 'شْتو؟ کْتو؟'], ['Где? Сколько?', 'کجا؟ چند؟', 'گْدِه؟ سْکُلْکا?']],
+  'ru-pre-31-more-descriptions': [['Синий, жёлтый.', 'آبی، زرد.', 'سینی، ژُلتِی.'], ['Красный, зелёный.', 'قرمز، سبز.', 'کْراسنی، زیلیُنی.'], ['Белый, чёрный.', 'سفید، سیاه.', 'بِلی، چُرنی.'], ['Врач, учитель.', 'پزشک، معلم.', 'وْراچ، اوچیتِل.']],
+};
+const WORD_REVIEW_LESSONS = new Set([...AUTHORITATIVE_WORD_LESSONS]);
+function wordReviewChecks(sentences: readonly LearningSentence[]) {
+  const entries = [...new Map(sentences.flatMap(sentence => sentence.vocabulary).map(entry => [fold(entry.word), entry])).values()];
+  return [0, Math.floor(entries.length / 2), entries.length - 1].map((index, n) => {
+    const answer = entries[index];
+    const choices = [answer, ...entries.filter(entry => fold(entry.word) !== fold(answer.word)).slice(n, n + 3)];
+    while (choices.length < 4) choices.push(entries[(choices.length + n) % entries.length]);
+    return { promptFa: `واژهٔ «${answer.word}» چه معنی دارد؟`, choices: choices.slice(0, 4).map(entry => entry.meaning), correctIndex: 0, explanationFa: `«${answer.word}» یعنی «${answer.meaning}».` };
+  });
+}
+const neutralPersian = (text: string) => text
+  .replace(/\s*[（(][^()（）]*(?:مذکر|مؤنث|مونث|نر|آقا|گویندهٔ مرد)[^()（）]*[)）]/gu, '')
+  .replace(/(?:مذکر|مؤنث|مونث)/gu, '')
+  .replace(/گربهٔ نر|گربه نر/gu, 'گربه')
+  .replace(/سگ نر/gu, 'سگ')
+  .replace(/معلم آقا/gu, 'معلم')
+  .replace(/دانشجوی آقا/gu, 'دانشجو')
+  .replace(/دوستِ آقا/gu, 'دوست');
+
 /** Preserve stable IDs and useful vocabulary; attach short usage notes to the actual example. */
 export function enrichRussianPreA1(lesson: LearningLesson): LearningLesson {
   const plan = RUSSIAN_PRE_A1_PRACTICAL[lesson.id];
   if (!plan) throw new Error(`Missing authored Pre-A1 plan: ${lesson.id}`);
+  const authoritativeWords = AUTHORITATIVE_WORD_LESSONS.has(lesson.id);
   const sentences: LearningSentence[] = lesson.sentences.map((sentence, index) => {
-    const target = plan.targets?.[index];
+    const target = authoritativeWords ? undefined : plan.targets?.[index];
     if (target) return { ...target, id: sentence.id, vocabulary: target.vocabulary.map(entry => ({ ...entry })) };
-    const example = plan.examples?.[index];
-    const vocabulary = ['ru-pre-03-family-home:0', 'ru-pre-03-family-home:4', 'ru-pre-05-pronouns-family:1', 'ru-pre-05-pronouns-family:6'].includes(`${lesson.id}:${index}`) ? [] : [...sentence.vocabulary];
+    const example = authoritativeWords ? undefined : plan.examples?.[index];
+    const vocabulary = [...sentence.vocabulary];
     if (example) {
       const tokens: string[] = fold(example[0]).match(/[а-я]+/g) ?? [];
       for (const [word, meaning] of CONTEXT_WORDS) {
         if (tokens.includes(fold(word)) && !vocabulary.some(entry => fold(entry.word) === fold(word))) vocabulary.push({ word, meaning });
       }
     }
+    const bankVocabulary = PHRASE_TRACK_ONLY.has(lesson.id) ? []
+      : lesson.id === 'ru-pre-19-questions-basic' || lesson.id === 'ru-pre-30-question-words-2'
+        ? vocabulary.filter(entry => QUESTION_WORDS.has(fold(entry.word)))
+        : DIALOGUE_WORDS[lesson.id]
+          ? vocabulary.filter(entry => DIALOGUE_WORDS[lesson.id].has(fold(entry.word)))
+          : vocabulary;
     return {
       ...sentence,
-      vocabulary,
       ...(example ? { text: example[0], fa: example[1], pronunciation: example[2] } : {}),
+      fa: neutralPersian(example?.[1] ?? sentence.fa),
+      vocabulary: bankVocabulary.map(entry => ({ ...entry, meaning: neutralPersian(entry.meaning) })),
       pattern: index === plan.contrast[0] || index === plan.contrast[1]
         ? plan.contrast[2]
         : sentence.pattern,
@@ -596,19 +704,25 @@ export function enrichRussianPreA1(lesson: LearningLesson): LearningLesson {
     : lesson.checks?.[0];
   if (!retainedCheck) throw new Error(`Missing retained check: ${lesson.id}`);
   const answer = plan.dialogue[1][0];
-  return {
-    ...lesson,
-    situation: `هدف: بتوانم ${plan.goal}\nموقعیت: ${plan.scene}`,
-    teachingFa: `${plan.tip}\nتمرین اصلی: ${plan.contrast[2]}\nتمرین بیشتر، اختیاری: گفت‌وگو را با نقش عوض‌شده تکرار کن؛ بار اول با متن، بار دوم با اشارهٔ فارسی و بار آخر از حافظه.`,
-    sentences,
-    dialogue: plan.dialogue.map(([text, fa, pronunciation], index) => ({
-      speaker: index % 2 ? 'زبان‌آموز' : 'هم‌صحبت', role: index % 2 ? 'learner' as const : 'partner' as const,
-      text, fa, pronunciation,
-    })),
-    checks: orderChecks([
+  const editorial = REVIEWED_COPY[lesson.id];
+  const dialogue = EDITORIAL_DIALOGUES[lesson.id] ?? plan.dialogue;
+  const checks = WORD_REVIEW_LESSONS.has(lesson.id)
+    ? wordReviewChecks(sentences)
+    : orderChecks([
       { promptFa: plan.response[0], choices: [answer, ...plan.response.slice(1)], correctIndex: 0, explanationFa: `پاسخ مناسب این موقعیت: «${answer}». ${plan.dialogue[1][1]}` },
       { promptFa: plan.intent[0], choices: [...plan.intent.slice(1)], correctIndex: 0, explanationFa: `کاربرد این عبارت: ${plan.intent[1]}` },
       retainedCheck,
-    ], lesson.id),
+    ], lesson.id);
+  return {
+    ...lesson,
+    title: REVIEWED_TITLES[lesson.id] ?? lesson.title,
+    situation: editorial ? `هدف: بتوانم ${editorial.goal}\nموقعیت: ${editorial.scene}` : `هدف: بتوانم ${plan.goal}\nموقعیت: ${plan.scene}`,
+    teachingFa: editorial ? `${editorial.tip}\nتمرین بیشتر، اختیاری: واژه‌ها یا عبارت‌های همین درس را یک بار با متن و بار دیگر از حافظه مرور کن.` : `${plan.tip}\nتمرین اصلی: ${plan.contrast[2]}\nتمرین بیشتر، اختیاری: گفت‌وگو را با نقش عوض‌شده تکرار کن؛ بار اول با متن، بار دوم با اشارهٔ فارسی و بار آخر از حافظه.`,
+    sentences,
+    dialogue: dialogue.map(([text, fa, pronunciation], index) => ({
+      speaker: index % 2 ? 'زبان‌آموز' : 'هم‌صحبت', role: index % 2 ? 'learner' as const : 'partner' as const,
+      text, fa: neutralPersian(fa), pronunciation,
+    })),
+    checks: checks.map(check => ({ ...check, promptFa: neutralPersian(check.promptFa), choices: check.choices.map(neutralPersian), explanationFa: neutralPersian(check.explanationFa) })),
   };
 }
