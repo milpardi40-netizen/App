@@ -49,9 +49,10 @@ else
     -destination 'generic/platform=iOS' -derivedDataPath "$out/derived" \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" CODE_SIGN_ENTITLEMENTS="" \
     DEVELOPMENT_TEAM="" ONLY_ACTIVE_ARCH=NO build
-  app=$(find "$out/derived/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' -print -quit)
-  [ -n "$app" ] || app=$(find "$out/derived/Build/Products" -maxdepth 3 -name '*.app' -print -quit)
-  [ -n "$app" ] || { echo "no .app produced" >&2; exit 1; }
+  roots="$out/derived ios/build $HOME/Library/Developer/Xcode/DerivedData"
+  app=$(find $roots -maxdepth 9 -name '*.app' -path '*Release-iphoneos*' -print -quit 2>/dev/null || true)
+  [ -n "$app" ] || app=$(find $roots -maxdepth 9 -name '*.app' -print -quit 2>/dev/null || true)
+  [ -n "$app" ] || { echo "no .app produced; looked in: $roots" >&2; exit 1; }
   mkdir -p "$out/Payload" && cp -R "$app" "$out/Payload/"
   ( cd "$out" && zip -qry "./MiloLang-ios-${MILO_VERSION_CODE}-unsigned.ipa" Payload )
   cp "$out/MiloLang-ios-${MILO_VERSION_CODE}-unsigned.ipa" .

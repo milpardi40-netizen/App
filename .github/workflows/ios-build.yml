@@ -128,14 +128,23 @@ jobs:
         id: pack
         shell: bash
         run: |
-          set -euo pipefail
-          # The archive products can sit under a different intermediate folder depending on the
-          # Xcode version, so locate the bundle instead of assuming one path.
-          find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 3 -name '*.app' -print || true
-          app=$(find "$RUNNER_TEMP/ios-build/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' -print -quit)
-          if [ -z "$app" ]; then app=$(find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 3 -name '*.app' -print -quit); fi
-          if [ -z "$app" ]; then echo "no .app produced by the build"; find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 3 -type d | head -40; exit 1; fi
+          set -uo pipefail
+          # Xcode decides where Release products land (derived data vs ios/build), so search every
+          # plausible root instead of assuming one path.
+          echo "--- derived data ---"
+          ls -la "$RUNNER_TEMP/ios-build/Build/Products" 2>/dev/null || echo "(no Build/Products)"
+          roots="$RUNNER_TEMP/ios-build ios/build $HOME/Library/Developer/Xcode/DerivedData"
+          app=$(find $roots -maxdepth 9 -name '*.app' -path '*Release-iphoneos*' -print -quit 2>/dev/null || true)
+          if [ -z "$app" ]; then
+            app=$(find $roots -maxdepth 9 -name '*.app' -print -quit 2>/dev/null || true)
+          fi
+          if [ -z "$app" ]; then
+            echo "no .app produced by the build — trees:"
+            find $roots -maxdepth 5 -type d 2>/dev/null | head -60
+            exit 1
+          fi
           echo "app=$app"
+          set -e
           rm -rf "$RUNNER_TEMP/Payload" && mkdir -p "$RUNNER_TEMP/Payload"
           cp -R "$app" "$RUNNER_TEMP/Payload/"
           name="${{ steps.meta.outputs.name }}-ios-${{ steps.meta.outputs.code }}-unsigned.ipa"
@@ -143,7 +152,7 @@ jobs:
           mv "$RUNNER_TEMP/$name" .
           shasum -a 256 "$name" | awk '{print $1}' > "$name.sha256"
           echo "ipa=$name" >> "$GITHUB_OUTPUT"
-          ls -lh "$name"
+          ls -lh "$name" "$name.sha256"
 
       - name: Upload the IPA artifact
         uses: actions/upload-artifact@v4
@@ -184,5 +193,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: xcodebuild-log
-          path: ${{ runner.temp }}/xcodebuild.log
+          path: |
+            ${{ runner.temp }}/xcodebuild.log
           if-no-files-found: ignore
