@@ -106,8 +106,12 @@ jobs:
           set -uo pipefail
           export ${{ steps.meta.outputs.scope }}
           workspace=$(ls -d ios/*.xcworkspace | head -1)
-          scheme=$(xcodebuild -workspace "$workspace" -list -json | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin)["workspace"]["schemes"][0])')
-          echo "workspace=$workspace scheme=$scheme"
+          schemes=$(xcodebuild -workspace "$workspace" -list -json | /usr/bin/python3 -c 'import json,sys; print(" ".join(json.load(sys.stdin)["workspace"]["schemes"]))')
+          echo "::notice::workspace=$workspace schemes=$schemes"
+          # The app scheme is named after the project; never rely on list order.
+          scheme=$(echo "$schemes" | tr ' ' '\n' | grep -x "$(basename "$workspace" .xcworkspace)" || true)
+          [ -n "$scheme" ] || scheme=$(echo "$schemes" | awk '{print $1}')
+          echo "::notice::building scheme=$scheme"
           log="$RUNNER_TEMP/xcodebuild.log"
           xcodebuild \
             -workspace "$workspace" \
@@ -115,38 +119,37 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -archivePath "$RUNNER_TEMP/Milo.xcarchive" \
+            -derivedDataPath "$RUNNER_TEMP/ios-build" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGN_ENTITLEMENTS="" \
             DEVELOPMENT_TEAM="" \
             ONLY_ACTIVE_ARCH=NO \
-            archive > "$log" 2>&1
+            build > "$log" 2>&1
           rc=$?
-          tail -40 "$log"
+          tail -30 "$log"
+          products=$(find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 2 2>/dev/null | tr '\n' ' ')
+          echo "::notice::products: ${products:-none}"
           if [ "$rc" -ne 0 ]; then
-            msg=$(grep -E "error:|The following build commands failed" -A3 "$log" | tail -20 | tr '\n' ' ')
-            echo "::error file=.github/workflows/ios-build.yml::xcodebuild archive failed: $msg"
+            msg=$(grep -E "error:" "$log" | head -6 | tr '\n' ' ')
+            echo "::error file=.github/workflows/ios-build.yml::xcodebuild failed (rc=$rc): ${msg:-see xcodebuild-log artifact}"
             exit "$rc"
           fi
-          ls -la "$RUNNER_TEMP/Milo.xcarchive/Products/Applications"
+          find "$RUNNER_TEMP/ios-build/Build/Products" -maxdepth 2 -name '*.app' > "$RUNNER_TEMP/app-path.txt"
+          if [ ! -s "$RUNNER_TEMP/app-path.txt" ]; then
+            echo "::error file=.github/workflows/ios-build.yml::build succeeded but produced no .app — products: $products"
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/app-path.txt"
 
       - name: Package the IPA
         id: pack
         shell: bash
         run: |
-          set -uo pipefail
-          # Annotations reach the API even when logs do not, so every failure states its cause there.
-          note() { echo "::error file=.github/workflows/ios-build.yml::$*"; }
-          app=$(find "$RUNNER_TEMP/Milo.xcarchive/Products" -maxdepth 3 -name '*.app' -print -quit 2>/dev/null || true)
-          if [ -z "$app" ]; then
-            note "no .app in the archive. products=[$(ls -la "$RUNNER_TEMP/Milo.xcarchive/Products" 2>&1 | tr '\n' ' ')]"
-            exit 1
-          fi
+          set -euo pipefail
+          app=$(head -1 "$RUNNER_TEMP/app-path.txt")
           echo "app=$app"
-          set -e
-          trap 'note "packaging failed: $BASH_COMMAND"' ERR
           rm -rf "$RUNNER_TEMP/Payload" && mkdir -p "$RUNNER_TEMP/Payload"
           cp -R "$app" "$RUNNER_TEMP/Payload/"
           name="${{ steps.meta.outputs.name }}-ios-${{ steps.meta.outputs.code }}-unsigned.ipa"
