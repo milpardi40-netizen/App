@@ -9,9 +9,9 @@
     "authoredChecks": 93,
     "renderedChecks": 156,
     "estimatedMinutes": 182,
-    "tokens": 507,
-    "distinctSurfaceForms": 194,
-    "formsPresentInOnlyOneLesson": 100,
+    "tokens": 509,
+    "distinctSurfaceForms": 270,
+    "formsPresentInOnlyOneLesson": 191,
     "roomEchoPairs": 252,
     "roomExchangePairs": 62,
     "authoredSceneTurnsFoundVerbatim": 124,
@@ -38,9 +38,9 @@
   },
   "inventoryHashes": {
     "en": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705",
-    "ru": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d",
+    "ru": "a2914bab3469584723e8e835886cace256d42ca4a9e39de37f8793555162b713",
     "tr": "fa1e00b5b1e95a6bc9097c12f645430b6b1ec2bdaa25c6bcac3c5017a7e0204c",
-    "ar": "e43eca6a0bb6d6d513a6162c5c1ea386b9008bd967fea5efb296743ff2fa5fd3",
+    "ar": "2881865f47ea84831609fe9c51de7551efe6e1807a77c69972cf40e4164fcdcb",
     "de": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49",
     "fr": "81cd26e12c4a7e1cb711408b0025dad205017e39dbe075c93ea3aaed532aefb2",
     "es": "780759d409a4eda576c801c6ead05ae475a8f05b7ee0784a55016f1b4a29370d"
@@ -148,7 +148,10 @@
         "папа",
         "брат",
         "сестра",
-        "семья"
+        "семья",
+        "окно",
+        "дверь",
+        "кровать"
       ],
       "authoredChecks": 3,
       "renderedChecks": 5,
@@ -169,13 +172,15 @@
       "title": "چای، نان، متن و مداد",
       "durationMinutes": 5,
       "expressions": 8,
-      "tokens": 13,
-      "meanTokensPerExpression": 1.625,
+      "tokens": 12,
+      "meanTokensPerExpression": 1.5,
       "firstSeenSurfaceForms": [
         "чай",
         "хлеб",
+        "вода",
         "текст",
         "карандаш",
+        "бумага",
         "день",
         "и",
         "вечер",
@@ -193,13 +198,7 @@
       "missingSceneTurns": [],
       "partnerLinesAssignedToLearner": [],
       "guidedBuilderTargets": 8,
-      "bridges": [
-        {
-          "id": "pozhaluysta",
-          "title": "یک کلمه، سه معنی",
-          "note": "«пожалуйста» در روسی سه کار می‌کند: «لطفاً» (در خواهش)، «خواهش می‌کنم» (در جواب تشکر) و «بفرمایید» (وقتی چیزی می‌دهی). فارسی برای هر سه کلمهٔ جدا دارد؛ روسی یکی."
-        }
-      ]
+      "bridges": []
     },
     {
       "order": 5,
@@ -210,8 +209,13 @@
       "tokens": 8,
       "meanTokensPerExpression": 1,
       "firstSeenSurfaceForms": [
+        "сын",
+        "дочь",
+        "тетя",
+        "дядя",
         "дедушка",
         "бабушка",
+        "ребенок",
         "родители"
       ],
       "authoredChecks": 3,
@@ -240,7 +244,10 @@
         "друг",
         "учитель",
         "студент",
-        "мальчик"
+        "мальчик",
+        "сумка",
+        "часы",
+        "очки"
       ],
       "authoredChecks": 3,
       "renderedChecks": 5,
@@ -266,7 +273,9 @@
       "firstSeenSurfaceForms": [
         "суп",
         "сыр",
+        "молоко",
         "сахар",
+        "мясо",
         "кофе",
         "мед",
         "сок"
@@ -365,6 +374,7 @@
         "пятница",
         "суббота",
         "воскресенье",
+        "школа",
         "магазин",
         "парк",
         "город"
@@ -423,8 +433,13 @@
       "meanTokensPerExpression": 1,
       "firstSeenSurfaceForms": [
         "книга",
+        "доска",
+        "парта",
         "ручка",
-        "тетрадь"
+        "тетрадь",
+        "мел",
+        "линейка",
+        "словарь"
       ],
       "authoredChecks": 3,
       "renderedChecks": 5,
@@ -494,18 +509,23 @@
       "title": "عبارت‌های ثابت: ادب، کمک و تکرار",
       "durationMinutes": 6,
       "expressions": 8,
-      "tokens": 23,
-      "meanTokensPerExpression": 2.875,
+      "tokens": 26,
+      "meanTokensPerExpression": 3.25,
       "firstSeenSurfaceForms": [
+        "не",
+        "за",
+        "что",
         "помогите",
         "я",
-        "не",
         "понимаю",
         "повторите",
         "конечно",
+        "надо",
         "хочу",
         "мне",
-        "нравится"
+        "нравится",
+        "до",
+        "свидания"
       ],
       "authoredChecks": 3,
       "renderedChecks": 5,
@@ -520,6 +540,11 @@
       "guidedBuilderTargets": 8,
       "bridges": [
         {
+          "id": "negation",
+          "title": "نفی با واژهٔ جداگانهٔ «не»",
+          "note": "در نمونهٔ «Я не знаю»، «не» واژه‌ای جدا و پیش از فعل است؛ برخلاف پیشوند «نـ» فارسی به فعل نمی‌چسبد. «Нет» یعنی نه و در بعضی الگوها معنی نیست / ندارم می‌دهد."
+        },
+        {
           "id": "pozhaluysta",
           "title": "یک کلمه، سه معنی",
           "note": "«пожалуйста» در روسی سه کار می‌کند: «لطفاً» (در خواهش)، «خواهش می‌کنم» (در جواب تشکر) و «بفرمایید» (وقتی چیزی می‌دهی). فارسی برای هر سه کلمهٔ جدا دارد؛ روسی یکی."
@@ -530,9 +555,9 @@
           "note": "«Извините / Простите» مثل «ببخشید» فارسی هم برای عذرخواهی است هم برای صدا زدن غریبه. «извините» کمی رسمی‌تر و «прости» خودمانی است."
         },
         {
-          "id": "spasibo",
-          "title": "تشکر",
-          "note": "«Спаси́бо» یعنی ممنون. پاسخ آن «Пожа́луйста» یعنی خواهش می‌کنم است."
+          "id": "nado",
+          "title": "عین فارسی",
+          "note": "«надо / нужно» بدون فاعل مثل «باید…» فارسی است و بعدش مصدر می‌آید: «надо идти» = «باید رفت». اگر بخواهی بگویی چه کسی باید، او را «به من»ی می‌کنی: «мне надо»."
         },
         {
           "id": "dative-feel",
@@ -549,7 +574,16 @@
       "expressions": 8,
       "tokens": 8,
       "meanTokensPerExpression": 1,
-      "firstSeenSurfaceForms": [],
+      "firstSeenSurfaceForms": [
+        "девочка",
+        "женщина",
+        "мужчина",
+        "сосед",
+        "зонт",
+        "кошелек",
+        "мыло",
+        "расческа"
+      ],
       "authoredChecks": 3,
       "renderedChecks": 5,
       "room": {
@@ -571,7 +605,16 @@
       "expressions": 8,
       "tokens": 8,
       "meanTokensPerExpression": 1,
-      "firstSeenSurfaceForms": [],
+      "firstSeenSurfaceForms": [
+        "комната",
+        "кухня",
+        "шкаф",
+        "диван",
+        "лампа",
+        "ковер",
+        "зеркало",
+        "занавеска"
+      ],
       "authoredChecks": 3,
       "renderedChecks": 5,
       "room": {
@@ -701,9 +744,9 @@
       "tokens": 8,
       "meanTokensPerExpression": 1,
       "firstSeenSurfaceForms": [
-        "что",
         "кто",
         "где",
+        "куда",
         "когда",
         "почему",
         "какой",
@@ -720,7 +763,13 @@
       "missingSceneTurns": [],
       "partnerLinesAssignedToLearner": [],
       "guidedBuilderTargets": 8,
-      "bridges": []
+      "bridges": [
+        {
+          "id": "kuda-gde",
+          "title": "دو تا «کجا»",
+          "note": "فارسی برای «کجا می‌روی؟» و «کجا هستی؟» یک کلمه دارد؛ روسی دو تا: «куда» = به کجا (حرکت)، «где» = در کجا (جا). جواب هم همین‌طور: «туда / там»، «сюда / здесь»."
+        }
+      ]
     },
     {
       "order": 20,
@@ -731,8 +780,13 @@
       "tokens": 8,
       "meanTokensPerExpression": 1,
       "firstSeenSurfaceForms": [
+        "яблоко",
+        "банан",
+        "апельсин",
         "рюкзак",
         "кот",
+        "торт",
+        "печенье",
         "цена"
       ],
       "authoredChecks": 3,
@@ -761,6 +815,8 @@
         "россия",
         "иранцы",
         "русские",
+        "имя",
+        "фамилия",
         "год",
         "возраст"
       ],
@@ -785,7 +841,16 @@
       "expressions": 8,
       "tokens": 8,
       "meanTokensPerExpression": 1,
-      "firstSeenSurfaceForms": [],
+      "firstSeenSurfaceForms": [
+        "каша",
+        "рыба",
+        "яйцо",
+        "масло",
+        "полотенце",
+        "тапочки",
+        "вешалка",
+        "корзина"
+      ],
       "authoredChecks": 3,
       "renderedChecks": 5,
       "room": {
@@ -807,7 +872,16 @@
       "expressions": 8,
       "tokens": 8,
       "meanTokensPerExpression": 1,
-      "firstSeenSurfaceForms": [],
+      "firstSeenSurfaceForms": [
+        "теплый",
+        "холодный",
+        "длинный",
+        "высокий",
+        "низкий",
+        "тяжелый",
+        "легкий",
+        "дорогой"
+      ],
       "authoredChecks": 3,
       "renderedChecks": 5,
       "room": {
@@ -863,7 +937,14 @@
       "tokens": 8,
       "meanTokensPerExpression": 1,
       "firstSeenSurfaceForms": [
-        "зачем"
+        "откуда",
+        "чей",
+        "который",
+        "зачем",
+        "почем",
+        "отчего",
+        "разве",
+        "неужели"
       ],
       "authoredChecks": 3,
       "renderedChecks": 5,
@@ -876,7 +957,13 @@
       "missingSceneTurns": [],
       "partnerLinesAssignedToLearner": [],
       "guidedBuilderTargets": 8,
-      "bridges": []
+      "bridges": [
+        {
+          "id": "kuda-gde",
+          "title": "دو تا «کجا»",
+          "note": "فارسی برای «کجا می‌روی؟» و «کجا هستی؟» یک کلمه دارد؛ روسی دو تا: «куда» = به کجا (حرکت)، «где» = در کجا (جا). جواب هم همین‌طور: «туда / там»، «сюда / здесь»."
+        }
+      ]
     },
     {
       "order": 26,
@@ -889,7 +976,12 @@
       "firstSeenSurfaceForms": [
         "синий",
         "желтый",
-        "врач"
+        "оранжевый",
+        "розовый",
+        "серый",
+        "коричневый",
+        "врач",
+        "водитель"
       ],
       "authoredChecks": 3,
       "renderedChecks": 5,
@@ -916,7 +1008,8 @@
         "немного",
         "говорю",
         "по",
-        "русски"
+        "русски",
+        "встречи"
       ],
       "authoredChecks": 3,
       "renderedChecks": 5,
@@ -1012,9 +1105,7 @@
       "tokens": 39,
       "meanTokensPerExpression": 4.875,
       "firstSeenSurfaceForms": [
-        "чей",
         "рюкзаке",
-        "куда",
         "идешь",
         "туда",
         "вот"

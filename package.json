@@ -76,6 +76,7 @@
     "validate:russian-prea1-phase1": "node scripts/verify-russian-prea1-phase1.cjs",
     "validate:russian-prea1-phase2": "node scripts/verify-russian-prea1-phase2.cjs",
     "validate:russian-prea1-phase3": "node scripts/verify-russian-prea1-phase3.cjs",
+    "validate:russian-prea1-phase4": "node scripts/verify-russian-prea1-phase4.cjs",
     "validate:russian-prea1-integration": "node scripts/verify-russian-prea1-integration.cjs",
     "validate:russian-a1": "node scripts/verify-russian-a1.cjs && node scripts/verify-russian-a1-integration.cjs",
     "validate:six-prea1-practical": "node scripts/verify-six-prea1-practical.cjs",
