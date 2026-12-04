@@ -393,9 +393,9 @@ export default function ArabicHomeScreen() {
                             icon={Sparkles}
                             iconColor={HomeColors.accent}
                             backgroundColor={HomeColors.accentSoft}
-                            title="واژه‌خانهٔ عربی"
-                            description="ببین، یک بار بشنو، بعد از فارسی بگو"
-                            accessibilityLabel="باز کردن واژه‌خانهٔ عربی"
+                            title="واژه‌های شاخص"
+                            description="تمرین واژه‌ها با بلدم/نیاز به مرور، و فهرست کامل هر درس"
+                            accessibilityLabel="باز کردن واژه‌های شاخص عربی"
                             onPress={() => router.push('/learn/ar/vocabulary' as never)}
                           />
               <HomeQuickAction

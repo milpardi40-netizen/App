@@ -235,9 +235,9 @@ export default function LearningHome() {
                             icon={Sparkles}
                             iconColor={HomeColors.accent}
                             backgroundColor={HomeColors.accentSoft}
-                            title="واژه‌خانهٔ انگلیسی"
-                            description="ببین، یک بار بشنو، بعد از فارسی بگو"
-                            accessibilityLabel="باز کردن واژه‌خانهٔ انگلیسی"
+                            title="واژه‌های شاخص"
+                            description="تمرین واژه‌ها با بلدم/نیاز به مرور، و فهرست کامل هر درس"
+                            accessibilityLabel="باز کردن واژه‌های شاخص انگلیسی"
                             onPress={() => router.push('/learn/en/vocabulary' as never)}
                           />
               <HomeQuickAction

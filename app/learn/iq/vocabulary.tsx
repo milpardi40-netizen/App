@@ -1,12 +1,15 @@
-import { lazy, Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import ScreenLoading from '@/components/ScreenLoading';
 
-const IraqiVocabularyScreen = lazy(() => import('@/components/iraqi/IraqiVocabularyScreen'));
+/** «واژه‌های شاخص» for Iraqi — the unified vocabulary page (replaces the old word lab + dictionary). */
+const KeyWordsUnifiedScreen = lazy(() =>
+  import('@/components/KeyWordsUnifiedScreen').then(module => ({ default: module.KeyWordsUnifiedScreen })),
+);
 
 export default function IraqiVocabularyRoute() {
   return (
     <Suspense fallback={<ScreenLoading />}>
-      <IraqiVocabularyScreen />
+      <KeyWordsUnifiedScreen language="iq" />
     </Suspense>
   );
 }

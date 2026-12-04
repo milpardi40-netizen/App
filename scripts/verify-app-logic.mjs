@@ -479,7 +479,7 @@ export { default as asyncStorage } from '${STUBS}/async-storage.js';
     /flexDirection:\s*'row-reverse'/.test(bottomNavShellStyle)
     && /path:\s*'\/lang',\s*label:\s*'یادگیری'/.test(englishBottomNavSource)
     && /path:\s*'\/learn\/en\/pronunciation',\s*label:\s*'تلفظ'/.test(englishBottomNavSource)
-    && /path:\s*'\/learn\/en\/vocabulary',\s*label:\s*'واژه‌ها'/.test(englishBottomNavSource)
+    && /path:\s*'\/learn\/en\/vocabulary',\s*label:\s*'واژه‌های شاخص'/.test(englishBottomNavSource)
     && /path:\s*'\/conversations',\s*label:\s*'مکالمه'/.test(englishBottomNavSource)
     && /path:\s*'\/lang\/library',\s*label:\s*'درس‌ها'/.test(englishBottomNavSource)
     && /path:\s*'\/review',\s*label:\s*'مرور'/.test(englishBottomNavSource));

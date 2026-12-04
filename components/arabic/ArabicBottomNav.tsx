@@ -9,7 +9,7 @@ import { LanguageBottomNav, type LanguageNavItem } from '@/components/LanguageBo
 const items: readonly LanguageNavItem[] = [
   { path: '/learn/ar', label: 'یادگیری', icon: BookOpen },
   { path: '/learn/ar/pronunciation', label: 'تلفظ', icon: Volume2 },
-  { path: '/learn/ar/vocabulary', label: 'واژه‌ها', icon: Sparkles },
+  { path: '/learn/ar/vocabulary', label: 'واژه‌های شاخص', icon: Sparkles },
   { path: '/conversations', label: 'مکالمه', icon: MessageCircle, params: { language: 'ar' } },
   { path: '/learn/ar/library', label: 'درس‌ها', icon: ClipboardList },
   { path: '/learn/ar/review', label: 'مرور', icon: RefreshCw },
