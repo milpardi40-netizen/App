@@ -5,6 +5,7 @@ import {
   type ArabicLesson,
   type ArabicLevelId,
 } from './content';
+import { isArabicWordTrack } from '../languages/preA1Practical/arabic';
 import { stripArabicDiacritics } from './text';
 
 export interface ArabicEngineStep {
@@ -152,6 +153,9 @@ export function getArabicWordLabWords(): readonly ArabicWordLabItem[] {
   const items: ArabicWordLabItem[] = [];
   const ordered = [...ARABIC_LESSONS].sort((a, b) => a.levelId - b.levelId || a.order - b.order);
   for (const lesson of ordered) {
+    // Pre-A1 is two tracks: only the word lessons feed the standalone word bank.
+    // The sentence lessons keep their in-context vocabulary inside the lesson.
+    if (lesson.levelId === 0 && !isArabicWordTrack(lesson.id)) continue;
     for (const sentence of lesson.sentences) {
       for (const vocab of sentence.vocabulary) {
         const plain = stripArabicDiacritics(vocab.word).trim();

@@ -6,10 +6,20 @@ import {isSpanishA1Core, SPANISH_A1_ASSESSMENT_REVISION} from './languages/spani
 import {isFrenchA1Core, FRENCH_A1_ASSESSMENT_REVISION} from './languages/frenchA1Scope';
 import {isGermanA1Core, GERMAN_A1_ASSESSMENT_REVISION} from './languages/germanA1Scope';
 import {isEnglishA1Core, ENGLISH_A1_ASSESSMENT_REVISION} from './englishA1Scope';
+import { FOUNDATION_PRE_A1_REVISION, NEUTRALIZED_FOUNDATIONS } from './languages/preA1Practical/revisions';
 import type { Task } from './englishSupplement/content';
 import { normalizeArabic } from './arabic/text';
 
 export const LESSON_ASSESSMENT_REVISION = 'adaptive-lesson-assessment-v1';
+/** English Pre-A1 lessons whose sentences were neutralized (no «I am» / «have» / counting frames). */
+export const ENGLISH_PRE_A1_NEUTRAL_REVISION = 'en-pre-a1-neutral-v1';
+// 09/12/13 joined on 2026-12-03: their `balance` expansions were retired so the whole Pre-A1 band is
+// fourteen eight-sentence lessons. Dropping two rows shifts every sample index, so a returning
+// learner's saved answers for these three must be invalidated exactly like 04/05/06/07.
+const ENGLISH_PRE_A1_NEUTRAL_IDS = new Set([
+  'prea1-04-i-am', 'prea1-05-numbers', 'prea1-06-how-are-you', 'prea1-07-i-have',
+  'prea1-09-this-is', 'prea1-12-people', 'prea1-13-every-day',
+]);
 export interface AssessmentSample { id: string; text?: string; en?: string; ar?: string; fa: string }
 export interface LessonChoiceCheck { promptFa: string; choices: string[]; correctIndex: number; explanationFa: string }
 // Revisions are scoped to the courses or individual lessons whose questions changed.
@@ -24,6 +34,10 @@ export function assessmentRevisionFor(language: string, lessonId: string): strin
   if (language === 'es' && isSpanishA1Core(lessonId)) return SPANISH_A1_ASSESSMENT_REVISION;
   if (language === 'fr' && isFrenchA1Core(lessonId)) return FRENCH_A1_ASSESSMENT_REVISION;
   if (language === 'de' && isGermanA1Core(lessonId)) return GERMAN_A1_ASSESSMENT_REVISION;
+  if (NEUTRALIZED_FOUNDATIONS.has(lessonId)) return FOUNDATION_PRE_A1_REVISION;
+  if (language === 'de' && lessonId === 'de-pre-19') return 'de-pre-19-clock-neutral-v1';
+  if (language === 'de' && lessonId === 'de-pre-2') return 'de-pre-2-tip-neutral-v1';
+  if (language === 'en' && ENGLISH_PRE_A1_NEUTRAL_IDS.has(lessonId)) return ENGLISH_PRE_A1_NEUTRAL_REVISION;
   if (language === 'en' && isEnglishA1Core(lessonId)) return ENGLISH_A1_ASSESSMENT_REVISION;
   return language === 'ru' && lessonId.startsWith('ru-a1-')
     ? RUSSIAN_A1_ASSESSMENT_REVISION : LESSON_ASSESSMENT_REVISION;
@@ -139,8 +153,9 @@ export function expandedEvidenceTasks(lesson: { id: string; sentences: readonly 
 }
 
 export function reviseExpandedEvidence<T extends { evidencePassed: boolean; attemptEvidence?: Record<string, boolean>; checksRevision?: string }>(_language: string, _id: string, session: T): T {
-  const revision = _language === 'ar' && isArabicA1Core(_id) ? ARABIC_A1_ASSESSMENT_REVISION : _language === 'en' && isEnglishA1Core(_id) ? ENGLISH_A1_ASSESSMENT_REVISION : LESSON_ASSESSMENT_REVISION;
+  const revision = assessmentRevisionFor(_language, _id);
+  const resetAttempt = (_language === 'ar' && isArabicA1Core(_id)) || (_language === 'en' && isEnglishA1Core(_id)) || (_language === 'en' && ENGLISH_PRE_A1_NEUTRAL_IDS.has(_id)) || NEUTRALIZED_FOUNDATIONS.has(_id) || (_language === 'de' && (_id === 'de-pre-19' || _id === 'de-pre-2'));
   return session.checksRevision === revision ? session : { ...session, checksRevision: revision, evidencePassed: false,
-    ...((_language === 'ar' && isArabicA1Core(_id)) || (_language === 'en' && isEnglishA1Core(_id)) ? {attemptEvidence: {}} : {}),
+    ...(resetAttempt ? {attemptEvidence: {}} : {}),
   };
 }

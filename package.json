@@ -80,6 +80,7 @@
     "validate:russian-a1": "node scripts/verify-russian-a1.cjs && node scripts/verify-russian-a1-integration.cjs",
     "validate:six-prea1-practical": "node scripts/verify-six-prea1-practical.cjs",
     "validate:prea1-balance": "node scripts/verify-prea1-balance.cjs",
+    "validate:prea1-word-track": "node scripts/verify-prea1-word-track.cjs",
     "validate:study-reminder": "node scripts/verify-study-reminder.cjs",
     "validate:lesson-assessment": "node scripts/verify-lesson-assessment.cjs",
     "validate:level-resume": "node scripts/verify-level-resume.cjs",
@@ -123,7 +124,8 @@
     "validate:arabic-ci": "node scripts/verify-arabic-ci.cjs",
     "validate:arabic-c1": "node scripts/verify-arabic-c1.cjs",
     "validate:arabic-c1-cefr": "node scripts/verify-arabic-c1-cefr.cjs",
-    "validate:chat-media": "node scripts/verify-chat-media.cjs"
+    "validate:chat-media": "node scripts/verify-chat-media.cjs",
+    "validate:chat-recorder-release": "node scripts/verify-chat-recorder-release.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/beiruti": "^0.4.1",

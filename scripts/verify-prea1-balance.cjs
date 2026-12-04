@@ -5,7 +5,8 @@ const { loadInventory, verifyScope } = require('./helpers/practical-inventory.cj
 const { modules } = require('./helpers/practical-storage.cjs');
 const before = require('./fixtures/prea1-balance-before.json');
 const expected = {
-  'prea1-05-numbers': 12, 'prea1-07-i-have': 10, 'prea1-09-this-is': 10, 'prea1-12-people': 10, 'prea1-13-every-day': 10,
+  // EN 09/12/13 balance expansions retired 2026-12-03: the Pre-A1 band is fourteen
+  // eight-sentence lessons, so these three no longer append two rows each.
   'de-foundation-words-2': 10, 'de-pre-5': 10, 'de-pre-6': 10, 'de-pre-11': 10, 'de-pre-20': 10, 'de-pre-21': 12,
   'fr-pre-5': 13, 'fr-pre-11': 10, 'fr-pre-12': 10, 'fr-pre-13': 10, 'fr-pre-20': 12, 'fr-pre-21': 12,
   'es-pre-5': 13, 'es-pre-8': 10, 'es-pre-11': 10, 'es-pre-12': 10, 'es-pre-13': 10, 'es-pre-20': 12, 'es-pre-21': 12,
@@ -16,7 +17,7 @@ const expected = {
   const inventory = await loadInventory(); verifyScope(inventory);
   const app = await modules(); const { SAMPLE_BALANCE: plans, BALANCED_PRE_A1_REVISION: version } = app.balanceRevision;
   assert.deepEqual(Object.keys(plans).sort(), Object.keys(expected).sort());
-  const counts = { en: 124, de: 230, fr: 235, es: 237, tr: 210, ar: 189 };
+  const counts = { en: 112, de: 230, fr: 235, es: 237, tr: 210, ar: 189 };
   for (const [language, total] of Object.entries(counts)) {
     const lessons = inventory[language].filter(l => l.levelId === 0);
     assert.equal(lessons.reduce((n, l) => n + l.sentences.length, 0), total);
@@ -32,7 +33,7 @@ const expected = {
   }
   const lesson = (lang, id) => inventory[lang].find(l => l.id === id);
   assert.deepEqual(lesson('de', 'de-foundation-words-2').sentences.map(s => s.text), ['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn']);
-  assert.deepEqual(lesson('en', 'prea1-05-numbers').sentences.slice(0, 10).map(s => s.en), ['One.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.', 'Seven.', 'Eight.', 'Nine.', 'Ten.']);
+  assert.deepEqual(lesson('en', 'prea1-05-numbers').sentences.map(s => s.en), ['One.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.', 'Seven.', 'Eight, nine, ten.']);
   for (const [lang, names] of [['fr', ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']], ['es', ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']], ['de', ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']]]) {
     const text = lesson(lang, `${lang}-pre-20`).sentences.map(s => s.text).join(' ').toLowerCase();
     for (const name of names) assert.ok(text.includes(name.toLowerCase()), lang + ': all seven weekdays are taught');
@@ -98,5 +99,5 @@ const expected = {
     assert.equal(state.chunked, false); assert.equal(state.end, n);
   }
   assert.equal(chunkFor({ id: 'test-a1', levelId: 1, sentences: Array(25) }, app.chunks.lessonChunks, []).chunked, true, 'higher-level chunks are untouched');
-  console.log(`Pre-A1 balance passed: 140 lessons, 1225 independent examples, 32 targeted plans, full number/day coverage, ${positions} web/native saved-position round trips, scoped answer/score revisions, original IDs and progress retained, unchanged Russian/A1–C1 and ten-stage flow.`);
+  console.log(`Pre-A1 balance passed: 140 lessons, ${Object.values(counts).reduce((n, v) => n + v, 0)} independent examples, 32 targeted plans, full number/day coverage, ${positions} web/native saved-position round trips, scoped answer/score revisions, original IDs and progress retained, unchanged Russian/A1–C1 and ten-stage flow.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

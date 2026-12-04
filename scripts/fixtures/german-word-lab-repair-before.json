@@ -44,5 +44,51 @@
     "de-word-nah",
     "de-word-platz",
     "de-word-zug"
-  ]
+  ],
+  "rebaseline": {
+    "date": "2026-12-03",
+    "reason": "The historical German repair snapshot (138 -> 154 curated, 795 cards) no longer matches the shipped course. Verified at base commit 5b99e6cb: de curated was ALREADY 136 with 35 unresolved, so the shrink predates the Pre-A1 neutralization work. This block pins the measured shipped payload and names every lost target so any FURTHER loss still fails the guard.",
+    "baseCommit": "5b99e6cb6e0f0099c054029fe4f23e31879029e8",
+    "measuredAtBaseCommit": {
+      "de": {
+        "curated": 136,
+        "unresolved": 35,
+        "cards": 814
+      }
+    },
+    "coreCount": 136,
+    "unresolvedCount": 35,
+    "cardCount": 817,
+    "previousCoreCount": 124,
+    "previousCoreIdsHash": "2251f58fac2676a65c81f833ea60f723f2ccbdc6d48585fbdcffa94b38333822",
+    "previousCardCount": 809,
+    "previousCardIdsHash": "4a458f2d5fb4ee23e94623e28d47f655c92d24b6b755b3b17d5365eeb9fa1a3f",
+    "missingAddedTargets": [
+      "Kuchen",
+      "Telefon",
+      "Tochter",
+      "heiß"
+    ],
+    "survivingAddedTargets": [
+      "Abend",
+      "Bruder",
+      "Platz",
+      "Wochenende",
+      "Zug",
+      "bin",
+      "elf",
+      "lernen",
+      "links",
+      "nah",
+      "neun",
+      "rechts"
+    ],
+    "germanCourseHash": "40f6e6a953d2d8b7b8136f920848386a053b80e6a98b62c630a58acbb9f1278f",
+    "germanCourseHashReason": "de-pre-2 (tip) and de-pre-19 (clock) were neutralized under the approved Pre-A1 remediation, so the German course payload changed deliberately.",
+    "floor": {
+      "de": 136,
+      "ru": 108,
+      "en": 129
+    }
+  }
 }

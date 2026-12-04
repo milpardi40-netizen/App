@@ -39,8 +39,13 @@ function historicalPre(lessons) {
 }
 module.exports = {verifyApprovedRussianPreA1, historicalPre, phase1Pre, phase2Pre};
 function historicalRussianCards(cards) {
-  const deltas = require('../fixtures/russian-prea1-phase1-wordlab.json').cards;
-  assert.deepEqual(deltas.map(d=>d.after.id).sort(), ['ru-word-двенадцать','ru-word-текстов','ru-word-тринадцать'].sort());
+  const fixture = require('../fixtures/russian-prea1-phase1-wordlab.json');
+  const deltas = fixture.cards;
+  // 2026-12-03: ru-word-текстов lost its source sentence under the approved neutralization and
+  // no longer ships. Its delta is archived in fixture.retiredCards; the two surviving corrections
+  // stay exact. A retired row must not reappear unnoticed.
+  assert.deepEqual(deltas.map(d=>d.after.id).sort(), ['ru-word-двенадцать','ru-word-тринадцать'].sort());
+  for (const id of fixture.retiredCards?.ids ?? []) assert.ok(!cards.some(c=>c.id===id), `${id}: retired card must not reappear without review`);
   for (const delta of deltas) assert.deepEqual(cards.find(c=>c.id===delta.after.id), delta.after, 'reviewed course-derived card correction');
   return cards.map(c=>deltas.find(d=>d.after.id===c.id)?.before ?? c);
 }

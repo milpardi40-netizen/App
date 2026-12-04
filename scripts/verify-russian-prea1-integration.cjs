@@ -25,7 +25,7 @@ const mocks={
  'expo-router':`const router={back(){},replace(p){globalThis.__ruRoute.events.push(['replace',p])},push(){},setParams(){}};export const useRouter=()=>router,useLocalSearchParams=()=>({});`,
  '@react-navigation/native':`export const useIsFocused=()=>true;`,
  'expo-linear-gradient':`export const LinearGradient='LinearGradient';`,
- 'lucide-react-native':`export const CheckCircle2='CheckCircle2',ClipboardCheck='ClipboardCheck',ArrowRight='ArrowRight',ChevronLeft='ChevronLeft',Headphones='Headphones',Mic2='Mic2',RefreshCw='RefreshCw',RotateCcw='RotateCcw',Sparkles='Sparkles',Volume2='Volume2';`,
+ 'lucide-react-native':`export const CheckCircle2='CheckCircle2',ClipboardCheck='ClipboardCheck',ArrowRight='ArrowRight',ChevronLeft='ChevronLeft',Headphones='Headphones',Mic2='Mic2',RefreshCw='RefreshCw',RotateCcw='RotateCcw',Sparkles='Sparkles',Volume2='Volume2',Activity='Activity',AlertCircle='AlertCircle',AlertTriangle='AlertTriangle',ArrowDownToLine='ArrowDownToLine',ArrowLeft='ArrowLeft',ArrowLeftRight='ArrowLeftRight',ArrowRightLeft='ArrowRightLeft',ArrowUpRight='ArrowUpRight',AudioLines='AudioLines',Award='Award',BadgeCheck='BadgeCheck',Bell='Bell',BellOff='BellOff',BellRing='BellRing',BookMarked='BookMarked',BookOpen='BookOpen',BookOpenCheck='BookOpenCheck',Bookmark='Bookmark',Bot='Bot',Brain='Brain',Briefcase='Briefcase',Bug='Bug',CalendarDays='CalendarDays',Check='Check',ChevronDown='ChevronDown',ChevronRight='ChevronRight',ChevronUp='ChevronUp',CircleHelp='CircleHelp',ClipboardList='ClipboardList',Clock='Clock',Clock3='Clock3',Cloud='Cloud',Coffee='Coffee',Compass='Compass',CornerUpLeft='CornerUpLeft',Database='Database',Download='Download',Dumbbell='Dumbbell',Ear='Ear',Eye='Eye',EyeOff='EyeOff',FileAudio='FileAudio',FileCheck2='FileCheck2',Fingerprint='Fingerprint',Flag='Flag',Flame='Flame',Gift='Gift',Globe='Globe',GraduationCap='GraduationCap',Heart='Heart',HeartHandshake='HeartHandshake',Home='Home',KeyRound='KeyRound',Languages='Languages',Layers='Layers',Library='Library',LifeBuoy='LifeBuoy',Lightbulb='Lightbulb',Link2='Link2',ListChecks='ListChecks',ListFilter='ListFilter',ListOrdered='ListOrdered',Lock='Lock',LockKeyhole='LockKeyhole',LogOut='LogOut',Mail='Mail',MessageCircle='MessageCircle',MessageSquareQuote='MessageSquareQuote',MessageSquareWarning='MessageSquareWarning',MessagesSquare='MessagesSquare',Mic='Mic',Palette='Palette',PartyPopper='PartyPopper',Pause='Pause',PenLine='PenLine',Pencil='Pencil',PencilLine='PencilLine',Plane='Plane',Play='Play',Podcast='Podcast',Repeat='Repeat',RotateCw='RotateCw',Search='Search',Send='Send',Settings2='Settings2',ShieldAlert='ShieldAlert',ShieldCheck='ShieldCheck',SkipBack='SkipBack',SkipForward='SkipForward',Smartphone='Smartphone',Snail='Snail',Sprout='Sprout',Square='Square',Star='Star',Target='Target',Timer='Timer',Trash2='Trash2',Trophy='Trophy',Type='Type',Unlock='Unlock',UserRound='UserRound',Users='Users',X='X';`,
  '@/components/LocalizedText':`export const LocalizedText='Text',LocalizedTextInput='TextInput',PERSIAN_TRANSLATION_COLOR='#444';`,
  '@/components/FitScrollView':`import React from 'react';export const FitScrollView=React.forwardRef((p,ref)=>{React.useImperativeHandle(ref,()=>({scrollTo(){}}));return React.createElement('ScrollView',p,p.children)});export const lessonScrollOffset=x=>x;`,
  '@/components/EnglishSupplementTask':`export const EnglishPalette=new Proxy({},{get:()=> '#5146E5'});`,
@@ -119,7 +119,11 @@ const mocks={
     const panel=api.RUSSIAN_PRE_A1_EVERYDAY[lesson.id];
     if(panel){
      // Simulate a core vocabulary pass whose delayed advancement must be cancelled by support audio.
-     const main=view.root.findAllByType('SpeakCheck')[0];await act(async()=>main.props.onResult({score:100}));
+     // Phrase lessons (13/14/17/18) ship no per-word glossary — the phrase is the unit — so
+     // stage 5 legitimately has no core mic there. Simulate the pass only when one exists.
+     const main=view.root.findAllByType('SpeakCheck')[0];
+     assert.equal(!!main,lesson.sentences.some(s=>s.vocabulary.length),`${lesson.id}: core vocabulary mic must match the shipped glossary`);
+     if(main)await act(async()=>main.props.onResult({score:100}));
      for(const row of panel.rows){
       if(panel.rows.length>1)await press(byLabel(view,`عبارت کاربردی: ${row.id}`));
       await press(byLabel(view,'شنیدن عبارت کاربردی'));
@@ -153,7 +157,11 @@ const mocks={
     await unmount();summary.lessonsWalked++;
    }
    // Reuse the same mounted route instance: no previous draft or session may leak.
-   const first=pre.find(l=>l.id==='ru-pre-12-verbs'),second=pre.find(l=>l.id==='ru-pre-13-greeting-name-phrases');
+   // Derive the transfer host from the shipped map instead of hard-coding a lesson id: the
+   // transfer set is now 13/24/27, so the old ru-pre-12 host no longer carries a panel.
+   const second=pre.find(l=>l.id==='ru-pre-13-greeting-name-phrases');
+   const first=pre.find(l=>api.RUSSIAN_PRE_A1_TRANSFERS[l.id]&&l.id!==second.id);
+   assert.ok(first&&second,'a transfer host other than the switch destination must exist');
    seed(first,4);
    const secondSession={stage:1,stageVersion:2,sentenceIndex:3,revealed:true,answers:{},showCheckAnswers:false,checksRevision:api.assessmentRevisionFor('ru',second.id)};
    const both=JSON.parse(state.disk.get(key));both.sessions[second.id]=secondSession;state.disk.set(key,JSON.stringify(both));

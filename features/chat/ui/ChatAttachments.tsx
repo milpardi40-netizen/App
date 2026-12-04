@@ -34,6 +34,13 @@ export function ChatVoiceBubble({ message, mine }: { message: DirectMessage; min
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const loadedFor = useRef<string | null>(null);
+  // The player is a native shared object released on unmount; a signed URL that resolves
+  // after the bubble is gone must not touch it.
+  const aliveRef = useRef(true);
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => { aliveRef.current = false; };
+  }, []);
   const length = voiceLength(message);
 
   const toggle = async () => {
@@ -42,6 +49,7 @@ export function ChatVoiceBubble({ message, mine }: { message: DirectMessage; min
       if (!url) {
         setLoading(true);
         const next = await resolveMessageUrl(message);
+        if (!aliveRef.current) return;
         if (loadedFor.current && loadedFor.current !== next) forgetLoaded(player);
         player.replace(next);
         loadedFor.current = next;
@@ -51,6 +59,7 @@ export function ChatVoiceBubble({ message, mine }: { message: DirectMessage; min
       if (status.playing) player.pause();
       else player.play();
     } catch {
+      if (!aliveRef.current) return;
       setLoading(false);
       setFailed(true);
     }

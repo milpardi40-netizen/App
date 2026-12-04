@@ -39,6 +39,20 @@ const words = text => text.toLowerCase().replace(/\u0301/g, '').match(/[а-яё]
   assert.equal((screen.match(/Recognition starts only on playback completion\/error, never on an estimated duration\./g) || []).length, 1);
   assert.ok(!screen.includes('setTimeout(armMic,'));
   const beforeWiring = screen
+  // Approved Pre-A1 word-track gating (2026-12-03): standalone-word lessons switch off the
+  // grammar/gender/verb/bridge layers. Reverse exactly those insertions so this guard still
+  // proves that every other byte of the screen, layout and stages is untouched.
+    .replace("import { isRussianWordTrack } from '@/lib/languages/russianPreA1Practical';\n", "")
+    .replace("  // Word-track Pre-A1 lessons teach standalone words only: grammar/gender/verb/bridge layers stay off.\n  const wordTrack = lesson.levelId === 0 && isRussianWordTrack(lesson.id);\n", "")
+    .replace("  const bridgeRules = wordTrack ? [] : bridgeRulesForLesson(lesson.sentences, lesson.levelId === 0);", "  const bridgeRules = bridgeRulesForLesson(lesson.sentences, lesson.levelId === 0);")
+    .replace("{lesson.levelId === 0 && !wordTrack ? <RussianPreA1VerbPacing", "{lesson.levelId === 0 ? <RussianPreA1VerbPacing")
+    .replace("{!wordTrack ? <SentenceGenderLabel language=\"ru\" text={current.text} /> : null}", "<SentenceGenderLabel language=\"ru\" text={current.text} />")
+    .replace("{lesson.levelId === 0 && !wordTrack ? (() => {", "{lesson.levelId === 0 ? (() => {")
+    .replace("{!wordTrack ? <PersianBridgeCard sentence={current} masculineOnly={lesson.levelId === 0} /> : null}", "<PersianBridgeCard sentence={current} masculineOnly={lesson.levelId === 0} />")
+    .replace("const bridgeRule = wordTrack ? null : bridgeFor(current, lesson.levelId === 0).rule;", "const bridgeRule = bridgeFor(current, lesson.levelId === 0).rule;")
+    .replace("<GrammarStageHeader title={wordTrack ? 'مرور واژه‌ها' : 'دستور در کاربرد'} description={showHint ? (wordTrack ? 'واژه‌های مستقل همین درس را مرور کنید.' : 'الگوی هر جمله را ببینید و مثالش را بشنوید.') : undefined} />", "<GrammarStageHeader title=\"دستور در کاربرد\" description={showHint ? 'الگوی هر جمله را ببینید و مثالش را بشنوید.' : undefined} />")
+    .replace("{!wordTrack ? <LessonGenderCard language=\"ru\" lesson={lesson} speak={speak} /> : null}", "<LessonGenderCard language=\"ru\" lesson={lesson} speak={speak} />")
+    .replace("{!wordTrack ? <GrammarLink fromLesson onPress={() => { void stopRussianSpeech(); router.push({ pathname: '/learn/ru/grammar', params: { lessonId: lesson.id } } as never); }} /> : null}", "<GrammarLink fromLesson onPress={() => { void stopRussianSpeech(); router.push({ pathname: '/learn/ru/grammar', params: { lessonId: lesson.id } } as never); }} />")
     .replace("import RussianPreA1Transfer, { RussianPreA1Everyday } from '@/components/RussianPreA1Transfer';\n", '')
     .replace("              {lesson.levelId === 0 ? <RussianPreA1Transfer key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} /> : null}\n", '')
     .replace("          {lesson.levelId === 0 ? <RussianPreA1Everyday key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} /> : null}\n", '')

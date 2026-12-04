@@ -582,6 +582,24 @@ const AUTHORITATIVE_WORD_LESSONS = new Set([
   'ru-pre-22-daily-likes-needs-wants', 'ru-pre-23-daily-descriptions',
   'ru-pre-29-numbers-teens', 'ru-pre-30-question-words-2', 'ru-pre-31-more-descriptions',
 ]);
+/** Word-track lessons teach standalone words only: no grammar pattern, gender card, verb/transfer panel or grammar bridge. */
+export function isRussianWordTrack(lessonId: string): boolean {
+  return AUTHORITATIVE_WORD_LESSONS.has(lessonId);
+}
+/**
+ * Note for the Pre-A1 gender card.
+ *
+ * Word-track lessons were neutralized to standalone nouns, so their draft `plan.tip` can still
+ * describe retired verb/grammar goals (lesson 12 told the learner to conjugate «Я хочу́» while
+ * teaching classroom nouns). Those lessons read the reviewed copy instead.
+ *
+ * Phrase lessons keep their authored pronunciation guidance: it still matches what they teach and
+ * is more useful to the learner than the neutralization's editorial summary.
+ */
+export function russianPreA1GenderNote(lessonId: string): string {
+  const plan = RUSSIAN_PRE_A1_PRACTICAL[lessonId];
+  return isRussianWordTrack(lessonId) ? (REVIEWED_COPY[lessonId]?.tip ?? plan.tip) : plan.tip;
+}
 const DIALOGUE_WORDS: Record<string, Set<string>> = {
   'ru-pre-24-conv-greeting-intro': new Set(['али', 'амир', 'иран', 'студент']),
   'ru-pre-25-conv-family-home': new Set(['дом', 'папа', 'брат', 'мама', 'сестра', 'стол', 'класс']),
@@ -694,9 +712,12 @@ export function enrichRussianPreA1(lesson: LearningLesson): LearningLesson {
       ...(example ? { text: example[0], fa: example[1], pronunciation: example[2] } : {}),
       fa: neutralPersian(example?.[1] ?? sentence.fa),
       vocabulary: bankVocabulary.map(entry => ({ ...entry, meaning: neutralPersian(entry.meaning) })),
-      pattern: index === plan.contrast[0] || index === plan.contrast[1]
-        ? plan.contrast[2]
-        : sentence.pattern,
+      // Word-track lessons never carry a grammar pattern; the contrast drill stays phrase-track only.
+      pattern: authoritativeWords
+        ? undefined
+        : index === plan.contrast[0] || index === plan.contrast[1]
+          ? plan.contrast[2]
+          : sentence.pattern,
     };
   });
   const retainedCheck = lesson.id === RUSSIAN_PRE_A1_LIGHT_VERBS_ID
