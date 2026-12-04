@@ -50,6 +50,24 @@ export const find${title}Lesson=()=>undefined;
 export const ARABIC_LESSONS=[], ARABIC_LEVELS=[];
 export const getArabicLesson=()=>undefined, getArabicLessonsByLevel=()=>[];
 `);
+  // Shared conversation practice reaches the Iraqi catalogue directly, so an
+  // excluded Iraqi course must be an empty catalogue here too — otherwise the
+  // Iraqi corpus (whose sentence ids end in «prea1-01-s1») lands in builds that
+  // ship no Iraqi course, including the management app.
+  if (!p.languages.includes('iq')) {
+    alias('lib/iraqi/content.ts','iq-catalog',`
+export const IRAQI_LESSONS=[], IRAQI_LEVELS=[];
+export const getIraqiLesson=()=>undefined, getIraqiLessonsByLevel=()=>[];
+`);
+    alias('lib/iraqi/progress.ts','iq-progress',`
+const unavailable=()=>{throw Error('Course is not included in this distribution');};
+export const IRAQI_PROGRESS_STORAGE_KEY='iraqi_course_progress_v1';
+export const getIraqiProgress=unavailable, syncIraqiProgress=unavailable, completeIraqiLesson=unavailable;
+export const setIraqiCurrentLesson=unavailable, addIraqiSentenceToReview=unavailable;
+export const getIraqiDueReviewCards=unavailable, rateIraqiReviewCard=unavailable;
+export const exportIraqiProgress=unavailable, restoreIraqiProgress=unavailable;
+`);
+  }
   if (!p.languages.some(l => ['de','fr','es'].includes(l))) alias('lib/languages/newCourses.ts','starter-catalog',`
 export {isNewLanguage} from '@/lib/languages/newLanguageIds';
 export const NEW_COURSES={};
