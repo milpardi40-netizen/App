@@ -43,9 +43,10 @@ import {
   evaluateTurnConversation,
   feedbackForTurnAnswer,
   hasTargetLanguageText,
-  isAnswerOnMission,
+  missionGateReason,
   promptFor,
   turnStateFromMessages,
+  type AnswerChannel,
   type TurnAnswerFeedback,
   type TurnConversationPlan,
   type TurnReport,
@@ -55,6 +56,18 @@ import VoiceAnswerInput from '@/components/VoiceAnswerInput';
 import SupportConversation from './SupportConversation';
 
 const containsRtlScript = (value: string) => /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(value);
+
+/**
+ * Languages this screen can actually run. Modern Standard Arabic ('ar') has no
+ * turn-conversation course, so a deep link must never cast it into the shared
+ * language type and read undefined labels.
+ */
+const CONVERSATION_LANGUAGES: readonly SharedLanguage[] = ['en', 'ru', 'tr', 'de', 'fr', 'es', 'iq'];
+const toConversationLanguage = (value?: string): SharedLanguage | null =>
+  value && (CONVERSATION_LANGUAGES as readonly string[]).includes(value) ? (value as SharedLanguage) : null;
+
+/** How long the learner waits for the partner before the solo escape appears. */
+const PARTNER_WAIT_MS = 6500;
 
 const LANGUAGE_LABELS_FA: Record<SharedLanguage, string> = {
   en: 'انگلیسی',
@@ -109,11 +122,13 @@ function TurnReportCard({
   onClose: () => void;
   onBack: () => void;
 }) {
-  const metric = (label: string, value: number) => (
+  const metric = (label: string, value: number | null) => (
     <View style={styles.metricRow}>
       <Text style={styles.metricLabel}>{label}</Text>
-      <View style={styles.metricTrack}><View style={[styles.metricFill, { width: `${Math.max(4, value)}%` }]} /></View>
-      <Text style={styles.metricValue}>{fa(value)}٪</Text>
+      <View style={styles.metricTrack}>
+        <View style={[styles.metricFill, value === null && styles.metricFillMuted, { width: `${value === null ? 0 : Math.max(4, value)}%` }]} />
+      </View>
+      <Text style={[styles.metricValue, value === null && styles.metricValueMuted]}>{value === null ? '—' : `${fa(value)}٪`}</Text>
     </View>
   );
 
@@ -145,13 +160,17 @@ function TurnReportCard({
           </View>
 
           <View style={styles.metrics}>
-            {metric('روانی', report.fluency)}
-            {metric('واژگان', report.vocabulary)}
+            {metric('شباهت به درس', report.similarity)}
+            {metric('تلفظ', report.pronunciation)}
             {metric('تعامل', report.interaction)}
           </View>
 
           <View style={styles.reportBlock}>
-            <Text style={styles.reportHeading}>خطاهای مهم</Text>
+            <Text style={styles.reportHeading}>نکته‌های قابل بهبود</Text>
+            <Text style={styles.reportHonesty}>
+              این گزارش «پوشش جملهٔ درس»، «تعامل با مخاطب» و «تلفظ» را جدا اندازه می‌گیرد.
+              {' '}تلفظ فقط از پاسخ گفتاریِ همین نشست و فقط وقتی جملهٔ نمونه گفته شده باشد به دست می‌آید؛ برای پاسخ نوشتاری عددی ساخته نمی‌شود. دستور زبان سنجیده نمی‌شود.
+            </Text>
             {report.errors.length
               ? report.errors.map(error => (
                 <View key={error.title} style={styles.reportError}>
@@ -160,7 +179,7 @@ function TurnReportCard({
                   {error.correction ? <Text style={styles.reportErrorCorrection}>{error.correction}</Text> : null}
                 </View>
               ))
-              : <Text style={styles.reportLine}>خطای مهمی برای اصلاح پیدا نشد.</Text>}
+              : <Text style={styles.reportLine}>نکتهٔ قابل بهبودی پیدا نشد.</Text>}
           </View>
 
           <View style={styles.nextPractice}>
@@ -205,11 +224,19 @@ function TurnConversationScreen({
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [missionExpandedOverride, setMissionExpandedOverride] = useState<boolean | null>(null);
   const [now, setNow] = useState(Date.now());
+  // Behaviour: a missed mission opens the lesson scaffold instead of silently
+  // accepting the message, and a silent partner offers the solo room.
+  const [scaffoldOpen, setScaffoldOpen] = useState(false);
+  const [partnerWaitNudge, setPartnerWaitNudge] = useState(false);
+  // Spoken answers are tracked per session: only they carry pronunciation
+  // evidence. A transcript restored from the server has none, so it stays null.
+  const spokenIdsRef = useRef<Set<string>>(new Set());
+  const [spokenVersion, setSpokenVersion] = useState(0);
   // Real-contact conversations are scoped to ONE conversation language and the
   // highest CEFR level both learners have completed. The lesson-room entry
   // (lessonId param) preserves its dedicated scenario plan.
   const hasLessonContext = Boolean(lessonId);
-  const requestedLanguage = isLanguageId(language) ? (language as SharedLanguage) : null;
+  const requestedLanguage = isLanguageId(language) ? toConversationLanguage(language) : null;
   const singleLanguage: SharedLanguage = RUSSIAN_ONLY_BUILD
     ? 'ru'
     : requestedLanguage && isLanguageEnabled(requestedLanguage)
@@ -300,13 +327,21 @@ function TurnConversationScreen({
     setShowReport(false);
     setInput('');
     setError(null);
+    setScaffoldOpen(false);
+    setPartnerWaitNudge(false);
+    spokenIdsRef.current = new Set();
+    setSpokenVersion(version => version + 1);
   }, [chosenLessonId]);
 
   const state = useMemo(
     () => turnStateFromMessages(messages, plan, myId, sessionBoundaryAt),
     [messages, plan, myId, sessionBoundaryAt],
   );
-  const report = useMemo(() => evaluateTurnConversation(plan, state, myId), [plan, state, myId]);
+  const spokenMessageIds = useMemo(() => new Set(spokenIdsRef.current), [spokenVersion]);
+  const report = useMemo(
+    () => evaluateTurnConversation(plan, state, myId, { spokenMessageIds }),
+    [plan, state, myId, spokenMessageIds],
+  );
   const latestMyAnswer = useMemo(
     () => [...state.sessionAnswers].reverse().find(message => message.senderId === myId && message.type === 'text') ?? null,
     [state.sessionAnswers, myId],
@@ -319,16 +354,13 @@ function TurnConversationScreen({
     const slot: TurnSlot = index % 2 === 0 ? 0 : 1;
     const prompt = promptFor(plan, missionIndex, slot);
     if (!prompt) return null;
-    const base = feedbackForTurnAnswer(latestMyAnswer.body || '', prompt);
-    if (!isAnswerOnMission(latestMyAnswer.body || '', prompt)) {
-      return {
-        ...base,
-        positive: 'پیام شما برای مخاطب ارسال شد.',
-        correction: base.correction,
-      };
-    }
-    return base;
-  }, [latestMyAnswer, state, plan]);
+    const previous = index > 0 ? state.sessionAnswers[index - 1] : null;
+    const partnerText = previous && previous.senderId !== myId ? previous.body ?? '' : null;
+    return feedbackForTurnAnswer(latestMyAnswer.body || '', prompt, {
+      channel: spokenMessageIds.has(latestMyAnswer.id) ? 'voice' : 'text',
+      partnerText,
+    });
+  }, [latestMyAnswer, state, plan, myId, spokenMessageIds]);
 
   const mergeMessages = useCallback((rows: DirectMessage[]) => {
     setMessages((current) => {
@@ -425,12 +457,24 @@ function TurnConversationScreen({
 
   const missionExpanded = missionExpandedOverride ?? !keyboardOpen;
 
-  useEffect(() => { setError(null); }, [state.missionIndex, state.slot]);
+  useEffect(() => { setError(null); setScaffoldOpen(false); }, [state.missionIndex, state.slot]);
+
+  // A conversation must never dead-end on a silent partner: after a short,
+  // quiet wait the learner is offered the same lesson in the solo room.
+  useEffect(() => {
+    if (state.myTurn || state.finished || ended || loading || showPicker) {
+      setPartnerWaitNudge(false);
+      return;
+    }
+    setPartnerWaitNudge(false);
+    const timer = setTimeout(() => setPartnerWaitNudge(true), PARTNER_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, [state.myTurn, state.finished, state.sessionAnswers.length, ended, loading, showPicker]);
 
   const online = Boolean(lastSeen && now - Date.parse(lastSeen) < 5 * 60 * 1000);
   const statusText = online ? 'آنلاین' : lastSeen ? `آخرین بازدید ${timeAgo(lastSeen)}` : 'آمادهٔ مکالمه';
 
-  const sendAnswer = async (raw: string) => {
+  const sendAnswer = async (raw: string, channel: AnswerChannel = 'text') => {
     const clean = raw.trim();
     if (!clean || sending || !state.myTurn || !state.currentPrompt || state.finished || ended) return;
     if (!hasTargetLanguageText(clean, effectiveLanguage)) {
@@ -439,17 +483,43 @@ function TurnConversationScreen({
       setInputMode('text');
       return;
     }
+    // The mission gate is enforced here, not only in the feedback wording: an
+    // off-topic message no longer advances the turn. Instead of a bare reject,
+    // the lesson's own model sentence opens inside the mission card.
+    const gateReason = missionGateReason(clean, state.currentPrompt);
+    if (gateReason) {
+      setError(gateReason);
+      setInput(clean);
+      setInputMode('text');
+      setScaffoldOpen(true);
+      setMissionExpandedOverride(true);
+      return;
+    }
     setSending(true);
     setError(null);
     try {
-      addMessage(await sendTextMessage(conversationId, clean));
+      const sent = await sendTextMessage(conversationId, clean);
+      if (channel === 'voice') {
+        spokenIdsRef.current.add(sent.id);
+        setSpokenVersion(version => version + 1);
+      }
+      addMessage(sent);
       setInput('');
+      setScaffoldOpen(false);
     } catch (cause) {
       setInput(clean);
       setError(isConversationClosedError(cause) ? 'این گفت‌وگو دیگر فعال نیست.' : cause instanceof Error ? cause.message : 'پاسخ ثبت نشد.');
     } finally {
       setSending(false);
     }
+  };
+
+  const openSoloRoom = () => {
+    setPartnerWaitNudge(false);
+    router.push({
+      pathname: '/dialogue-room/[language]',
+      params: { language: effectiveLanguage, ...(chosenLessonId ? { lessonId: chosenLessonId } : {}) },
+    } as never);
   };
 
   const pickLesson = async (id: string) => {
@@ -627,6 +697,9 @@ function TurnConversationScreen({
                   {missionExpanded && state.currentTurn ? (
                     <View style={styles.missionFocusPill}><Text style={styles.missionFocus}>{state.currentTurn.focusFa}</Text></View>
                   ) : null}
+                  {missionExpanded && state.currentPrompt?.roleFa ? (
+                    <View style={styles.missionRolePill}><Text style={styles.missionRoleText}>نقش شما: {state.currentPrompt.roleFa}</Text></View>
+                  ) : null}
                 </View>
                 {!missionExpanded && state.currentPrompt ? (
                   <Text style={styles.missionPreview} numberOfLines={1}>{state.currentPrompt.text}</Text>
@@ -646,6 +719,16 @@ function TurnConversationScreen({
                         {state.currentPrompt.cues.slice(0, 4).map(cue => (
                           <View key={cue} style={styles.cuePill}><Text style={styles.cueText}>{cue}</Text></View>
                         ))}
+                      </View>
+                    ) : null}
+                    {scaffoldOpen && state.currentPrompt.sample ? (
+                      <View style={styles.scaffold}>
+                        <Text style={styles.scaffoldTitle}>راهنمای این نوبت — نمونهٔ درس</Text>
+                        <Text style={[styles.scaffoldSample, containsRtlScript(state.currentPrompt.sample) ? styles.rtlText : styles.ltrText]}>
+                          {state.currentPrompt.sample}
+                        </Text>
+                        {state.currentPrompt.sampleFa ? <Text style={styles.scaffoldFa}>{state.currentPrompt.sampleFa}</Text> : null}
+                        <Text style={styles.scaffoldNote}>این فقط راهنماست؛ پاسخ را با جملهٔ خودت بگو.</Text>
                       </View>
                     ) : null}
                   </>
@@ -709,6 +792,22 @@ function TurnConversationScreen({
                   <Text style={styles.feedbackKicker}>بازخورد آخرین پاسخ شما</Text>
                   <Text style={styles.feedbackPositive}>✓ {latestFeedback.positive}</Text>
                   <Text style={styles.feedbackCorrection}>✎ {latestFeedback.correction}</Text>
+                  <View style={styles.feedbackMetrics}>
+                    <View style={styles.feedbackMetric}>
+                      <Text style={styles.feedbackMetricValue}>{fa(latestFeedback.similarity)}٪</Text>
+                      <Text style={styles.feedbackMetricLabel}>شباهت به درس</Text>
+                    </View>
+                    <View style={styles.feedbackMetric}>
+                      <Text style={[styles.feedbackMetricValue, latestFeedback.pronunciation === null && styles.feedbackMetricMuted]}>
+                        {latestFeedback.pronunciation === null ? '—' : `${fa(latestFeedback.pronunciation)}٪`}
+                      </Text>
+                      <Text style={styles.feedbackMetricLabel}>تلفظ</Text>
+                    </View>
+                    <View style={styles.feedbackMetric}>
+                      <Text style={styles.feedbackMetricValue}>{fa(latestFeedback.interaction)}٪</Text>
+                      <Text style={styles.feedbackMetricLabel}>تعامل</Text>
+                    </View>
+                  </View>
                 </View>
               </View>
             ) : null}
@@ -783,13 +882,22 @@ function TurnConversationScreen({
                         locale={findLanguageEntry(effectiveLanguage)?.speechLocale ?? 'en-US'}
                         contextualStrings={[...(state.currentPrompt?.cues ?? [])]}
                         disabled={sending}
-                        onTranscript={text => void sendAnswer(text)}
+                        onTranscript={text => void sendAnswer(text, 'voice')}
                       />
                     )
                   ) : (
-                    <View style={styles.waitingRow}>
+                    <View style={[styles.waitingRow, partnerWaitNudge && styles.waitingRowNudge]}>
                       <ActivityIndicator size="small" color={Colors.primary[400]} />
-                      <Text style={styles.waitingText}>نوبت مخاطب است؛ منتظر پاسخ او بمان.</Text>
+                      <Text style={styles.waitingText}>
+                        {partnerWaitNudge
+                          ? 'مخاطب هنوز پاسخ نداده. می‌توانی منتظر بمانی یا همین درس را تنها تمرین کنی.'
+                          : 'نوبت مخاطب است؛ منتظر پاسخ او بمان.'}
+                      </Text>
+                      {partnerWaitNudge ? (
+                        <Pressable accessibilityRole="button" accessibilityLabel="تمرین تنها در اتاق مکالمه" style={styles.soloButton} onPress={openSoloRoom}>
+                          <Text style={styles.soloButtonText}>تمرین تنها در اتاق مکالمه</Text>
+                        </Pressable>
+                      ) : null}
                     </View>
                   )}
                 </>
@@ -979,4 +1087,24 @@ const styles = StyleSheet.create({
   reportPrimaryText: { fontFamily: Typography.boldFontFamily, fontSize: 12, color: '#FFFFFF' },
   reportSecondary: { minHeight: 44, paddingHorizontal: Spacing.md, borderRadius: Radius.md, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' },
   reportSecondaryText: { fontFamily: Typography.boldFontFamily, fontSize: 11, color: Colors.neutral[300] },
+
+  // --- behaviour additions: same cards, same tokens, no layout change -------
+  missionRolePill: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: Radius.full, backgroundColor: Colors.primary[500] + '14' },
+  missionRoleText: { fontFamily: Typography.fontFamily, fontSize: 9, fontWeight: Typography.weights.bold, color: Colors.primary[700] },
+  scaffold: { marginTop: 3, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#E6DEC8', gap: 5 },
+  scaffoldTitle: { fontFamily: Typography.fontFamily, fontSize: 10, fontWeight: Typography.weights.bold, color: Colors.warning[700], textAlign: 'right' },
+  scaffoldSample: { fontSize: 12.5, lineHeight: 20, fontWeight: Typography.weights.bold, color: '#1F2937', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6DEC8', borderRadius: Radius.sm, paddingHorizontal: 9, paddingVertical: 6, overflow: 'hidden' },
+  scaffoldFa: { fontFamily: Typography.fontFamily, fontSize: 10.5, lineHeight: 17, color: Colors.neutral[200], textAlign: 'right' },
+  scaffoldNote: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 16, color: Colors.neutral[500], textAlign: 'right' },
+  feedbackMetrics: { flexDirection: 'row-reverse', gap: 5, marginTop: 4 },
+  feedbackMetric: { flex: 1, backgroundColor: '#F7F8FC', borderWidth: 1, borderColor: '#E8EAF2', borderRadius: Radius.sm, paddingVertical: 4, paddingHorizontal: 5, alignItems: 'center' },
+  feedbackMetricValue: { fontFamily: Typography.fontFamily, fontSize: 11, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
+  feedbackMetricLabel: { fontFamily: Typography.fontFamily, fontSize: 8, color: Colors.neutral[500], marginTop: 1 },
+  feedbackMetricMuted: { color: Colors.neutral[500] },
+  waitingRowNudge: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingVertical: 9, paddingHorizontal: 10, gap: 7 },
+  soloButton: { borderWidth: 1, borderColor: Colors.primary[500] + '40', backgroundColor: Colors.primary[500] + '12', borderRadius: Radius.full, paddingHorizontal: 12, paddingVertical: 7 },
+  soloButtonText: { fontFamily: Typography.fontFamily, fontSize: 10.5, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
+  metricFillMuted: { backgroundColor: Colors.neutral[500] },
+  metricValueMuted: { color: Colors.neutral[500] },
+  reportHonesty: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 17, color: Colors.neutral[300], textAlign: 'right', backgroundColor: '#F7F8FC', borderWidth: 1, borderColor: '#E8EAF2', borderRadius: Radius.sm, paddingHorizontal: 9, paddingVertical: 7 },
 });

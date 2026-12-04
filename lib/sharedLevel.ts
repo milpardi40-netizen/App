@@ -22,6 +22,8 @@ import {
   type TurkishCourseLesson,
 } from './languages/turkish';
 import { NEW_COURSES, type StarterLesson } from './languages/newCourses';
+import { IRAQI_LESSONS, type IraqiLesson } from './iraqi/content';
+import { getIraqiProgress } from './iraqi/progress';
 import {
   tokensOf,
   type ConversationTurn,
@@ -246,7 +248,13 @@ export async function myCompletedLevels(language: SharedLanguage = 'en'): Promis
       const progress = await turkishProgress.getCourseProgress();
       return completedLevelIdsFromProgress(TURKISH_LESSONS, progress.completedLessonIds);
     }
-    if (language === 'de' || language === 'fr' || language === 'es' || language === 'iq') {
+    if (language === 'iq') {
+      // Iraqi conversation practice follows the real Iraqi course, not the
+      // 8-lesson starter bundle, so levels above A1 are not empty.
+      const progress = await getIraqiProgress();
+      return completedLevelIdsFromProgress(IRAQI_LESSONS, progress.completedLessonIds);
+    }
+    if (language === 'de' || language === 'fr' || language === 'es') {
       const course = NEW_COURSES[language];
       const progress = await course.progress.getCourseProgress();
       return completedLevelIdsFromProgress(course.lessons, progress.completedLessonIds);
@@ -320,6 +328,26 @@ function fromTextLesson(
   };
 }
 
+/** The real Iraqi course stores its sentence text in `ar`, not `text`. */
+function fromIraqiLesson(lesson: IraqiLesson): SharedLesson {
+  return {
+    id: lesson.id,
+    language: 'iq',
+    levelId: lesson.levelId as CourseLevelId,
+    order: lesson.order,
+    title: lesson.title,
+    subtitle: lesson.subtitle,
+    situation: lesson.situation,
+    sentences: lesson.sentences.map(sentence => ({
+      id: sentence.id,
+      targetText: sentence.ar,
+      fa: sentence.fa,
+      pattern: sentence.pattern,
+      vocabulary: sentence.vocabulary.map(item => ({ word: item.word, meaning: item.meaning })),
+    })),
+  };
+}
+
 export function findSharedLesson(lessonId?: string | null): SharedLesson | null {
   if (!lessonId) return null;
   if (lessonId.startsWith('tr')) {
@@ -338,9 +366,11 @@ export function findSharedLesson(lessonId?: string | null): SharedLesson | null 
     const es = NEW_COURSES.es?.lessons.find(item => item.id === lessonId);
     if (es) return fromTextLesson(es, 'es');
   }
-  if (lessonId.startsWith('iq-')) {
-    const iq = NEW_COURSES.iq?.lessons.find(item => item.id === lessonId);
-    if (iq) return fromTextLesson(iq, 'iq');
+  if (lessonId.startsWith('iq')) {
+    const iq = IRAQI_LESSONS.find(item => item.id === lessonId);
+    if (iq) return fromIraqiLesson(iq);
+    const starter = NEW_COURSES.iq?.lessons.find(item => item.id === lessonId);
+    if (starter) return fromTextLesson(starter, 'iq');
   }
   if (lessonId.startsWith('ru-')) {
     const ru = findRussianLesson(lessonId);
@@ -352,6 +382,8 @@ export function findSharedLesson(lessonId?: string | null): SharedLesson | null 
   if (ru) return fromTextLesson(ru, 'ru');
   const tr = findTurkishLesson(lessonId);
   if (tr) return fromTextLesson(tr, 'tr');
+  const iq = IRAQI_LESSONS.find(item => item.id === lessonId);
+  if (iq) return fromIraqiLesson(iq);
   for (const id of ['de', 'fr', 'es', 'iq'] as const) {
     const match = NEW_COURSES[id]?.lessons.find(item => item.id === lessonId);
     if (match) return fromTextLesson(match, id);
@@ -377,7 +409,14 @@ export function lessonsOfLevel(levelId: number, language: SharedLanguage = 'en')
       .sort((a, b) => a.order - b.order)
       .map(lesson => fromTextLesson(lesson, 'tr'));
   }
-  if (language === 'de' || language === 'fr' || language === 'es' || language === 'iq') {
+  if (language === 'iq') {
+    // Real Iraqi course (all six CEFR levels), never the English-backed starter.
+    return IRAQI_LESSONS
+      .filter(lesson => lesson.levelId === id && lesson.sentences.length >= minSentences)
+      .sort((a, b) => a.order - b.order)
+      .map(fromIraqiLesson);
+  }
+  if (language === 'de' || language === 'fr' || language === 'es') {
     return NEW_COURSES[language].lessons
       .filter(lesson => lesson.levelId === id && lesson.sentences.length >= minSentences)
       .sort((a, b) => a.order - b.order)
@@ -499,6 +538,7 @@ function lessonPrompt(
   cues: readonly string[],
   profile: LevelDifficultyProfile,
   hint: string,
+  role: { roleFa: string; askBack: boolean },
 ): TurnPrompt {
   const sentenceTokens = tokensOf(sentence.targetText);
   const wordCount = sentenceTokens.length;
@@ -519,6 +559,10 @@ function lessonPrompt(
     concepts,
     minWords,
     strictness: profile.strictness,
+    roleFa: role.roleFa,
+    askBack: role.askBack,
+    sample: sentence.targetText,
+    sampleFa: sentence.fa,
   };
 }
 
@@ -537,10 +581,40 @@ function toSharedLesson(
   return fromEnglishLesson(lesson as SentenceLesson);
 }
 
+const ANSWERER_HINT_BY_LEVEL: Record<CourseLevelId, string> = {
+  0: 'به مخاطب جواب بده و یک جملهٔ کوتاه دربارهٔ خودت بگو.',
+  1: 'جواب بده، یک جزئیات ساده اضافه کن و از او هم بپرس.',
+  2: 'کامل جواب بده، یک جزئیات تازه بگو و یک سؤال کوتاه بپرس.',
+  3: 'با دلیل و مثال شخصی جواب بده و نظر مخاطب را هم بپرس.',
+  4: 'پاسخ را تحلیل کن، نکتهٔ تکمیلی بیاور و یک پرسش دقیق بپرس.',
+  5: 'نقد یا جمع‌بندی دقیق بگو و بحث را با یک پرسش عمیق ادامه بده.',
+};
+
+/**
+ * A reply sentence for the answering side of a turn.
+ *
+ * The two sides of one turn must never carry the same sentence: that produced
+ * parallel repetition with no information gap. Prefer a lesson sentence the
+ * asking side is not already using; only fall back to reuse across turns.
+ */
+function replySentenceFor(
+  pool: readonly SharedSentence[],
+  index: number,
+  askText: string,
+): SharedSentence | null {
+  if (!pool.length) return null;
+  for (let step = 0; step < pool.length; step += 1) {
+    const candidate = pool[(index + step) % pool.length];
+    if (candidate.targetText !== askText) return candidate;
+  }
+  return null;
+}
+
 /**
  * Turn plan built from one real lesson in any supported language: the topic,
  * mission, cues, turn count and difficulty come from that lesson and its
- * CEFR level. Both participants get the identical plan.
+ * CEFR level. Both participants get the identical plan, but each side of a
+ * turn carries a different role and a different sentence.
  */
 export function buildLessonTurnPlan(
   rawLesson: SharedLesson | SentenceLesson | RussianCourseLesson | TurkishCourseLesson | StarterLesson,
@@ -551,13 +625,28 @@ export function buildLessonTurnPlan(
   const cues = lessonCues(lesson);
   const picks = pickLessonSentences(lesson, profile.turnCount, profile.minWordsFloor);
   const focusLabels = FOCUS_BY_TURN_COUNT[picks.length] ?? FOCUS_BY_TURN_COUNT[5];
+  const askTexts = new Set(picks.map(sentence => sentence.targetText));
+  const unused = lesson.sentences.filter(
+    sentence => !askTexts.has(sentence.targetText) && tokensOf(sentence.targetText).length >= 2,
+  );
+  const replyPool = unused.length ? unused : lesson.sentences;
   const turns: ConversationTurn[] = picks.map((sentence, index) => {
     const isQuestion = isQuestionSentence(sentence.targetText, lesson.language);
+    const reply = replySentenceFor(replyPool, index, sentence.targetText) ?? sentence;
+    const askerHint = isQuestion
+      ? 'این سؤال را از مخاطب بپرس و منتظر پاسخ او بمان.'
+      : hintForLevel(lesson.levelId, false, 0);
     return {
       id: `lesson-${index + 1}`,
       focusFa: focusLabels[index] ?? focusLabels[focusLabels.length - 1],
-      first: lessonPrompt(sentence, cues, profile, hintForLevel(lesson.levelId, isQuestion, 0)),
-      second: lessonPrompt(sentence, cues, profile, hintForLevel(lesson.levelId, isQuestion, 1)),
+      first: lessonPrompt(sentence, cues, profile, askerHint, {
+        roleFa: isQuestion ? 'پرسشگر' : 'شروع‌کننده',
+        askBack: !isQuestion,
+      }),
+      second: lessonPrompt(reply, cues, profile, ANSWERER_HINT_BY_LEVEL[lesson.levelId], {
+        roleFa: 'پاسخ‌دهنده',
+        askBack: true,
+      }),
     };
   });
   return {

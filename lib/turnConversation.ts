@@ -1,4 +1,5 @@
 import type { DirectMessage } from './conversations';
+import { scoreSpeech } from './speechScore';
 
 /**
  * Turn-based conversation practice for the conversation messenger.
@@ -25,6 +26,18 @@ export type TurnPrompt = {
   minWords: number;
   /** Optional difficulty profile for level-scoped lesson plans. */
   strictness?: 'gentle' | 'standard' | 'challenging';
+  /**
+   * What this side of the turn is responsible for. The two sides of one turn
+   * carry different roles (ask vs. answer-and-ask-back) so the exchange has a
+   * real information gap instead of both learners repeating one sentence.
+   */
+  roleFa?: string;
+  /** Model sentence from the lesson, shown as a scaffold when an answer misses. */
+  sample?: string;
+  /** Persian meaning of the model sentence. */
+  sampleFa?: string;
+  /** This side is expected to hand the conversation back with a question. */
+  askBack?: boolean;
 };
 
 export type ConversationTurn = {
@@ -66,6 +79,29 @@ export type TurnAnswerFeedback = {
   conceptScore: number;
   lengthScore: number;
   varietyScore: number;
+  /** How much of the mission sentence the answer actually covered (0–100). */
+  similarity: number;
+  /**
+   * Speech-recognition match against the model sentence. Only set for spoken
+   * answers: a typed answer has no pronunciation evidence, so it stays null
+   * instead of inventing a number.
+   */
+  pronunciation: number | null;
+  /** Did the answer follow the partner and hand the turn back? (0–100). */
+  interaction: number;
+  /** Share of content words that are the learner's own, not the mission's. */
+  ownWords: number;
+  /** The answer was the mission sentence, copied verbatim. */
+  copied: boolean;
+};
+
+/** How an answer was produced; pronunciation is only scored for 'voice'. */
+export type AnswerChannel = 'text' | 'voice';
+
+export type TurnAnswerContext = {
+  channel?: AnswerChannel;
+  /** The partner's previous answer, used to judge real follow-through. */
+  partnerText?: string | null;
 };
 
 export type TurnReport = {
@@ -73,6 +109,12 @@ export type TurnReport = {
   fluency: number;
   vocabulary: number;
   interaction: number;
+  /** Mean coverage of the mission sentences (0–100). */
+  similarity: number;
+  /** Mean speech-recognition score, or null when nothing was spoken. */
+  pronunciation: number | null;
+  /** How many of the analysed answers were spoken. */
+  spokenAnswers: number;
   errors: { title: string; detail: string; correction?: string }[];
   nextPractice: string;
   turnsCompleted: number;
@@ -1095,41 +1137,76 @@ export function hasTargetLanguageText(answer: string, language: TurnConversation
   return /[A-Za-z0-9]/.test(clean);
 }
 
-/** Blocks free chat and off-mission messages before they are sent. */
-export function isAnswerOnMission(answer: string, prompt: TurnPrompt): boolean {
+/**
+ * Why an answer cannot carry this turn, in Persian, or null when it can.
+ *
+ * The screen uses the reason to open the lesson scaffold instead of silently
+ * accepting an off-topic message and advancing the turn counter. The gate is
+ * deliberately gentle: it never grades style, only whether the answer belongs
+ * to this mission at all.
+ */
+export function missionGateReason(answer: string, prompt: TurnPrompt): string | null {
   const clean = answer.trim();
-  if (!clean) return false;
-  if (GENERIC_ANSWERS.test(clean)) return false;
+  if (!clean) return 'پاسخ خالی است.';
+  if (GENERIC_ANSWERS.test(clean)) {
+    return 'این یک پاسخ کوتاه عمومی است و نوبت را جلو نمی‌برد. نمونهٔ همین نوبت را ببین و جملهٔ خودت را بگو.';
+  }
   const words = tokensOf(clean);
-  if (words.length < prompt.minWords) return false;
+  if (words.length < prompt.minWords) {
+    return 'پاسخ برای این نوبت خیلی کوتاه است. یک جزئیات ساده به آن اضافه کن.';
+  }
   const cueHits = cueHitsOf(clean, prompt.cues);
   const promptHits = promptHitsOf(clean, prompt.text);
   const conceptHits = conceptHitsOf(clean, prompt.concepts);
+  const touchesMission = cueHits > 0 || promptHits > 0 || conceptHits > 0;
+  const offTopic = 'پاسخ به مأموریت این نوبت مربوط نبود. نمونهٔ درس را ببین و دوباره بگو.';
   const strictness = prompt.strictness ?? 'standard';
   if (strictness === 'gentle') {
-    if (/[?؟]/.test(clean) && words.length >= 2) return true;
-    return cueHits > 0 || promptHits > 0 || conceptHits > 0;
+    if (/[?؟]/.test(clean) && words.length >= 2) return null;
+    return touchesMission ? null : offTopic;
   }
   if (strictness === 'challenging') {
-    if (/[?؟]/.test(clean) && words.length >= Math.max(3, prompt.minWords - 1) && (cueHits > 0 || promptHits > 0 || conceptHits > 0)) {
-      return true;
+    if (/[?؟]/.test(clean) && words.length >= Math.max(3, prompt.minWords - 1) && touchesMission) return null;
+    if (!touchesMission) return offTopic;
+    if (cueHits === 0 && promptHits === 0 && words.length < prompt.minWords + 2) {
+      return 'برای این سطح، پاسخ را با یک دلیل یا مثال کامل‌تر کن.';
     }
-    if (cueHits === 0 && promptHits === 0 && conceptHits === 0) return false;
-    if (cueHits === 0 && promptHits === 0 && words.length < prompt.minWords + 2) return false;
-    return true;
+    return null;
   }
   // A short question is usually a genuine ask-back in a conversation.
-  if (/[?؟]/.test(clean) && words.length >= Math.max(2, prompt.minWords - 1)) return true;
+  if (/[?؟]/.test(clean) && words.length >= Math.max(2, prompt.minWords - 1)) return null;
   // The answer must touch the mission topic or make the expected
   // communicative move. Free chat and very short generic sentences are blocked.
-  if (cueHits === 0 && promptHits === 0 && conceptHits === 0) return false;
-  if (conceptHits === 0 && words.length < prompt.minWords + 3) return false;
-  if (cueHits === 0 && promptHits === 0 && words.length < prompt.minWords + 2) return false;
-  return true;
+  if (!touchesMission) return offTopic;
+  if (conceptHits === 0 && words.length < prompt.minWords + 3) {
+    return 'بخش اصلی مأموریت گفته نشد؛ یک دلیل، مثال یا جزئیات اضافه کن.';
+  }
+  if (cueHits === 0 && promptHits === 0 && words.length < prompt.minWords + 2) {
+    return 'واژهٔ کلیدی این نوبت را در پاسخ بیاور.';
+  }
+  return null;
 }
 
-/** Local, explainable 0–100 feedback for one answer. */
-export function feedbackForTurnAnswer(answer: string, prompt: TurnPrompt): TurnAnswerFeedback {
+/** Blocks free chat and off-mission messages before they are sent. */
+export function isAnswerOnMission(answer: string, prompt: TurnPrompt): boolean {
+  return missionGateReason(answer, prompt) === null;
+}
+
+const normalizedSentence = (text: string) => tokensOf(text).join(' ');
+
+/**
+ * Local, explainable feedback for one answer.
+ *
+ * Three things are measured separately and never blended into a fake number:
+ * coverage of the mission sentence, real interaction with the partner, and —
+ * only for a spoken rendition of the model sentence — speech recognition.
+ * Copying the mission verbatim passes the gate but is not rewarded.
+ */
+export function feedbackForTurnAnswer(
+  answer: string,
+  prompt: TurnPrompt,
+  context: TurnAnswerContext = {},
+): TurnAnswerFeedback {
   const clean = answer.trim();
   const words = tokensOf(clean);
   const unique = new Set(words);
@@ -1141,26 +1218,75 @@ export function feedbackForTurnAnswer(answer: string, prompt: TurnPrompt): TurnA
   const cueScore = clamp(cueHits * 7 + promptHits * 2, 0, 20);
   const conceptScore = clamp(conceptHits * 8, 0, 20);
   const varietyScore = clamp(Math.round((unique.size / Math.max(1, words.length)) * 10), 0, 10);
-  const structureScore = /[.!?؟]/.test(clean) && words.length >= 4 ? 10 : words.length >= 3 ? 5 : 0;
-  const score = clamp(25 + lengthScore + cueScore + conceptScore + varietyScore + structureScore);
 
-  const positive = [
-    cueScore >= 14 && 'پاسخ به موضوع مأموریت نزدیک بود.',
-    lengthScore >= 12 && 'پاسخ کامل و کافی بود.',
-    conceptScore >= 16 && 'مفهوم اصلی نوبت را پوشش دادی.',
-    varietyScore >= 8 && 'از واژه‌های متنوعی استفاده کردی.',
-    structureScore >= 10 && 'جمله‌بندی روشن و کامل بود.',
-  ].find((item): item is string => Boolean(item)) ?? 'تلاش کردی پاسخ مرتبط بدهی.';
+  // 1. Coverage: how much of the mission sentence the answer really carried.
+  const missionWords = contentWordsOf(prompt.text);
+  const similarity = missionWords.length
+    ? clamp((promptHits / missionWords.length) * 100)
+    : clamp((cueHits / Math.max(1, prompt.cues.length)) * 100);
 
-  const correction = [
-    lengthScore < 9 && 'پاسخ را طولانی‌تر کن و یک جزئیات اضافه کن.',
-    cueScore < 8 && 'واژهٔ کلیدی موضوع را در پاسخ بیاور.',
-    conceptScore < 8 && 'به بخش اصلی مأموریت بپرداز؛ مثلاً دلیل بگو یا راه‌حل پیشنهاد کن.',
-    varietyScore < 4 && 'از واژه‌های تکراری کمتر استفاده کن.',
-    !/[.!?؟]/.test(clean) && 'جمله را با نقطه یا علامت سؤال کامل کن.',
-  ].find((item): item is string => Boolean(item)) ?? 'برای بهتر شدن، یک مثال یا دلیل تازه اضافه کن.';
+  // 2. Ownership: words that are the learner's own, not the mission's.
+  const missionSet = new Set(missionWords);
+  const answerContent = contentWordsOf(clean);
+  const ownCount = answerContent.filter(word => !missionSet.has(word)).length;
+  const ownWords = answerContent.length ? clamp((ownCount / answerContent.length) * 100) : 0;
+  const copied = normalizedSentence(clean) === normalizedSentence(prompt.text);
 
-  return { score, positive, correction, cueScore, conceptScore, lengthScore, varietyScore };
+  // 3. Interaction: did the answer follow the partner and hand the turn back?
+  const asks = /[?؟]/.test(clean);
+  const partnerWords = new Set(contentWordsOf(context.partnerText ?? ''));
+  const followsPartner = answerContent.some(word => partnerWords.has(word));
+  const detailed = words.length >= prompt.minWords + 1;
+  const interaction = clamp((asks ? 45 : 0) + (followsPartner ? 35 : 0) + (detailed ? 20 : 0));
+
+  // 4. Pronunciation: only a spoken rendition of the model sentence is evidence.
+  //    A free spoken answer has no reference to compare against, so it stays
+  //    null rather than turning transcript similarity into a fake accent score.
+  const model = prompt.sample ?? prompt.text;
+  const channel: AnswerChannel = context.channel ?? 'text';
+  const speech = channel === 'voice' ? scoreSpeech(model, clean) : null;
+  const pronunciation = speech && (copied || similarity >= 60) ? clamp(speech.score) : null;
+
+  const blended = similarity * 0.3 + ownWords * 0.35 + interaction * 0.35;
+  // An on-mission attempt is never demoralising, but a verbatim copy is not a
+  // full-score answer either.
+  const score = clamp(copied ? blended * 0.55 : Math.max(blended, 45));
+
+  const positive = copied
+    ? 'پاسخ ثبت شد، اما عین جملهٔ مأموریت بود.'
+    : ([
+      pronunciation !== null && pronunciation >= 70 && 'جملهٔ نمونه را روان و درست گفتی.',
+      interaction >= 65 && 'پاسخ، گفت‌وگو را واقعاً جلو برد.',
+      similarity >= 60 && 'مأموریت این نوبت را پوشش دادی.',
+      ownWords >= 60 && 'جمله را با واژه‌های خودت ساختی.',
+      lengthScore >= 12 && 'پاسخ کامل و کافی بود.',
+    ].find((item): item is string => Boolean(item)) ?? 'تلاش کردی پاسخ مرتبط بدهی.');
+
+  const correction = copied
+    ? 'جملهٔ خودت را بساز؛ رونویسی از مأموریت امتیاز کامل نمی‌گیرد.'
+    : ([
+      channel === 'voice' && pronunciation === null && 'برای سنجش تلفظ، یک بار جملهٔ نمونهٔ درس را بگو.',
+      prompt.askBack && !asks && 'در پایان پاسخ، یک سؤال کوتاه از مخاطب بپرس.',
+      context.partnerText && !followsPartner && 'به گفتهٔ مخاطب وصل شو؛ یک واژه یا نکته از پاسخ او را بردار.',
+      similarity < 45 && 'واژهٔ کلیدی این نوبت را در پاسخ بیاور.',
+      ownWords < 35 && 'یک جزئیات شخصی به جمله اضافه کن تا از خودت باشد.',
+      lengthScore < 9 && 'پاسخ را طولانی‌تر کن و یک جزئیات اضافه کن.',
+    ].find((item): item is string => Boolean(item)) ?? 'برای بهتر شدن، یک مثال یا دلیل تازه اضافه کن.');
+
+  return {
+    score,
+    positive,
+    correction,
+    cueScore,
+    conceptScore,
+    lengthScore,
+    varietyScore,
+    similarity,
+    pronunciation,
+    interaction,
+    ownWords,
+    copied,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -1249,69 +1375,89 @@ export function evaluateTurnConversation(
   plan: TurnConversationPlan,
   state: TurnState,
   myId: string | null,
+  options: { spokenMessageIds?: ReadonlySet<string> } = {},
 ): TurnReport {
   const myAnswers = state.sessionAnswers.filter(message => message.senderId === myId);
   const myTextAnswers = myAnswers.filter(message => message.type === 'text' && Boolean(message.body?.trim()));
-  const partnerAnswers = state.sessionAnswers.filter(message => message.senderId !== myId);
 
   const scored = myTextAnswers.map((message) => {
     const index = answerIndexInSession(message, state);
     const missionIndex = Math.floor(index / 2);
     const slot: TurnSlot = index % 2 === 0 ? 0 : 1;
     const prompt = promptFor(plan, missionIndex, slot);
-    return prompt ? feedbackForTurnAnswer(message.body || '', prompt) : null;
+    if (!prompt) return null;
+    // The partner message right before this one is the real conversational
+    // context; interaction is judged against it, not against message counts.
+    const previous = index > 0 ? state.sessionAnswers[index - 1] : null;
+    const partnerText = previous && previous.senderId !== myId ? previous.body ?? '' : null;
+    return feedbackForTurnAnswer(message.body || '', prompt, {
+      channel: options.spokenMessageIds?.has(message.id) ? 'voice' : 'text',
+      partnerText,
+    });
   }).filter((item): item is TurnAnswerFeedback => Boolean(item));
 
-  const averageScore = scored.length
-    ? Math.round(scored.reduce((sum, item) => sum + item.score, 0) / scored.length)
-    : 0;
+  const mean = (values: readonly number[]) => (values.length
+    ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length)
+    : 0);
+
+  const averageScore = mean(scored.map(item => item.score));
   const allWords = myTextAnswers.flatMap(message => tokensOf(message.body || ''));
   const averageWords = myTextAnswers.length ? Math.round(allWords.length / myTextAnswers.length) : 0;
   const uniqueWords = new Set(allWords);
 
+  const similarity = mean(scored.map(item => item.similarity));
+  const spokenScores = scored
+    .map(item => item.pronunciation)
+    .filter((value): value is number => value !== null);
+  const pronunciation = spokenScores.length ? mean(spokenScores) : null;
+  // Interaction is what the learner actually did in the exchange — following
+  // the partner and asking back — never a reward for sending many messages.
+  const interaction = mean(scored.map(item => item.interaction));
   const fluency = clamp(35 + averageWords * 3.5 + (averageScore - 50) * 0.25);
   const vocabulary = clamp(30 + uniqueWords.size * 2 + (averageScore - 50) * 0.25);
-  const interaction = clamp(25 + Math.min(35, myAnswers.length * 7) + Math.min(20, partnerAnswers.length * 5) + (state.progress >= 100 ? 20 : state.progress >= 60 ? 10 : 0));
-  const overall = clamp(averageScore * 0.5 + fluency * 0.17 + vocabulary * 0.16 + interaction * 0.17);
+  const overall = clamp(averageScore * 0.6 + interaction * 0.4);
 
-  const errorCandidates = scored.filter(item => item.score < 75);
   const errors: TurnReport['errors'] = [];
   const seen = new Set<string>();
-  for (const item of errorCandidates) {
-    let title = 'پاسخ قابل بهبود';
-    let detail = item.correction;
-    if (item.cueScore < 8) {
-      title = 'ارتباط با موضوع';
-      detail = 'پاسخ به کلمات کلیدی مأموریت نزدیک نبود.';
-    } else if (item.conceptScore < 8) {
-      title = 'پوشش مفهوم نوبت';
-      detail = 'بخش اصلی مأموریت کامل نشد؛ مثلاً دلیل یا راه‌حل گفته نشد.';
-    } else if (item.lengthScore < 9) {
-      title = 'کوتاهی پاسخ';
-      detail = 'پاسخ برای یک مکالمهٔ کامل به جزئیات بیشتری نیاز دارد.';
-    } else if (item.varietyScore < 4) {
-      title = 'تکرار واژگان';
-      detail = 'واژه‌های تکراری زیاد بودند.';
-    }
-    if (seen.has(title)) continue;
+  const push = (title: string, detail: string, correction?: string) => {
+    if (seen.has(title) || errors.length >= 3) return;
     seen.add(title);
-    errors.push({ title, detail, correction: item.correction });
-    if (errors.length >= 3) break;
+    errors.push({ title, detail, correction });
+  };
+  if (scored.some(item => item.copied)) {
+    push('رونویسی از مأموریت', 'یک پاسخ عین جملهٔ مأموریت بود؛ جملهٔ خودت را بساز.', 'یک جزئیات شخصی به جمله اضافه کن.');
+  }
+  if (scored.some(item => item.interaction < 40)) {
+    push('ادامهٔ گفت‌وگو', 'پاسخ‌ها گفت‌وگو را به مخاطب برنگرداندند.', 'در پایان پاسخ، یک سؤال کوتاه بپرس.');
+  }
+  if (scored.some(item => item.similarity < 45)) {
+    push('ارتباط با مأموریت', 'پاسخ به جملهٔ کلیدی این نوبت نزدیک نبود.', 'واژهٔ کلیدی مأموریت را در پاسخ بیاور.');
+  }
+  if (scored.some(item => item.lengthScore < 9)) {
+    push('کوتاهی پاسخ', 'پاسخ برای یک نوبت کامل به جزئیات بیشتری نیاز دارد.', 'یک دلیل یا مثال کوتاه اضافه کن.');
+  }
+  if (scored.some(item => item.ownWords < 35 && !item.copied)) {
+    push('جملهٔ شخصی', 'پاسخ بیشتر از واژه‌های خود مأموریت ساخته شده بود.', 'یک تجربه یا نظر شخصی به آن اضافه کن.');
   }
 
-  const nextPractice = averageScore < 60
-    ? 'در تمرین بعدی پاسخ‌ها را کامل‌تر کن و به بخش اصلی مأموریت بپرداز.'
-    : vocabulary < 70
-      ? 'واژه‌های جدید موضوع را در پاسخ‌ها استفاده کن.'
-      : interaction < 70
-        ? 'بیشتر سؤال بپرس و پاسخ مخاطب را دنبال کن.'
-        : 'تمرین را با یک موضوع تازه تکرار کن و لحن خود را متنوع‌تر کن.';
+  const nextPractice = scored.some(item => item.copied)
+    ? 'در تمرین بعدی جملهٔ خودت را بساز؛ نمونهٔ درس فقط راهنماست، نه پاسخ آماده.'
+    : interaction < 60
+      ? 'در هر نوبت یک سؤال کوتاه از مخاطب بپرس تا گفت‌وگو دوطرفه بماند.'
+      : pronunciation === null
+        ? 'همین درس را یک بار با حالت گفتاری تکرار کن و جملهٔ نمونه را بگو تا تلفظ هم سنجیده شود.'
+        : pronunciation < 70
+          ? 'جملهٔ نمونهٔ درس را آرام‌تر و کامل‌تر بگو تا تلفظ دقیق‌تر شود.'
+          : 'تمرین را با یک درس تازه تکرار کن و پاسخ‌ها را شخصی‌تر کن.';
 
   return {
     overall,
     fluency,
     vocabulary,
     interaction,
+    similarity,
+    pronunciation,
+    spokenAnswers: spokenScores.length,
     errors,
     nextPractice,
     turnsCompleted: state.completedTurns,
