@@ -158,7 +158,16 @@ export default function VoiceAnswerInput({ locale, contextualStrings = [], disab
           : 'سرویس تشخیص گفتار روی دستگاه فعال نیست؛ در تنظیمات گوشی سرویس گفتار گوگل را بررسی کنید.');
         return;
       }
-      const permission = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
+      // Android 16 can leave requestPermissionsAsync() unresolved forever when the mic
+      // permission is already granted or permanently blocked (react-native#53887), which
+      // would kill the «بگو» button silently. Read first; only ask when actually needed.
+      const existingPermission = typeof ExpoSpeechRecognitionModule.getPermissionsAsync === 'function'
+        ? await ExpoSpeechRecognitionModule.getPermissionsAsync()
+        : undefined;
+      if (token !== generation.current) return;
+      const permission = existingPermission && (existingPermission.granted || existingPermission.canAskAgain === false)
+        ? existingPermission
+        : await ExpoSpeechRecognitionModule.requestPermissionsAsync();
       if (token !== generation.current) return;
       if (!permission.granted) {
         setError('برای پاسخ گفتاری، اجازهٔ میکروفن لازم است.');
