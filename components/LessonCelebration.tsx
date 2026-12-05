@@ -7,6 +7,7 @@ import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { Typography } from '@/lib/theme';
 import { toPersianDigits as fa } from '@/lib/format';
 import { hapticTap } from '@/lib/haptics';
+import { confirmRestart } from '@/lib/restartConfirm';
 
 export interface CelebrationStats {
   sentences: number;
@@ -51,7 +52,10 @@ export default function LessonCelebration({ visible, lessonTitle, stats, hasNext
   const restart = async () => {
     if (restarting.current || !onRestart) return;
     restarting.current = true; setRestartPending(true); setRestartError('');
-    try { await onRestart(); }
+    try {
+      // Restarting erases this lesson's tick and review cards, so it asks first.
+      if (await confirmRestart('lesson')) await onRestart();
+    }
     catch { setRestartError('شروع مجدد آماده نشد؛ دوباره تلاش کنید.'); }
     finally { restarting.current = false; setRestartPending(false); }
   };

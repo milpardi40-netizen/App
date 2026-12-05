@@ -28,6 +28,7 @@ import {
   RotateCcw,
   Sparkles,
   Volume2,
+  MessageCircle,
 } from 'lucide-react-native';
 import { AppBottomNav } from '@/components/AppBottomNav';
 import { ProfileIcon } from '@/components/ProfileIcon';
@@ -229,7 +230,7 @@ export default function LearningHome() {
           <View style={styles.quickSection}>
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
-              <HomeQuickAction icon={Flame} iconColor="#D97706" backgroundColor="#FEF3C7" title="مرور و آزمون سطح" description="مرور کامل هر سطح، آزمون و تمرین روزانه" onPress={() => router.push('/learn/en/studio' as never)} />
+              <HomeQuickAction icon={Flame} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="مرور کامل هر سطح، آزمون و تمرین روزانه" onPress={() => router.push('/learn/en/studio' as never)} />
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌ها" description="کارت‌های زمان‌بندی‌شدهٔ تو" onPress={() => router.push('/review' as never)} />
               <HomeQuickAction
                             icon={Sparkles}
@@ -259,6 +260,15 @@ export default function LearningHome() {
                             accessibilityLabel="باز کردن پادکست انگلیسی"
                             accessibilityHint="هر درس یک اپیزود شنیداری با متن و ترجمهٔ هم‌زمان"
                             onPress={() => router.push('/lang/podcast' as never)}
+                          />
+              <HomeQuickAction
+                            icon={MessageCircle}
+                            iconColor={HomeColors.accent}
+                            backgroundColor={HomeColors.accentSoft}
+                            title="کتابخانهٔ درس‌های انگلیسی"
+                            description="سطح و درس انگلیسی را انتخاب کن"
+                            accessibilityLabel="باز کردن کتابخانهٔ درس‌های انگلیسی"
+                            onPress={() => router.push('/lang/library' as never)}
                           />
               <HomeQuickAction
                             icon={MessagesSquare}

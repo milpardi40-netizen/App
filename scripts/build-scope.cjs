@@ -63,7 +63,7 @@ export const getIraqiLesson=()=>undefined, getIraqiLessonsByLevel=()=>[];
 const unavailable=()=>{throw Error('Course is not included in this distribution');};
 export const IRAQI_PROGRESS_STORAGE_KEY='iraqi_course_progress_v1';
 export const getIraqiProgress=unavailable, syncIraqiProgress=unavailable, completeIraqiLesson=unavailable;
-export const setIraqiCurrentLesson=unavailable, addIraqiSentenceToReview=unavailable;
+export const setIraqiCurrentLesson=unavailable, addIraqiSentenceToReview=unavailable, resetIraqiLessonsProgress=unavailable;
 export const getIraqiDueReviewCards=unavailable, rateIraqiReviewCard=unavailable;
 export const exportIraqiProgress=unavailable, restoreIraqiProgress=unavailable;
 `);

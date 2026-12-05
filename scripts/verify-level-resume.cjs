@@ -9,6 +9,7 @@ async function bundle() {
     export {mergeCourseProgress} from './lib/createCourseProgressStore';
     export * as english from './lib/courseProgress';
     export * as arabic from './lib/arabic/progress';
+    export * as iraqi from './lib/iraqi/progress';
     export * as russian from './lib/languages/russian';
     export * as turkish from './lib/languages/turkish';
     export {NEW_COURSES} from './lib/languages/newCourses';
@@ -32,10 +33,10 @@ async function bundle() {
   for(const os of ['android','web']) {
     globalThis.__resumeOS=os;globalThis.__resumeStorage.clear();
     const api=await bundle();
-    for(const language of ['en','ru','tr','ar','de','fr','es']) {
+    for(const language of ['en','ru','tr','ar','iq','de','fr','es']) {
       const snapshot=await api.loadCourseSnapshot(language);
       const lessons=snapshot.lessons.filter(l=>l.levelId===1);
-      const store=language==='en'?{getCourseProgress:api.english.readLocalProgress,setCurrentLesson:api.english.setCurrentLesson,completeSentenceLesson:api.english.completeSentenceLesson}:language==='ar'?{getCourseProgress:api.arabic.getArabicProgress,setCurrentLesson:api.arabic.setArabicCurrentLesson,completeSentenceLesson:api.arabic.completeArabicLesson}:language==='ru'?api.russian.russianProgress:language==='tr'?api.turkish.turkishProgress:api.NEW_COURSES[language].progress;
+      const store=language==='en'?{getCourseProgress:api.english.readLocalProgress,setCurrentLesson:api.english.setCurrentLesson,completeSentenceLesson:api.english.completeSentenceLesson}:language==='ar'?{getCourseProgress:api.arabic.getArabicProgress,setCurrentLesson:api.arabic.setArabicCurrentLesson,completeSentenceLesson:api.arabic.completeArabicLesson}:language==='iq'?{getCourseProgress:api.iraqi.getIraqiProgress,setCurrentLesson:api.iraqi.setIraqiCurrentLesson,completeSentenceLesson:api.iraqi.completeIraqiLesson}:language==='ru'?api.russian.russianProgress:language==='tr'?api.turkish.turkishProgress:api.NEW_COURSES[language].progress;
       const n=Math.min(20,lessons.length-2);
       for(let i=0;i<n;i++)await store.completeSentenceLesson(lessons[i].id,lessons[i+1].id);
       await store.setCurrentLesson(lessons[n].id);
@@ -47,7 +48,11 @@ async function bundle() {
       let next=await reopened.loadCourseSnapshot(language);
       assert.equal(next.current.id,lessons[0].id,os+language+': restart wins over old completion');checks++;
       assert.equal(next.resumeForLevel(1).id,lessons[0].id);checks++;
-      assert.deepEqual(new Set(next.progress.completedLessonIds),new Set(before.completedLessonIds),'history retained');checks++;
+      // «این سطح کاملاً از صفر»: the selected band's ticks are gone, every other band keeps its own.
+      const bandIds=new Set(lessons.map(l=>l.id));
+      assert.ok(!next.progress.completedLessonIds.some(id=>bandIds.has(id)),os+language+': the restarted level has no completion ticks left');checks++;
+      assert.deepEqual(new Set(next.progress.completedLessonIds),new Set(before.completedLessonIds.filter(id=>!bandIds.has(id))),os+language+': other levels keep their history');checks++;
+      assert.ok(next.progress.lessonResets&&lessons.every(l=>next.progress.lessonResets[l.id]),os+language+': every restarted lesson carries a restart record');checks++;
       await store.completeSentenceLesson(lessons[0].id,lessons[1].id);
       next=await reopened.loadCourseSnapshot(language);
       assert.equal(next.resumeForLevel(1).id,lessons[1].id,'replay goes to lesson two, not historical lesson twenty');checks++;
@@ -71,5 +76,5 @@ async function bundle() {
   assert.equal(api.courseResumeLesson(lessons,progress,{b:{stage:3,sentenceIndex:0,updatedAt:'2026-11-01T11:00:00Z'}}).id,'b','real later unfinished work remains resumable');checks++;
   assert.deepEqual(api.validResumePoints({a:'bad',b:'2026-11-01T00:00:00Z',unknown:'2026-11-01T00:00:00Z'},lessons),{b:'2026-11-01T00:00:00Z'});checks++;
   for(const file of ['app/lang/library.tsx','components/RussianLibrary.tsx','components/TurkishLibrary.tsx','components/StarterLibrary.tsx','components/arabic/ArabicLibraryScreen.tsx']){assert.ok(fs.readFileSync(file,'utf8').includes('snapshot?.resumeForLevel(selected.id)'));checks++;}
-  console.log(`Level resume: ${checks} checks passed; seven real courses on web/native, 20-lesson history → restart → cold reopen → sequential replay, cross-level and sync isolation.`);
+  console.log(`Level resume: ${checks} checks passed; eight real courses on web/native, 20-lesson history → restart → cold reopen → sequential replay, cross-level and sync isolation.`);
 })().catch(error=>{console.error(error);process.exitCode=1;});

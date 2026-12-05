@@ -10,6 +10,11 @@ globalThis.__appState = { currentState: 'active', addEventListener: (_, callback
 const mocks = {
   'expo-router': `export const useRouter=()=>({push:target=>{globalThis.__restartNavigation=target;}});`,
   '@/lib/levelRestart': `export const prepareLevelRestart=async(pathname,id)=>({pathname,params:{id,fromStart:'1'}});`,
+  // The real per-language erase is proved by verify-restart-reset.cjs against the real stores;
+  // this gate owns the UI lifecycle, so the course wiring is a recording double here.
+  '@/lib/restartCourse': `export const restartLanguageOf=p=>p==='/course/lesson'?'en':p.split('/')[2];export const assertRestartLanguage=()=>{};export const restartCourseFor=async language=>({lessons:[{id:'long',levelId:0},{id:'other',levelId:0},{id:'first',levelId:1},{id:'current',levelId:1}],resetSessions:async ids=>{globalThis.__restartErased=[...(globalThis.__restartErased||[]),['sessions',language,ids]]},resetProgress:async ids=>{globalThis.__restartErased=[...(globalThis.__restartErased||[]),['progress',language,ids]]},setCurrentLesson:async id=>{globalThis.__restartPointer=id}});`,
+  './restartCourse': `export const restartLanguageOf=p=>p==='/course/lesson'?'en':p.split('/')[2];export const assertRestartLanguage=()=>{};export const restartCourseFor=async language=>({lessons:[{id:'long',levelId:0},{id:'other',levelId:0},{id:'first',levelId:1},{id:'current',levelId:1}],resetSessions:async ids=>{globalThis.__restartErased=[...(globalThis.__restartErased||[]),['sessions',language,ids]]},resetProgress:async ids=>{globalThis.__restartErased=[...(globalThis.__restartErased||[]),['progress',language,ids]]},setCurrentLesson:async id=>{globalThis.__restartPointer=id}});`,
+  '@/lib/restartConfirm': `export const confirmRestart=async scope=>{globalThis.__restartConfirms=[...(globalThis.__restartConfirms||[]),scope];return globalThis.__restartAnswer!==false;};`,
   './LocalizedText': `export const LocalizedText='Text';`,
   'react-native': `export const View='View',Pressable='Pressable',ScrollView='ScrollView',Modal='Modal';export const StyleSheet={create:x=>x};export const useWindowDimensions=()=>globalThis.__viewport||({width:360,height:480});export const AppState=globalThis.__appState,Platform={OS:'android'};export const Animated={View:'AnimatedView',Value:class{setValue(){}},parallel:()=>({start(){}}),spring:()=>({}),timing:()=>({})};`,
   'expo-keep-awake': `export const activateKeepAwakeAsync=async()=>{globalThis.__wakeCalls.push('activate')};export const deactivateKeepAwake=async()=>{globalThis.__wakeCalls.push('deactivate')};`,
@@ -24,7 +29,7 @@ const mocks = {
 async function bundle(contents) {
   const output = await esbuild.build({ stdin: { contents, resolveDir: process.cwd() }, bundle:true,platform:'node',format:'cjs',write:false,jsx:'automatic',external:['react','react/jsx-runtime'], plugins:[{name:'feature-mocks',setup(build){
     build.onResolve({filter:/.*/},args=>mocks[args.path]?{path:args.path,namespace:'mock'}:/learningChanges$/.test(args.path)?{path:'changes',namespace:'mock'}:undefined);
-    build.onLoad({filter:/.*/,namespace:'mock'},args=>({contents:mocks[args.path]||'export const notifyLearningChange=()=>{};',loader:'js'}));
+    build.onLoad({filter:/.*/,namespace:'mock'},args=>({contents:mocks[args.path]||'export const notifyLearningChange=()=>{};export const positionTimestamp=()=>new Date().toISOString();',loader:'js'}));
   }}] });
   const module={exports:{}};new Function('module','exports','require',output.outputFiles[0].text)(module,module.exports,require);return module.exports;
 }
@@ -54,6 +59,8 @@ async function bundle(contents) {
   const b=await api.prepareLessonRestart('/course/lesson','long');
   assert.equal(a.params.id,'long');assert.equal(a.params.fromStart,'1');assert.notEqual(a.params.restartToken,b.params.restartToken);
   assert.deepEqual(JSON.parse(globalThis.__chunkStorage.get(key)),{other:[1,2]});
+  assert.deepEqual(globalThis.__restartErased.slice(-2),[['sessions','en',['long']],['progress','en',['long']]],'the single-lesson restart erases that lesson only');
+  assert.equal(globalThis.__restartPointer,'long');
   assert.equal(api.lessonChunks('long',50,await api.loadCompletedChunks('long')).start,0);
   await Promise.all([api.markChunkDone('other',3),api.resetLessonChunks('long')]);
   assert.deepEqual(await api.loadCompletedChunks('other'),[1,2,3]);
@@ -89,7 +96,18 @@ async function bundle(contents) {
     assert.equal(flatten(label.props.style).fontSize,11);assert.equal(flatten(label.props.style).lineHeight,16);
     assert.equal(node.findByType('RotateCcw').props.size,13);
   }
-  await act(async()=>{restartButtons[1].props.onPress();});assert.equal(globalThis.__restartNavigation.params.id,'current');
+  globalThis.__restartConfirms=[];globalThis.__restartNavigation=null;
+  await act(async()=>{restartButtons[1].props.onPress();});
+  assert.deepEqual(globalThis.__restartConfirms,['lesson'],'the lesson button asks before erasing');
+  assert.equal(globalThis.__restartNavigation.params.id,'current');
+  globalThis.__restartAnswer=false;globalThis.__restartConfirms=[];globalThis.__restartNavigation=null;
+  await act(async()=>{restartButtons[0].props.onPress();});
+  assert.deepEqual(globalThis.__restartConfirms,['level'],'the level button asks before erasing');
+  assert.equal(globalThis.__restartNavigation,null,'a cancelled confirmation changes nothing');
+  globalThis.__restartAnswer=true;globalThis.__restartConfirms=[];
+  await act(async()=>{restartButtons[0].props.onPress();});
+  assert.deepEqual(globalThis.__restartConfirms,['level']);
+  assert.equal(globalThis.__restartNavigation.params.fromStart,'1');
   await act(async()=>{tree.unmount();});
   for(const file of ['components/RussianHome.tsx','components/TurkishHome.tsx','components/StarterHome.tsx','app/lang/index.tsx','components/arabic/ArabicHomeScreen.tsx','components/RussianLibrary.tsx','components/TurkishLibrary.tsx','components/StarterLibrary.tsx','app/lang/library.tsx','components/arabic/ArabicLibraryScreen.tsx'])assert.ok(fs.readFileSync(file,'utf8').includes('<LessonRestartActions'),file);
   for(const file of ['components/RussianLesson.tsx','components/TurkishLesson.tsx','components/StarterLesson.tsx','components/EnglishLessonRoute.tsx','components/arabic/ArabicLessonScreen.tsx'])assert.ok(fs.readFileSync(file,'utf8').includes('<LessonCelebration onRestart='),file);

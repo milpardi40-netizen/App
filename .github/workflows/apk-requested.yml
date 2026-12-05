@@ -288,6 +288,8 @@ jobs:
           npm run validate:turn-conversation
           npm run validate:shared-level
           npm run validate:conversation-behavior
+          npm run validate:restart-reset
+          npm run validate:shortcut-parity
           npm run validate:chat-media
           npm run validate:chat-recorder-release
           npm run validate:arabic

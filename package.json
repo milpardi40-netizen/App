@@ -46,6 +46,8 @@
     "validate:chat-notifications": "node scripts/verify-chat-notifications.mjs",
     "validate:turn-conversation": "node scripts/verify-turn-conversation.cjs",
     "validate:conversation-behavior": "node scripts/verify-conversation-behavior.cjs",
+    "validate:restart-reset": "node scripts/verify-restart-reset.cjs",
+    "validate:shortcut-parity": "node scripts/verify-shortcut-parity.cjs",
     "validate:shared-level": "node scripts/verify-shared-level.cjs",
     "validate:registration-admin": "node scripts/verify-registration-admin.mjs",
     "validate:update-reports": "node scripts/verify-update-reports-scope.cjs && node scripts/verify-update-reports-db.mjs && node scripts/verify-update-reports-client.cjs && node scripts/verify-update-reports-ui.cjs",

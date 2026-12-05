@@ -23,6 +23,7 @@ import {
   Volume2,
   MessagesSquare,
   ClipboardCheck,
+  Award,
 } from 'lucide-react-native';
 import { IraqiBottomNav } from './IraqiBottomNav';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -404,6 +405,15 @@ export default function IraqiHomeScreen() {
                             accessibilityLabel="باز کردن کارگاه تلفظ عراقی"
                             accessibilityHint="تمرین مخارج حروف بغدادی و آهنگ جملهٔ عراقی؛ بدون ضبط میکروفن"
                             onPress={() => router.push('/learn/iq/pronunciation' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Award}
+                            iconColor="#D97706"
+                            backgroundColor="#FEF3C7"
+                            title="آزمون و مسیر تکمیلی"
+                            description="آزمون پایان سطح و تمرین روزانهٔ هر سطح"
+                            accessibilityLabel="باز کردن آزمون و مسیر تکمیلی عراقی"
+                            onPress={() => router.push('/learn/iq/studio' as never)}
                           />
               <HomeQuickAction
                             icon={MessagesSquare}

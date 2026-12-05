@@ -7,7 +7,7 @@ import { PageNavigation } from '@/components/PageNavigation';
 import { ProgressTrack } from '@/components/ProgressTrack';
 import { EnglishPalette as Palette } from '@/components/EnglishSupplementTask';
 import { toPersianDigits as fa } from '@/lib/format';
-import { readRealAssessmentMap } from '@/lib/realAssessment';
+import { readRealAssessmentMap, type RealAssessmentLanguage } from '@/lib/realAssessment';
 import { Radius, Spacing, Typography } from '@/lib/theme';
 
 /**
@@ -21,8 +21,8 @@ export interface RealAssessmentLibraryLesson { id: string; title: string; levelI
 export interface RealAssessmentLibraryLevel { id: number; title: string; cefr: string; color?: string }
 
 interface Props {
-  /** Language slug used in the per-lesson route, e.g. 'en' | 'ru' | 'ar' | 'iq'. */
-  language: 'en' | 'ru' | 'ar' | 'iq';
+  /** Language slug used in the per-lesson route; every shipped course is supported. */
+  language: RealAssessmentLanguage;
   /** Persian course name used in headings, e.g. 'انگلیسی'. */
   courseNameFa: string;
   levels: readonly RealAssessmentLibraryLevel[];

@@ -6,10 +6,15 @@ import { RotateCcw } from 'lucide-react-native';
 import { LocalizedText as Text } from './LocalizedText';
 import { Typography } from '@/lib/theme';
 import { prepareLessonRestart } from '@/lib/lessonRestart';
+import { confirmRestart } from '@/lib/restartConfirm';
 
 type Props = { lessonPath: string; firstLessonId?: string; lessonId?: string; color?: string };
 
-/** Same two actions on every language home and every selected-level home. No progress wipe. */
+/**
+ * Same two actions on every language home and every selected-level home.
+ * Both ask first, then really erase the chosen lesson or band and open it at
+ * sentence one; nothing outside that selection is touched.
+ */
 export function LessonRestartActions({ lessonPath, firstLessonId, lessonId, color = '#4338CA' }: Props) {
   const router = useRouter();
   const busy = useRef(false);
@@ -20,7 +25,10 @@ export function LessonRestartActions({ lessonPath, firstLessonId, lessonId, colo
     busy.current = true;
     setPending(true);
     setError('');
-    try { router.push(await (level ? prepareLevelRestart(lessonPath, id) : prepareLessonRestart(lessonPath, id)) as never); }
+    try {
+      if (!await confirmRestart(level ? 'level' : 'lesson')) return;
+      router.push(await (level ? prepareLevelRestart(lessonPath, id) : prepareLessonRestart(lessonPath, id)) as never);
+    }
     catch { setError('شروع مجدد آماده نشد؛ دوباره تلاش کنید.'); }
     finally { busy.current = false; setPending(false); }
   };

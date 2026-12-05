@@ -18,6 +18,9 @@ import { TURKISH_LESSONS, turkishProgress } from '@/lib/languages/turkish';
 import { NEW_COURSES } from '@/lib/languages/newCourses';
 import { ARABIC_LESSONS } from '@/lib/arabic/content';
 import { getArabicProgress } from '@/lib/arabic/progress';
+import { IRAQI_LESSONS } from '@/lib/iraqi/content';
+import { getIraqiProgress } from '@/lib/iraqi/progress';
+import { IRAQI_NORMAL_SPEECH_RATE, IRAQI_SLOW_SPEECH_RATE, IRAQI_SPEECH_LOCALE, playIraqiSpeech } from '@/lib/iraqi/speech';
 import { readLocalProgress } from '@/lib/courseProgress';
 import { Radius, Spacing, Typography } from '@/lib/theme';
 
@@ -78,10 +81,18 @@ async function resolveFor(language: string, lessonIdParam: string): Promise<Room
       if (!lesson) return null;
       return { id: lesson.id, title: lesson.title, levelId: lesson.levelId, situation: lesson.situation, locale: 'tr-TR', lines: lesson.sentences.map(sentence => ({ text: sentence.text, fa: sentence.fa })) };
     }
+    case 'iq': {
+      // The real Iraqi course, not the eight-lesson starter bundle: the dialogue
+      // library lists IRAQI_LESSONS, so the room must open the very same lesson.
+      const completed = await completedOf({ getCourseProgress: getIraqiProgress });
+      const id = pickLessonId(IRAQI_LESSONS.map(lesson => lesson.id), completed, lessonIdParam);
+      const lesson = IRAQI_LESSONS.find(item => item.id === id);
+      if (!lesson) return null;
+      return { id: lesson.id, title: lesson.title, levelId: lesson.levelId, situation: lesson.situation, locale: IRAQI_SPEECH_LOCALE, lines: lesson.sentences.map(sentence => ({ text: sentence.ar, fa: sentence.fa })) };
+    }
     case 'de':
     case 'fr':
-    case 'es':
-    case 'iq': {
+    case 'es': {
       const course = NEW_COURSES[language];
       if (!course) return null;
       const completed = await completedOf(course.progress);
@@ -117,8 +128,11 @@ function speakFor(language: string, locale: string, pitch?: number, slow = false
       case 'de':
       case 'fr':
       case 'es':
-      case 'iq':
         void playStarterSpeech(locale, text, narrationRate(locale, slow ? 'slow' : 'normal'), onDone, undefined, onDone, { pitch });
+        return;
+      case 'iq':
+        // Iraqi keeps its own voice engine and rate, exactly as the lesson screen does.
+        playIraqiSpeech(text, { rate: slow ? IRAQI_SLOW_SPEECH_RATE : IRAQI_NORMAL_SPEECH_RATE, pitch, onDone, onError: onDone });
         return;
       case 'ar':
         playArabicSpeech(text, { rate: slow ? ARABIC_SLOW_SPEECH_RATE : ARABIC_NORMAL_SPEECH_RATE, pitch, onDone, onError: onDone });

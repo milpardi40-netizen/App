@@ -23,6 +23,7 @@ import {
   Volume2,
   MessagesSquare,
   ClipboardCheck,
+  Award,
 } from 'lucide-react-native';
 import { ArabicBottomNav } from './ArabicBottomNav';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -407,6 +408,15 @@ export default function ArabicHomeScreen() {
                             accessibilityLabel="باز کردن کارگاه تلفظ عربی"
                             accessibilityHint="تمرین مخارج حروف، حرکات و آهنگ جمله؛ بدون ضبط میکروفن"
                             onPress={() => router.push('/learn/ar/pronunciation' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Award}
+                            iconColor="#D97706"
+                            backgroundColor="#FEF3C7"
+                            title="آزمون و مسیر تکمیلی"
+                            description="آزمون پایان سطح و تمرین روزانهٔ هر سطح"
+                            accessibilityLabel="باز کردن آزمون و مسیر تکمیلی عربی"
+                            onPress={() => router.push('/learn/ar/studio' as never)}
                           />
               <HomeQuickAction
                             icon={MessagesSquare}
