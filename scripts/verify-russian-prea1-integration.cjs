@@ -115,15 +115,13 @@ const mocks={
     }
     // Builder completion and transfer success are NOT necessary for progression.
     await press(next(view));assert.equal(saved(lesson.id).stage,5);
-    assert.equal(view.root.findAllByType('TextInput').length,0,'draft not carried into vocabulary');
+    assert.equal(view.root.findAllByType('TextInput').length,0,'draft not carried into the grammar stage');
+    // Stage 5 is now «دستور در کاربرد»: the vocabulary word review was retired, and the Pre-A1
+    // everyday-expression panel moved here so no support content was lost with that page.
+    assert.equal(view.root.findAllByType('SpeakCheck').length,0,`${lesson.id}: no word-review microphone on the grammar stage`);
     const panel=api.RUSSIAN_PRE_A1_EVERYDAY[lesson.id];
+    assert.equal(view.root.findAllByType('Pressable').some(n=>n.props.accessibilityLabel==='شنیدن عبارت کاربردی'),!!panel,`${lesson.id}: everyday support panel survives the vocabulary removal`);
     if(panel){
-     // Simulate a core vocabulary pass whose delayed advancement must be cancelled by support audio.
-     // Phrase lessons (13/14/17/18) ship no per-word glossary — the phrase is the unit — so
-     // stage 5 legitimately has no core mic there. Simulate the pass only when one exists.
-     const main=view.root.findAllByType('SpeakCheck')[0];
-     assert.equal(!!main,lesson.sentences.some(s=>s.vocabulary.length),`${lesson.id}: core vocabulary mic must match the shipped glossary`);
-     if(main)await act(async()=>main.props.onResult({score:100}));
      for(const row of panel.rows){
       if(panel.rows.length>1)await press(byLabel(view,`عبارت کاربردی: ${row.id}`));
       await press(byLabel(view,'شنیدن عبارت کاربردی'));
@@ -136,7 +134,7 @@ const mocks={
     await unmount();await mount(lesson);assert.equal(saved(lesson.id).stage,5);assert.ok(!texts(view).includes('خواندن سیریلیک · یک گام کوتاه'));summary.sessionRoundTrips++;
     await press(next(view));assert.equal(saved(lesson.id).stage,6);
     await press(byLabel(view,'مرحلهٔ قبل'));assert.equal(saved(lesson.id).stage,5);
-    await press(next(view));await press(next(view));assert.equal(saved(lesson.id).stage,7);
+    await press(next(view));assert.equal(saved(lesson.id).stage,6);
     const questions=api.expandedChoiceChecks(lesson);
     assert.equal(view.root.findAllByType('Pressable').filter(n=>n.props.accessibilityRole==='radio').length,questions.reduce((n,q)=>n+q.choices.length,0));
     for(const question of questions)assert.ok(texts(view).includes(question.promptFa),'actual quiz rendered');
@@ -146,8 +144,8 @@ const mocks={
     summary.assessmentQuestionsRendered=(summary.assessmentQuestionsRendered??0)+questions.length;
     // Quiz data and revisions stay on the actual screen path; no added support answers in storage.
     assert.equal(saved(lesson.id).checksRevision,api.assessmentRevisionFor('ru',lesson.id));
-    await press(next(view));assert.equal(saved(lesson.id).stage,8);assert.deepEqual(view.root.findByType('SpeakDrill').props.items.map(x=>x.id),lesson.sentences.map(x=>x.id));
-    await press(next(view));assert.equal(saved(lesson.id).stage,9);
+    await press(next(view));assert.equal(saved(lesson.id).stage,7);assert.deepEqual(view.root.findByType('SpeakDrill').props.items.map(x=>x.id),lesson.sentences.map(x=>x.id));
+    await press(next(view));assert.equal(saved(lesson.id).stage,8);
     const room=view.root.findByType('LessonDialogueRoom');assert.equal(room.props.contentRevision,api.russianPreA1RoomRevisionFor(lesson.id));assert.deepEqual(room.props.pairs,api.russianLessonRoomPairs(lesson));
     await press(next(view));
     assert.ok(view.root.findByType('LessonCelebration').props.visible,`normal footer can finish with optional support unanswered/ungraded: ${texts(view).join(' | ')}`);

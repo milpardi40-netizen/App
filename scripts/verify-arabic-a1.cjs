@@ -44,7 +44,7 @@ const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
  const m={exports:{}};new Function('module','exports',b.outputFiles[0].text)(m,m.exports);const api=m.exports;
  const core=api.ARABIC_LESSONS.filter(l=>l.levelId===1);
  assert.deepEqual(core.map(l=>l.id),design.lessons.map(l=>l.id));assert.equal(core.length,14);
- assert.equal(api.ARABIC_ENGINE_STEPS.length,10);
+ assert.equal(api.ARABIC_ENGINE_STEPS.length,9); // the in-lesson vocabulary stage was retired on 2026-12-06
  const screen=fs.readFileSync('components/arabic/ArabicLessonScreen.tsx','utf8');
  const ast=ts.createSourceFile('screen.tsx',screen,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
  const saves=[],skills=[];

@@ -50,7 +50,6 @@ import { ensureRecordedAudio } from '@/lib/content/coreAudio';
 import { narrationRate, type NarrationPace } from '@/lib/narration';
 import { Typography } from '@/lib/theme';
 import { buildKeyWordsCourse, keyWordsForLesson, type KeyWordsCourse, type KeyWordsLesson } from '@/lib/keyWords';
-import { RussianKeyWordsStage } from '@/components/RussianKeyWordsStage';
 import { shuffleChecks } from '@/lib/shuffleChecks';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import BlindListeningList from '@/components/BlindListeningList';
@@ -112,7 +111,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
   const [viewportHeight, setViewportHeight] = useState(0);
   const [stageHeight, setStageHeight] = useState(0);
   /** Room below the stage so even a short stage can scroll until its top sits right under the compact bar. */
-  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 6 ? 'classic' : 'default');
+  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 5 ? 'classic' : 'default');
   const bottomSpacer = Math.max(headerSpacer, Math.ceil(viewportHeight / scrollScale) - stageHeight + 8);
   useEffect(() => {
     // After «ادامه» the page jumps past the lesson header so the stage content starts at the top of the screen
@@ -177,7 +176,6 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
   const vocabulary = useMemo(() => lessonKeyWords?.words ?? [], [lessonKeyWords]);
 
   // In-lesson «واژه‌های شاخص» stays minimal: one word at a time, large and quiet.
-  const [activeWordIndex, setActiveWordIndex] = useState(0);
   // Word-track Pre-A1 lessons teach standalone words only: grammar/gender/verb/bridge layers stay off.
   const wordTrack = lesson.levelId === 0 && isRussianWordTrack(lesson.id);
   const grammarPatterns = lesson.sentences.flatMap(sentence => sentence.pattern ? [{ sentence, pattern: sentence.pattern }] : []);
@@ -297,22 +295,11 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
     void playRussianSpeech(text, narrationRate('ru-RU', 'normal'), onDone, onDone);
   }, []);
 
-  // Entering the vocabulary stage always starts from the first word of the lesson.
-  useEffect(() => {
-    if (stage !== 5) return;
-    setActiveWordIndex(0);
-  }, [stage, lesson.id]);
-
   // Read the visible main sentence on entry, resume, and each sentence change (stage 1 & shadowing stage 3).
   useEffect(() => {
     if (!sessionReady || !current) return;
     if (stage === 1 || stage === 3) {
       speakForTarget(current.text, stage === 3 ? .68 : pace('normal'), `${stage}:${current.id}`);
-      return;
-    }
-    if (stage === 5 && vocabulary.length) {
-      const first = vocabulary[0];
-      speakForTarget(first.word, pace('normal'), `5:0:${first.word}`);
       return;
     }
     clearNarratorFallback();
@@ -347,21 +334,11 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
 
   const [listenRun, setListenRun] = useState(0);
   const listenListOffsetRef = useRef(0);
-  const vocabStageOffsetRef = useRef(0);
-  const vocabWordYsRef = useRef<Record<number, number>>({});
   const scrollToContentY = useCallback((contentY: number) => {
     const targetY = Math.max(0, lessonScrollOffset(contentOffsetRef.current + contentY - 16, Dimensions.get('window').width));
     lessonScrollRef.current?.scrollTo({ y: targetY, animated: true });
   }, []);
   const { scheduleOnPass, cancel: cancelSpeakingAdvance } = useSpeakAutoAdvance(`${lesson.id}:${stage}:${sentenceIndex}`);
-  /** Moves the sentence-first vocabulary stage to one word and keeps audio, mic and scroll in sync. */
-  const goToWord = useCallback((index: number) => {
-    if (!vocabulary.length || index < 0 || index >= vocabulary.length) return;
-    setActiveWordIndex(index);
-    scrollToContentY(vocabStageOffsetRef.current + (vocabWordYsRef.current[index] ?? 0) - 12);
-    const word = vocabulary[index].word;
-    speakForTarget(word, narrationRate('ru-RU', 'normal'), `5:${index}:${word}`);
-  }, [vocabulary, scrollToContentY, speakForTarget]);
   const skipSpeakingSentence = () => {
     cancelSpeakingAdvance();
     setMicReadyKey('');
@@ -489,7 +466,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
 
   return (
     <View style={styles.root} onTouchStart={timer.interact}>
-      <FitScrollView ref={lessonScrollRef} variant={stage === 6 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <FitScrollView ref={lessonScrollRef} variant={stage === 5 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <View onLayout={event => { const h = event.nativeEvent.layout.height; contentOffsetRef.current = h; setHeaderSpacer(Math.round(h)); }}>
       <View style={styles.brandRow}><MiloGlobeHeadphoneMark size={48} /><Pressable accessibilityRole="button" accessibilityLabel="بازگشت" style={styles.back} onPress={() => router.back()}><ArrowRight size={19} color="#4F438D" strokeWidth={2.4} /></Pressable></View>
       <LinearGradient colors={ENGLISH_LEVEL_GRADIENTS[courseLevel.id]} start={{ x: .95, y: 0 }} end={{ x: .05, y: 1 }} style={styles.header}>
@@ -643,33 +620,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
           );
         })()}
 
-        {stage === 5 && <View style={styles.centerStage} onLayout={event => { vocabStageOffsetRef.current = event.nativeEvent.layout.y; }}>
-          <RussianKeyWordsStage
-            words={vocabulary}
-            activeIndex={activeWordIndex}
-            micReadyKey={micReadyKey}
-            newCount={lessonKeyWords?.newCount}
-            onWordLayout={(wordIndex, y) => { vocabWordYsRef.current[wordIndex] = y; }}
-            onActivate={index => goToWord(index)}
-            onSpeakWord={index => {
-              const word = vocabulary[index];
-              if (word) speakForTarget(word.word, pace('normal'), `5:${index}:${word.word}`);
-            }}
-            onSkipWord={() => {
-              cancelSpeakingAdvance();
-              setMicReadyKey('');
-              if (activeWordIndex < vocabulary.length - 1) goToWord(activeWordIndex + 1);
-              else void next();
-            }}
-            onPassWord={result => {
-              if (activeWordIndex < vocabulary.length - 1) scheduleOnPass(result, () => goToWord(activeWordIndex + 1));
-              else scheduleOnPass(result, () => { void next(); });
-            }}
-          />
-          {lesson.levelId === 0 ? <RussianPreA1Everyday key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} /> : null}
-        </View>}
-
-        {stage === 6 && <View style={styles.grammarStage}>
+        {stage === 5 && <View style={styles.grammarStage}>
           <GrammarStageHeader title={wordTrack ? 'مرور واژه‌ها' : 'دستور در کاربرد'} description={showHint ? (wordTrack ? 'واژه‌های مستقل همین درس را مرور کنید.' : 'الگوی هر جمله را ببینید و مثالش را بشنوید.') : undefined} />
             {!wordTrack ? <LessonGenderCard language="ru" lesson={lesson} speak={speak} /> : null}
           {!wordTrack ? <GrammarLink fromLesson onPress={() => { void stopRussianSpeech(); router.push({ pathname: '/learn/ru/grammar', params: { lessonId: lesson.id } } as never); }} /> : null}
@@ -682,9 +633,12 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
             {bridgeRules.map(rule => <RuleCard key={rule.id} rule={rule} />)}
           </View> : null}
           {readingSkill ? <StarterA1Skill key={`${lesson.id}-reading`} task={readingSkill} onSpeak={speak} /> : null}
+          {/* The Pre-A1 everyday-expression panel used to ride on the retired vocabulary stage.
+              It is support content, not word review, so it moves here instead of disappearing. */}
+          {lesson.levelId === 0 ? <RussianPreA1Everyday key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} /> : null}
         </View>}
 
-        {(stage === 7 || stage === 8) && <View style={styles.centerStage}>
+        {(stage === 6 || stage === 7) && <View style={styles.centerStage}>
                     {(() => { const finalSections: FinalSection[] = [
             { id: 'speak', title: 'آزمون گفتاری', subtitle: lesson.id === RUSSIAN_HELLO_LESSON_ID ? `${fa(lesson.sentences.length)} عبارت؛ بازگویی نمونه، نه نمرهٔ قطعی تلفظ یا مکالمه.` : `${fa(lesson.sentences.length)} جمله؛ هر کدام را بلند بگو و امتیاز بگیر.`, render: () => <><SpeakDrill key={`${lesson.id}-drill`} items={lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.text, fa: sentence.fa }))} locale="ru-RU" accent={Palette.success} onSpeak={(text, onDone) => speak(text, undefined, onDone)} onFinish={result => { speakResult.current = result; void saveLessonOutcome('ru', lesson.id, { speaking: { ...result, at: new Date().toISOString() } }); }} /></> },
             { id: 'checks', title: 'سنجش کوتاه', subtitle: lesson.id === RUSSIAN_HELLO_LESSON_ID ? 'پاسخ احوال‌پرسی، پرسش متقابل، پاسخ تشکر و قبول یا رد مؤدبانه را بررسی کن.' : 'چند سؤال کوتاه برای مرور همین درس.', render: () => <>
@@ -709,11 +663,11 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
             {!showCheckAnswers && <Pressable accessibilityRole="button" style={styles.showAnswersButton} onPress={() => setShowCheckAnswers(true)}><Text style={styles.showAnswersText}>نمایش توضیح همهٔ پاسخ‌ها</Text></Pressable>}
           </View>
             </> },
-          ]; return <>{stage === 7 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}{stage === 8 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}</>; })()}
+          ]; return <>{stage === 6 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}{stage === 7 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}</>; })()}
         </View>}
         {/* A1 and up ends with a written answer to the same situation: on-device, self-checked,
             never graded and never required to finish the lesson. */}
-        {stage === 8 && lesson.levelId >= 1 ? <ProductionTask
+        {stage === 7 && lesson.levelId >= 1 ? <ProductionTask
           key={`${lesson.id}-production`}
           source={lesson}
           explicit={russianA1Production(lesson)}
@@ -725,7 +679,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
         /> : null}
 
 
-        {stage === 9 && <LessonDialogueRoom
+        {stage === 8 && <LessonDialogueRoom
           key={lesson.id}
           language="ru"
           lessonId={lesson.id}

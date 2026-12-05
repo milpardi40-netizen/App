@@ -89,6 +89,7 @@
     "validate:prea1-word-track": "node scripts/verify-prea1-word-track.cjs",
     "validate:study-reminder": "node scripts/verify-study-reminder.cjs",
     "validate:lesson-assessment": "node scripts/verify-lesson-assessment.cjs",
+    "validate:vocabulary-stage-removed": "node scripts/verify-vocabulary-stage-removed.cjs",
     "validate:level-resume": "node scripts/verify-level-resume.cjs",
     "validate:level-review": "node scripts/verify-level-review.cjs && node scripts/verify-chapter-review-flow.cjs",
     "validate:operator-speech": "node scripts/verify-operator-speech.cjs",

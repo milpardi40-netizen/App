@@ -48,7 +48,8 @@ const { modules } = require('./helpers/practical-storage.cjs');
       const lesson = inventory[language].find(l => l.levelId === 0);
       const checks = expandedChoiceChecks(lesson);
       const slot = checks.length - 1;
-      const session = { stage: 7, stageVersion: 2, sentenceIndex: 2, revealed: true, answers: { [slot]: checks[slot].correctIndex }, showCheckAnswers: true };
+      // The short assessment is stage 6 of the nine-stage ladder (was 7 of ten).
+      const session = { stage: 6, stageVersion: 3, sentenceIndex: 2, revealed: true, answers: { [slot]: checks[slot].correctIndex }, showCheckAnswers: true };
       const starter = ['de','fr','es'].includes(language) ? app.starter.createStarterSessions(language, inventory[language]) : null;
       const save = starter ? starter.saveStarterLessonSession : language === 'tr' ? app.tr.saveTurkishLessonSession : app.ru.saveRussianLessonSession;
       const load = starter ? starter.loadStarterLessonSession : language === 'tr' ? app.tr.loadTurkishLessonSession : app.ru.loadRussianLessonSession;

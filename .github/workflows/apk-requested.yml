@@ -282,6 +282,7 @@ jobs:
           npm run validate:app-guide
           npm run validate:prea1-balance
           npm run validate:lesson-assessment
+          npm run validate:vocabulary-stage-removed
           npm run validate:operator-speech
           npm run validate:dialogue-room
           npm run validate:conversation-home

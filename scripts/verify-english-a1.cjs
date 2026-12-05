@@ -102,7 +102,8 @@ async function main() {
   for(const os of ['web','ios']) {
     globalThis.__englishA1OS=os;memory.clear();
     for(const l of core) {
-      const session={stage:8,stageVersion:2,sentenceIndex:31,revealed:true,evidencePassed:true,attempt:{generation:1,id:'existing-attempt'},attemptEvidence:{'old-question':true},checksRevision:api.LESSON_ASSESSMENT_REVISION};
+      // stageVersion 3: the current nine-stage ladder, so the assessment migration is what is under test.
+      const session={stage:8,stageVersion:3,sentenceIndex:31,revealed:true,evidencePassed:true,attempt:{generation:1,id:'existing-attempt'},attemptEvidence:{'old-question':true},checksRevision:api.LESSON_ASSESSMENT_REVISION};
       const raw=JSON.stringify({version:1,sessions:{[l.id]:session},days:{'2026-11-25':4000},lessonEvidence:{[l.id]:{'old-question':{skill:'writing',correct:true,heard:false,attempts:1}}}});
       memory.set(api.STUDY_KEY,raw);
       const state=await api.loadStudy(),current=state.sessions[l.id];
@@ -160,7 +161,7 @@ async function main() {
     }
     for(const l of inventory.en.filter(l=>!ids.has(l.id))) {
       assert.equal(api.englishA1Production(l.id),undefined);assert.deepEqual(api.englishA1Skills(l.id),[]);
-      const session={stage:4,stageVersion:2,sentenceIndex:0,revealed:true,evidencePassed:true,checksRevision:api.LESSON_ASSESSMENT_REVISION};
+      const session={stage:4,stageVersion:3,sentenceIndex:0,revealed:true,evidencePassed:true,checksRevision:api.LESSON_ASSESSMENT_REVISION};
       const state=api.parseStudy(JSON.stringify({version:1,sessions:{[l.id]:session},days:{},lessonEvidence:{}}));
       // Pre-A1's pre-existing balancing migration is outside this scope; unchanged higher bands/labs are exact.
       if(l.levelId!==0)assert.deepEqual(state.sessions[l.id],session);

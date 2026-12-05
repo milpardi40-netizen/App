@@ -25,7 +25,7 @@ export interface ArabicEngineStep {
 }
 
 /**
- * Canonical 10-stage English-pattern learning flow for Arabic:
+ * Canonical 9-stage English-pattern learning flow for Arabic:
  * Situation -> Core Sentences -> Listening -> Shadowing -> Sentence Building (RTL)
  * -> Vocabulary from Sentences -> Grammar through Usage -> Short Assessment -> Speaking Exam -> Dialogue Room.
  */
@@ -35,7 +35,6 @@ export const ARABIC_ENGINE_STEPS: readonly ArabicEngineStep[] = [
   { key: 'listening', title: 'شنیدن', subtitle: 'تمرین گوش و تشخیص جمله در عربی اماراتی' },
   { key: 'shadowing', title: 'سایه‌خوانی', subtitle: 'تکرار هم‌زمان و بررسی تلفظ عربی' },
   { key: 'sentence-building', title: 'ساخت جمله', subtitle: 'چینش راست‌به‌چپ واژه‌ها و درک ساختار جمله' },
-  { key: 'vocabulary', title: 'واژگان از جمله', subtitle: 'یادگیری واژه و ریشه در متن واقعی' },
   { key: 'grammar-through-usage', title: 'دستور در کاربرد', subtitle: 'قالب اسمی/فعلی و مطابقت از دل مثال‌ها' },
   { key: 'short-assessment', title: 'سنجش کوتاه', subtitle: 'شنیداری، خواندن، نوشتن و کاربرد' },
   { key: 'speaking-check', title: 'آزمون گفتاری', subtitle: 'سنجش بدون تکرار و ثبت خطاهای واقعی' },

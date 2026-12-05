@@ -78,8 +78,9 @@ function propExpression(tag, name) {
   const src=fs.readFileSync('components/TurkishLesson.tsx','utf8'),ast=ts.createSourceFile('screen.tsx',src,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let guard;
   function findGuard(n){if(ts.isJsxSelfClosingElement(n)&&n.tagName.getText(ast)==='ProductionTask'&&ts.isConditionalExpression(n.parent))guard=n.parent.condition.getText(ast);ts.forEachChild(n,findGuard)}findGuard(ast);assert.ok(guard);
   const mountedAt=new Function('lesson','stage','foundation',...Object.keys(api),`return (${guard});`);
-  for(const lesson of a1){assert.equal(mountedAt(lesson,8,false,...Object.values(api)),true);assert.equal(mountedAt(lesson,7,false,...Object.values(api)),false);}
-  for(const lesson of [...inventory.tr].filter(l=>l.levelId<3&&!api.isTurkishA1Core(l.id)))assert.equal(mountedAt(lesson,8,lesson.id.includes('foundation'),...Object.values(api)),false,'no production outside approved scopes or higher levels');
+  // Stage 7 is the speaking check in the nine-stage ladder (was 8); stage 6 is the short assessment.
+  for(const lesson of a1){assert.equal(mountedAt(lesson,7,false,...Object.values(api)),true);assert.equal(mountedAt(lesson,6,false,...Object.values(api)),false);}
+  for(const lesson of [...inventory.tr].filter(l=>l.levelId<3&&!api.isTurkishA1Core(l.id)))assert.equal(mountedAt(lesson,7,lesson.id.includes('foundation'),...Object.values(api)),false,'no production outside approved scopes or higher levels');
   let room;
   let production;
   let covered = 0;

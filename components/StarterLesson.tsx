@@ -82,11 +82,10 @@ const foundationStageNames: Record<number, { labelFa: string; labelEn: string }>
   2: {labelFa:'شنیدن', labelEn:'Listening'},
   3: {labelFa:'تکرار', labelEn:'Repeat'},
   4: {labelFa:'انتخاب معنی', labelEn:'Word Choice'},
-  5: {labelFa:'واژگان', labelEn:'Vocabulary'},
-  6: {labelFa:'نکتهٔ آموزشی', labelEn:'Learning Note'},
-  7: {labelFa:'سنجش کوتاه', labelEn:'Short Assessment'},
-  8: {labelFa:'آزمون گفتاری', labelEn:'Speaking Check'},
-  9: {labelFa:'اتاق گفت‌وگو', labelEn:'Dialogue Room'},
+  5: {labelFa:'نکتهٔ آموزشی', labelEn:'Learning Note'},
+  6: {labelFa:'سنجش کوتاه', labelEn:'Short Assessment'},
+  7: {labelFa:'آزمون گفتاری', labelEn:'Speaking Check'},
+  8: {labelFa:'اتاق گفت‌وگو', labelEn:'Dialogue Room'},
 };
 
 /** سرعت‌ها از قرارداد مشترک روایت می‌آیند تا درس، سطح و واژه‌ها یک صدای واحد داشته باشند. */
@@ -126,7 +125,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
   const [viewportHeight, setViewportHeight] = useState(0);
   const [stageHeight, setStageHeight] = useState(0);
   /** Room below the stage so even a short stage can scroll until its top sits right under the compact bar. */
-  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 6 ? 'classic' : 'default');
+  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 5 ? 'classic' : 'default');
   const bottomSpacer = Math.max(headerSpacer, Math.ceil(viewportHeight / scrollScale) - stageHeight + 8);
   useEffect(() => {
     // After «ادامه» the page jumps past the lesson header so the stage content starts at the top of the screen
@@ -329,10 +328,6 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
       speakForTarget(current.text, stage === 3 ? pace('slow') : pace('normal'), `${stage}:${current.id}`);
       return;
     }
-    if (stage === 5 && firstVocabWord) {
-      speakForTarget(firstVocabWord, pace('normal'), `5:0:${firstVocabWord}`);
-      return;
-    }
     clearNarratorFallback();
     narratorTokenRef.current += 1;
     setMicReadyKey(null);
@@ -365,8 +360,6 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
 
   const [listenRun, setListenRun] = useState(0);
   const listenListOffsetRef = useRef(0);
-  const vocabListOffsetRef = useRef(0);
-  const vocabCardYsRef = useRef<Record<number, number>>({});
   const scrollToContentY = useCallback((contentY: number) => {
     const targetY = Math.max(0, lessonScrollOffset(contentOffsetRef.current + contentY - 16, Dimensions.get('window').width));
     lessonScrollRef.current?.scrollTo({ y: targetY, animated: true });
@@ -494,7 +487,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
 
   return (
     <View style={styles.root} onTouchStart={timer.interact}>
-      <FitScrollView ref={lessonScrollRef} variant={stage === 6 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <FitScrollView ref={lessonScrollRef} variant={stage === 5 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <View onLayout={event => { const h = event.nativeEvent.layout.height; contentOffsetRef.current = h; setHeaderSpacer(Math.round(h)); }}>
       <View style={styles.brandRow}><MiloGlobeHeadphoneMark size={48} /><Pressable accessibilityRole="button" accessibilityLabel="بازگشت" style={styles.back} onPress={() => router.back()}><ArrowRight size={19} color="#4F438D" strokeWidth={2.4} /></Pressable></View>
       <LinearGradient colors={ENGLISH_LEVEL_GRADIENTS[courseLevel.id]} start={{ x: .95, y: 0 }} end={{ x: .05, y: 1 }} style={styles.header}>
@@ -633,43 +626,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
           );
         })()}
 
-        {stage === 5 && <View style={styles.centerStage}>
-          <View style={styles.bigIcon}><Sparkles size={34} color={Palette.warning} /></View>
-          <Text style={styles.stageTitle}>{foundation ? 'واژه‌ها و معنی‌ها' : 'واژگان از دل جمله‌ها'}</Text>
-          {showHint && <Text style={styles.stageDesc}>{foundation ? `هر ${unit} را همراه معنی ببینید و دوباره بشنوید.` : 'هر واژه را با معنی و جمله‌اش مرور کنید.'}</Text>}
-          <View style={styles.vocabList} onLayout={event => { vocabListOffsetRef.current = event.nativeEvent.layout.y; }}>{vocabulary.map(({ word, sentence }, vocabIndex) => <View key={`${word.word}-${sentence.id}`} onLayout={event => { vocabCardYsRef.current[vocabIndex] = event.nativeEvent.layout.y; }} style={styles.vocabCard}>
-            <View style={styles.vocabTop}><Text style={styles.vocabWord}>{word.word}</Text><Text style={styles.vocabMeaning}>{word.meaning}</Text></View>
-            <Text style={styles.vocabExample}>{sentence.text}</Text><Text keepColor style={styles.vocabExampleFa}>{sentence.fa}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={`شنیدن مثال: ${sentence.text}`} style={styles.bubbleSound} onPress={() => speakForTarget(sentence.text, pace('normal'), `5:${vocabIndex}:${word.word}`)}><Volume2 size={16} color={Palette.primary} /></Pressable>
-            <SpeakCheck
-              compact
-              text={word.word}
-              locale={course.locale}
-              accent={Palette.success}
-              autoStart={micReadyKey === `5:${vocabIndex}:${word.word}`}
-              onSkip={() => {
-                cancelSpeakingAdvance();
-                setMicReadyKey('');
-                if (vocabIndex < vocabulary.length - 1) {
-                  const nextVocab = vocabulary[vocabIndex + 1];
-                  scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
-                  speakForTarget(nextVocab.word.word, pace('normal'), `5:${vocabIndex + 1}:${nextVocab.word.word}`);
-                } else { void next(); }
-              }}
-              onResult={result => {
-                if (vocabIndex < vocabulary.length - 1) {
-                  const nextVocab = vocabulary[vocabIndex + 1];
-                  scheduleOnPass(result, () => {
-                    scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
-                    speakForTarget(nextVocab.word.word, pace('normal'), `5:${vocabIndex + 1}:${nextVocab.word.word}`);
-                  });
-                }
-              }}
-            />
-          </View>)}</View>
-        </View>}
-
-        {stage === 6 && <View style={styles.grammarStage}>
+        {stage === 5 && <View style={styles.grammarStage}>
           <GrammarStageHeader title={foundation ? 'نکتهٔ نوشتار و کاربرد' : 'دستور در کاربرد'} description={showHint ? foundation ? 'نکته را بخوانید.' : (lesson.levelId === 2 || lesson.levelId === 3 || lesson.levelId === 4) ? 'توضیح هر الگو را بخوانید و مثالش را بشنوید.' : 'الگوی هر جمله را ببینید و مثالش را بشنوید.' : undefined} />
           {a1 && teachingNote ? <GrammarNoteCard title="نکتهٔ این زبان" text={teachingNote} /> : null}
           {foundation ? <GrammarNoteCard title="یادآوری" text={teachingNote ?? ''} /> : a2Patterns.length ? a2Patterns.map((pattern, index) => {
@@ -685,7 +642,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
           </View> : null}
         </View>}
 
-        {(stage === 7 || stage === 8) && <View style={styles.centerStage}>
+        {(stage === 6 || stage === 7) && <View style={styles.centerStage}>
           {(() => { const finalSections: FinalSection[] = [
             { id: 'speak', title: 'آزمون گفتاری', subtitle: `${fa(lesson.sentences.length)} جمله؛ هر کدام را بلند بگو و امتیاز بگیر.`, render: () => <><SpeakDrill key={`${lesson.id}-drill`} items={lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.text, fa: sentence.fa }))} locale={course.locale} accent={Palette.success} onSpeak={(text, onDone) => speak(text, undefined, onDone)} onFinish={result => { speakResult.current = result; void saveLessonOutcome(course.id, lesson.id, { speaking: { ...result, at: new Date().toISOString() } }); }} /></> },
             { id: 'checks', title: 'سنجش کوتاه', subtitle: 'چند سؤال کوتاه برای مرور همین درس.', render: () => <>
@@ -717,10 +674,10 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
           <StarterExtraPractice key={lesson.id} lesson={lesson} />
           {readingTask ? <StarterA1Skill key={`${lesson.id}-reading`} task={readingTask} onSpeak={speak} /> : null}
             </> },
-          ]; return <>{stage === 7 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}{stage === 8 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}</>; })()}
+          ]; return <>{stage === 6 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}{stage === 7 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}</>; })()}
         </View>}
 
-        {stage === 8 && !foundation && (isGermanA1Core(lesson.id) || isFrenchA1Core(lesson.id) || isSpanishA1Core(lesson.id) || lesson.levelId >= 3) ? <ProductionTask
+        {stage === 7 && !foundation && (isGermanA1Core(lesson.id) || isFrenchA1Core(lesson.id) || isSpanishA1Core(lesson.id) || lesson.levelId >= 3) ? <ProductionTask
           key={`${lesson.id}-production`}
           source={lesson}
           levelLabel={isGermanA1Core(lesson.id) || isFrenchA1Core(lesson.id) || isSpanishA1Core(lesson.id) ? 'A1' : undefined}
@@ -733,7 +690,7 @@ export default function StarterLessonView({ course, lesson, fromStart }: { cours
         /> : null}
 
 
-        {stage === 9 && <LessonDialogueRoom
+        {stage === 8 && <LessonDialogueRoom
           key={lesson.id}
           language={course.id}
           lessonId={lesson.id}

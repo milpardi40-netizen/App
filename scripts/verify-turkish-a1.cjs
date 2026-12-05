@@ -33,7 +33,7 @@ async function main(){
  const core=api.TURKISH_LESSONS.filter(l=>api.isTurkishA1Core(l.id));
  assert.deepEqual(core.map(l=>l.id),design.lessons.map(l=>l.id));assert.equal(core.length,64);
  assert.deepEqual(api.TURKISH_LEVELS.find(l=>l.id===1).modules,core.map(l=>l.title));
- assert.equal(api.TURKISH_LESSON_STAGES.length,10);
+ assert.equal(api.TURKISH_LESSON_STAGES.length,9); // the in-lesson vocabulary stage was retired on 2026-12-06
  const screen=fs.readFileSync('components/TurkishLesson.tsx','utf8'),ast=ts.createSourceFile('screen.tsx',screen,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let nextExpression,skillsExpression;
  const tasks=[];
  function visit(n){
@@ -76,18 +76,19 @@ async function main(){
   globalThis.__trOS=os;memory.clear();
   for(const l of core){
    const sessionKey=api.TURKISH_STUDY_STORAGE_KEY;
-   const old={stage:7,stageVersion:2,sentenceIndex:7,revealed:true,answers:{0:0,1:1,2:7},showCheckAnswers:true,updatedAt:'2026-10-01T00:00:00Z'};
+   const old={stage:7,stageVersion:3,sentenceIndex:7,revealed:true,answers:{0:0,1:1,2:7},showCheckAnswers:true,updatedAt:'2026-10-01T00:00:00Z'};
    const raw=JSON.stringify({schema:1,sessions:{[l.id]:old,unrelated:old}});memory.set(sessionKey,raw);
    const current=await api.loadTurkishLessonSession(l.id);
    assert.equal(current.stage,0);assert.equal(current.sentenceIndex,0);assert.equal(current.revealed,false);assert.deepEqual(current.answers,{});assert.equal(current.showCheckAnswers,false);
    assert.equal(current.sampleRevision,api.TURKISH_A1_CONTENT_REVISION);assert.equal(current.checksRevision,api.TURKISH_A1_ASSESSMENT_REVISION);assert.equal(memory.get(sessionKey),raw);
    await assert.rejects(api.saveTurkishLessonSession(l.id,old),/محتوای درس/);
-   const ui=nextFromScreen(l,2,7,7,true,{0:1},true,...Object.values(api));
+   // LESSON_STAGE_VERSION 3 and stage 6: the short assessment in the nine-stage ladder.
+   const ui=nextFromScreen(l,3,6,7,true,{0:1},true,...Object.values(api));
    const archiveKey=sessionKey+':history:'+l.id+':legacy:legacy';
    globalThis.__trFail=archiveKey;await assert.rejects(api.saveTurkishLessonSession(l.id,ui),/Injected/);assert.equal(memory.get(sessionKey),raw);
    globalThis.__trFail=sessionKey;await assert.rejects(api.saveTurkishLessonSession(l.id,ui),/Injected/);assert.equal(memory.get(sessionKey),raw);assert.deepEqual(JSON.parse(memory.get(archiveKey)),old);
    globalThis.__trFail=undefined;await api.saveTurkishLessonSession(l.id,ui);
-   const saved=await api.loadTurkishLessonSession(l.id);assert.equal(saved.stage,7);assert.deepEqual(saved.answers,{0:1});assert.equal(saved.revealed,true);assert.deepEqual(JSON.parse(memory.get(sessionKey)).sessions.unrelated,old);
+   const saved=await api.loadTurkishLessonSession(l.id);assert.equal(saved.stage,6);assert.deepEqual(saved.answers,{0:1});assert.equal(saved.revealed,true);assert.deepEqual(JSON.parse(memory.get(sessionKey)).sessions.unrelated,old);
    const historical={speaking:{average:90,scores:{[l.sentences[0].id]:90},at:'2026-10-01T00:00:00Z'},assessment:{correct:5,total:5,at:'2026-10-01T00:00:00Z'}};
    const outcomeRaw=JSON.stringify({['tr:'+l.id]:historical});memory.set('milo_lesson_outcomes_v1',outcomeRaw);
    const outcome=await api.outcomes.getLessonOutcome('tr',l.id);assert.equal(outcome.speaking,undefined);assert.equal(outcome.assessment,undefined);assert.equal(memory.get('milo_lesson_outcomes_v1'),outcomeRaw);

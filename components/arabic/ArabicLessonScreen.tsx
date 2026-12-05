@@ -148,7 +148,7 @@ export default function ArabicLessonScreen() {
   const [headerSpacer, setHeaderSpacer] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
   const [stageHeight, setStageHeight] = useState(0);
-  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 6 ? 'classic' : 'default');
+  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 5 ? 'classic' : 'default');
   const bottomSpacer = Math.max(headerSpacer, Math.ceil(viewportHeight / scrollScale) - stageHeight + 8);
   const scrollKey = stage === 1 ? sentenceIndex : -1;
 
@@ -337,7 +337,6 @@ export default function ArabicLessonScreen() {
   const current = lesson?.sentences[Math.min(sentenceIndex, Math.max(0, (lesson?.sentences.length ?? 1) - 1))];
 
   const vocabulary = useMemo(() => (lesson ? getArabicLessonVocabulary(lesson) : []), [lesson]);
-  const wordTrack = !!lesson && lesson.levelId === 0 && isArabicWordTrack(lesson.id);
   const patterns = useMemo(() => (lesson ? getArabicLessonPatterns(lesson) : []), [lesson]);
 
   const speakForTarget = useCallback(
@@ -372,14 +371,10 @@ export default function ArabicLessonScreen() {
       speakForTarget(current.ar, ARABIC_NORMAL_SPEECH_RATE, `${stage}:${current.id}`);
       return;
     }
-    if (stage === 5 && firstVocabWord) {
-      speakForTarget(firstVocabWord, ARABIC_NORMAL_SPEECH_RATE, `5:0:${firstVocabWord}`);
-      return;
-    }
     clearNarratorFallback();
     narratorTokenRef.current += 1;
     setMicReadyKey(null);
-    if (stage !== 9) void stopArabicSpeech();
+    if (stage !== 8) void stopArabicSpeech();
   }, [
     lesson?.id,
     sessionReady,
@@ -414,8 +409,6 @@ export default function ArabicLessonScreen() {
 
 
   const listenListOffsetRef = useRef(0);
-  const vocabListOffsetRef = useRef(0);
-  const vocabCardYsRef = useRef<Record<number, number>>({});
   const scrollToContentY = useCallback((contentY: number) => {
     const targetY = Math.max(
       0,
@@ -611,7 +604,7 @@ export default function ArabicLessonScreen() {
       )}
       <FitScrollView
         ref={lessonScrollRef}
-        variant={stage === 6 ? 'classic' : 'default'}
+        variant={stage === 5 ? 'classic' : 'default'}
         onLayout={event => setViewportHeight(event.nativeEvent.layout.height)}
         pointerEvents={resetting ? 'none' : 'auto'}
         style={styles.lessonScroll}
@@ -917,83 +910,6 @@ export default function ArabicLessonScreen() {
           )}
 
           {stage === 5 && (
-            <View style={styles.centerStage}>
-              <View style={styles.bigIcon}>
-                <Sparkles size={34} color={Colors.warning[400]} />
-              </View>
-              <Text style={styles.stageTitle}>{wordTrack ? 'واژه‌های مستقل' : 'واژگان از دل جمله‌ها'}</Text>
-              {showHint && (
-                <Text style={styles.stageDesc}>{wordTrack
-                  ? 'هر واژه مستقل است: اسم، صفت، رنگ، عدد، زمان، مکان یا خوراکی؛ با معنی فارسی و تلفظ. فعل، ضمیر و قاعدهٔ دستوری اینجا نیست.'
-                  : 'هر واژه را با معنی، ریشه و جمله‌اش مرور کنید.'}</Text>
-              )}
-              <View
-                style={styles.vocabList}
-                onLayout={event => {
-                  vocabListOffsetRef.current = event.nativeEvent.layout.y;
-                }}
-              >
-                {vocabulary.map((item, vocabIndex) => (
-                  <View
-                    key={`${item.plain}-${vocabIndex}`}
-                    onLayout={event => {
-                      vocabCardYsRef.current[vocabIndex] = event.nativeEvent.layout.y;
-                    }}
-                    style={styles.vocabCard}
-                  >
-                    <View style={styles.vocabTop}>
-                      <Text style={styles.vocabWord}>{item.word}</Text>
-                      <Text style={styles.vocabMeaning}>{item.meaning}</Text>
-                    </View>
-                    {item.root ? <Text style={styles.vocabRoot}>ریشه: {item.root}</Text> : null}
-                    <Text style={styles.vocabExample}>{item.sentenceAr}</Text>
-                    <Text keepColor style={styles.bubbleFa}>
-                      {item.sentenceFa}
-                    </Text>
-                    <SpeakCheck
-                      compact
-                      text={item.word}
-                      locale="ar-AE"
-                      accent={Colors.success[400]}
-                      autoStart={micReadyKey === `5:${vocabIndex}:${item.word}`}
-                      onSkip={() => {
-                        cancelSpeakingAdvance();
-                        setMicReadyKey('');
-                        if (vocabIndex < vocabulary.length - 1) {
-                          const nextVocab = vocabulary[vocabIndex + 1];
-                          scrollToContentY(
-                          vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0),
-                          );
-                          speakForTarget(
-                          nextVocab.word,
-                          ARABIC_NORMAL_SPEECH_RATE,
-                          `5:${vocabIndex + 1}:${nextVocab.word}`,
-                          );
-                        } else { void next(); }
-                      }}
-                      onResult={result => {
-                        if (vocabIndex < vocabulary.length - 1) {
-                          const nextVocab = vocabulary[vocabIndex + 1];
-                          scheduleOnPass(result, () => {
-                            scrollToContentY(
-                              vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0),
-                            );
-                            speakForTarget(
-                              nextVocab.word,
-                              ARABIC_NORMAL_SPEECH_RATE,
-                              `5:${vocabIndex + 1}:${nextVocab.word}`,
-                            );
-                          });
-                        }
-                      }}
-                    />
-                  </View>
-                ))}
-              </View>
-            </View>
-          )}
-
-          {stage === 6 && (
             <View style={styles.grammarStage}>
               <GrammarStageHeader
                 title="دستور در کاربرد"
@@ -1016,7 +932,7 @@ export default function ArabicLessonScreen() {
             </View>
           )}
 
-          {(stage === 7 || stage === 8) && (
+          {(stage === 6 || stage === 7) && (
             <View style={styles.centerStage}>
               {(() => {
                 const finalSections: FinalSection[] = [
@@ -1066,8 +982,8 @@ export default function ArabicLessonScreen() {
                 ];
                 return (
                   <>
-                    {stage === 7 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}
-                    {stage === 8 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}
+                    {stage === 6 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}
+                    {stage === 7 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}
                   </>
                 );
               })()}
@@ -1075,9 +991,9 @@ export default function ArabicLessonScreen() {
           )}
 
 
-          {stage === 8 && (isArabicC1Core(lesson.id) || isArabicB2Core(lesson.id) || isArabicB1Core(lesson.id) || isArabicA2Core(lesson.id) || isArabicA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 5 ? arabicC1Production(lesson.id) : lesson.levelId === 4 ? arabicB2Production(lesson.id) : lesson.levelId === 3 ? arabicB1Production(lesson.id) : lesson.levelId === 2 ? arabicA2Production(lesson.id) : arabicA1Production(lesson.id)} contentRevision={lesson.levelId === 5 ? arabicC1SentenceRevision(lesson.id) : lesson.levelId === 4 ? arabicB2SentenceRevision(lesson.id) : lesson.levelId === 3 ? arabicB1SentenceRevision(lesson.id) : lesson.levelId === 2 ? arabicA2SentenceRevision(lesson.id) : arabicA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 5 ? 'C1' : lesson.levelId === 4 ? 'B2' : lesson.levelId === 3 ? 'B1' : lesson.levelId === 2 ? 'A2' : isArabicA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenArabic} /> : null}
+          {stage === 7 && (isArabicC1Core(lesson.id) || isArabicB2Core(lesson.id) || isArabicB1Core(lesson.id) || isArabicA2Core(lesson.id) || isArabicA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 5 ? arabicC1Production(lesson.id) : lesson.levelId === 4 ? arabicB2Production(lesson.id) : lesson.levelId === 3 ? arabicB1Production(lesson.id) : lesson.levelId === 2 ? arabicA2Production(lesson.id) : arabicA1Production(lesson.id)} contentRevision={lesson.levelId === 5 ? arabicC1SentenceRevision(lesson.id) : lesson.levelId === 4 ? arabicB2SentenceRevision(lesson.id) : lesson.levelId === 3 ? arabicB1SentenceRevision(lesson.id) : lesson.levelId === 2 ? arabicA2SentenceRevision(lesson.id) : arabicA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 5 ? 'C1' : lesson.levelId === 4 ? 'B2' : lesson.levelId === 3 ? 'B1' : lesson.levelId === 2 ? 'A2' : isArabicA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenArabic} /> : null}
 
-          {stage === 9 && (
+          {stage === 8 && (
             <LessonDialogueRoom
               key={lesson.id}
               language="ar"

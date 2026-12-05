@@ -57,7 +57,6 @@ export const ENGLISH_ENGINE_STEPS = [
   { id: 'listening', labelFa: 'شنیدن', labelEn: 'Listening' },
   { id: 'shadowing', labelFa: 'سایه‌خوانی', labelEn: 'Shadowing' },
   { id: 'sentence-building', labelFa: 'ساخت جمله', labelEn: 'Sentence Building' },
-  { id: 'vocabulary', labelFa: 'واژگان از جمله', labelEn: 'Vocabulary From Sentences' },
   { id: 'grammar-through-usage', labelFa: 'دستور در کاربرد', labelEn: 'Grammar Through Usage' },
   { id: 'short-assessment', labelFa: 'سنجش کوتاه', labelEn: 'Short Assessment' },
   { id: 'speaking-check', labelFa: 'آزمون گفتاری', labelEn: 'Speaking Check' },

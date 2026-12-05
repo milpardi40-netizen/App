@@ -136,7 +136,7 @@ async function main() {
   }
   assert.equal(globalThis.__phase3Writes,0,'no optional activity writes to evidence/drafts/history');
   const route=fs.readFileSync('components/EnglishLessonRoute.tsx','utf8');
-  assert.match(route,/stage === 9 && isEnglishA1Core\(lesson.id\) && <EnglishA1Interaction/);
+  assert.match(route,/stage === 8 && isEnglishA1Core\(lesson.id\) && <EnglishA1Interaction/);
   assert.match(route,/stage === 0 && isEnglishA1Core\(lesson.id\) && <EnglishA1SupportLinks/);
   assert.match(route,/task.kind === 'listening' && isEnglishA1Core\(lesson.id\)[\s\S]*?<EnglishA1ListeningTransfer/);
   const screen=fs.readFileSync('app/lang/a1-support.tsx','utf8');

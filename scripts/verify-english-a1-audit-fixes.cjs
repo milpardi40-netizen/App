@@ -121,7 +121,7 @@ async function main() {
     assert.equal(a.assessmentBreakdown(a.latestAssessment(updated,'A1')).find(row=>row.skill==='writing').total,0);
     for(const t of revised) assert.equal(updated.evidence[t.id.replace(':audit-v2','')].attempts,2,'old answers retained');
     const lessonId=a.ENGLISH_A1_IDS[11];
-    const session={stage:7,stageVersion:2,sentenceIndex:12,revealed:true,evidencePassed:true,checksRevision:'en-a1-sequenced-assessment-v1',attempt:{id:'old-attempt',generation:1},attemptEvidence:{'en-a1-sequenced-v1:old':true}};
+    const session={stage:7,stageVersion:3,sentenceIndex:12,revealed:true,evidencePassed:true,checksRevision:'en-a1-sequenced-assessment-v1',attempt:{id:'old-attempt',generation:1},attemptEvidence:{'en-a1-sequenced-v1:old':true}};
     const studyRaw=JSON.stringify({version:1,sessions:{[lessonId]:session},days:{},lessonEvidence:{[lessonId]:{'en-a1-sequenced-v1:old':{skill:'listening',correct:true,heard:true,attempts:2}}}});
     globalThis.__auditDisk.set(a.STUDY_KEY,studyRaw);
     const study=await a.loadStudy();assert.equal(study.sessions[lessonId].stage,7);assert.equal(study.sessions[lessonId].sentenceIndex,12);

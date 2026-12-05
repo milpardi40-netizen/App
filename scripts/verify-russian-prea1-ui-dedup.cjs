@@ -27,5 +27,5 @@ const esbuild = require('esbuild');
     assert.ok(source.includes(marker), lesson.id + ': teaching stage retained');
     assert.ok(lesson.sentences.length && lesson.checks.length && lesson.dialogue.length);
   }
-  console.log('31 Russian Pre-A1 lessons retain stable IDs, ten stages, unique lesson-one coaching, grammar gender card and all distinct playback speeds after the authorized content revision.');
+  console.log('31 Russian Pre-A1 lessons retain stable IDs, nine stages, unique lesson-one coaching, grammar gender card and all distinct playback speeds after the authorized content revision.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
