@@ -457,9 +457,22 @@ async function verify() {
     event('u1', { kind: 'lesson', by: 'u1', lessonId: lesson.id, lessonIndex: 0 });
     await mount();
     const liveInput = tree.root.findAllByType('TextInput').find(node => node.props.accessibilityLabel === 'پاسخ این نوبت');
+    // The debounce must be pinned without racing the wall clock: on a slow CI
+    // runner an `await act(...)` can outlast 250ms, so holding back *only* the
+    // live-check timer is the deterministic way to prove it is a debounce.
+    const liveDelay = Number(/LIVE_CHECK_DELAY_MS = (\d+)/.exec(fs.readFileSync('features/chat/rooms/useLiveCheck.ts', 'utf8'))[1]);
+    eq(liveDelay, 250, 'the live check waits 250ms');
+    const realSetTimeout = globalThis.setTimeout;
+    const held = [];
+    globalThis.setTimeout = (fn, delay, ...rest) => {
+      if (delay === liveDelay) { held.push(fn); return realSetTimeout(() => {}, 0); }
+      return realSetTimeout(fn, delay, ...rest);
+    };
     await act(async () => { liveInput.props.onChangeText('I am agree'); });
-    ok(!texts().includes('واژهٔ مشکوک'), 'the live check is debounced, not per keystroke');
-    await act(async () => { await new Promise(resolve => setTimeout(resolve, 320)); });
+    globalThis.setTimeout = realSetTimeout;
+    ok(held.length >= 1, 'typing schedules the check instead of running it per keystroke');
+    ok(!texts().includes('واژهٔ مشکوک'), 'nothing is flagged before the debounce elapses');
+    await act(async () => { held.forEach(fn => fn()); });
     ok(texts().includes('واژهٔ مشکوک'), 'the live bar names the suspicious words while typing');
     ok(/واژه/.test(texts()), 'the live bar shows how far the answer is from the minimum');
     const sendWhileRed = button('ثبت پاسخ');
