@@ -88,7 +88,7 @@
     "validate:study-reminder": "node scripts/verify-study-reminder.cjs",
     "validate:lesson-assessment": "node scripts/verify-lesson-assessment.cjs",
     "validate:level-resume": "node scripts/verify-level-resume.cjs",
-    "validate:level-review": "node scripts/verify-level-review.cjs",
+    "validate:level-review": "node scripts/verify-level-review.cjs && node scripts/verify-chapter-review-flow.cjs",
     "validate:operator-speech": "node scripts/verify-operator-speech.cjs",
     "validate:app-guide": "node scripts/verify-app-guide.cjs",
     "validate:english-a1": "node scripts/verify-english-a1.cjs && node scripts/verify-english-a1-integration.cjs && node scripts/verify-english-a1-audit-fixes.cjs && node scripts/verify-english-a1-phase2.cjs && node scripts/verify-english-a1-phase3.cjs",

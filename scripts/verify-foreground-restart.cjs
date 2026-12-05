@@ -69,14 +69,26 @@ async function bundle(contents) {
 
   const stats={sentences:50,practiceTotal:8,practiceFirstTry:5,practiceSeconds:120,speakingAverage:80,assessmentTotal:8,assessmentCorrect:7,streak:20,streakExtendedToday:true};
   const props={visible:true,lessonTitle:'عنوان بلند درس برای آزمایش',stats,hasNextLesson:true,onContinue(){},onRestart:async()=>{},dueReviews:42,onReview(){},newAchievements:Array.from({length:8},(_,id)=>({id:String(id),title:'مدال '+id,description:'توضیح کامل مدال بدون حذف محتوا'})),levelFinished:{title:'سطح پایان‌یافته',lessons:31,onStart(){}}};
-  await act(async()=>{tree=create(React.createElement(api.Celebration,props));});
+  await act(async()=>{tree=create(React.createElement(api.Celebration,{...props,position:{index:7,total:29,levelTitle:'سطح A1'},nextLessonTitle:'ساعت و تقویم کاربردی'}));});
   const card=tree.root.findByType('AnimatedView');
   const flatten=style=>Object.assign({},...(Array.isArray(style)?style:[style]));
   assert.equal(flatten(card.props.style).maxHeight,408,'480px height minus safe areas and margins');
   const scroll=tree.root.findByType('ScrollView');
+  const byLabel=label=>tree.root.findAllByType('Pressable').filter(node=>node.props.accessibilityLabel===label);
+  const bodyTexts=()=>scroll.findAllByType('Text').map(node=>node.children.join(''));
+  // One screen, one primary action: the destructive restart is behind «گزینه‌های دیگر».
+  assert.equal(scroll.findAllByType('Pressable').filter(node=>node.props.accessibilityLabel==='شروع از ابتدای این درس').length,0,'the destructive restart stays hidden until the sheet opens');
+  assert.equal(byLabel('مرور کامل سطح').length,1,'a level end offers exactly one next step: the chapter review');
+  assert.equal(byLabel('مرور کارت‌های سررسید').length,0,'due cards never compete with the chapter review');
+  assert.ok(bodyTexts().includes('\u062f\u0631\u0633 \u06f7 \u0627\u0632 \u06f2\u06f9'),'the modal names the lesson place inside its level');
+  assert.equal(scroll.findAllByType('Pressable').filter(node=>node.props.accessibilityLabel==='درس بعدی').length,0,'the primary action is pinned outside the scrolling body');
+  assert.equal(byLabel('درس بعدی').length,1,'one pinned primary action');
+  const more=()=>byLabel('گزینه‌های دیگر')[0];
+  await act(async()=>{more().props.onPress();});
   assert.equal(scroll.findAllByType('Text').filter(node=>node.children.join('').startsWith('مدال ')).length,8,'all medals remain available inside scroll');
-  assert.equal(scroll.findAllByType('Pressable').filter(node=>node.props.accessibilityLabel==='شروع از ابتدای این درس').length,0,'restart stays outside scrolling body');
+  assert.ok(bodyTexts().includes('\u06f5/\u06f8'),'the raw challenge count is still reachable in the sheet');
   const restart=()=>tree.root.findAllByType('Pressable').find(node=>node.props.accessibilityLabel==='شروع از ابتدای این درس');
+  assert.ok(restart(),'the restart appears only inside the opened sheet');
   let count=0,complete;
   await act(async()=>{tree.update(React.createElement(api.Celebration,{...props,onRestart:()=>{count++;return new Promise(resolve=>{complete=resolve;});}}));});
   await act(async()=>{restart().props.onPress();restart().props.onPress();});assert.equal(count,1);assert.equal(restart().props.disabled,true);
@@ -85,6 +97,11 @@ async function bundle(contents) {
   await act(async()=>{tree.update(React.createElement(api.Celebration,{...props,onRestart:async()=>{throw Error('failed');}}));});
   assert.equal(flatten(tree.root.findByType('AnimatedView').props.style).maxHeight,248);
   await act(async()=>{restart().props.onPress();});assert.ok(tree.root.findAllByType('Text').some(node=>node.props.accessibilityRole==='alert'));
+  await act(async()=>{tree.update(React.createElement(api.Celebration,{...props,levelFinished:undefined}));});
+  assert.equal(byLabel('مرور کارت‌های سررسید').length,1,'mid-level the due cards become the single next step');
+  assert.equal(byLabel('مرور کامل سطح').length,0,'no chapter review is offered mid-level');
+  await act(async()=>{tree.update(React.createElement(api.Celebration,{...props,levelFinished:undefined,dueReviews:0}));});
+  assert.equal(byLabel('مرور جمله‌های خطادار').length,1,'with nothing due the missed sentences become the next step');
   await act(async()=>{tree.unmount();});
   await act(async()=>{tree=create(React.createElement(api.LessonRestartActions,{lessonPath:'/learn/ru/lesson',firstLessonId:'first',lessonId:'current'}));});
   const restartButtons=tree.root.findAllByType('Pressable');
@@ -111,5 +128,5 @@ async function bundle(contents) {
   await act(async()=>{tree.unmount();});
   for(const file of ['components/RussianHome.tsx','components/TurkishHome.tsx','components/StarterHome.tsx','app/lang/index.tsx','components/arabic/ArabicHomeScreen.tsx','components/RussianLibrary.tsx','components/TurkishLibrary.tsx','components/StarterLibrary.tsx','app/lang/library.tsx','components/arabic/ArabicLibraryScreen.tsx'])assert.ok(fs.readFileSync(file,'utf8').includes('<LessonRestartActions'),file);
   for(const file of ['components/RussianLesson.tsx','components/TurkishLesson.tsx','components/StarterLesson.tsx','components/EnglishLessonRoute.tsx','components/arabic/ArabicLessonScreen.tsx'])assert.ok(fs.readFileSync(file,'utf8').includes('<LessonCelebration onRestart='),file);
-  console.log('Foreground wake lifecycle, delayed-activation cleanup, same-route restart tokens, selected-level targeting, chunk reset/isolation, small/landscape modal bounds, all medals, sticky actions and retry guards passed.');
+  console.log('Foreground wake lifecycle, delayed-activation cleanup, same-route restart tokens, selected-level targeting, chunk reset/isolation, small/landscape modal bounds, one smart next step, progressive-disclosure sheet with all medals, pinned action and retry guards passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

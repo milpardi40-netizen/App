@@ -64,6 +64,7 @@ import { FitScrollView, lessonScrollOffset } from '@/components/FitScrollView';
 import { GrammarNoteCard, GrammarPatternCard, GrammarStageHeader } from '@/components/GrammarUsage';
 import { isArabicWordTrack } from '@/lib/languages/preA1Practical/arabic';
 import LessonCelebration, { type CelebrationStats } from '@/components/LessonCelebration';
+import { lessonPlaceInLevel } from '@/lib/levelReviewPlan';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
 import { PageNavigation } from '@/components/PageNavigation';
@@ -545,6 +546,7 @@ export default function ArabicLessonScreen() {
             ? {
                 title: ARABIC_LEVELS.find(item => item.id === lesson.levelId)?.title ?? '',
                 lessons: ARABIC_LESSONS.filter(item => item.levelId === lesson.levelId).length,
+                onStart: () => router.replace({ pathname: '/learn/ar/studio', params: { level: String(lesson.levelId), mode: 'review' } } as never),
               }
             : undefined,
       });
@@ -1178,6 +1180,9 @@ export default function ArabicLessonScreen() {
       ) : null}
 
       <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/ar/lesson', lesson.id); router.replace(target as never); }}
+        position={lessonPlaceInLevel(ARABIC_LESSONS, lesson.id, levelInfo.title)}
+        nextLessonTitle={nextLessonInOrder(ARABIC_LESSONS, lesson.id)?.title}
+        onBackToLevels={() => { setCelebration(null); router.replace('/learn/ar' as never); }}
         visible={!!celebration}
         lessonTitle={lesson.title}
         stats={

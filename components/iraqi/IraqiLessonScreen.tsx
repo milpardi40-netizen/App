@@ -66,6 +66,7 @@ import BlindListeningList from '@/components/BlindListeningList';
 import { FitScrollView, lessonScrollOffset } from '@/components/FitScrollView';
 import { GrammarNoteCard, GrammarPatternCard, GrammarStageHeader } from '@/components/GrammarUsage';
 import LessonCelebration, { type CelebrationStats } from '@/components/LessonCelebration';
+import { lessonPlaceInLevel } from '@/lib/levelReviewPlan';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
 import { PageNavigation } from '@/components/PageNavigation';
@@ -557,6 +558,7 @@ export default function IraqiLessonScreen() {
             ? {
                 title: IRAQI_LEVELS.find(item => item.id === lesson.levelId)?.title ?? '',
                 lessons: IRAQI_LESSONS.filter(item => item.levelId === lesson.levelId).length,
+                onStart: () => router.replace({ pathname: '/learn/iq/studio', params: { level: String(lesson.levelId), mode: 'review' } } as never),
               }
             : undefined,
       });
@@ -1213,6 +1215,9 @@ export default function IraqiLessonScreen() {
       ) : null}
 
       <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/iq/lesson', lesson.id); router.replace(target as never); }}
+        position={lessonPlaceInLevel(IRAQI_LESSONS, lesson.id, levelInfo.title)}
+        nextLessonTitle={nextLessonInOrder(IRAQI_LESSONS, lesson.id)?.title}
+        onBackToLevels={() => { setCelebration(null); router.replace('/learn/iq' as never); }}
         visible={!!celebration}
         lessonTitle={lesson.title}
         stats={
