@@ -29,6 +29,7 @@ import {
   Sparkles,
   Volume2,
   MessageCircle,
+  Blocks,
 } from 'lucide-react-native';
 import { AppBottomNav } from '@/components/AppBottomNav';
 import { ProfileIcon } from '@/components/ProfileIcon';
@@ -230,6 +231,16 @@ export default function LearningHome() {
           <View style={styles.quickSection}>
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
+              <HomeQuickAction
+                icon={Blocks}
+                iconColor={HomeColors.accent}
+                backgroundColor={HomeColors.accentSoft}
+                title="جمله‌سازی"
+                description="یک معنا در چند صورت: خبری، پرسشی، امری، تعجبی و نردبان ادب"
+                accessibilityLabel="باز کردن جمله‌سازی انگلیسی"
+                accessibilityHint="تمرین چرخش نوع جمله، قالب‌سازی و پنج پلهٔ ادب؛ جدا از مرحله‌های درس"
+                onPress={() => router.push('/lang/sentences' as never)}
+              />
               <HomeQuickAction icon={Flame} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="مرور کامل هر سطح، آزمون و تمرین روزانه" onPress={() => router.push('/learn/en/studio' as never)} />
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌ها" description="کارت‌های زمان‌بندی‌شدهٔ تو" onPress={() => router.push('/review' as never)} />
               <HomeQuickAction

@@ -25,6 +25,7 @@ import {
   RefreshCw,
   RotateCcw,
   Award,
+  Blocks,
 } from 'lucide-react-native';
 import { RussianBottomNav } from '@/components/RussianBottomNav';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -280,6 +281,16 @@ export default function RussianHome() {
           <View style={styles.quickSection}>
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
+              <HomeQuickAction
+                icon={Blocks}
+                iconColor={HomeColors.accent}
+                backgroundColor={HomeColors.accentSoft}
+                title="جمله‌سازی"
+                description="یک معنا در چند صورت: خبری، پرسشی، امری، تعجبی و نردبان ادب"
+                accessibilityLabel="باز کردن جمله‌سازی روسی"
+                accessibilityHint="تمرین چرخش نوع جمله، قالب‌سازی و پنج پلهٔ ادب؛ جدا از مرحله‌های درس"
+                onPress={() => router.push('/learn/ru/sentences' as never)}
+              />
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌های روسی" description="کارت‌های زمان‌بندی‌شدهٔ روسی" onPress={() => router.push('/learn/ru/review' as never)} />
               <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => router.push('/learn/ru/studio' as never)} />
               <HomeQuickAction icon={MessagesSquare} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="گفت‌وگوهای پایان درس" description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود" accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های روسی" accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند" onPress={() => router.push('/learn/ru/dialogues' as never)} />

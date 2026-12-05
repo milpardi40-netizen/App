@@ -4,7 +4,7 @@ const path = require('node:path');
 const esbuild = require('esbuild');
 
 /**
- * «میان‌برهای تو» must offer the same six cards in every shipped language, and each
+ * «میان‌برهای تو» must offer the same seven cards in every shipped language, and each
  * card must open real content from that language's own current lessons.
  *
  * Two halves:
@@ -52,7 +52,7 @@ const ok = (condition, label) => { assert.ok(condition, label); checks += 1; };
  *
  * «واژه‌های شاخص» is the one card that is not universal any more: the Russian, Arabic and Iraqi
  * vocabulary pages were removed on request, so those three homes must NOT offer it. Everywhere
- * else the six-card parity still holds.
+ * else the seven-card parity still holds.
  */
 const NO_VOCABULARY_PAGE = ['ru', 'ar', 'iq'];
 const CARDS = [
@@ -62,6 +62,8 @@ const CARDS = [
   { id: 'dialogues', title: 'گفت‌وگوهای پایان درس', match: route => /\/dialogues$/.test(route) },
   { id: 'assessments', title: 'سنجش واقعی', match: route => /\/assessments$/.test(route) },
   { id: 'library', title: 'کتابخانه', match: route => /\/library$/.test(route) },
+  // «جمله‌سازی» is universal: the lab is a separate section every course offers.
+  { id: 'sentences', title: 'جمله‌سازی', match: route => /\/sentences$/.test(route) },
 ];
 
 const HOMES = [

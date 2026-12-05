@@ -24,6 +24,7 @@ import {
   Award,
   MessagesSquare,
   ClipboardCheck,
+  Blocks,
 } from 'lucide-react-native';
 import { StarterBottomNav } from '@/components/StarterBottomNav';
 import { LearningHomeColors as HomeColors, learningHomeStyles as styles } from '@/components/LearningHomeStyles';
@@ -327,6 +328,16 @@ export default function StarterHome({course}: {course: StarterCourse}) {
           <View style={styles.quickSection}>
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
+              <HomeQuickAction
+                icon={Blocks}
+                iconColor={HomeColors.accent}
+                backgroundColor={HomeColors.accentSoft}
+                title="جمله‌سازی"
+                description="یک معنا در چند صورت: خبری، پرسشی، امری، تعجبی و نردبان ادب"
+                accessibilityLabel="باز کردن جمله‌سازی این زبان"
+                accessibilityHint="تمرین چرخش نوع جمله، قالب‌سازی و پنج پلهٔ ادب؛ جدا از مرحله‌های درس"
+                onPress={() => open(`${course.home}/sentences`)}
+              />
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور آموخته‌های این زبان" description="کارت‌های زمان‌بندی‌شدهٔ این زبان" onPress={() => open(`${course.home}/review`)} />
               <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژه‌های شاخص" description="تمرین واژه‌ها با بلدم/نیاز به مرور، و فهرست کامل هر درس" accessibilityLabel="باز کردن واژه‌های شاخص این زبان" onPress={() => open(`${course.home}/vocabulary`)} />
               <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => open(`${course.home}/studio`)} />

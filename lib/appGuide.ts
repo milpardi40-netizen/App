@@ -18,6 +18,7 @@ export function guideSections(language: LanguageId, accountMode: GuideAccountMod
   const home = selected.home;
   const library = language === 'en' ? '/lang/library' : `/learn/${language}/library`;
   const review = language === 'en' ? '/review' : `/learn/${language}/review`;
+  const sentences = language === 'en' ? '/lang/sentences' : `/learn/${language}/sentences`;
   const settings = { label: 'پروفایل و تنظیمات', href: '/profile' };
   return [
     {
@@ -63,8 +64,10 @@ export function guideSections(language: LanguageId, accountMode: GuideAccountMod
       actions: [{ label: `مرور ${selected.name}`, href: review }, { label: 'فهرست درس‌ها', href: library }],
     },
     {
-      id: 'tools', title: 'ابزارهای بیشتر برای یادگیری', summary: language === 'en' ? 'تلفظ، واژه‌ها، پادکست، مکالمه و آزمون' : 'تلفظ، ابزارهای واژه و تمرین‌های بیشتر', keywords: 'تلفظ واژگان واژه لغت پادکست شنیدن مکالمه گفتگو آزمون امتحان تکمیلی',
+      id: 'tools', title: 'ابزارهای بیشتر برای یادگیری', summary: language === 'en' ? 'جمله‌سازی، تلفظ، واژه‌ها، پادکست، مکالمه و آزمون' : 'جمله‌سازی، تلفظ، ابزارهای واژه و تمرین‌های بیشتر', keywords: 'جمله‌سازی جمله سازی ساخت جمله خبری پرسشی امری تعجبی مودبانه بی‌ادبانه ادب قالب تلفظ واژگان واژه لغت پادکست شنیدن مکالمه گفتگو آزمون امتحان تکمیلی',
       steps: [
+        'در بخش «جمله‌سازی» یک معنا را در چند صورت تمرین کن: خبری، پرسشی، منفی، امری و تعجبی. سه مسیر دارد: چرخش نوع، نردبان ادب و قالب‌سازی؛ تسلط هر مسیر جداگانه ثبت می‌شود.',
+        'در نردبان ادب همان معنا در پنج پله می‌آید: تشریفاتی، مودبانه، خنثی، خودمانی و بی‌ادبانه. پلهٔ بی‌ادبانه فقط برای شناختن و اصلاح کردن است؛ هیچ تمرینی از تو نمی‌خواهد آن را بسازی.',
         'در بخش تلفظ، توضیح صداها و نمونه‌ها را ببین و با نمونهٔ صوتی تمرین کن.',
         'در زبان‌هایی که بخش واژه‌ها دارند، معنی و کاربرد واژه‌ها را جداگانه تمرین کن. این ابزار برای همهٔ زبان‌ها یکسان نیست.',
         language === 'en'
@@ -75,6 +78,7 @@ export function guideSections(language: LanguageId, accountMode: GuideAccountMod
       tip: 'همهٔ زبان‌ها امکانات یکسان ندارند؛ نبودن یک گزینه لزوماً خطا نیست. میان‌برهای زیر فقط برای امکانات همین زبان نمایش داده می‌شوند.',
       actions: [
         { label: 'صفحهٔ ابزارهای دوره', href: home },
+        { label: `جمله‌سازی ${selected.name}`, href: sentences },
         ...((['en', 'de'] as readonly string[]).includes(language) ? [{ label: 'تمرین واژه‌ها', href: `/learn/${language}/vocabulary` }] : []),
         ...(language === 'en' ? [{ label: 'پادکست انگلیسی', href: '/lang/podcast' }] : []),
       ],

@@ -24,6 +24,7 @@ import {
   MessagesSquare,
   ClipboardCheck,
   Award,
+  Blocks,
 } from 'lucide-react-native';
 import { ArabicBottomNav } from './ArabicBottomNav';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -374,6 +375,16 @@ export default function ArabicHomeScreen() {
           <View style={styles.quickSection}>
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
+              <HomeQuickAction
+                icon={Blocks}
+                iconColor={HomeColors.accent}
+                backgroundColor={HomeColors.accentSoft}
+                title="جمله‌سازی"
+                description="یک معنا در چند صورت: خبری، پرسشی، امری، تعجبی و نردبان ادب"
+                accessibilityLabel="باز کردن جمله‌سازی عربی"
+                accessibilityHint="تمرین چرخش نوع جمله، قالب‌سازی و پنج پلهٔ ادب؛ جدا از مرحله‌های درس"
+                onPress={() => router.push('/learn/ar/sentences' as never)}
+              />
               <HomeQuickAction
                               icon={BookOpen}
                               iconColor="#D97706"
