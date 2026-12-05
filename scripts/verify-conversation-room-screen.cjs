@@ -25,7 +25,7 @@ const esbuild = require('esbuild');
 globalThis.__DEV__ = true;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-const iconProxy = `export const BarChart3='BarChart3';export const Check='Check';export const ChevronDown='ChevronDown';export const ChevronLeft='ChevronLeft';export const ChevronRight='ChevronRight';export const ChevronUp='ChevronUp';export const Cpu='Cpu';export const Crown='Crown';export const Download='Download';export const FileText='FileText';export const Handshake='Handshake';export const ListChecks='ListChecks';export const LogOut='LogOut';export const Mic2='Mic2';export const Pause='Pause';export const Play='Play';export const RefreshCw='RefreshCw';export const Send='Send';export const ShieldCheck='ShieldCheck';export const Sparkles='Sparkles';export const Square='Square';export const Timer='Timer';export const Trash2='Trash2';export const TriangleAlert='TriangleAlert';export const Trophy='Trophy';export const Type='Type';export const UserPlus='UserPlus';export const UserRound='UserRound';export const Waves='Waves';export const X='X';`;
+const iconProxy = `export const BarChart3='BarChart3';export const Check='Check';export const ChevronDown='ChevronDown';export const ChevronLeft='ChevronLeft';export const ChevronRight='ChevronRight';export const ChevronUp='ChevronUp';export const Cpu='Cpu';export const Crown='Crown';export const Download='Download';export const FileText='FileText';export const Handshake='Handshake';export const ListChecks='ListChecks';export const LogOut='LogOut';export const Mic2='Mic2';export const Pause='Pause';export const Play='Play';export const RefreshCw='RefreshCw';export const Send='Send';export const ShieldCheck='ShieldCheck';export const Sparkles='Sparkles';export const Square='Square';export const Timer='Timer';export const Trash2='Trash2';export const TriangleAlert='TriangleAlert';export const Trophy='Trophy';export const Type='Type';export const UserPlus='UserPlus';export const UserRound='UserRound';export const Users='Users';export const Target='Target';export const BookOpenCheck='BookOpenCheck';export const Wand2='Wand2';export const Waves='Waves';export const X='X';`;
 
 const mocks = {
   'react-native': `
@@ -41,6 +41,13 @@ const mocks = {
     export const TurboModuleRegistry={get:()=>null,getEnforcing:()=>({})};
     export const findNodeHandle=()=>null;
     export const I18nManager={isRTL:false,allowRTL(){},forceRTL(){}};
+    export const Modal=props=>(props.visible?props.children:null);
+    export const Animated={View:'AnimatedView',createValue:v=>({__v:v,setValue(x){this.__v=x},interpolate:()=>({})}),timing:()=>({start(cb){if(cb)cb({finished:true})}}),spring:()=>({start(cb){if(cb)cb({finished:true})}}),sequence:()=>({start(){}}),parallel:()=>({start(){}})};
+    export const Dimensions={get:()=>({width:390,height:844}),addEventListener:()=>({remove(){}})};
+  `,
+  'react-native-svg': `
+    export default 'Svg';
+    export const Svg='Svg',Circle='Circle',Path='Path',G='G',Rect='Rect',Line='Line',Defs='Defs',LinearGradient='LinearGradient',Stop='Stop',Text='SvgText';
   `,
   'react-native-safe-area-context': `export const useSafeAreaInsets=()=>({top:0,bottom:0,left:0,right:0});`,
   'expo-router': `
@@ -65,7 +72,17 @@ const mocks = {
     export const useAudioPlayer=()=>({play(){},pause(){},replace(){}});
     export const useAudioPlayerStatus=()=>({playing:false});
   `,
-  '@react-native-async-storage/async-storage': `export default {getItem:async()=>null,setItem:async()=>{},removeItem:async()=>{},multiGet:async()=>[]};`,
+  // A real key/value store, so drafts and the outbox survive a remount exactly
+  // as they survive an app restart on the device.
+  '@react-native-async-storage/async-storage': `
+    const store=()=>(globalThis.__roomDraftStore??={});
+    export default {
+      getItem:async key=>(key in store()?store()[key]:null),
+      setItem:async(key,value)=>{store()[key]=String(value)},
+      removeItem:async key=>{delete store()[key]},
+      multiGet:async keys=>keys.map(key=>[key,key in store()?store()[key]:null]),
+    };
+  `,
   'expo': `export const requireNativeModule=()=>({});`,
   './courseProgress': `export const readLocalProgress=async()=>({completedLessonIds:globalThis.__roomCompletedEn});`,
   '@/lib/conversations': `
@@ -82,7 +99,10 @@ const mocks = {
     export const currentChatUserId=async()=>globalThis.__roomMe;
     export const subscribeToMessages=()=>null;
     export const unsubscribeFromMessages=async()=>{};
-    export const sendTextMessage=async(_id,body)=>push('text',body);
+    export const sendTextMessage=async(_id,body)=>{
+      if(globalThis.__roomOffline){const error=new Error('شبکه در دسترس نیست.');error.code='network';throw error;}
+      return push('text',body);
+    };
     export const sendSystemMessage=async(_id,body)=>push('system',body);
     export const sendVoiceMessage=async(_id,uri,seconds)=>push('voice',String(seconds),null,{mediaPath:uri});
     export const sendMediaMessage=async()=>push('image','');
@@ -122,6 +142,7 @@ function defaults(overrides = {}) {
     __roomInvites: 0,
     __roomLeft: 0,
     __roomAlert: null,
+    __roomOffline: false,
     __roomProfiles: [
       { id: 'u1', displayName: 'امیر', avatarEmoji: '🙂', englishLevel: 'en:0,1', lastSeen: null },
       { id: 'u2', displayName: 'سارا', avatarEmoji: '🌸', englishLevel: 'en:0,1', lastSeen: null },
@@ -161,6 +182,13 @@ async function verify() {
     await act(async () => { await target.props.onPress(); });
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
   };
+  // The rail opens the Room Sheet; its four tabs hold everything that used to
+  // be stacked above the transcript.
+  const openTab = async tab => {
+    if (!button(`تب ${tab}`)) await press('بازکردن تنظیمات اتاق');
+    await press(`تب ${tab}`);
+  };
+  const closeSheet = async () => { if (button('بستن برگهٔ اتاق')) await press('بستن برگهٔ اتاق'); };
   const mount = async () => {
     if (tree) await act(async () => tree.unmount());
     await act(async () => { tree = create(React.createElement(Screen)); });
@@ -184,15 +212,21 @@ async function verify() {
     await mount();
     ok(texts().includes('سطح مشترک شما'), 'the shared-level card is still shown');
     ok(texts().includes('درس‌های انگلیسی سطح A1'), 'the agreed level lists its own lessons');
-    ok(button('توافق سطح مکالمه'), 'level negotiation is reachable on request');
     ok(button('ترک اتاق'), 'leaving is always available');
     ok(button('دعوت به اتاق'), 'inviting is always available');
+    // The room opens on the lesson tab of the sheet, not on a stack of cards.
+    ok(button('تب درس‌ها'), 'the room sheet is open on the lesson tab');
     const a1Lessons = roomApi.lessonsOfLevel(1, 'en');
     ok(button(`شروع مکالمه با درس ${a1Lessons[0].title}`), 'every lesson of the level can be started');
     ok(!/سطح B1|سطح B2|سطح C1/.test(texts()), 'no level above A2 is offered as guided practice');
+    await openTab('اتاق');
+    ok(button('توافق سطح مکالمه'), 'level negotiation is reachable on request');
+    await closeSheet();
 
     // ---- 2. negotiation on request ----------------------------------------
+    await openTab('اتاق');
     await press('توافق سطح مکالمه');
+    ok(button('تب سطح'), 'asking for a level moves the sheet to the negotiation tab');
     ok(texts().includes('با چه سطحی گفت‌وگو کنیم؟'), 'the negotiation card opens');
     const chips = ['Pre-A1', 'A1', 'A2'].map(level => button(`سطح ${level}`));
     ok(chips.every(Boolean), 'exactly Pre-A1, A1 and A2 can be proposed');
@@ -234,9 +268,15 @@ async function verify() {
     event('u1', { kind: 'accept', id: 'p-a1', by: 'u1' });
     event('u1', { kind: 'lesson', by: 'u1', lessonId: lesson.id, lessonIndex: 0 });
     await mount();
-    ok(texts().includes('مأموریت این نوبت'), 'the mission card is intact');
+    ok(texts().includes('درس ۱/'), 'the rail carries the lesson cursor');
+    await press('نمایش کامل مأموریت');
+    ok(texts().includes('مأموریت این نوبت'), 'the mission card is intact inside the ribbon');
+    await press('کوچک‌کردن کادر مأموریت');
+    ok(!texts().includes('مأموریت این نوبت'), 'the ribbon collapses again without touching the transcript');
+    await openTab('اتاق');
     ok(texts().includes('درس ۱ از'), 'the lesson counter is shown');
     ok(texts().includes('رفتن خودکار روشن'), 'auto-advance is on by default');
+    await closeSheet();
     const input = tree.root.findAllByType('TextInput').find(node => node.props.accessibilityLabel === 'پاسخ این نوبت');
     ok(input, 'the typed composer is present');
     const model = lesson.sentences[0].targetText;
@@ -252,14 +292,26 @@ async function verify() {
     event('u1', { kind: 'accept', id: 'p-err', by: 'u1' });
     event('u1', { kind: 'lesson', by: 'u1', lessonId: lesson.id, lessonIndex: 0 });
     seed('u1', 'I am agree with you.', 'text');
+    seed('u2', 'I agree with you too.', 'text');
+    // The second mission opens with the partner, so one more of her lines puts
+    // the turn back on my side — that is when a resend is allowed.
+    seed('u2', 'I am from Canada.', 'text');
     await mount();
     const marked = tree.root.findAllByType('Text').filter(node => {
       const style = Array.isArray(node.props.style) ? node.props.style.flat() : [node.props.style];
       return style.some(entry => entry && entry.color === '#B91C1C');
     });
     ok(marked.length > 0, 'the learner sees their own wrong words in red');
-    ok(texts().includes('بررسی پاسخ شما'), 'the correction card is shown');
+    ok(texts().includes('بررسی محلی · بازخورد'), 'each of my answers carries its local score');
+    await press('بازکردن بازخورد این پاسخ');
+    ok(texts().includes('بررسی پاسخ شما'), 'the feedback drawer shows the correction card');
+    ok(texts().includes('اصلاح و ارسال دوباره'), 'the drawer can resend the corrected sentence');
     ok(/٪/.test(texts()), 'a score is shown');
+    const fixInput = tree.root.findAllByType('TextInput').find(node => node.props.accessibilityLabel === 'پاسخ اصلاح‌شده');
+    ok(fixInput && /I agree with you\./.test(fixInput.props.value), 'only the definite error is rewritten');
+    await press('ارسال پاسخ اصلاح‌شده');
+    ok(globalThis.__roomSent.some(message => message.type === 'text' && message.body === 'I agree with you.'), 'the corrected answer is sent as a new message');
+    eq(button('بستن بازخورد'), undefined, 'sending the fix closes the drawer by itself');
 
     // ---- 4. free conversation with a B1 partner ---------------------------
     defaults({ __roomPartnerLevel: 'en:0,1,2,3' });
@@ -274,7 +326,9 @@ async function verify() {
     await press('ثبت پاسخ');
     ok(globalThis.__roomSent.some(message => message.type === 'text'), 'a free answer is sent without a mission gate');
     await mount();
+    await press('بازکردن بازخورد این پاسخ');
     ok(texts().includes('امتیاز این پاسخ آزاد'), 'the free answer is scored');
+    await press('بستن بازخورد');
 
     // ---- 5. exactly three content kinds -----------------------------------
     ok(button('نوشتاری') && button('گفتاری → متن') && button('پیام صوتی'), 'the three content kinds are offered');
@@ -302,8 +356,10 @@ async function verify() {
       { id: 'u4', displayName: 'کاوه', avatarEmoji: '🌊', englishLevel: 'en:0,1', lastSeen: null },
     ];
     await mount();
+    ok(texts().includes('نوبت: شما'), 'the rail names the first speaker');
+    eq(tree.root.findAllByType('Circle').length >= 8, true, 'every seat is drawn with its own turn ring');
+    await openTab('اتاق');
     ok(texts().includes('این اتاق ۴ نفر جا دارد'), 'the room is four-seat');
-    ok(texts().includes('نوبت: شما'), 'the first seat opens');
     ok(texts().includes('بعد: سارا'), 'the next speaker is announced');
     ok(button('رد کردن این نوبت'), 'a seat can be skipped');
     await press('رد کردن این نوبت');
@@ -311,6 +367,7 @@ async function verify() {
     await mount();
     ok(texts().includes('نوبت: سارا'), 'the rotation moved to the next seat');
     ok(texts().includes('این نوبت را رد کرد'), 'the skipped seat is visible in the transcript');
+    await closeSheet();
 
     await press('دعوت به اتاق');
     eq(globalThis.__roomInvites, 1, 'inviting mints a room code');
@@ -344,7 +401,10 @@ async function verify() {
     ok(advanced.length >= 1, 'the room moves to the next lesson by itself');
     eq(roomApi.decodeRoomEvent(advanced.at(-1).body).lessonId, a1Lessons[1].id, 'the next lesson is the next one in course order');
     await mount();
-    ok(texts().includes('درس ۲ از'), 'both clients see the new lesson counter');
+    ok(texts().includes('درس ۲/'), 'both clients see the new lesson cursor in the rail');
+    await openTab('اتاق');
+    ok(texts().includes('درس ۲ از'), 'the lesson bar agrees with the rail');
+    await closeSheet();
 
     // ---- 8. the room report scores every member ---------------------------
     await press('پایان مکالمه');
@@ -386,9 +446,103 @@ async function verify() {
     ok(!/ثانیهٔ دیگر/.test(texts()), 'no countdown for a lesson finished an hour ago');
     await act(async () => { await new Promise(resolve => setTimeout(resolve, 300)); });
     eq(globalThis.__roomSent.filter(message => message.body.includes('"kind":"lesson"')).length, 0, 'reopening an old room never skips a lesson silently');
+    await openTab('اتاق');
     ok(button('درس بعدی'), 'the next lesson stays available by hand');
+    await closeSheet();
 
-    console.log(`PASS conversation room screen: ${checks} checks — shared-level entry, on-request negotiation (accept/decline/counter), A2 ceiling, free mode with a B1 partner, red-word local corrections with scores, three content kinds, four-seat rotation with skip/invite/leave, automatic lesson advance, the per-member room report and the no-silent-skip grace window.`);
+    // ---- 10. the live check never blocks a send ---------------------------
+    defaults();
+    event('u1', { kind: 'propose', id: 'p-live', by: 'u1', language: 'en', mode: 'guided', levelId: 1 });
+    event('u2', { kind: 'accept', id: 'p-live', by: 'u2' });
+    event('u1', { kind: 'lesson', by: 'u1', lessonId: lesson.id, lessonIndex: 0 });
+    await mount();
+    const liveInput = tree.root.findAllByType('TextInput').find(node => node.props.accessibilityLabel === 'پاسخ این نوبت');
+    await act(async () => { liveInput.props.onChangeText('I am agree'); });
+    ok(!texts().includes('واژهٔ مشکوک'), 'the live check is debounced, not per keystroke');
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 320)); });
+    ok(texts().includes('واژهٔ مشکوک'), 'the live bar names the suspicious words while typing');
+    ok(/واژه/.test(texts()), 'the live bar shows how far the answer is from the minimum');
+    const sendWhileRed = button('ثبت پاسخ');
+    ok(sendWhileRed && !sendWhileRed.props.accessibilityState?.disabled, 'a red draft is still sendable — the check never blocks');
+
+    // ---- 11. the unfinished answer survives leaving the room --------------
+    defaults();
+    event('u1', { kind: 'propose', id: 'p-draft', by: 'u1', language: 'en', mode: 'guided', levelId: 1 });
+    event('u2', { kind: 'accept', id: 'p-draft', by: 'u2' });
+    event('u1', { kind: 'lesson', by: 'u1', lessonId: lesson.id, lessonIndex: 0 });
+    globalThis.__roomDraftStore = {};
+    await mount();
+    const draftInput = tree.root.findAllByType('TextInput').find(node => node.props.accessibilityLabel === 'پاسخ این نوبت');
+    await act(async () => { draftInput.props.onChangeText('I am from Iran and I'); });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 480)); });
+    ok(Object.keys(globalThis.__roomDraftStore).length === 1, 'the draft is written to device storage');
+    ok(Object.keys(globalThis.__roomDraftStore)[0].includes(lesson.id), 'the draft is keyed by conversation and lesson');
+    await mount();
+    const restored = tree.root.findAllByType('TextInput').find(node => node.props.accessibilityLabel === 'پاسخ این نوبت');
+    eq(restored.props.value, 'I am from Iran and I', 'reopening the room restores the unfinished answer');
+    ok(texts().includes('پیش‌نویس قبلی‌ات بازیابی شد'), 'the learner is told the draft came back');
+
+    // ---- 12. a dropped send is queued and retried, never lost -------------
+    defaults();
+    event('u1', { kind: 'propose', id: 'p-queue', by: 'u1', language: 'en', mode: 'guided', levelId: 1 });
+    event('u2', { kind: 'accept', id: 'p-queue', by: 'u2' });
+    event('u1', { kind: 'lesson', by: 'u1', lessonId: lesson.id, lessonIndex: 0 });
+    globalThis.__roomDraftStore = {};
+    globalThis.__roomOffline = true;
+    await mount();
+    const offlineInput = tree.root.findAllByType('TextInput').find(node => node.props.accessibilityLabel === 'پاسخ این نوبت');
+    await act(async () => { offlineInput.props.onChangeText(model); });
+    await press('ثبت پاسخ');
+    ok(texts().includes('در صف ارسال') || texts().includes('ارسال نشد'), 'a failed send stays visible as a queued bubble');
+    ok(texts().includes(model), 'the queued answer keeps its text on screen');
+    eq(offlineInput.props.value ?? '', '', 'the composer is freed even though the send failed');
+    globalThis.__roomOffline = false;
+    await press('تلاش دوبارهٔ ارسال');
+    ok(globalThis.__roomSent.some(message => message.type === 'text' && message.body === model), 'the queued answer reaches the room on retry');
+    ok(!texts().includes('در صف ارسال'), 'a delivered answer leaves the queue');
+
+    // ---- 13. the mistake ledger groups the session by rule ----------------
+    defaults();
+    event('u1', { kind: 'propose', id: 'p-ledger', by: 'u1', language: 'en', mode: 'guided', levelId: 1 });
+    event('u2', { kind: 'accept', id: 'p-ledger', by: 'u2' });
+    event('u1', { kind: 'lesson', by: 'u1', lessonId: lesson.id, lessonIndex: 0 });
+    seed('u1', 'I am agree with you.', 'text');
+    seed('u2', 'I agree with you too.', 'text');
+    seed('u2', 'I am from Canada.', 'text');
+    seed('u1', 'I am agree with her.', 'text');
+    await mount();
+    ok(texts().includes('۲ خطا'), 'the rail carries a mistake badge');
+    await openTab('گزارش');
+    await press('گزارش دفتر خطا');
+    ok(texts().includes('دفتر خطای این نشست'), 'the mistake ledger opens');
+    ok(texts().includes('فعل اضافه'), 'the ledger names the rule, not just the word');
+    ok(texts().includes('۲×'), 'the same rule is counted once with its repetitions');
+    ok(texts().includes('تمرین پیشنهادی'), 'the ledger ends in one concrete practice');
+    ok(texts().includes('هیچ متنی به سرویس هوش مصنوعی فرستاده نمی‌شود'), 'the ledger is honest about staying on the device');
+    await press('گزارش کل اتاق');
+    ok(texts().includes('گزارش اتاق مکالمه'), 'one report holds the room tab');
+    ok(texts().includes('امتیاز هر نفر'), 'the per-member scores are unchanged');
+    await closeSheet();
+
+    // ---- 14. a long transcript is windowed --------------------------------
+    defaults({ __roomPartnerLevel: 'en:0,1,2,3' });
+    globalThis.__roomCompletedEn = roomApi.lessonsOfLevel(0, 'en').map(item => item.id);
+    for (let index = 0; index < 120; index += 1) seed(index % 2 === 0 ? 'u1' : 'u2', `I drink tea number ${index}.`, 'text');
+    await mount();
+    // Every bubble stamps its own time, so counting stamps counts bubbles even
+    // when my own answers are split into coloured word tokens.
+    const bubbleCount = () => tree.root.findAllByType('Text')
+      .filter(node => /^[۰-۹]{2}:[۰-۹]{2}$/.test(node.children.filter(child => typeof child === 'string').join(''))).length;
+    eq(bubbleCount(), 40, 'only one page of a 120-message room is mounted');
+    ok(texts().includes('I drink tea number 119.'), 'the newest message is always on screen');
+    ok(!texts().includes('I drink tea number 1.'), 'the oldest messages are not mounted yet');
+    ok(button('نمایش پیام‌های قدیمی‌تر'), 'older messages are one tap away');
+    await press('نمایش پیام‌های قدیمی‌تر');
+    eq(bubbleCount(), 80, 'the window grows one page at a time');
+    ok(texts().includes('I drink tea number 41.'), 'the older page really arrived');
+    ok(!texts().includes('I drink tea number 1.'), 'the rest of the history stays unmounted');
+
+    console.log(`PASS conversation room screen: ${checks} checks — shared-level entry, on-request negotiation (accept/decline/counter), A2 ceiling, free mode with a B1 partner, red-word local corrections with scores, three content kinds, four-seat rotation with skip/invite/leave, automatic lesson advance, the per-member room report, the no-silent-skip grace window, and the rail/ribbon/stage/dock redesign: debounced live check that never blocks a send, restored drafts, an offline send queue, the rule-grouped mistake ledger, one unified report and a windowed transcript.`);
   } catch (error) {
     if (tree) await act(async () => tree.unmount());
     console.error(error);

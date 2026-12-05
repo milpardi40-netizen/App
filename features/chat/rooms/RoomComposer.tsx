@@ -41,6 +41,10 @@ export default function RoomComposer({
   onEnd,
   error,
   extraAction,
+  liveCheck,
+  onOpenFeedback,
+  feedbackLabel,
+  draftRestored,
 }: {
   mode: RoomContentKind;
   onModeChange: (mode: RoomContentKind) => void;
@@ -60,6 +64,11 @@ export default function RoomComposer({
   onEnd: () => void;
   error: string | null;
   extraAction?: React.ReactNode;
+  /** Non-blocking, debounced local check of the draft. */
+  liveCheck?: { words: number; minWords: number; errors: number; warnings: number; shortBy: number } | null;
+  onOpenFeedback?: () => void;
+  feedbackLabel?: string | null;
+  draftRestored?: boolean;
 }) {
   const [recording, setRecording] = useState(false);
   const [sendingVoice, setSendingVoice] = useState(false);
@@ -154,7 +163,27 @@ export default function RoomComposer({
       </View>
 
       <Text style={styles.hint}>{ROOM_CONTENT_HINT[mode]}</Text>
+      {draftRestored ? <Text style={styles.restored}>پیش‌نویس قبلی‌ات بازیابی شد.</Text> : null}
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
+      {mode === 'text' && liveCheck && liveCheck.words > 0 ? (
+        <View style={styles.liveBar}>
+          <View style={[styles.liveDot, liveCheck.errors ? styles.liveDotError : liveCheck.shortBy ? styles.liveDotWarn : styles.liveDotOk]} />
+          <Text style={styles.liveText} numberOfLines={1}>
+            {liveCheck.errors ? `${fa(liveCheck.errors)} واژهٔ مشکوک` : 'بدون خطای قطعی'}
+            {' · '}{fa(liveCheck.words)}/{fa(liveCheck.minWords)} واژه
+            {liveCheck.warnings ? ` · ${fa(liveCheck.warnings)} نکته` : ''}
+          </Text>
+          {onOpenFeedback ? (
+            <Pressable accessibilityRole="button" accessibilityLabel="بازکردن بازخورد پاسخ" style={styles.liveButton} onPress={onOpenFeedback}>
+              <Text style={styles.liveButtonText}>{feedbackLabel ?? 'بازخورد'}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : mode !== 'text' && onOpenFeedback ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="بازکردن بازخورد پاسخ" style={styles.liveButton} onPress={onOpenFeedback}>
+          <Text style={styles.liveButtonText}>{feedbackLabel ?? 'بازخورد آخرین پاسخ'}</Text>
+        </Pressable>
+      ) : null}
 
       {waitingLabel ? (
         <View style={styles.waiting}>
@@ -235,6 +264,15 @@ const styles = StyleSheet.create({
   endButton: { paddingHorizontal: 9, paddingVertical: 5, borderRadius: Radius.full, backgroundColor: '#FEF2F2', borderWidth: 1, borderColor: '#FECACA' },
   endText: { fontFamily: Typography.fontFamily, fontSize: 9.5, color: Colors.error[700] },
   hint: { fontFamily: Typography.fontFamily, fontSize: 9.5, lineHeight: 15, color: '#A8B2C4', textAlign: 'right' },
+  restored: { fontFamily: Typography.fontFamily, fontSize: 9.5, color: Colors.primary[600], textAlign: 'right' },
+  liveBar: { flexDirection: 'row-reverse', alignItems: 'center', gap: 5, backgroundColor: '#F8FAFF', borderRadius: Radius.full, borderWidth: 1, borderColor: '#E3E7F3', paddingHorizontal: 8, paddingVertical: 3 },
+  liveDot: { width: 6, height: 6, borderRadius: 3 },
+  liveDotOk: { backgroundColor: Colors.accent[500] },
+  liveDotWarn: { backgroundColor: Colors.warning[500] },
+  liveDotError: { backgroundColor: '#DC2626' },
+  liveText: { flex: 1, fontFamily: Typography.fontFamily, fontSize: 9.5, color: '#475569', textAlign: 'right' },
+  liveButton: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: Radius.full, backgroundColor: '#F5F4FF', borderWidth: 1, borderColor: Colors.primary[200], alignSelf: 'flex-start' },
+  liveButtonText: { fontFamily: Typography.fontFamily, fontSize: 9.5, color: Colors.primary[600] },
   error: { fontFamily: Typography.fontFamily, fontSize: 10.5, lineHeight: 17, color: Colors.error[700], textAlign: 'right', backgroundColor: '#FEF2F2', borderRadius: Radius.sm, padding: 6 },
   input: { fontFamily: Typography.fontFamily, fontSize: 13, color: '#111827', backgroundColor: '#F8FAFF', borderWidth: 1, borderColor: '#E3E7F3', borderRadius: Radius.md, paddingHorizontal: 10, paddingVertical: 8, minHeight: 52, maxHeight: 120 },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },

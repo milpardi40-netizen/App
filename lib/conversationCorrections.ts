@@ -28,6 +28,12 @@ export interface CorrectionToken {
   suggestion?: string;
   reasonFa?: string;
   ruleId?: string;
+  /**
+   * This word disappears when the definite fixes are applied: it is either the
+   * tail of a replaced phrase («am agree» → «agree») or a repeated word. The
+   * renderer still shows it in red — only «اصلاح و ارسال دوباره» removes it.
+   */
+  drop?: boolean;
 }
 
 export interface CorrectionIssue {
@@ -335,6 +341,7 @@ export function checkAnswer(text: string, context: CorrectionContext): Correctio
             reasonFa: rule.detailFa,
             ruleId: rule.id,
             ...(offset === 0 && rule.replacement ? { suggestion: rule.replacement } : {}),
+            ...(offset > 0 && rule.replacement ? { drop: true } : {}),
           };
           marks.set(position, mark);
         }
@@ -399,7 +406,7 @@ export function checkAnswer(text: string, context: CorrectionContext): Correctio
   for (let position = 1; position < normalized.length; position += 1) {
     if (normalized[position] !== normalized[position - 1] || normalized[position].length < 2) continue;
     if (marks.has(position)) continue;
-    marks.set(position, { ...wordTokens[position], state: 'error', reasonFa: 'واژهٔ تکراری.', ruleId: 'repeat' });
+    marks.set(position, { ...wordTokens[position], state: 'error', drop: true, reasonFa: 'واژهٔ تکراری.', ruleId: 'repeat' });
     pushIssue({ ruleId: 'repeat', titleFa: 'تکرار واژه', detailFa: `«${wordTokens[position].text}» دو بار پشت سر هم آمده است.`, severity: 'error', word: wordTokens[position].text });
   }
   const trimmed = raw.trim();
@@ -418,6 +425,7 @@ export function checkAnswer(text: string, context: CorrectionContext): Correctio
     if (mark.suggestion) token.suggestion = mark.suggestion;
     if (mark.reasonFa) token.reasonFa = mark.reasonFa;
     if (mark.ruleId) token.ruleId = mark.ruleId;
+    if (mark.drop) token.drop = true;
   });
 
   const errorCount = issues.filter(issue => issue.severity === 'error').length;
@@ -431,6 +439,39 @@ export function checkAnswer(text: string, context: CorrectionContext): Correctio
 
 /** Plain text of a checked sentence (used by tests and the transcript preview). */
 export const correctionText = (result: CorrectionResult): string => result.tokens.map(token => token.text).join('');
+
+/**
+ * The sentence with only the *definite* fixes applied.
+ *
+ * Amber tokens are never rewritten: the engine is not sure about them, so the
+ * learner keeps their own word. Separators are preserved so the result reads
+ * like the original sentence, not like a token dump.
+ */
+export function applySuggestions(result: CorrectionResult): string {
+  const out: string[] = [];
+  let pendingSeparator = '';
+  for (const token of result.tokens) {
+    if (token.separator) {
+      pendingSeparator += token.text;
+      continue;
+    }
+    // A removed word takes the space in front of it with it.
+    if (token.drop) {
+      pendingSeparator = '';
+      continue;
+    }
+    out.push(pendingSeparator);
+    pendingSeparator = '';
+    out.push(token.state === 'error' && token.suggestion ? token.suggestion : token.text);
+  }
+  out.push(pendingSeparator);
+  return out.join('');
+}
+
+/** True when applying the fixes would actually change the sentence. */
+export const hasApplicableFix = (result: CorrectionResult): boolean =>
+  applySuggestions(result) !== correctionText(result);
+
 
 // ---------------------------------------------------------------------------
 // Free-mode conversation score

@@ -5,15 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, AppState, BackHandler, Platform, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { BarChart3, Mic2, UserRound } from 'lucide-react-native';
+import { BarChart3, ChevronUp, ListChecks, RefreshCw, Trash2, UserRound } from 'lucide-react-native';
 import {
   createRoomInvite,
   currentChatUserId,
   getPartnerEnglishLevel,
-  isConversationClosedError,
   listMessages,
-  sendTextMessage,
-  sendVoiceMessage,
   subscribeToMessages,
   syncMyEnglishLevel,
   unsubscribeFromMessages,
@@ -59,18 +56,26 @@ import {
   type RoomContentKind, type RoomMode,
 } from '@/lib/conversationRoom';
 import { sendRoomEvent } from '@/lib/conversationRoomService';
-import { scoreFreeTurn, type CorrectionIssue, type FreeTurnScore } from '@/lib/conversationCorrections';
+import { scoreFreeTurn, type FreeTurnScore } from '@/lib/conversationCorrections';
 import { ChatVoiceBubble } from '../ui/ChatAttachments';
 import RoomAgreementCard from '../rooms/RoomAgreementCard';
+import RoomRail from '../rooms/RoomRail';
+import RoomSheet, { type RoomSheetTab } from '../rooms/RoomSheet';
+import MissionRibbon from '../rooms/MissionRibbon';
+import FeedbackDrawer from '../rooms/FeedbackDrawer';
+import RoomReportTabs, { type ReportTab } from '../rooms/RoomReportTabs';
+import { useLiveCheck } from '../rooms/useLiveCheck';
+import { useRoomDraft } from '../rooms/useRoomDraft';
+import { useRoomOutbox } from '../rooms/useRoomOutbox';
+import { buildMistakeLedger, ledgerBadgeFa } from '@/lib/mistakeLedger';
+import { growWindow, transcriptWindow } from '@/lib/transcriptWindow';
+import { OUTBOX_STATUS_FA } from '@/lib/roomOutbox';
 import RoomSeatsBar from '../rooms/RoomSeatsBar';
 import RoomLessonBar from '../rooms/RoomLessonBar';
 import RoomComposer from '../rooms/RoomComposer';
-import RoomReportCard from '../rooms/RoomReportCard';
-import TurnReportCard from '../rooms/TurnReportCard';
 import SharedLevelCard from '../rooms/SharedLevelCard';
 import RoomLessonList from '../rooms/RoomLessonList';
-import LessonStage from '../rooms/LessonStage';
-import { CorrectionCard, CorrectedText } from '../rooms/CorrectedAnswer';
+import { CorrectedText } from '../rooms/CorrectedAnswer';
 import { useConversationRoom } from '../rooms/useConversationRoom';
 import SupportConversation from './SupportConversation';
 
@@ -158,17 +163,11 @@ function TurnConversationScreen({
   const scrollRef = useRef<ScrollView>(null);
   const [messages, setMessages] = useState<DirectMessage[]>([]);
   const [myId, setMyId] = useState<string | null>(null);
-  const [input, setInput] = useState('');
   const [loading, setLoading] = useState(true);
-  const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [contentKind, setContentKind] = useState<RoomContentKind>('text');
   const [ended, setEnded] = useState(false);
-  const [showReport, setShowReport] = useState(false);
-  const [showRoomReport, setShowRoomReport] = useState(false);
   const [keyboardInset, setKeyboardInset] = useState(0);
-  const [keyboardOpen, setKeyboardOpen] = useState(false);
-  const [missionExpandedOverride, setMissionExpandedOverride] = useState<boolean | null>(null);
   const [now, setNow] = useState(Date.now());
   const [scaffoldOpen, setScaffoldOpen] = useState(false);
   const [partnerWaitNudge, setPartnerWaitNudge] = useState(false);
@@ -176,7 +175,6 @@ function TurnConversationScreen({
   const [inviteCode, setInviteCode] = useState<string | null>(null);
   const spokenIdsRef = useRef<Set<string>>(new Set());
   const [spokenVersion, setSpokenVersion] = useState(0);
-  const hasLessonContext = Boolean(lessonId);
   const requestedLanguage = toConversationLanguage(language);
   const singleLanguage: SharedLanguage = RUSSIAN_ONLY_BUILD
     ? 'ru'
@@ -187,8 +185,19 @@ function TurnConversationScreen({
         : 'ru';
   const [myCompletedByLang, setMyCompletedByLang] = useState<Record<SharedLanguage, CourseLevelId[]> | null>(null);
   const [partnerRawLevel, setPartnerRawLevel] = useState<string | null | undefined>(partnerLevel);
-  const [pickingLesson, setPickingLesson] = useState(false);
   const [negotiating, setNegotiating] = useState(false);
+  // Three-layer structure: the rail opens the sheet, the ribbon opens the
+  // mission, the dock opens the feedback drawer. The stage stays untouched.
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetTab, setSheetTab] = useState<RoomSheetTab>('room');
+  const [reportTab, setReportTab] = useState<ReportTab>('room');
+  const [ribbonOpen, setRibbonOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackMessageId, setFeedbackMessageId] = useState<string | null>(null);
+  const [transcriptPages, setTranscriptPages] = useState(1);
+  const autoOpenedRef = useRef<string | null>(null);
+  const lastQueuedRef = useRef<{ body: string; at: number } | null>(null);
+  const keepScrollRef = useRef(false);
   const [choosingLesson, setChoosingLesson] = useState(false);
 
   useEffect(() => {
@@ -329,10 +338,11 @@ function TurnConversationScreen({
   // A new lesson (or a new agreement) starts a fresh practice.
   useEffect(() => {
     setEnded(false);
-    setShowReport(false);
-    setInput('');
     setError(null);
     setScaffoldOpen(false);
+    setTranscriptPages(1);
+    setRibbonOpen(false);
+    setFeedbackOpen(false);
     setPartnerWaitNudge(false);
     spokenIdsRef.current = new Set();
     setSpokenVersion(version => version + 1);
@@ -376,7 +386,8 @@ function TurnConversationScreen({
     } : null);
   }, [guidedMode, roomLessons, lessonIndex, chosenLesson, guidedFinished, lastAnswerAt]);
 
-  const myTurn = ended
+  const readyToTalk = freeMode || Boolean(chosenLesson);
+  const myTurn = ended || !readyToTalk
     ? false
     : conference
       ? Boolean(rotation?.myTurn)
@@ -477,22 +488,16 @@ function TurnConversationScreen({
     const showSub = KeyboardEvents.addListener('keyboardDidShow', event => {
       const lift = Math.max(0, Math.round(event.height - (Platform.OS === 'ios' ? insets.bottom : 0)));
       setKeyboardInset(lift);
-      setKeyboardOpen(true);
-      setMissionExpandedOverride(null);
       setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 60);
     });
     const hideSub = KeyboardEvents.addListener('keyboardDidHide', () => {
       setKeyboardInset(0);
-      setKeyboardOpen(false);
-      setMissionExpandedOverride(null);
     });
     return () => {
       showSub.remove();
       hideSub.remove();
     };
   }, [insets.bottom]);
-
-  const missionExpanded = missionExpandedOverride ?? !keyboardOpen;
 
   useEffect(() => { setError(null); setScaffoldOpen(false); }, [state.missionIndex, state.slot]);
 
@@ -513,10 +518,16 @@ function TurnConversationScreen({
   // ---- sending ------------------------------------------------------------
   const sendAnswer = async (raw: string, channel: AnswerChannel = 'text') => {
     const clean = raw.trim();
-    if (!clean || sending || !myTurn || ended) return;
+    if (!clean || !myTurn || ended) return;
+    // A double tap must not queue the same sentence twice. The composer itself
+    // is never disabled, so the learner can keep typing while a send is in
+    // flight, and a *different* sentence always goes through immediately.
+    const previous = lastQueuedRef.current;
+    if (previous && previous.body === clean && Date.now() - previous.at < 1500) return;
+    lastQueuedRef.current = { body: clean, at: Date.now() };
     if (!hasTargetLanguageText(clean, effectiveLanguage)) {
       setError(`برای تمرین، پاسخ را به ${LANGUAGE_LABELS_FA[effectiveLanguage]} بنویس.`);
-      setInput(clean);
+      draft.update(clean);
       setContentKind('text');
       return;
     }
@@ -527,43 +538,23 @@ function TurnConversationScreen({
       const gateReason = missionGateReason(clean, state.currentPrompt);
       if (gateReason) {
         setError(gateReason);
-        setInput(clean);
+        draft.update(clean);
         setContentKind('text');
         setScaffoldOpen(true);
-        setMissionExpandedOverride(true);
+        setRibbonOpen(true);
         return;
       }
     }
-    setSending(true);
     setError(null);
-    try {
-      const sent = await sendTextMessage(conversationId, clean);
-      if (channel === 'voice') {
-        spokenIdsRef.current.add(sent.id);
-        setSpokenVersion(version => version + 1);
-      }
-      addMessage(sent);
-      setInput('');
-      setScaffoldOpen(false);
-    } catch (cause) {
-      setInput(clean);
-      setError(isConversationClosedError(cause) ? 'این گفت‌وگو دیگر فعال نیست.' : cause instanceof Error ? cause.message : 'پاسخ ثبت نشد.');
-    } finally {
-      setSending(false);
-    }
+    outbox.queue({ kind: 'text', body: clean, scope: draftScope, spoken: channel === 'voice' });
+    draft.clear();
+    setScaffoldOpen(false);
   };
 
   const sendVoiceNote = async (uri: string, seconds: number) => {
-    if (sending || ended) return;
-    setSending(true);
+    if (ended) return;
     setError(null);
-    try {
-      addMessage(await sendVoiceMessage(conversationId, uri, seconds));
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'پیام صوتی ارسال نشد.');
-    } finally {
-      setSending(false);
-    }
+    outbox.queue({ kind: 'voice', body: String(seconds), scope: draftScope, mediaUri: uri, seconds });
   };
 
   const openSoloRoom = () => {
@@ -579,7 +570,7 @@ function TurnConversationScreen({
     setChoosingLesson(true);
     setError(null);
     const done = await room.chooseLesson(id, index);
-    if (done) setPickingLesson(false);
+    if (done) setSheetOpen(false);
     setChoosingLesson(false);
   };
 
@@ -591,7 +582,7 @@ function TurnConversationScreen({
 
   const confirmEnd = () => {
     if (ended) {
-      setShowRoomReport(true);
+      openReport('room');
       return;
     }
     Alert.alert(
@@ -601,7 +592,7 @@ function TurnConversationScreen({
         { text: 'ادامهٔ تمرین', style: 'cancel' },
         { text: 'پایان و گزارش', style: 'default', onPress: () => {
           setEnded(true);
-          setShowRoomReport(true);
+          openReport('room');
           void sendRoomEvent(conversationId, { kind: 'end', by: myId ?? '' }).then(addMessage).catch(() => undefined);
         } },
       ],
@@ -690,31 +681,213 @@ function TurnConversationScreen({
     return buildRoomReport(room.room, perMember, lessonIndex + (guidedFinished ? 1 : 0));
   }, [memberIds, roomAnswers, myId, room.corrections, room.room, freeMode, roomProfile.minWordsFloor, spokenMessageIds, lessonIndex, guidedFinished]);
 
-  const myIssues = useMemo<CorrectionIssue[]>(() => {
-    const seen = new Set<string>();
-    const issues: CorrectionIssue[] = [];
-    for (const message of roomAnswers) {
-      if (message.senderId !== myId) continue;
-      const correction = room.corrections.get(message.id);
-      if (!correction) continue;
-      for (const issue of correction.issues) {
-        const key = `${issue.ruleId}:${issue.word ?? ''}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        issues.push(issue);
-      }
+  // ---- draft, outbox, live check, ledger ----------------------------------
+  const draftScope = chosenLessonId ?? (freeMode ? 'free' : 'room');
+  const draft = useRoomDraft(conversationId, draftScope);
+  const outbox = useRoomOutbox(conversationId, (message, entry) => {
+    if (entry.spoken) {
+      spokenIdsRef.current.add(message.id);
+      setSpokenVersion(version => version + 1);
     }
-    return issues;
-  }, [roomAnswers, myId, room.corrections]);
+    addMessage(message);
+  });
+  const liveCheck = useLiveCheck({
+    text: draft.text,
+    language: effectiveLanguage,
+    vocabulary: room.vocabulary,
+    minWords: roomProfile.minWordsFloor,
+    model: guidedMode ? state.currentPrompt?.sample ?? null : null,
+    enabled: contentKind === 'text' && myTurn,
+  });
 
-  // ---- render -------------------------------------------------------------
-  const showAgreement = negotiationOpen;
-  const showLessonList = !showAgreement && guidedMode && (pickingLesson || !chosenLesson);
-  const showChat = !showAgreement && !showLessonList;
+  const ledger = useMemo(() => buildMistakeLedger(
+    roomAnswers
+      .filter(message => message.senderId === myId && room.corrections.has(message.id))
+      .map(message => ({ id: message.id, result: room.corrections.get(message.id)! })),
+  ), [roomAnswers, myId, room.corrections]);
+
+  const openSheet = (tab: RoomSheetTab) => { setSheetTab(tab); setSheetOpen(true); };
+  const closeSheet = () => { setSheetOpen(false); setNegotiating(false); };
+  const openReport = (tab: ReportTab) => { setReportTab(tab); openSheet('report'); };
+  const openFeedback = (messageId?: string) => {
+    setFeedbackMessageId(messageId ?? latestMyAnswer?.id ?? null);
+    setFeedbackOpen(true);
+  };
+
+  // A pending proposal or an unchosen lesson opens the matching tab once, so
+  // the shipped entry flow is preserved without stacking cards on the stage.
+  const entrySignature = `${room.incoming?.id ?? ''}|${room.outgoing?.id ?? ''}|${guidedMode && !chosenLesson ? 'pick' : ''}`;
+  useEffect(() => {
+    if (loading || !levelsReady) return;
+    if (autoOpenedRef.current === entrySignature) return;
+    autoOpenedRef.current = entrySignature;
+    if (room.incoming || room.outgoing || negotiating) { setSheetTab('level'); setSheetOpen(true); return; }
+    if (guidedMode && !chosenLesson) { setSheetTab('lessons'); setSheetOpen(true); }
+  }, [entrySignature, loading, levelsReady, room.incoming, room.outgoing, negotiating, guidedMode, chosenLesson]);
+
+  const feedbackCorrection = feedbackMessageId ? room.corrections.get(feedbackMessageId) ?? null : latestCorrection;
+  const feedbackAnswer = feedbackMessageId
+    ? roomAnswers.find(message => message.id === feedbackMessageId) ?? null
+    : latestMyAnswer;
+  const feedbackFreeScore = useMemo<FreeTurnScore | null>(() => {
+    if (!freeMode || !feedbackAnswer || !feedbackCorrection) return null;
+    return scoreFreeTurn(feedbackAnswer.body || '', feedbackCorrection, {
+      partnerText: partnerTextBefore,
+      minWords: roomProfile.minWordsFloor,
+    });
+  }, [freeMode, feedbackAnswer, feedbackCorrection, partnerTextBefore, roomProfile.minWordsFloor]);
+
+  // ---- render: rail · ribbon · stage · dock -------------------------------
   const displayAnswers = guidedMode && !conference ? state.sessionAnswers : roomAnswers;
   const levelFinished = guidedMode && guidedFinished && lessonIndex >= roomLessons.length - 1;
   const speakerId = conference ? rotation?.speakerId ?? null : (myTurn ? myId : partnerId);
   const nextSpeakerId = conference && rotation ? nextSpeaker(rotation) : null;
+  const window = transcriptWindow(displayAnswers.length, transcriptPages);
+  const visibleAnswers = displayAnswers.slice(window.start, window.end);
+  const groupSize = conference ? Math.max(1, memberIds.length) : 2;
+  const missionPrompt = conference
+    ? promptFor(plan, rotation?.missionIndex ?? 0, 0)
+    : state.currentPrompt;
+  const scopeEntries = outbox.entries.filter(entry => entry.scope === draftScope);
+  const railSpeakerName = speakerId === myId ? 'شما' : room.members.find(member => member.id === speakerId)?.name || name || null;
+
+  const sheetPanels = {
+    room: (
+      <>
+        <RoomSeatsBar
+          members={room.members}
+          myId={myId}
+          hostId={room.room.hostId}
+          speakerId={speakerId}
+          speakerLabel={!conference ? (myTurn ? 'شما' : (name || 'هم‌صحبت')) : null}
+          nextSpeakerId={nextSpeakerId}
+          maxMembers={settings?.maxMembers ?? ROOM_MAX_MEMBERS}
+          inviting={inviting}
+          onInvite={() => void inviteToRoom()}
+          onLeave={confirmLeave}
+          onSkip={skipTurn}
+          onNegotiate={() => { setNegotiating(true); setSheetTab('level'); }}
+          partnerFallback={{ name: name || 'هم‌صحبت', levelId: partnerHighest }}
+          canSkip={Boolean(conference && rotation?.myTurn && !ended)}
+        />
+        {inviteCode ? (
+          <Pressable accessibilityRole="button" accessibilityLabel="بستن کد دعوت" style={styles.inviteBanner} onPress={() => setInviteCode(null)}>
+            <Text style={styles.inviteText}>کد دعوت این اتاق: {fa(inviteCode)} — برای هم‌صحبت بفرست (برای بستن، ضربه بزن).</Text>
+          </Pressable>
+        ) : null}
+        {guidedMode ? (
+          <RoomLessonBar
+            lessonIndex={lessonIndex}
+            lessonCount={roomLessons.length}
+            lessonTitle={chosenLesson?.title ?? 'درس این سطح را انتخاب کن'}
+            levelLabel={cefrOfLevel(agreedLevelId)}
+            autoAdvance={settings?.autoAdvance ?? true}
+            countdown={room.countdown}
+            paused={room.advancePaused}
+            levelFinished={levelFinished}
+            busy={choosingLesson || room.busy}
+            onToggleAuto={on => void room.toggleAutoAdvance(on)}
+            onPauseCountdown={room.setAdvancePaused}
+            onPrevious={() => void goLesson(previousLessonIndex(lessonIndex, roomLessons.length))}
+            onNext={() => void goLesson(nextLessonIndex(lessonIndex, roomLessons.length).index)}
+            onOpenList={() => setSheetTab('lessons')}
+            onReport={() => openReport('room')}
+          />
+        ) : null}
+        {scopeEntries.length ? (
+          <View style={styles.queueCard}>
+            <Text style={styles.queueTitle}>{fa(scopeEntries.length)} پیام در صف ارسال</Text>
+            {scopeEntries.map(entry => (
+              <View key={entry.id} style={styles.queueRow}>
+                <Text style={styles.queueBody} numberOfLines={1}>{entry.kind === 'voice' ? 'پیام صوتی' : entry.body}</Text>
+                <Text style={styles.queueStatus}>{OUTBOX_STATUS_FA[entry.status]}</Text>
+                <Pressable accessibilityRole="button" accessibilityLabel="تلاش دوبارهٔ ارسال" style={styles.queueButton} onPress={() => outbox.retry(entry.id)}>
+                  <RefreshCw size={12} color={Colors.primary[600]} />
+                </Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel="حذف پیام در صف" style={styles.queueButton} onPress={() => outbox.discard(entry.id)}>
+                  <Trash2 size={12} color={Colors.error[700]} />
+                </Pressable>
+              </View>
+            ))}
+          </View>
+        ) : null}
+      </>
+    ),
+    level: (
+      <>
+        <RoomAgreementCard
+          language={singleLanguage}
+          languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
+          members={room.members}
+          myId={myId}
+          partnerName={name || 'هم‌صحبت'}
+          myCompleted={myCompleted}
+          partnerCompleted={partnerCompleted}
+          incoming={room.incoming}
+          outgoing={room.outgoing}
+          suggestedMode={suggestedMode(room.levelHints)}
+          busy={room.busy}
+          onPropose={(mode: RoomMode, level: CourseLevelId | null, note?: string) => void room.propose(mode, level, note)}
+          onRespond={(proposal, accept) => void room.respond(proposal, accept)}
+        />
+        {room.error ? <Text accessibilityRole="alert" style={styles.error}>{room.error}</Text> : null}
+        <SharedLevelCard
+          languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
+          language={singleLanguage}
+          sharedLevelId={sharedLevelId}
+          sharedProfile={sharedProfile}
+          levelMatch={levelMatch}
+          showBackToChat={false}
+          onBackToChat={() => setSheetOpen(false)}
+        />
+        <Text style={styles.pickerNote}>
+          {guidedAllowed(room.levelHints)
+            ? 'پس از توافق، همهٔ درس‌های همان سطح برای هر دو باز می‌شود و درس‌ها خودکار جلو می‌روند.'
+            : 'در مکالمهٔ آزاد متن درس نمایش داده نمی‌شود؛ فقط جمله‌های خودتان و بررسی محلی خطاها.'}
+        </Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="بازگشت به مکالمه بدون تغییر سطح" style={styles.backToChatBtn} onPress={() => { setNegotiating(false); setSheetOpen(false); }}>
+          <Text style={styles.backToChatText}>بازگشت به مکالمهٔ فعلی</Text>
+        </Pressable>
+      </>
+    ),
+    lessons: (
+      <>
+        <SharedLevelCard
+          languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
+          language={singleLanguage}
+          sharedLevelId={agreedLevelId}
+          sharedProfile={roomProfile}
+          levelMatch={levelMatch}
+          showBackToChat={Boolean(chosenLesson)}
+          onBackToChat={() => setSheetOpen(false)}
+        />
+        <RoomLessonList
+          languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
+          language={singleLanguage}
+          levelId={agreedLevelId}
+          lessons={roomLessons}
+          profile={roomProfile}
+          chosenLessonId={chosenLessonId}
+          choosing={choosingLesson || room.busy}
+          onPick={(id, index) => void pickLesson(id, index)}
+        />
+        {room.error ? <Text accessibilityRole="alert" style={styles.error}>{room.error}</Text> : null}
+      </>
+    ),
+    report: (
+      <RoomReportTabs
+        roomReport={roomReport}
+        turnReport={lessonPlan ? report : null}
+        plan={lessonPlan ? plan : null}
+        ledger={ledger}
+        initialTab={reportTab}
+        onClose={() => setSheetOpen(false)}
+        onInvite={() => { setSheetOpen(false); void inviteToRoom(); }}
+        onJump={messageId => { setSheetOpen(false); openFeedback(messageId); }}
+        onBack={() => router.replace({ pathname: '/conversations', params: { language: singleLanguage } } as never)}
+      />
+    ),
+  };
 
   return (
     <View style={styles.root}>
@@ -726,398 +899,266 @@ function TurnConversationScreen({
           <View style={styles.statusRow}>
             <View style={[styles.onlineDot, !online && styles.onlineDotOff]} />
             <Text style={styles.statusText}>{statusText}</Text>
-            <Text style={styles.headerLevel}>· {roomLevelLabel(effectiveSettings)} · {guidedMode ? 'درس‌به‌درس' : 'آزاد'}</Text>
           </View>
         </View>
       </View>
 
-      {loading ? (
-        <View style={styles.center}><ActivityIndicator color={Colors.primary[400]} /><Text style={styles.centerText}>در حال بازکردن گفت‌وگو…</Text></View>
-      ) : !levelsReady ? (
-        <View style={styles.center}><ActivityIndicator color={Colors.primary[400]} /><Text style={styles.centerText}>در حال آماده‌سازی درس‌های سطح مشترک…</Text></View>
+      {loading || !levelsReady ? (
+        <View style={styles.center}>
+          <ActivityIndicator color={Colors.primary[400]} />
+          <Text style={styles.centerText}>{loading ? 'در حال بازکردن گفت‌وگو…' : 'در حال آماده‌سازی درس‌های سطح مشترک…'}</Text>
+        </View>
       ) : (
         <>
-          {(
-            <RoomSeatsBar
-              members={room.members}
-              myId={myId}
-              hostId={room.room.hostId}
-              speakerId={showChat ? speakerId : null}
-              speakerLabel={showChat && !conference ? (myTurn ? 'شما' : (name || 'هم‌صحبت')) : null}
-              nextSpeakerId={showChat ? nextSpeakerId : null}
-              maxMembers={settings?.maxMembers ?? ROOM_MAX_MEMBERS}
-              inviting={inviting}
-              onInvite={() => void inviteToRoom()}
-              onLeave={confirmLeave}
-              onSkip={skipTurn}
-              onNegotiate={() => setNegotiating(true)}
-              partnerFallback={{ name: name || 'هم‌صحبت', levelId: partnerHighest }}
-              canSkip={Boolean(conference && rotation?.myTurn && !ended)}
+          <RoomRail
+            members={room.members}
+            myId={myId}
+            hostId={room.room.hostId}
+            speakerId={speakerId}
+            levelLabel={roomLevelLabel(effectiveSettings)}
+            modeLabel={guidedMode ? 'درس‌به‌درس' : 'آزاد'}
+            lessonIndex={lessonIndex}
+            lessonCount={guidedMode ? roomLessons.length : 0}
+            lessonProgress={conference ? rotation?.progress ?? 0 : state.progress}
+            guided={guidedMode}
+            countdown={room.countdown}
+            paused={room.advancePaused}
+            partnerFallback={{ name: name || 'هم‌صحبت', levelId: partnerHighest }}
+            pendingLabel={scopeEntries.length ? String(scopeEntries.length) : null}
+            mistakeBadge={ledger.errors || ledger.warnings ? ledgerBadgeFa(ledger) : null}
+            onOpen={() => openSheet('room')}
+            onInvite={() => void inviteToRoom()}
+            onLeave={confirmLeave}
+            onPauseCountdown={room.setAdvancePaused}
+          />
+
+          {guidedMode && lessonPlan ? (
+            <MissionRibbon
+              plan={plan}
+              planMeta={planMeta}
+              state={state}
+              ended={ended}
+              languageLabelFa={LANGUAGE_LABELS_FA[effectiveLanguage]}
+              expanded={ribbonOpen}
+              scaffoldOpen={scaffoldOpen}
+              missionIndex={conference ? rotation?.missionIndex ?? 0 : state.missionIndex}
+              missionCount={plan.turns.length}
+              promptText={missionPrompt?.text ?? null}
+              onToggle={() => setRibbonOpen(open => !open)}
+              onChangeLesson={() => openSheet('lessons')}
             />
+          ) : guidedMode ? (
+            <Pressable accessibilityRole="button" accessibilityLabel="انتخاب درس این سطح" style={styles.pickRibbon} onPress={() => openSheet('lessons')}>
+              <ListChecks size={13} color={Colors.primary[600]} />
+              <Text style={styles.pickRibbonText}>برای شروع، یکی از درس‌های سطح {cefrOfLevel(agreedLevelId)} را انتخاب کن.</Text>
+              <ChevronUp size={13} color={Colors.primary[600]} />
+            </Pressable>
+          ) : (
+            <View style={styles.freeRibbon}>
+              <Text style={styles.freeRibbonTitle}>مکالمهٔ آزاد · بدون متن درس</Text>
+              {partnerTextBefore ? (
+                <Text style={[styles.freeRibbonEcho, containsRtlScript(partnerTextBefore) ? styles.rtlText : styles.ltrText]} numberOfLines={1}>
+                  {partnerTextBefore}
+                </Text>
+              ) : (
+                <Text style={styles.freeRibbonHint}>هر چه می‌خواهی بگو؛ خطاهایت قرمز و امتیازت زیر پاسخ می‌آید.</Text>
+              )}
+            </View>
           )}
 
-          {inviteCode ? (
-            <Pressable accessibilityRole="button" accessibilityLabel="بستن کد دعوت" style={styles.inviteBanner} onPress={() => setInviteCode(null)}>
-              <Text style={styles.inviteText}>کد دعوت این اتاق: {fa(inviteCode)} — برای هم‌صحبت بفرست (برای بستن، ضربه بزن).</Text>
-            </Pressable>
-          ) : null}
+          <ScrollView
+            ref={scrollRef}
+            style={styles.messages}
+            contentContainerStyle={[styles.messageContent, keyboardInset > 0 && { paddingBottom: keyboardInset + Spacing.sm }]}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+            automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
+            onContentSizeChange={() => {
+              // Revealing older pages must not yank the learner back down.
+              if (keepScrollRef.current) { keepScrollRef.current = false; return; }
+              scrollRef.current?.scrollToEnd({ animated: true });
+            }}
+          >
+            {window.hasOlder ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="نمایش پیام‌های قدیمی‌تر" style={styles.olderButton} onPress={() => { keepScrollRef.current = true; setTranscriptPages(pages => growWindow(pages)); }}>
+                <Text style={styles.olderText}>نمایش {fa(window.hiddenBefore)} پیام قدیمی‌تر</Text>
+              </Pressable>
+            ) : null}
 
-          {showAgreement ? (
-            <ScrollView style={styles.picker} contentContainerStyle={styles.pickerContent} showsVerticalScrollIndicator={false}>
-              {negotiating && !room.incoming && !room.outgoing ? (
-                <Pressable accessibilityRole="button" accessibilityLabel="بازگشت به مکالمه بدون تغییر سطح" style={styles.backToChatBtn} onPress={() => setNegotiating(false)}>
-                  <Text style={styles.backToChatText}>بازگشت به مکالمهٔ فعلی</Text>
-                </Pressable>
-              ) : null}
-              <RoomAgreementCard
-                language={singleLanguage}
-                languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
-                members={room.members}
-                myId={myId}
-                partnerName={name || 'هم‌صحبت'}
-                myCompleted={myCompleted}
-                partnerCompleted={partnerCompleted}
-                incoming={room.incoming}
-                outgoing={room.outgoing}
-                suggestedMode={suggestedMode(room.levelHints)}
-                busy={room.busy}
-                onPropose={(mode: RoomMode, level: CourseLevelId | null, note?: string) => void room.propose(mode, level, note)}
-                onRespond={(proposal, accept) => void room.respond(proposal, accept)}
-              />
-              {room.error ? <Text accessibilityRole="alert" style={styles.error}>{room.error}</Text> : null}
-              {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-              <SharedLevelCard
-                languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
-                language={singleLanguage}
-                sharedLevelId={sharedLevelId}
-                sharedProfile={sharedProfile}
-                levelMatch={levelMatch}
-                showBackToChat={false}
-                onBackToChat={() => setPickingLesson(false)}
-              />
-              <Text style={styles.pickerNote}>
-                {guidedAllowed(room.levelHints)
-                  ? 'پس از توافق، همهٔ درس‌های همان سطح برای هر دو باز می‌شود و درس‌ها خودکار جلو می‌روند.'
-                  : 'در مکالمهٔ آزاد متن درس نمایش داده نمی‌شود؛ فقط جمله‌های خودتان و بررسی محلی خطاها.'}
-              </Text>
-            </ScrollView>
-          ) : showLessonList ? (
-            <ScrollView style={styles.picker} contentContainerStyle={styles.pickerContent} showsVerticalScrollIndicator={false}>
-              <SharedLevelCard
-                languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
-                language={singleLanguage}
-                sharedLevelId={agreedLevelId}
-                sharedProfile={roomProfile}
-                levelMatch={levelMatch}
-                showBackToChat={pickingLesson && Boolean(chosenLesson)}
-                onBackToChat={() => setPickingLesson(false)}
-              />
-              <RoomLessonBar
-                lessonIndex={lessonIndex}
-                lessonCount={roomLessons.length}
-                lessonTitle={chosenLesson?.title ?? 'درس این سطح را انتخاب کن'}
-                levelLabel={cefrOfLevel(agreedLevelId)}
-                autoAdvance={settings?.autoAdvance ?? true}
-                countdown={null}
-                paused={room.advancePaused}
-                levelFinished={false}
-                busy={choosingLesson || room.busy}
-                onToggleAuto={on => void room.toggleAutoAdvance(on)}
-                onPauseCountdown={room.setAdvancePaused}
-                onPrevious={() => void goLesson(previousLessonIndex(lessonIndex, roomLessons.length))}
-                onNext={() => void goLesson(nextLessonIndex(lessonIndex, roomLessons.length).index)}
-                onOpenList={() => setPickingLesson(true)}
-                onReport={() => setShowRoomReport(true)}
-              />
-              <RoomLessonList
-                languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
-                language={singleLanguage}
-                levelId={agreedLevelId}
-                lessons={roomLessons}
-                profile={roomProfile}
-                chosenLessonId={chosenLessonId}
-                choosing={choosingLesson || room.busy}
-                onPick={(id, index) => void pickLesson(id, index)}
-              />
-              {pickingLesson && chosenLesson ? (
-                <Pressable accessibilityRole="button" onPress={() => setPickingLesson(false)} style={styles.backToChatBtn}>
-                  <Text style={styles.backToChatText}>بازگشت به مکالمهٔ فعلی</Text>
-                </Pressable>
-              ) : null}
-              {room.error ? <Text accessibilityRole="alert" style={styles.error}>{room.error}</Text> : null}
-              {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-            </ScrollView>
-          ) : showChat ? (
-            <>
-              <View style={styles.topStage}>
-                {guidedMode ? (
-                  <>
-                    <RoomLessonBar
-                      lessonIndex={lessonIndex}
-                      lessonCount={roomLessons.length}
-                      lessonTitle={chosenLesson?.title ?? plan.titleFa}
-                      levelLabel={cefrOfLevel(agreedLevelId)}
-                      autoAdvance={settings?.autoAdvance ?? true}
-                      countdown={room.countdown}
-                      paused={room.advancePaused}
-                      levelFinished={levelFinished}
-                      busy={choosingLesson || room.busy}
-                      onToggleAuto={on => void room.toggleAutoAdvance(on)}
-                      onPauseCountdown={room.setAdvancePaused}
-                      onPrevious={() => void goLesson(previousLessonIndex(lessonIndex, roomLessons.length))}
-                      onNext={() => void goLesson(nextLessonIndex(lessonIndex, roomLessons.length).index)}
-                      onOpenList={() => setPickingLesson(true)}
-                      onReport={() => setShowRoomReport(true)}
-                    />
-                    {lessonPlan && !conference ? (
-                      <LessonStage
-                        plan={plan}
-                        planMeta={planMeta}
-                        state={state}
-                        ended={ended}
-                        languageLabelFa={LANGUAGE_LABELS_FA[effectiveLanguage]}
-                        lessonPlan
-                        missionExpanded={missionExpanded}
-                        scaffoldOpen={scaffoldOpen}
-                        onToggleMission={() => setMissionExpandedOverride(!missionExpanded)}
-                        onChangeLesson={() => setPickingLesson(true)}
-                      />
-                    ) : null}
-                    {conference && lessonPlan ? (
-                      <View style={styles.conferenceMission}>
-                        <Text style={styles.conferenceKicker}>مأموریت {fa((rotation?.missionIndex ?? 0) + 1)} از {fa(plan.turns.length)}</Text>
-                        <Text style={styles.conferenceText}>{promptFor(plan, rotation?.missionIndex ?? 0, 0)?.text ?? plan.missionFa}</Text>
-                        <Text style={styles.conferenceHint}>{promptFor(plan, rotation?.missionIndex ?? 0, 0)?.hint ?? ''}</Text>
-                      </View>
-                    ) : null}
-                  </>
-                ) : (
-                  <View style={styles.freeCard}>
-                    <Text style={styles.freeKicker}>مکالمهٔ آزاد · {roomLevelLabel(settings)}</Text>
-                    <Text style={styles.freeTitle}>هر چه می‌خواهی بگو؛ این اتاق متن درس ندارد.</Text>
-                    <Text style={styles.freeHint}>
-                      واژه‌های خطادار در پاسخ خودت قرمز و واژه‌های بیرون از سطح کهربایی می‌شوند. هر پاسخ امتیاز می‌گیرد.
-                      {' '}{fa(roomAnswers.length)} پاسخ در این نشست ثبت شده است.
-                    </Text>
-                    {partnerTextBefore ? (
-                      <View style={styles.freeEcho}>
-                        <Text style={styles.freeEchoLabel}>آخرین گفتهٔ هم‌صحبت</Text>
-                        <Text style={[styles.freeEchoText, containsRtlScript(partnerTextBefore) ? styles.rtlText : styles.ltrText]} numberOfLines={2}>{partnerTextBefore}</Text>
-                      </View>
-                    ) : null}
-                  </View>
-                )}
+            {room.room.endedAt && !ended ? (
+              <View style={styles.partnerEndedNote}>
+                <Text style={styles.partnerEndedText}>هم‌صحبت این نشست را پایان داد و گزارش گرفت. تو می‌توانی ادامه بدهی یا خودت گزارش بگیری.</Text>
               </View>
+            ) : null}
 
-              <ScrollView
-                ref={scrollRef}
-                style={styles.messages}
-                contentContainerStyle={[styles.messageContent, keyboardInset > 0 && { paddingBottom: keyboardInset + Spacing.sm }]}
-                keyboardShouldPersistTaps="handled"
-                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
-                automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
-                onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
-              >
-                {room.room.endedAt && !ended ? (
-                  <View style={styles.partnerEndedNote}>
-                    <Text style={styles.partnerEndedText}>هم‌صحبت این نشست را پایان داد و گزارش گرفت. تو می‌توانی ادامه بدهی یا خودت گزارش بگیری.</Text>
+            {!displayAnswers.length && !scopeEntries.length ? (
+              <View style={styles.empty}>
+                <Text style={styles.emptyTitle}>گفت‌وگو هنوز شروع نشده</Text>
+                <Text style={styles.emptyDesc}>
+                  {!readyToTalk
+                    ? 'از نوار بالا یک درس انتخاب کن تا مکالمه شروع شود.'
+                    : myTurn ? 'نوبت شماست؛ اولین جمله را بگو تا گفت‌وگو شروع شود.' : 'نوبت هم‌صحبت است؛ منتظر اولین جملهٔ او بمان.'}
+                </Text>
+              </View>
+            ) : visibleAnswers.map((message, offset) => {
+              const index = window.start + offset;
+              const mine = message.senderId === myId;
+              const sender = room.members.find(member => member.id === message.senderId);
+              const correction = mine ? room.corrections.get(message.id) : undefined;
+              const missionIndex = Math.floor(index / groupSize);
+              const turn = guidedMode ? plan.turns[missionIndex] : null;
+              const showDivider = index % groupSize === 0 && (turn || freeMode);
+              if (!(message.body || '').trim() && message.type !== 'voice') {
+                return (
+                  <View key={message.id} style={styles.skipRow}>
+                    <Text style={styles.skipText}>{sender?.name || 'هم‌صحبت'} این نوبت را رد کرد.</Text>
                   </View>
-                ) : null}
-                {lessonPlan ? (
-                  <View style={styles.lessonIntroCard}>
-                    <Text style={styles.lessonIntroText}>{plan.missionFa}</Text>
-                  </View>
-                ) : null}
-                {guidedMode && !conference && state.sessionStart > 0 ? (
-                  <View style={styles.historyNote}>
-                    <Text style={styles.historyNoteText}>این تمرین از پیام‌های تازه شروع می‌شود؛ {fa(state.sessionStart)} پیام قبلی این گفت‌وگو در این تمرین نمایش داده نمی‌شود.</Text>
-                  </View>
-                ) : null}
-                {!displayAnswers.length ? (
-                  <View style={styles.empty}>
-                    <Text style={styles.emptyTitle}>گفت‌وگو هنوز شروع نشده</Text>
-                    <Text style={styles.emptyDesc}>
-                      {myTurn ? 'نوبت شماست؛ اولین جمله را بگو تا گفت‌وگو شروع شود.' : 'نوبت هم‌صحبت است؛ منتظر اولین جملهٔ او بمان.'}
-                    </Text>
-                  </View>
-                ) : displayAnswers.map((message, index) => {
-                  const mine = message.senderId === myId;
-                  const sender = room.members.find(member => member.id === message.senderId);
-                  const correction = mine ? room.corrections.get(message.id) : undefined;
-                  const missionIndex = conference
-                    ? Math.floor(index / Math.max(1, memberIds.length))
-                    : Math.floor(index / 2);
-                  const turn = guidedMode ? plan.turns[missionIndex] : null;
-                  const groupSize = conference ? Math.max(1, memberIds.length) : 2;
-                  const showDivider = index % groupSize === 0 && (turn || freeMode);
-                  if (!(message.body || '').trim() && message.type !== 'voice') {
-                    return (
-                      <View key={message.id} style={styles.skipRow}>
-                        <Text style={styles.skipText}>{sender?.name || 'هم‌صحبت'} این نوبت را رد کرد.</Text>
-                      </View>
-                    );
-                  }
-                  return (
-                    <View key={message.id}>
-                      {showDivider ? (
-                        <View style={styles.turnDivider}>
-                          <Text style={styles.turnDividerText}>
-                            {turn ? `نوبت ${fa(missionIndex + 1)} · ${turn.focusFa}` : `دور ${fa(missionIndex + 1)} گفت‌وگو`}
-                          </Text>
-                        </View>
-                      ) : null}
-                      <View style={[styles.bubble, mine ? styles.mine : styles.theirs]}>
-                        <Text style={styles.bubbleName}>{mine ? 'شما' : (sender?.name || name || 'مخاطب')}</Text>
-                        {message.type === 'voice' ? (
-                          <ChatVoiceBubble message={message} mine={mine} />
-                        ) : correction ? (
-                          <CorrectedText result={correction} baseStyle={styles.messageText} />
-                        ) : (
-                          <Text style={[styles.messageText, containsRtlScript(message.body || '') ? styles.rtlText : styles.ltrText]}>{message.body}</Text>
-                        )}
-                        {mine && correction ? (
-                          <View style={styles.bubbleScoreRow}>
-                            <Text style={[styles.bubbleScore, correction.errorCount ? styles.bubbleScoreLow : styles.bubbleScoreGood]}>
-                              {fa(correction.quality)}٪ نوشتار
-                            </Text>
-                            {correction.errorCount ? <Text style={styles.bubbleErrors}>{fa(correction.errorCount)} واژهٔ قرمز</Text> : null}
-                            <Text style={styles.bubbleLocal}>بررسی محلی</Text>
-                          </View>
-                        ) : null}
-                        <Text style={styles.time}>{formatTime(message.createdAt)}</Text>
-                      </View>
+                );
+              }
+              return (
+                <View key={message.id}>
+                  {showDivider ? (
+                    <View style={styles.turnDivider}>
+                      <Text style={styles.turnDividerText}>
+                        {turn ? `نوبت ${fa(missionIndex + 1)} · ${turn.focusFa}` : `دور ${fa(missionIndex + 1)} گفت‌وگو`}
+                      </Text>
                     </View>
-                  );
-                })}
-
-                {latestCorrection && !ended ? (
-                  <CorrectionCard
-                    result={latestCorrection}
-                    freeScore={latestFreeScore}
-                    score={latestFeedback?.score ?? null}
-                  />
-                ) : null}
-
-                {latestFeedback && !guidedFinished && !ended ? (
-                  <View style={styles.feedbackCard}>
-                    <View style={styles.scoreBadge}><Text style={styles.scoreText}>{fa(latestFeedback.score)}٪</Text></View>
-                    <View style={styles.feedbackCopy}>
-                      <Text style={styles.feedbackKicker}>بازخورد آخرین پاسخ شما</Text>
-                      <Text style={styles.feedbackPositive}>✓ {latestFeedback.positive}</Text>
-                      <Text style={styles.feedbackCorrection}>✎ {latestFeedback.correction}</Text>
-                      <View style={styles.feedbackMetrics}>
-                        <View style={styles.feedbackMetric}>
-                          <Text style={styles.feedbackMetricValue}>{fa(latestFeedback.similarity)}٪</Text>
-                          <Text style={styles.feedbackMetricLabel}>شباهت به درس</Text>
-                        </View>
-                        <View style={styles.feedbackMetric}>
-                          <Text style={[styles.feedbackMetricValue, latestFeedback.pronunciation === null && styles.feedbackMetricMuted]}>
-                            {latestFeedback.pronunciation === null ? '—' : `${fa(latestFeedback.pronunciation)}٪`}
-                          </Text>
-                          <Text style={styles.feedbackMetricLabel}>تلفظ</Text>
-                        </View>
-                        <View style={styles.feedbackMetric}>
-                          <Text style={styles.feedbackMetricValue}>{fa(latestFeedback.interaction)}٪</Text>
-                          <Text style={styles.feedbackMetricLabel}>تعامل</Text>
-                        </View>
-                      </View>
-                    </View>
+                  ) : null}
+                  <View style={[styles.bubble, mine ? styles.mine : styles.theirs]}>
+                    <Text style={styles.bubbleName}>{mine ? 'شما' : (sender?.name || name || 'مخاطب')}</Text>
+                    {message.type === 'voice' ? (
+                      <ChatVoiceBubble message={message} mine={mine} />
+                    ) : correction ? (
+                      <CorrectedText result={correction} baseStyle={styles.messageText} />
+                    ) : (
+                      <Text style={[styles.messageText, containsRtlScript(message.body || '') ? styles.rtlText : styles.ltrText]}>{message.body}</Text>
+                    )}
+                    {mine && correction ? (
+                      <Pressable accessibilityRole="button" accessibilityLabel="بازکردن بازخورد این پاسخ" style={styles.bubbleScoreRow} onPress={() => openFeedback(message.id)}>
+                        <Text style={[styles.bubbleScore, correction.errorCount ? styles.bubbleScoreLow : styles.bubbleScoreGood]}>
+                          {fa(correction.quality)}٪ نوشتار
+                        </Text>
+                        {correction.errorCount ? <Text style={styles.bubbleErrors}>{fa(correction.errorCount)} واژهٔ قرمز</Text> : null}
+                        <Text style={styles.bubbleLocal}>بررسی محلی · بازخورد</Text>
+                      </Pressable>
+                    ) : null}
+                    <Text style={styles.time}>{formatTime(message.createdAt)}</Text>
                   </View>
-                ) : null}
+                </View>
+              );
+            })}
 
-                {(guidedFinished || freeRoundDone) && !ended ? (
-                  <View style={styles.finishedCard}>
-                    <Text style={styles.finishedTitle}>{guidedFinished ? 'این درس تمام شد' : 'یک دور کامل گفت‌وگو انجام شد'}</Text>
-                    <Text style={styles.finishedText}>
-                      {guidedFinished
-                        ? room.countdown !== null ? 'درس بعدی خودکار شروع می‌شود.' : 'می‌توانی درس بعدی را دستی شروع کنی یا گزارش بگیری.'
-                        : 'می‌توانی ادامه بدهی یا گزارش این نشست را ببینی.'}
-                    </Text>
+            {scopeEntries.map(entry => (
+              <View key={entry.id} style={[styles.bubble, styles.mine, styles.pendingBubble]}>
+                <Text style={styles.bubbleName}>شما</Text>
+                <Text style={[styles.messageText, containsRtlScript(entry.body) ? styles.rtlText : styles.ltrText]}>
+                  {entry.kind === 'voice' ? 'پیام صوتی در صف' : entry.body}
+                </Text>
+                <Pressable accessibilityRole="button" accessibilityLabel="تلاش دوبارهٔ ارسال" style={styles.pendingRow} onPress={() => outbox.retry(entry.id)}>
+                  <RefreshCw size={11} color={Colors.primary[600]} />
+                  <Text style={styles.pendingText}>{OUTBOX_STATUS_FA[entry.status]}</Text>
+                </Pressable>
+              </View>
+            ))}
+
+            {(guidedFinished || freeRoundDone) && !ended ? (
+              <View style={styles.finishedCard}>
+                <Text style={styles.finishedTitle}>{guidedFinished ? 'این درس تمام شد' : 'یک دور کامل گفت‌وگو انجام شد'}</Text>
+                <Text style={styles.finishedText}>
+                  {guidedFinished
+                    ? room.countdown !== null ? 'درس بعدی خودکار شروع می‌شود.' : 'می‌توانی درس بعدی را دستی شروع کنی یا گزارش بگیری.'
+                    : 'می‌توانی ادامه بدهی یا گزارش این نشست را ببینی.'}
+                </Text>
+                <Pressable accessibilityRole="button" accessibilityLabel="گزارش این درس" style={styles.lessonReportButton} onPress={() => openReport(lessonPlan ? 'lesson' : 'room')}>
+                  <BarChart3 size={14} color={Colors.primary[600]} />
+                  <Text style={styles.lessonReportText}>گزارش و دفتر خطا</Text>
+                </Pressable>
+              </View>
+            ) : null}
+          </ScrollView>
+
+          <KeyboardAttachedView>
+            {ended ? (
+              <View style={styles.answerCard}>
+                <View style={styles.endedRow}>
+                  <View style={styles.endedCopy}>
+                    <Text style={styles.endedTitle}>مکالمه پایان یافت</Text>
+                    <Text style={styles.endedText}>گزارش این نشست آماده است.</Text>
+                  </View>
+                  <View style={styles.endedActions}>
+                    <Pressable accessibilityRole="button" accessibilityLabel="گزارش اتاق" style={styles.reportButton} onPress={() => openReport('room')}>
+                      <BarChart3 size={16} color="#FFFFFF" />
+                      <Text style={styles.reportButtonText}>گزارش اتاق</Text>
+                    </Pressable>
                     {lessonPlan ? (
-                      <Pressable accessibilityRole="button" accessibilityLabel="گزارش این درس" style={styles.lessonReportButton} onPress={() => setShowReport(true)}>
-                        <BarChart3 size={14} color={Colors.primary[600]} />
-                        <Text style={styles.lessonReportText}>گزارش این درس (شباهت، تلفظ، تعامل)</Text>
+                      <Pressable accessibilityRole="button" accessibilityLabel="گزارش این درس" style={styles.lessonReportButton} onPress={() => openReport('lesson')}>
+                        <Text style={styles.lessonReportText}>گزارش این درس</Text>
                       </Pressable>
                     ) : null}
                   </View>
-                ) : null}
-              </ScrollView>
-
-              <KeyboardAttachedView>
-                {ended ? (
-                  <View style={styles.answerCard}>
-                    <View style={styles.endedRow}>
-                      <View style={styles.endedCopy}>
-                        <Text style={styles.endedTitle}>مکالمه پایان یافت</Text>
-                        <Text style={styles.endedText}>گزارش این نشست آماده است.</Text>
-                      </View>
-                      <View style={styles.endedActions}>
-                        <Pressable accessibilityRole="button" accessibilityLabel="گزارش اتاق" style={styles.reportButton} onPress={() => setShowRoomReport(true)}>
-                          <BarChart3 size={16} color="#FFFFFF" />
-                          <Text style={styles.reportButtonText}>گزارش اتاق</Text>
-                        </Pressable>
-                        {lessonPlan ? (
-                          <Pressable accessibilityRole="button" accessibilityLabel="گزارش این درس" style={styles.lessonReportButton} onPress={() => setShowReport(true)}>
-                            <Text style={styles.lessonReportText}>گزارش این درس</Text>
-                          </Pressable>
-                        ) : null}
-                      </View>
-                    </View>
-                  </View>
-                ) : (
-                  <RoomComposer
-                    mode={contentKind}
-                    onModeChange={setContentKind}
-                    value={input}
-                    onValueChange={setInput}
-                    placeholder={freeMode ? FREE_PLACEHOLDER_BY_LANG[effectiveLanguage] : TEXT_PLACEHOLDER_BY_LANG[effectiveLanguage]}
-                    rtl={containsRtlScript(input || 'پاسخ')}
-                    speechLocale={findLanguageEntry(effectiveLanguage)?.speechLocale ?? 'en-US'}
-                    speechContext={freeMode ? [] : [...(state.currentPrompt?.cues ?? [])]}
-                    disabled={sending}
-                    sending={sending}
-                    canSend={myTurn && Boolean(input.trim())}
-                    waitingLabel={myTurn ? null : (partnerWaitNudge
-                      ? 'هم‌صحبت هنوز پاسخ نداده. می‌توانی منتظر بمانی یا همین درس را تنها تمرین کنی.'
-                      : conference && speakerId
-                        ? `نوبت ${room.members.find(member => member.id === speakerId)?.name || 'هم‌صحبت'} است؛ پس از او نوبت تو می‌رسد.`
-                        : 'نوبت هم‌صحبت است؛ منتظر پاسخ او بمان.')}
-                    onSendText={text => void sendAnswer(text, 'text')}
-                    onSendSpeech={text => void sendAnswer(text, 'voice')}
-                    onSendVoice={sendVoiceNote}
-                    onEnd={confirmEnd}
-                    error={error ?? room.error}
-                    extraAction={partnerWaitNudge && guidedMode ? (
-                      <Pressable accessibilityRole="button" accessibilityLabel="تمرین تنها در اتاق مکالمه" style={styles.soloButton} onPress={openSoloRoom}>
-                        <Text style={styles.soloButtonText}>تمرین تنها در اتاق مکالمه</Text>
-                      </Pressable>
-                    ) : undefined}
-                  />
-                )}
-              </KeyboardAttachedView>
-            </>
-          ) : null}
+                </View>
+              </View>
+            ) : (
+              <RoomComposer
+                mode={contentKind}
+                onModeChange={setContentKind}
+                value={draft.text}
+                onValueChange={draft.update}
+                placeholder={freeMode ? FREE_PLACEHOLDER_BY_LANG[effectiveLanguage] : TEXT_PLACEHOLDER_BY_LANG[effectiveLanguage]}
+                rtl={containsRtlScript(draft.text || 'پاسخ')}
+                speechLocale={findLanguageEntry(effectiveLanguage)?.speechLocale ?? 'en-US'}
+                speechContext={freeMode ? [] : [...(state.currentPrompt?.cues ?? [])]}
+                disabled={false}
+                sending={false}
+                canSend={myTurn && Boolean(draft.text.trim())}
+                draftRestored={draft.restored}
+                liveCheck={liveCheck}
+                onOpenFeedback={latestMyAnswer ? () => openFeedback() : undefined}
+                feedbackLabel={latestCorrection ? `بازخورد · ${fa(latestFreeScore?.score ?? latestCorrection.quality)}٪` : 'بازخورد'}
+                waitingLabel={myTurn ? null : (!readyToTalk
+                  ? 'برای شروع، درس این سطح را انتخاب کن.'
+                  : partnerWaitNudge
+                    ? 'هم‌صحبت هنوز پاسخ نداده. می‌توانی منتظر بمانی یا همین درس را تنها تمرین کنی.'
+                    : conference && railSpeakerName
+                      ? `نوبت ${railSpeakerName} است؛ پس از او نوبت تو می‌رسد.`
+                      : 'نوبت هم‌صحبت است؛ منتظر پاسخ او بمان.')}
+                onSendText={text => void sendAnswer(text, 'text')}
+                onSendSpeech={text => void sendAnswer(text, 'voice')}
+                onSendVoice={sendVoiceNote}
+                onEnd={confirmEnd}
+                error={error ?? room.error}
+                extraAction={!readyToTalk ? (
+                  <Pressable accessibilityRole="button" accessibilityLabel="انتخاب درس این سطح" style={styles.soloButton} onPress={() => openSheet('lessons')}>
+                    <Text style={styles.soloButtonText}>انتخاب درس</Text>
+                  </Pressable>
+                ) : partnerWaitNudge && guidedMode ? (
+                  <Pressable accessibilityRole="button" accessibilityLabel="تمرین تنها در اتاق مکالمه" style={styles.soloButton} onPress={openSoloRoom}>
+                    <Text style={styles.soloButtonText}>تمرین تنها در اتاق مکالمه</Text>
+                  </Pressable>
+                ) : undefined}
+              />
+            )}
+          </KeyboardAttachedView>
         </>
       )}
 
-      {showReport && lessonPlan ? (
-        <TurnReportCard
-          report={report}
-          plan={plan}
-          onClose={() => setShowReport(false)}
-          onBack={() => router.replace({ pathname: '/conversations', params: { language: singleLanguage } } as never)}
-        />
-      ) : null}
+      <RoomSheet
+        visible={sheetOpen}
+        tab={sheetTab}
+        onTab={setSheetTab}
+        onClose={closeSheet}
+        panels={sheetPanels}
+      />
 
-      {showRoomReport ? (
-        <RoomReportCard
-          report={roomReport}
-          issues={myIssues}
-          onClose={() => setShowRoomReport(false)}
-          onInvite={() => { setShowRoomReport(false); void inviteToRoom(); }}
-          onBack={() => router.replace({ pathname: '/conversations', params: { language: singleLanguage } } as never)}
-        />
-      ) : null}
+      <FeedbackDrawer
+        visible={feedbackOpen && Boolean(feedbackCorrection)}
+        onClose={() => setFeedbackOpen(false)}
+        correction={feedbackCorrection}
+        freeScore={feedbackFreeScore}
+        turnFeedback={feedbackAnswer?.id === latestMyAnswer?.id ? latestFeedback : null}
+        canResend={myTurn}
+        onResend={text => void sendAnswer(text, 'text')}
+      />
     </View>
   );
 }
@@ -1211,4 +1252,22 @@ const styles = StyleSheet.create({
   soloButton: { borderWidth: 1, borderColor: Colors.primary[500] + '40', backgroundColor: Colors.primary[500] + '12', borderRadius: Radius.full, paddingHorizontal: 12, paddingVertical: 7 },
   soloButtonText: { fontFamily: Typography.fontFamily, fontSize: 10.5, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
   error: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Colors.error[300], textAlign: 'center' },
+  // --- three-layer structure: rail · ribbon · stage · dock ------------------
+  pickRibbon: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6, paddingHorizontal: Spacing.md, paddingVertical: 8, backgroundColor: '#F5F4FF', borderBottomWidth: 1, borderBottomColor: Colors.primary[200] },
+  pickRibbonText: { flex: 1, fontFamily: Typography.fontFamily, fontSize: 10.5, color: Colors.primary[700], textAlign: 'right' },
+  freeRibbon: { paddingHorizontal: Spacing.md, paddingVertical: 6, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: '#E3E7F3', gap: 2 },
+  freeRibbonTitle: { fontFamily: Typography.boldFontFamily, fontSize: 10, color: Colors.primary[600], textAlign: 'right' },
+  freeRibbonEcho: { fontSize: 11.5, lineHeight: 18, color: '#334155' },
+  freeRibbonHint: { fontFamily: Typography.fontFamily, fontSize: 9.5, color: '#A8B2C4', textAlign: 'right' },
+  olderButton: { alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.full, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3E7F3' },
+  olderText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.primary[600] },
+  pendingBubble: { opacity: 0.75, borderStyle: 'dashed' },
+  pendingRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 4, marginTop: 3 },
+  pendingText: { fontFamily: Typography.fontFamily, fontSize: 9, color: Colors.primary[600] },
+  queueCard: { backgroundColor: '#FFFFFF', borderRadius: Radius.md, borderWidth: 1, borderColor: '#E3E7F3', padding: Spacing.sm, gap: 5 },
+  queueTitle: { fontFamily: Typography.boldFontFamily, fontSize: 11, color: '#211A68', textAlign: 'right' },
+  queueRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 5 },
+  queueBody: { flex: 1, fontFamily: Typography.fontFamily, fontSize: 10.5, color: '#334155', textAlign: 'right' },
+  queueStatus: { fontFamily: Typography.fontFamily, fontSize: 9, color: Colors.warning[700] },
+  queueButton: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F8FAFF', borderWidth: 1, borderColor: '#E3E7F3' },
 });

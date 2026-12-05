@@ -17,17 +17,17 @@ export default function RoomReportCard({
   onClose,
   onBack,
   onInvite,
+  embedded = false,
 }: {
   report: RoomReport;
   issues: readonly CorrectionIssue[];
   onClose: () => void;
   onBack: () => void;
   onInvite?: () => void;
+  embedded?: boolean;
 }) {
-  return (
-    <View style={styles.overlay}>
-      <View style={styles.sheet}>
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+  const body = (
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false} scrollEnabled={!embedded}>
           <View style={styles.header}>
             <View style={styles.headerCopy}>
               <Text style={styles.kicker}>گزارش اتاق مکالمه</Text>
@@ -93,7 +93,11 @@ export default function RoomReportCard({
             <Pressable accessibilityRole="button" style={styles.secondary} onPress={onBack}><Text style={styles.secondaryText}>مکالمه‌ها</Text></Pressable>
           </View>
         </ScrollView>
-      </View>
+  );
+  if (embedded) return <View>{body}</View>;
+  return (
+    <View style={styles.overlay}>
+      <View style={styles.sheet}>{body}</View>
     </View>
   );
 }

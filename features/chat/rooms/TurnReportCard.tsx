@@ -11,11 +11,14 @@ export default function TurnReportCard({
   plan,
   onClose,
   onBack,
+  embedded = false,
 }: {
   report: TurnReport;
   plan: TurnConversationPlan;
   onClose: () => void;
   onBack: () => void;
+  /** Inside the unified report sheet the card must not paint its own overlay. */
+  embedded?: boolean;
 }) {
   const metric = (label: string, value: number | null) => (
     <View style={styles.metricRow}>
@@ -27,10 +30,8 @@ export default function TurnReportCard({
     </View>
   );
 
-  return (
-    <View style={styles.reportOverlay}>
-      <View style={styles.reportSheet}>
-        <ScrollView contentContainerStyle={styles.reportContent} showsVerticalScrollIndicator={false}>
+  const body = (
+        <ScrollView contentContainerStyle={styles.reportContent} showsVerticalScrollIndicator={false} scrollEnabled={!embedded}>
           <View style={styles.reportHeader}>
             <View style={styles.reportHeaderCopy}>
               <Text style={styles.reportKicker}>گزارش پایان مکالمه</Text>
@@ -87,7 +88,11 @@ export default function TurnReportCard({
             <Pressable accessibilityRole="button" style={styles.reportSecondary} onPress={onBack}><Text style={styles.reportSecondaryText}>مکالمه‌ها</Text></Pressable>
           </View>
         </ScrollView>
-      </View>
+  );
+  if (embedded) return <View>{body}</View>;
+  return (
+    <View style={styles.reportOverlay}>
+      <View style={styles.reportSheet}>{body}</View>
     </View>
   );
 }

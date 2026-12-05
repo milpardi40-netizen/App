@@ -34,7 +34,7 @@ const eq = (actual, expected, label) => { assert.deepEqual(actual, expected, lab
   };
   await esbuild.build({
     stdin: {
-      contents: "export * from './lib/conversationRoom'; export * from './lib/conversationCorrections'; export * from './lib/roomVocabulary'; export * from './lib/sharedLevel'; export * from './lib/turnConversation';",
+      contents: "export * from './lib/conversationRoom'; export * from './lib/conversationCorrections'; export * from './lib/roomVocabulary'; export * from './lib/sharedLevel'; export * from './lib/turnConversation'; export * from './lib/mistakeLedger'; export * from './lib/transcriptWindow'; export * from './lib/roomOutbox'; export * from './lib/roomDraft';",
       resolveDir: '.',
     },
     bundle: true, platform: 'node', format: 'cjs', outfile, plugins: [stubNative],
@@ -219,5 +219,77 @@ const eq = (actual, expected, label) => { assert.deepEqual(actual, expected, lab
   eq(report.errors, 4);
   eq(report.levelLabel, 'A1');
 
-  console.log(`Conversation rooms: ${checks} checks passed — level agreement, A2 ceiling, local corrections in 7 languages, auto-advance cursor and four-seat rotation.`);
+  // ---------- the redesign primitives: fixes, ledger, window, queue --------
+  // «اصلاح و ارسال دوباره» may only touch definite errors.
+  const phrase = api.checkAnswer('I am agree with you.', { language: 'en', vocabulary: enVocab, minWords: 3 });
+  eq(api.applySuggestions(phrase), 'I agree with you.', 'a replaced phrase loses its extra words, not just one');
+  ok(api.hasApplicableFix(phrase), 'the fix is offered when it changes something');
+  const repeated = api.checkAnswer('I go go to school.', { language: 'en', vocabulary: enVocab, minWords: 3 });
+  eq(api.applySuggestions(repeated), 'I go to school.', 'a repeated word is removed with its space');
+  const amberOnly = api.checkAnswer('I drink kombucha every morning.', { language: 'en', vocabulary: new Set(['i', 'drink', 'every', 'morning']), minWords: 3 });
+  ok(amberOnly.warnCount > 0 && amberOnly.errorCount === 0, 'an unknown word is amber, not red');
+  eq(api.applySuggestions(amberOnly), 'I drink kombucha every morning.', 'an amber word is never rewritten');
+  ok(!api.hasApplicableFix(amberOnly), 'no fix is offered when nothing is definite');
+
+  // The ledger groups by rule, keeps the worst severity and counts repetitions.
+  const ledger = api.buildMistakeLedger([
+    { id: 'm1', result: phrase },
+    { id: 'm2', result: api.checkAnswer('I am agree with her.', { language: 'en', vocabulary: enVocab, minWords: 3 }) },
+    { id: 'm3', result: amberOnly },
+  ]);
+  eq(ledger.answers, 3);
+  eq(ledger.errors, 2);
+  eq(ledger.entries[0].ruleId, 'en-agree', 'the most repeated definite rule comes first');
+  eq(ledger.entries[0].count, 2, 'the same rule is counted, not listed twice');
+  eq(ledger.entries[0].messageIds, ['m1', 'm2'], 'the ledger can jump back to each answer');
+  ok(ledger.entries.every(entry => entry.severity === 'error' || entry.ruleId !== 'en-agree'), 'a rule that was ever red stays red');
+  eq(ledger.affectedAnswers, 67, 'two of three answers had a definite error');
+  ok(ledger.practiceFa.length > 10, 'the ledger ends in a concrete practice');
+  eq(api.ledgerBadgeFa(ledger), '۲ خطا', 'the rail badge uses Persian digits');
+  eq(api.ledgerBadgeFa(api.buildMistakeLedger([])), 'بی‌خطا');
+  eq(api.buildMistakeLedger([{ id: 'm3', result: amberOnly }]).entries[0].severity, 'warn');
+
+  // A long transcript renders one page at a time.
+  eq(api.transcriptWindow(0, 1), { start: 0, end: 0, hiddenBefore: 0, hasOlder: false });
+  eq(api.transcriptWindow(12, 1), { start: 0, end: 12, hiddenBefore: 0, hasOlder: false }, 'a short room is never windowed');
+  eq(api.transcriptWindow(500, 1), { start: 460, end: 500, hiddenBefore: 460, hasOlder: true }, 'a 500-message room mounts 40 bubbles');
+  eq(api.transcriptWindow(500, 3).start, 380, 'each page adds forty more');
+  eq(api.transcriptWindow(500, 99).start, 0, 'the window never runs past the start');
+  eq(api.growWindow(0), 2, 'the window always grows by one page');
+  ok(api.showsDivider(40, 2) && !api.showsDivider(41, 2), 'mission dividers survive windowing');
+
+  // The outbox keeps a failed send, in order, and never invents a status.
+  const entry = (id, at, status = 'queued') => ({
+    id, conversationId: 'c1', kind: 'text', body: `answer ${id}`, spoken: false, scope: 'free',
+    createdAt: new Date(Date.parse('2026-12-05T10:00:00Z') + at * 1000).toISOString(),
+    status, attempts: 0, error: null,
+  });
+  const queued = api.enqueue([entry('a', 0)], entry('b', 1));
+  eq(api.pendingCount(queued, 'c1'), 2);
+  eq(api.pendingCount(queued, 'c2'), 0, 'the queue is per conversation');
+  eq(api.retryable(queued, 'c1').map(item => item.id), ['a', 'b'], 'the oldest queued answer is retried first');
+  const sending = api.markSending(queued, 'a');
+  eq(sending[0].attempts, 1);
+  eq(api.retryable(sending, 'c1').map(item => item.id), ['b'], 'an in-flight answer is not sent twice');
+  const failed = api.markFailed(sending, 'a', 'شبکه در دسترس نیست.');
+  eq(failed[0].status, 'failed');
+  eq(failed[0].error, 'شبکه در دسترس نیست.');
+  eq(api.retryable(failed, 'c1').map(item => item.id), ['a', 'b'], 'a failed answer is retryable again');
+  eq(api.dropEntry(failed, 'a').map(item => item.id), ['b'], 'a delivered answer leaves the queue');
+  eq(api.OUTBOX_STATUS_FA.failed.includes('تلاش دوباره'), true, 'the failure text tells the learner what to do');
+  // A restart mid-send must not leave a phantom «sending» entry forever.
+  const parsed = api.parseOutbox(JSON.stringify([entry('a', 0, 'sending'), { junk: true }, null]));
+  eq(parsed.length, 1);
+  eq(parsed[0].status, 'queued', 'an interrupted send comes back as queued');
+  eq(api.parseOutbox('not json'), []);
+  eq(api.parseOutbox(null), []);
+  eq(api.parseOutbox(JSON.stringify({ id: 'x' })), []);
+  eq(api.enqueue(Array.from({ length: 80 }, (_, index) => entry(`e${index}`, index)), entry('last', 99)).length, 60, 'the queue is capped so storage cannot grow forever');
+
+  // Drafts are keyed per conversation *and* lesson.
+  eq(api.draftKey('c1', 'en-a1-1'), api.draftKey('c1', 'en-a1-1'));
+  ok(api.draftKey('c1', 'en-a1-1') !== api.draftKey('c1', 'en-a1-2'), 'two lessons never share a draft');
+  ok(api.draftKey('c1', 'free') !== api.draftKey('c2', 'free'), 'two rooms never share a draft');
+
+  console.log(`Conversation rooms: ${checks} checks passed — level agreement, A2 ceiling, local corrections in 7 languages, auto-advance cursor, four-seat rotation, definite-only fixes, the rule-grouped mistake ledger, transcript windowing and the offline send queue.`);
 })().catch(error => { console.error(error); process.exit(1); });
