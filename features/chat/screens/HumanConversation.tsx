@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, AppState, BackHandler, Platform, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { BarChart3, ChevronUp, ListChecks, RefreshCw, Trash2, UserRound } from 'lucide-react-native';
+import { BarChart3, ChevronUp, ListChecks, RefreshCw, Trash2 } from 'lucide-react-native';
 import {
   createRoomInvite,
   currentChatUserId,
@@ -31,7 +31,6 @@ import {
   type SharedLanguage,
 } from '@/lib/sharedLevel';
 import { Colors, Radius, Spacing, Typography } from '@/lib/theme';
-import { ChatBackButton } from '@/components/ChatBackButton';
 import { KeyboardAttachedView } from '@/components/KeyboardAttachedView';
 import { KeyboardEvents } from '@/components/KeyboardRuntime';
 import { formatTime, timeAgo, toPersianDigits as fa } from '@/lib/format';
@@ -891,18 +890,6 @@ function TurnConversationScreen({
 
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
-        <ChatBackButton fallback={`/conversations?language=${singleLanguage}`} />
-        <View style={styles.avatar}><UserRound size={21} color={Colors.primary[300]} /></View>
-        <View style={styles.headerText}>
-          <Text style={[styles.name, containsRtlScript(name || 'مخاطب') ? styles.rtlText : styles.ltrText]}>{name || 'مخاطب'}</Text>
-          <View style={styles.statusRow}>
-            <View style={[styles.onlineDot, !online && styles.onlineDotOff]} />
-            <Text style={styles.statusText}>{statusText}</Text>
-          </View>
-        </View>
-      </View>
-
       {loading || !levelsReady ? (
         <View style={styles.center}>
           <ActivityIndicator color={Colors.primary[400]} />
@@ -915,6 +902,10 @@ function TurnConversationScreen({
             myId={myId}
             hostId={room.room.hostId}
             speakerId={speakerId}
+            name={name || 'مخاطب'}
+            online={online}
+            statusText={statusText}
+            backFallback={`/conversations?language=${singleLanguage}`}
             levelLabel={roomLevelLabel(effectiveSettings)}
             modeLabel={guidedMode ? 'درس‌به‌درس' : 'آزاد'}
             lessonIndex={lessonIndex}
@@ -1165,15 +1156,6 @@ function TurnConversationScreen({
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#F7F8FC' },
-  header: { paddingTop: 9, paddingHorizontal: Spacing.md, paddingBottom: 9, minHeight: 56, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: '#E8EAF2', flexDirection: 'row-reverse', alignItems: 'center', gap: Spacing.sm },
-  avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: Colors.primary[500] + '15', borderWidth: 1, borderColor: Colors.primary[500] + '30', alignItems: 'center', justifyContent: 'center' },
-  headerText: { flex: 1 },
-  name: { fontSize: Typography.sizes.md, fontWeight: Typography.weights.bold, color: Colors.neutral[0] },
-  statusRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 5, marginTop: 2 },
-  onlineDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: Colors.success[500] },
-  onlineDotOff: { backgroundColor: Colors.neutral[500] },
-  statusText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.neutral[600], textAlign: 'right' },
-  headerLevel: { fontFamily: Typography.fontFamily, fontSize: 9.5, color: Colors.primary[600] },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.sm },
   centerText: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Colors.neutral[600] },
   topStage: { backgroundColor: '#F7F8FC', paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: '#E6E9F2', gap: 5 },

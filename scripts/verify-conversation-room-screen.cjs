@@ -555,7 +555,42 @@ async function verify() {
     ok(texts().includes('I drink tea number 41.'), 'the older page really arrived');
     ok(!texts().includes('I drink tea number 1.'), 'the rest of the history stays unmounted');
 
-    console.log(`PASS conversation room screen: ${checks} checks — shared-level entry, on-request negotiation (accept/decline/counter), A2 ceiling, free mode with a B1 partner, red-word local corrections with scores, three content kinds, four-seat rotation with skip/invite/leave, automatic lesson advance, the per-member room report, the no-silent-skip grace window, and the rail/ribbon/stage/dock redesign: debounced live check that never blocks a send, restored drafts, an offline send queue, the rule-grouped mistake ledger, one unified report and a windowed transcript.`);
+    // ---- 15. one bar of chrome, not two -----------------------------------
+    defaults();
+    event('u1', { kind: 'propose', id: 'p-rail', by: 'u1', language: 'en', mode: 'guided', levelId: 1 });
+    event('u2', { kind: 'accept', id: 'p-rail', by: 'u2' });
+    event('u1', { kind: 'lesson', by: 'u1', lessonId: lesson.id, lessonIndex: 0 });
+    await mount();
+    const screenSource = fs.readFileSync('features/chat/screens/HumanConversation.tsx', 'utf8');
+    ok(!/<View style=\{styles\.header\}>/.test(screenSource), 'the old chat header is gone from the screen');
+    const backs = tree.root.findAllByType('ChatBackButton');
+    eq(backs.length, 1, 'exactly one back control');
+    eq(backs[0].props.compact, true, 'the back control is the compact rail form');
+    ok(texts().includes('سارا'), 'the rail still names the partner');
+    ok(texts().includes('آمادهٔ مکالمه') || texts().includes('آنلاین'), 'the rail still shows presence');
+    ok(texts().includes('A1') && texts().includes('درس‌به‌درس'), 'the rail still shows level and mode');
+    ok(button('بازکردن تنظیمات اتاق') && button('دعوت به اتاق') && button('ترک اتاق'), 'the rail keeps open/invite/leave');
+
+    // The point of the redesign is the conversation's share of the screen.
+    // Measure it from the real style constants instead of trusting a claim.
+    const styleNumber = (file, key, prop) => {
+      const line = fs.readFileSync(file, 'utf8').split('\n').find(row => row.trim().startsWith(`${key}:`));
+      assert.ok(line, `${file} declares ${key}`);
+      const found = new RegExp(`${prop}:\\s*([0-9.]+)`).exec(line);
+      assert.ok(found, `${key}.${prop} is a literal`);
+      return Number(found[1]);
+    };
+    const railHeight = styleNumber('features/chat/rooms/RoomRail.tsx', 'main', 'minHeight');
+    eq(railHeight, 56, 'the room rail is a 56dp bar');
+    const ribbonHeight = styleNumber('features/chat/rooms/MissionRibbon.tsx', 'bar', 'paddingVertical') * 2 + 14 + 1;
+    const composerHeight = 7 * 2 + 1 + (5 * 2 + 13 + 2) + 6 + 15 + 6 + (3 * 2 + 13 + 2)
+      + 6 + styleNumber('features/chat/rooms/RoomComposer.tsx', 'input', 'minHeight') + 6 + (10 * 2 + 17);
+    const chrome = railHeight + 2 + 1 + ribbonHeight + composerHeight;
+    const usable = 796; // a 844dp phone minus the system bars
+    const share = Math.round(((usable - chrome) / usable) * 100);
+    ok(share >= 60, `the conversation keeps at least 60% of the screen (measured ${share}%)`);
+
+    console.log(`PASS conversation room screen: ${checks} checks — shared-level entry, on-request negotiation (accept/decline/counter), A2 ceiling, free mode with a B1 partner, red-word local corrections with scores, three content kinds, four-seat rotation with skip/invite/leave, automatic lesson advance, the per-member room report, the no-silent-skip grace window, and the rail/ribbon/stage/dock redesign: debounced live check that never blocks a send, restored drafts, an offline send queue, the rule-grouped mistake ledger, one unified report, a windowed transcript and a single 56dp bar of chrome that leaves the conversation at least 60% of the screen.`);
   } catch (error) {
     if (tree) await act(async () => tree.unmount());
     console.error(error);
