@@ -16,7 +16,7 @@ export function LessonGenderCard({language, lesson, speak}:{language:'en'|'ru'; 
     [['مذکر',lessonCard.masculine],['مؤنث',lessonCard.feminine]];
   if (lessonCard.kind === 'pair' && lessonCard.neuter) rows.push(['خنثی',lessonCard.neuter]);
   return <View style={s.card}>
-    <Text accessibilityRole="header" style={s.heading}>{masculineOnly ? 'صورت مذکر و عبارت‌های بدون جنسیت' : `مذکر و مؤنث · ${focus}`}</Text>
+    <Text accessibilityRole="header" style={s.heading}>{masculineOnly ? 'نمونهٔ این درس' : `مذکر و مؤنث · ${focus}`}</Text>
     <Text style={s.note}>{note}</Text>
     {rows.map(([label,[text,fa]])=><View key={label} style={s.row}>
       <Text style={s.label}>{label}</Text>

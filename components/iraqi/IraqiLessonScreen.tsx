@@ -21,6 +21,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Check, ChevronLeft, Headphones, KeyRound, Mic2, RotateCcw, Sparkles, Volume2 } from 'lucide-react-native';
 import { IRAQI_LESSONS, IRAQI_LEVELS, getIraqiLesson } from '@/lib/iraqi/content';
 import { stripIraqiDiacritics } from '@/lib/iraqi/text';
+import { isIraqiWordTrack } from '@/lib/languages/preA1Practical/iraqi';
 import { buildKeyWordsCourse, keyWordsForLesson, type KeyWordsCourse, type KeyWordsLesson } from '@/lib/keyWords';
 import { KeyWordCard } from '@/components/KeyWordCard';
 import {
@@ -65,6 +66,7 @@ import BlindListeningList from '@/components/BlindListeningList';
 import { FitScrollView, lessonScrollOffset } from '@/components/FitScrollView';
 import { GrammarNoteCard, GrammarPatternCard, GrammarStageHeader } from '@/components/GrammarUsage';
 import LessonCelebration, { type CelebrationStats } from '@/components/LessonCelebration';
+import { lessonPlaceInLevel } from '@/lib/levelReviewPlan';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
 import { PageNavigation } from '@/components/PageNavigation';
@@ -343,6 +345,7 @@ export default function IraqiLessonScreen() {
   const lessonKeyWords = useMemo<KeyWordsLesson | undefined>(() => (lesson ? keyWordsForLesson(iraqiCourseKeyWords(), lesson.id) : undefined), [lesson]);
   // Unique words of this lesson (first occurrence wins), in the order the lesson introduces them.
   const vocabulary = useMemo(() => lessonKeyWords?.words ?? [], [lessonKeyWords]);
+  const wordTrack = lesson.levelId === 0 && isIraqiWordTrack(lesson.id);
   const iraqiAccent = useMemo(() => {
     const level = IRAQI_LEVELS.find(item => item.id === (lesson?.levelId ?? 0));
     return level ? { accent: level.accent, accentSoft: level.accentSoft } : { accent: '#0F766E', accentSoft: '#CCFBF1' };
@@ -555,6 +558,7 @@ export default function IraqiLessonScreen() {
             ? {
                 title: IRAQI_LEVELS.find(item => item.id === lesson.levelId)?.title ?? '',
                 lessons: IRAQI_LESSONS.filter(item => item.levelId === lesson.levelId).length,
+                onStart: () => router.replace({ pathname: '/learn/iq/studio', params: { level: String(lesson.levelId), mode: 'review' } } as never),
               }
             : undefined,
       });
@@ -929,9 +933,11 @@ export default function IraqiLessonScreen() {
               <View style={styles.bigIcon}>
                 <KeyRound size={34} color={Colors.warning[400]} />
               </View>
-              <Text style={styles.stageTitle}>واژه‌های شاخص</Text>
+              <Text style={styles.stageTitle}>{wordTrack ? 'واژه‌های مستقل' : 'واژه‌های شاخص'}</Text>
               {showHint && (
-                <Text style={styles.stageDesc}>فقط واژه‌های یکتای این درس — هر واژه یک بار؛ معنی، ریشه، جملهٔ مثال و شمارهٔ «کلمهٔ جدیدِ دوره».</Text>
+                <Text style={styles.stageDesc}>{wordTrack
+                  ? 'هر واژه مستقل است: اسم، صفت، رنگ، عدد، زمان، مکان یا خوراکی؛ با معنی فارسی و تلفظ. فعل، ضمیر، حرف اضافه و قاعدهٔ دستوری اینجا نیست.'
+                  : 'فقط واژه‌های یکتای این درس — هر واژه یک بار؛ معنی، ریشه، جملهٔ مثال و شمارهٔ «کلمهٔ جدیدِ دوره».'}</Text>
               )}
               {lessonKeyWords ? (
                 <View style={styles.vocabSummary}>
@@ -1209,6 +1215,9 @@ export default function IraqiLessonScreen() {
       ) : null}
 
       <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/iq/lesson', lesson.id); router.replace(target as never); }}
+        position={lessonPlaceInLevel(IRAQI_LESSONS, lesson.id, levelInfo.title)}
+        nextLessonTitle={nextLessonInOrder(IRAQI_LESSONS, lesson.id)?.title}
+        onBackToLevels={() => { setCelebration(null); router.replace('/learn/iq' as never); }}
         visible={!!celebration}
         lessonTitle={lesson.title}
         stats={

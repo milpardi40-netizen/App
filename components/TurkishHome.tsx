@@ -23,7 +23,10 @@ import {
   MessageCircle,
   RefreshCw,
   RotateCcw,
+  Sparkles,
   Award,
+  MessagesSquare,
+  ClipboardCheck,
 } from 'lucide-react-native';
 import { TurkishBottomNav } from '@/components/TurkishBottomNav';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -275,7 +278,10 @@ export default function TurkishHome() {
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌های ترکی" description="کارت‌های زمان‌بندی‌شدهٔ ترکی استانبولی" onPress={() => router.push('/learn/tr/review' as never)} />
+              <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژه‌های شاخص" description="تمرین واژه‌ها با بلدم/نیاز به مرور، و فهرست کامل هر درس" accessibilityLabel="باز کردن واژه‌های شاخص ترکی" onPress={() => router.push('/learn/tr/vocabulary' as never)} />
               <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => router.push('/learn/tr/studio' as never)} />
+              <HomeQuickAction icon={MessagesSquare} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="گفت‌وگوهای پایان درس" description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود" accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های ترکی" accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند" onPress={() => router.push('/learn/tr/dialogues' as never)} />
+              <HomeQuickAction icon={ClipboardCheck} iconColor="#D97706" backgroundColor="#FEF3C7" title="سنجش واقعی" description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش" accessibilityLabel="باز کردن سنجش واقعی درس‌های ترکی" accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود" onPress={() => router.push('/learn/tr/assessments' as never)} />
               <HomeQuickAction icon={MessageCircle} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="کتابخانهٔ درس‌های ترکی" description="سطح و درس ترکی استانبولی را انتخاب کن" onPress={() => router.push('/learn/tr/library' as never)} />
             </View>
           </View>

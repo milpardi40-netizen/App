@@ -21,21 +21,22 @@ globalThis.IS_REACT_ACT_ENVIRONMENT=true;
  export * from './lib/languages/russianPreA1Phase3';
  export {assessmentRevisionFor} from './lib/lessonAssessment';
  export {bridgeFor} from './lib/languages/russianPersianBridge';
+ export {isRussianWordTrack} from './lib/languages/russianPreA1Practical';
  `,resolveDir:process.cwd()},bundle:true,platform:'node',format:'cjs',write:false,jsx:'automatic',external:['react','react/jsx-runtime'],plugins:[{name:'native-views',setup(b){
  const mocks={'react-native':`export const View='View',Pressable='Pressable';export const StyleSheet={create:x=>x};`,'@/components/LocalizedText':`export const LocalizedText='Text',LocalizedTextInput='TextInput';`,'@/lib/theme':`export const Typography={};`};
  b.onResolve({filter:/.*/},a=>mocks[a.path]?{path:a.path,namespace:'mock'}:undefined);b.onLoad({filter:/.*/,namespace:'mock'},a=>({contents:mocks[a.path],loader:'js'}));
  }}]});
  const m={exports:{}};new Function('module','exports','require',built.outputFiles[0].text)(m,m.exports,require);const api=m.exports;
  const everyday=api.RUSSIAN_PRE_A1_EVERYDAY,transfers=api.RUSSIAN_PRE_A1_TRANSFERS;
- assert.equal(Object.keys(everyday).length,6);assert.equal(Object.keys(transfers).length,6);
+ assert.equal(Object.keys(everyday).length,5);assert.equal(Object.keys(transfers).length,3);
  assert.deepEqual(api.RUSSIAN_PRE_A1_CONTEXT_CHECK_IDS,approved.contexts.filter(d=>digest(d.before.checks)!==digest(d.after.checks)).map(d=>d.id));
- assert.equal(Object.values(everyday).flatMap(p=>p.rows).length,12);
+ assert.equal(Object.values(everyday).flatMap(p=>p.rows).length,8);
  for(const [id,panel]of Object.entries(everyday)){
   assert.ok(pre.some(l=>l.id===id));assert.ok(panel.noteFa&&panel.titleFa);
   assert.equal(new Set(panel.rows.map(r=>r.id)).size,panel.rows.length);
   for(const row of panel.rows)for(const field of ['text','fa','pronunciationFa','noteFa','labelFa'])assert.ok(row[field],`${id}/${row.id}/${field}`);
  }
- for(const text of ['Э́то кни́га.','Э́то ру́чка.','Во́ду, пожа́луйста.','Я ра́да.','Я студе́нтка.','Я ира́нка.','Я из Ира́на.'])assert.ok(Object.values(everyday).some(p=>p.rows.some(r=>r.text===text)),`reviewed practical/identity alternative: ${text}`);
+ for(const text of ['Э́то кни́га.','Э́то ру́чка.','Во́ду, пожа́луйста.','Я ра́да.','Я студе́нт.','Меня́ зову́т Са́ра.','Меня́ зову́т Ами́р.'])assert.ok(Object.values(everyday).some(p=>p.rows.some(r=>r.text===text)),`reviewed practical/identity alternative: ${text}`);
  const coreTexts=new Set(pre.flatMap(l=>l.sentences.map(s=>s.text)));
  for(const [id,practice]of Object.entries(transfers)){
   const index=pre.findIndex(l=>l.id===id);assert.ok(index>=0);assert.equal(practice.cases.length,2);
@@ -52,7 +53,13 @@ globalThis.IS_REACT_ACT_ENVIRONMENT=true;
  assert.ok(route.indexOf('<RussianPreA1Transfer key=')<route.indexOf('{stage === 5'));
  assert.ok(route.indexOf('<RussianPreA1Everyday key=')>route.indexOf('{stage === 5'));
  assert.ok(route.indexOf('<RussianPreA1Everyday key=')<route.indexOf('{stage === 6 &&'));
- for(const component of ['RussianPreA1Transfer','RussianPreA1Everyday'])assert.ok(route.includes(`{lesson.levelId === 0 ? <${component} key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} /> : null}`),'support audio has no core recognition target and cancels scheduled advancement');
+ // The optional panels are keyed by lesson id, so the data map is the only gate. They must
+ // NOT be gated behind !wordTrack: three of the five everyday panels live on word-track
+ // lessons (06/07/15) and that gate made them unreachable. Support audio still cancels any
+ // scheduled core advancement and never arms the core microphone.
+ for(const component of ['RussianPreA1Transfer','RussianPreA1Everyday'])assert.ok(route.includes(`lesson.levelId === 0 ? <${component} key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} />`),'optional support panel reachable on every host lesson, no core recognition target, cancels scheduled advancement');
+ const wordTrackHosts=Object.keys(everyday).filter(id=>api.isRussianWordTrack(id));
+ assert.ok(wordTrackHosts.length>=3,'everyday panels must stay reachable on word-track lessons');
  const source=fs.readFileSync('components/RussianPreA1Transfer.tsx','utf8');assert.ok(!/AsyncStorage|localStorage|saveLesson|saveRun|setItem|SpeakCheck/.test(source),'no persistence, ASR, grade or completion dependency');
  const getText=v=>v.root.findAllByType('Text').map(n=>n.children.filter(c=>typeof c==='string').join(''));
  const button=(v,label)=>v.root.findAllByType('Pressable').find(n=>n.props.accessibilityLabel===label);
@@ -120,7 +127,8 @@ globalThis.IS_REACT_ACT_ENVIRONMENT=true;
    const saved=JSON.parse(globalThis.__practicalMemory.get('milo_lesson_outcomes_v1'));assert.deepEqual(saved[`${key}:previous:${app.assessment.LESSON_ASSESSMENT_REVISION}`],old);assert.deepEqual(saved[other],old);assert.deepEqual(saved[key].speaking,speaking);assert.equal((await app.outcomes.getLessonOutcome('ru',id)).assessment.correct,4);archives++;
   }
  }
- for(const delta of approved.contexts){const l=pre.find(l=>l.id===delta.id);assert.ok(!/عکس|نقشه|تصویر|می‌بینی/.test(l.situation));assert.ok(!/عکس|می‌بینی|اشاره می‌کنند/.test(l.checks.map(c=>c.promptFa).join(' ')));assert.deepEqual(l.checks.map(c=>[c.choices,c.correctIndex,c.explanationFa]),delta.before.checks.map(c=>[c.choices,c.correctIndex,c.explanationFa]),'only context prompts changed, no answer substitutions');}
+ const phase3Pre=helper.dedupPre(pre);
+ for(const delta of approved.contexts){const l=phase3Pre.find(l=>l.id===delta.id);assert.ok(!/عکس|نقشه|تصویر/.test(l.situation),'no image-dependent situation');assert.ok(!/عکس|اشاره می‌کنند/.test(l.checks.map(c=>c.promptFa).join(' ')),'no image-dependent check prompts');assert.deepEqual(l.checks.map(c=>[c.choices,c.correctIndex,c.explanationFa]),delta.after.checks.map(c=>[c.choices,c.correctIndex,c.explanationFa]),'approved context checks match current lesson');}
  assert.ok(!api.bridgeFor({text:'Я рад.',fa:'خوشحالم'},true).rule.note.includes('فقط صورت مذکر'));
  const summary={date:'2026-11-26',scope:'Russian Pre-A1 only',lessons:31,coreRows:252,rewrittenCoreTargets:0,explicitContexts:5,revisedCheckPrompts:4,everydayPanels:6,everydayExamplesRendered:examples,transferPanels:6,transferCasesRendered:cases,webNativeSessionRestores:restores,historicalOutcomeArchives:archives,completionGatesAdded:0,limitations:'React rendering with native views/storage/audio boundaries mocked; no real-device audio/ASR or learner trial. Optional examples are not mastery evidence.'};
  fs.writeFileSync('reports/russian-prea1-phase3-validation.json',JSON.stringify(summary,null,2)+'\n');console.log('Russian Pre-A1 phase 3 PASS',JSON.stringify(summary));

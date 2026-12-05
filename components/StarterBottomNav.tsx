@@ -1,18 +1,25 @@
 import { BookOpen, ClipboardList, MessageCircle, RefreshCw, Sparkles, Volume2 } from 'lucide-react-native';
-import { LanguageBottomNav } from './LanguageBottomNav';
+import { LanguageBottomNav, type LanguageNavItem } from './LanguageBottomNav';
 import type { StarterCourse } from '@/lib/languages/newCourses';
 import { isPronunciationLanguage } from '@/lib/languages/pronunciationCourse';
-export function StarterBottomNav({course}: {course: StarterCourse}) {
-  // German carries the same «واژه‌ها» lab as Russian; French and Spanish keep their lesson flow only.
-  const words = course.id === 'de' ? [{path:`${course.home}/vocabulary`,label:'واژه‌ها',icon:Sparkles}] : [];
-  // A language without pronunciation units has no workshop — don't show a tab that bounces to the picker.
-  const pronunciation = isPronunciationLanguage(course.id) ? [{path:`${course.home}/pronunciation`,label:'تلفظ',icon:Volume2}] : [];
-  return <LanguageBottomNav rootPath={course.home} items={[
-    {path:course.home,label:'یادگیری',icon:BookOpen},
+
+/**
+ * The starter-course nav items (German/French/Spanish), shared by the course shell and the unified
+ * «واژه‌های شاخص» page. Every starter course now has the single vocabulary destination; a language
+ * without pronunciation units has no workshop tab (it would only bounce back to the picker).
+ */
+export function starterNavItems(id: string, home: string): LanguageNavItem[] {
+  const pronunciation = isPronunciationLanguage(id) ? [{ path: `${home}/pronunciation`, label: 'تلفظ', icon: Volume2 }] : [];
+  return [
+    { path: home, label: 'یادگیری', icon: BookOpen },
     ...pronunciation,
-    ...words,
-    {path:'/conversations',label:'مکالمه',icon:MessageCircle,params:{language:course.id}},
-    {path:`${course.home}/library`,label:'درس‌ها',icon:ClipboardList},
-    {path:`${course.home}/review`,label:'مرور',icon:RefreshCw},
-  ]} />;
+    { path: `${home}/vocabulary`, label: 'واژه‌های شاخص', icon: Sparkles },
+    { path: '/conversations', label: 'مکالمه', icon: MessageCircle, params: { language: id } },
+    { path: `${home}/library`, label: 'درس‌ها', icon: ClipboardList },
+    { path: `${home}/review`, label: 'مرور', icon: RefreshCw },
+  ];
+}
+
+export function StarterBottomNav({ course }: { course: StarterCourse }) {
+  return <LanguageBottomNav rootPath={course.home} items={starterNavItems(course.id, course.home)} />;
 }

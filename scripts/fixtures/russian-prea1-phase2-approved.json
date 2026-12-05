@@ -1,18 +1,32 @@
 {
-  "preHash": "eef27037fe78a2a705c99656e83ff6530773e44e7417a8cd994b78e36e1c431e",
-  "rawPreHash": "c50e6be9ce1d5b2f82b175e6750a21cba36ed1e284e8bae0a5955b03ca56e8fe",
+  "preHash": "d9a1e90ccfe014956d139750816f2327287973db703e9c7a96d745ad1e4ccedc",
+  "rawPreHash": "d9a1e90ccfe014956d139750816f2327287973db703e9c7a96d745ad1e4ccedc",
   "wordLab": {
-    "core": "585de4f59cc420c73b8cae9b7c9d6db3330db66f18a79aaf6af57d5691f42c58",
-    "cards": "13a9e9cc288a22052f17973bf69fae816c87af5362b286f26548c49adbfd551c",
-    "unresolved": "63f4d6e412d550506b7b88ccd5e67a20a6558b6d994ac1f6f1317b1875dcbeba"
+    "core": "6076bfcf60627c1ce915ea7f0e62dd305a51120e0736b889232b51f72d1870af",
+    "cards": "ca130f8847a016e8e7a51d50ff9ee3de9604e2a9eeec7f8aff2f8498503d326e",
+    "unresolved": "09a194ed72687f4d1cc21b7a22e4ff64d85c28721e9b7e9cd03f00c0c9f2063a"
   },
   "genderCard": {
     "kind": "common",
     "focus": "برای همه",
-    "note": "سه گام کوتاه داریم: اول خواستنِ چای یا قهوه و پرسیدن از دوست؛ سپس خواندن/نوشتن فقط با «من»؛ در پایان دو عبارت برای بلدی؟/متوجه می‌شوم. بین گام‌ها مکث کن. هدف اصلی «Я хочу́» و «Ты хо́чешь» است؛ جدول صرف حفظ نکن.",
+    "note": "این جایگاه واژگانِ اسم‌محور است؛ فعل‌ها از بانک واژگان این درس حذف شده‌اند.",
     "shared": [
-      "Я хочу́ чай.",
-      "من چای می‌خواهم."
+      "Книга.",
+      "کتاب."
     ]
+  },
+  "genderCardRebaseline": {
+    "date": "2026-12-03",
+    "previous": {
+      "kind": "common",
+      "focus": "برای همه",
+      "note": "سه گام کوتاه داریم: اول خواستنِ چای یا قهوه و پرسیدن از دوست؛ سپس خواندن/نوشتن فقط با «من»؛ در پایان دو عبارت برای بلدی؟/متوجه می‌شوم. بین گام‌ها مکث کن. هدف اصلی «Я хочу́» و «Ты хо́чешь» است؛ جدول صرف حفظ نکن.",
+      "shared": [
+        "Я хочу́ чай.",
+        "من چای می‌خواهم."
+      ]
+    },
+    "reason": "Phase 2 rewrote ru-pre-12 from light verbs to eight standalone classroom nouns, and the gender-card note now reads the reviewed copy instead of the pre-neutralization draft tip (which still told the learner to conjugate «Я хочу́»). The card is not rendered on word-track lessons; this pins the exported data so it cannot contradict the shipped lesson. russian-prea1-phase2-before.genderCard keeps the true historical card.",
+    "baseCommit": "5b99e6cb6e0f0099c054029fe4f23e31879029e8"
   }
 }

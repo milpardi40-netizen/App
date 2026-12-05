@@ -62,7 +62,9 @@ import { ENGLISH_LEVEL_GRADIENTS } from '@/components/EnglishUI';
 import BlindListeningList from '@/components/BlindListeningList';
 import { FitScrollView, lessonScrollOffset } from '@/components/FitScrollView';
 import { GrammarNoteCard, GrammarPatternCard, GrammarStageHeader } from '@/components/GrammarUsage';
+import { isArabicWordTrack } from '@/lib/languages/preA1Practical/arabic';
 import LessonCelebration, { type CelebrationStats } from '@/components/LessonCelebration';
+import { lessonPlaceInLevel } from '@/lib/levelReviewPlan';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
 import { PageNavigation } from '@/components/PageNavigation';
@@ -335,6 +337,7 @@ export default function ArabicLessonScreen() {
   const current = lesson?.sentences[Math.min(sentenceIndex, Math.max(0, (lesson?.sentences.length ?? 1) - 1))];
 
   const vocabulary = useMemo(() => (lesson ? getArabicLessonVocabulary(lesson) : []), [lesson]);
+  const wordTrack = !!lesson && lesson.levelId === 0 && isArabicWordTrack(lesson.id);
   const patterns = useMemo(() => (lesson ? getArabicLessonPatterns(lesson) : []), [lesson]);
 
   const speakForTarget = useCallback(
@@ -543,6 +546,7 @@ export default function ArabicLessonScreen() {
             ? {
                 title: ARABIC_LEVELS.find(item => item.id === lesson.levelId)?.title ?? '',
                 lessons: ARABIC_LESSONS.filter(item => item.levelId === lesson.levelId).length,
+                onStart: () => router.replace({ pathname: '/learn/ar/studio', params: { level: String(lesson.levelId), mode: 'review' } } as never),
               }
             : undefined,
       });
@@ -917,9 +921,11 @@ export default function ArabicLessonScreen() {
               <View style={styles.bigIcon}>
                 <Sparkles size={34} color={Colors.warning[400]} />
               </View>
-              <Text style={styles.stageTitle}>واژگان از دل جمله‌ها</Text>
+              <Text style={styles.stageTitle}>{wordTrack ? 'واژه‌های مستقل' : 'واژگان از دل جمله‌ها'}</Text>
               {showHint && (
-                <Text style={styles.stageDesc}>هر واژه را با معنی، ریشه و جمله‌اش مرور کنید.</Text>
+                <Text style={styles.stageDesc}>{wordTrack
+                  ? 'هر واژه مستقل است: اسم، صفت، رنگ، عدد، زمان، مکان یا خوراکی؛ با معنی فارسی و تلفظ. فعل، ضمیر و قاعدهٔ دستوری اینجا نیست.'
+                  : 'هر واژه را با معنی، ریشه و جمله‌اش مرور کنید.'}</Text>
               )}
               <View
                 style={styles.vocabList}
@@ -1174,6 +1180,9 @@ export default function ArabicLessonScreen() {
       ) : null}
 
       <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/ar/lesson', lesson.id); router.replace(target as never); }}
+        position={lessonPlaceInLevel(ARABIC_LESSONS, lesson.id, levelInfo.title)}
+        nextLessonTitle={nextLessonInOrder(ARABIC_LESSONS, lesson.id)?.title}
+        onBackToLevels={() => { setCelebration(null); router.replace('/learn/ar' as never); }}
         visible={!!celebration}
         lessonTitle={lesson.title}
         stats={

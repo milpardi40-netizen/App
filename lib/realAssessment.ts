@@ -6,10 +6,12 @@
  */
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { LanguageId } from '@/lib/languages/registry';
 
 export const REAL_ASSESSMENT_KEY = 'lesson_real_assessment_v1';
 
-export type RealAssessmentLanguage = 'en' | 'ru' | 'ar' | 'iq';
+/** Every shipped course may run «سنجش واقعی»; the structural stations below carry per-language rules. */
+export type RealAssessmentLanguage = LanguageId;
 export type RealAssessmentSection = 'درک معنی' | 'بازیابی فعال' | 'ترتیب واژه‌ها' | 'واژگان' | 'شنیدن' | 'درک گفت‌وگو' | 'نگارش'
   | 'جاخالی جمله' | 'دیکته' | 'ساختار جمله' | 'تبدیل جمله' | 'گفتار' | 'غلط‌یابی' | 'تطبیق واژگان';
 export type RealAssessmentFocus =
@@ -404,6 +406,42 @@ export function sentenceTypeOf(text: string, language: RealAssessmentLanguage): 
     if (toks.some(token => token === 'ли' || token === 'разве' || token === 'неужели' || token === 'неуж') || (toks.length && starters.includes(toks[0]!))) return 'پرسشی';
     return 'خبری';
   }
+  if (language === 'tr') {
+    const toks = t.toLocaleLowerCase('tr-TR').replace(/[.,!?؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
+    if (toks.some(token => token === 'değil' || token === 'yok' || token === 'hayır' || token === 'hiç')) return 'منفی';
+    const starters = ['ne', 'nerede', 'nereden', 'nereye', 'nasıl', 'kim', 'kaç', 'neden', 'niye', 'hangi', 'kimin', 'neyle'];
+    // The question particle is written separately; attached personal forms (mısın / musunuz …) stay one token.
+    if (toks.some(token => /^(mı|mi|mu|mü)(sın|sin|sun|sün|sınız|siniz|sunuz|sünüz|yım|yim|yum|yüm|yız|yiz|yuz|yüz)?$/.test(token))
+      || (toks.length && starters.includes(toks[0]!))) return 'پرسشی';
+    return 'خبری';
+  }
+  if (language === 'de') {
+    const toks = t.toLocaleLowerCase('de-DE').replace(/[.,!?؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
+    const negatives = ['nicht', 'kein', 'keine', 'keinen', 'keinem', 'keiner', 'keines', 'nie', 'nein', 'nichts', 'niemand', 'nirgends', 'nirgendwo'];
+    if (toks.some(token => negatives.includes(token))) return 'منفی';
+    const starters = ['wer', 'wen', 'wem', 'wessen', 'was', 'wo', 'woher', 'wohin', 'wann', 'warum', 'wieso', 'weshalb', 'wie', 'welche', 'welcher', 'welches', 'wieviel'];
+    if (toks.length && starters.includes(toks[0]!)) return 'پرسشی';
+    return 'خبری';
+  }
+  if (language === 'fr') {
+    const toks = t.toLocaleLowerCase('fr-FR').replace(/[.,!?؟،؛:«»“”"’'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
+    const negatives = ['pas', 'jamais', 'rien', 'personne', 'aucun', 'aucune', 'non', 'ni'];
+    if (toks.some(token => negatives.includes(token))) return 'منفی';
+    const starters = ['qui', 'que', 'qu', 'quoi', 'où', 'quand', 'pourquoi', 'comment', 'combien', 'quel', 'quelle', 'quels', 'quelles'];
+    if ((toks.length && starters.includes(toks[0]!)) || (toks[0] === 'est' && toks[1] === 'ce')) return 'پرسشی';
+    return 'خبری';
+  }
+  if (language === 'es') {
+    // Spanish marks a question on both sides; the opening «¿» alone is decisive.
+    if (/^¿/.test(t)) return 'پرسشی';
+    const toks = t.toLocaleLowerCase('es-ES').replace(/[.,!?¿؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
+    const negatives = ['no', 'nunca', 'jamás', 'nada', 'nadie', 'ningún', 'ninguno', 'ninguna', 'tampoco'];
+    if (toks.some(token => negatives.includes(token))) return 'منفی';
+    const starters = ['qué', 'que', 'quién', 'quiénes', 'dónde', 'donde', 'cuándo', 'cuando', 'cómo', 'como', 'cuál', 'cuáles', 'cuánto', 'cuánta', 'cuántos', 'cuántas', 'adónde'];
+    if (toks.length >= 2 && toks[0] === 'por' && toks[1] === 'qué') return 'پرسشی';
+    if (toks.length && starters.includes(toks[0]!)) return 'پرسشی';
+    return 'خبری';
+  }
   // Arabic: strip harakat/tatweel for token comparison (same ranges as lib/arabic/text.ts).
   const stripHarakat = (value: string) => value.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
   const toks = stripHarakat(t).replace(/[.,!?؟،؛:«»“”"'()\[\]{}\-—–_/\\]/g, ' ').split(/\s+/).filter(Boolean);
@@ -481,10 +519,229 @@ export function arabicTransformQuestion(sentence: NormalizedSentence, rng: () =>
     rng, `transform-ar-q-${sentence.id}`);
 }
 
+/**
+ * A transform stem must be a complete authored sentence, not a vocabulary fragment or a
+ * courtesy formula: it ends in a full stop, starts with a capital, and is not a fixed greeting.
+ * Turning «Merci beaucoup» or «un libro» into a question would teach nonsense.
+ */
+const TRANSFORM_FORMULAS = new Set([
+  'merci', 'merci beaucoup', 'merci bien', "s'il vous plaît", "s'il te plaît", 'de rien', 'pardon', 'bonjour', 'bonsoir',
+  'salut', 'bonne journée', 'bonne soirée', 'bonne nuit', 'à bientôt', 'à demain', "à tout à l'heure", 'au revoir',
+  'enchanté', 'enchantée', 'bienvenue', 'bon appétit', 'félicitations', 'bravo', 'excusez-moi', 'excuse-moi',
+  'gracias', 'muchas gracias', 'por favor', 'de nada', 'perdón', 'disculpe', 'disculpa', 'hola', 'buenos días',
+  'buenas tardes', 'buenas noches', 'hasta luego', 'hasta mañana', 'hasta el lunes', 'adiós', 'bienvenido',
+  'bienvenida', 'salud', 'buen provecho', 'felicidades', 'encantado', 'encantada', 'mucho gusto',
+  'danke', 'danke schön', 'bitte', 'bitte schön', 'gern geschehen', 'entschuldigung', 'hallo', 'guten morgen',
+  'guten tag', 'guten abend', 'gute nacht', 'tschüss', 'auf wiedersehen', 'willkommen', 'guten appetit',
+  'teşekkürler', 'teşekkür ederim', 'lütfen', 'rica ederim', 'affedersiniz', 'merhaba', 'günaydın',
+  'iyi akşamlar', 'iyi geceler', 'hoş geldiniz', 'görüşürüz', 'hoşça kal', 'evet', 'hayır', 'tamam',
+  'très bien', 'avec plaisir', 'oui', 'non', 'bien', "d'accord", 'pas de problème', 'je vous en prie',
+  'muy bien', 'un poco', 'sí', 'con permiso', 'lo siento', 'claro', 'vale', 'bueno', 'no pasa nada',
+  'sehr gut', 'gern', 'ja', 'nein', 'alles klar', 'kein problem', 'bitte sehr',
+]);
+function isTransformStem(raw: string, locale: string): boolean {
+  if (!/\.\s*$/.test(raw)) return false;
+  // A comma or colon marks a list, a label or an attached courtesy phrase — not a clause.
+  if (/[,;:]/.test(raw)) return false;
+  // Exactly one sentence: a second full stop means two clauses that cannot be wrapped as one.
+  if (raw.replace(/\.\s*$/, '').includes('.')) return false;
+  const first = raw.charAt(0);
+  if (first.toLocaleLowerCase(locale) === first.toLocaleUpperCase(locale)) return false;
+  if (first !== first.toLocaleUpperCase(locale)) return false;
+  const bare = raw.replace(/\.\s*$/, '').replace(/[’‘]/g, "'").trim().toLocaleLowerCase(locale);
+  return !TRANSFORM_FORMULAS.has(bare);
+}
+
+/**
+ * Turkish safe patterns — no verb morphology is guessed:
+ *  · «… var.» ↔ «… yok.» is the existence predicate, always grammatical either way.
+ *  · a nominal predicate already ending in «değil» becomes affirmative by dropping it.
+ * Everything else returns null, exactly as the English/Russian rules do for unsafe shapes.
+ */
+export function turkishTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+  const raw = sentence.text.trim();
+  // A question or an exclamation is never a transform stem; «Evet/Hayır, …» already answers one.
+  if (/[?؟!]/.test(raw)) return null;
+  if (/^(evet|hayır)\b/i.test(raw)) return null;
+  const base = stripFinalPeriod(raw);
+  const tokens = base.split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return null;
+  const last = tokens[tokens.length - 1]!.toLocaleLowerCase('tr-TR');
+  if (last === 'var') {
+    const correct = `${tokens.slice(0, -1).join(' ')} yok.`;
+    return makeTransformMcq('tr', sentence, `صورت منفیِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `${base}?`, `${tokens.slice(0, -1).join(' ')} değil.`],
+      `در ترکی، «var» (هست) در جملهٔ وجودی با «yok» (نیست) عوض می‌شود؛ ترتیب واژه‌ها تغییر نمی‌کند: «${correct}»`,
+      rng, `transform-tr-neg-${sentence.id}`);
+  }
+  if (last === 'yok') {
+    const correct = `${tokens.slice(0, -1).join(' ')} var.`;
+    return makeTransformMcq('tr', sentence, `صورت مثبتِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `${base}?`, `${tokens.slice(0, -1).join(' ')} değil.`],
+      `«yok» یعنی «نیست»؛ صورت مثبتِ همان جمله با «var» ساخته می‌شود: «${correct}»`,
+      rng, `transform-tr-pos-${sentence.id}`);
+  }
+  if (last === 'değil') {
+    const correct = `${tokens.slice(0, -1).join(' ')}.`;
+    return makeTransformMcq('tr', sentence, `صورت مثبتِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `${base}?`, `${tokens.slice(0, -1).join(' ')} yok.`],
+      `«değil» ابزار منفی‌کردنِ جملهٔ اسمی است؛ با برداشتن آن، همان جمله مثبت می‌شود: «${correct}»`,
+      rng, `transform-tr-pos-${sentence.id}`);
+  }
+  // «Bu/Şu/O …» is a third-person nominal subject: the predicate takes «değil» with no
+  // personal ending. Only a plain nominal predicate qualifies — never a conjugated verb,
+  // an infinitive, or a predicate that already carries a personal suffix.
+  const first = tokens[0]!.toLocaleLowerCase('tr-TR');
+  if (!isTransformStem(raw, 'tr-TR')) return null;
+  if (!['bu', 'şu', 'o'].includes(first) || tokens.length > 7 || base.includes(',')) return null;
+  if (sentenceTypeOf(base, 'tr') !== 'خبری') return null;
+  if (/(yor|acak|ecek|malı|meli|mış|miş|muş|müş|dı|di|du|dü|tı|ti|tu|tü)/.test(last)) return null;
+  if (/(mak|mek)$/.test(last)) return null;
+  if (/(y?[ıiuü]m|s?[ıiuü]n|s?[ıiuü]n[ıiuü]z|y?[ıiuü]z|lar|ler)$/.test(last)) return null;
+  const negative = `${base} değil.`;
+  return makeTransformMcq('tr', sentence, `صورت منفیِ همین جمله کدام است؟ «${base}»`, negative,
+    [`${base}.`, `${base}?`, `${base} yok.`],
+    `جملهٔ اسمیِ سوم‌شخص با «değil» منفی می‌شود و ترتیب واژه‌ها تغییر نمی‌کند: «${negative}»`,
+    rng, `transform-tr-neg-${sentence.id}`);
+}
+
+/**
+ * German safe pattern: with a form of «sein», «nicht» directly after the verb is always
+ * grammatical. Removing that same «nicht» gives the affirmative back. No other verb is touched.
+ */
+const DE_SEIN = ['bin', 'bist', 'ist', 'sind', 'seid', 'war', 'warst', 'waren', 'wart'];
+const DE_MODAL = ['kann', 'kannst', 'können', 'könnt', 'muss', 'musst', 'müssen', 'müsst', 'will', 'willst', 'wollen', 'wollt', 'soll', 'sollst', 'sollen', 'sollt', 'darf', 'darfst', 'dürfen', 'dürft', 'mag', 'magst', 'mögen', 'mögt', 'möchte', 'möchtest', 'möchten', 'möchtet'];
+const deToken = (token: string) => token.toLocaleLowerCase('de-DE').replace(/[^a-zäöüß]/g, '');
+/** «kein» takes exactly the endings of «ein». */
+const DE_EIN: Record<string, string> = { ein: 'kein', eine: 'keine', einen: 'keinen', einem: 'keinem', einer: 'keiner', eines: 'keines' };
+const DE_NUMERALS = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'zwanzig', 'dreißig', 'hundert'];
+export function germanTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+  const raw = sentence.text.trim();
+  if (/[?؟!:]/.test(raw)) return null;
+  if (/^(ja|nein)\b/i.test(raw)) return null;
+  if (!isTransformStem(raw, 'de-DE')) return null;
+  const base = stripFinalPeriod(raw);
+  const tokens = base.split(/\s+/).filter(Boolean);
+  if (tokens.length < 3 || tokens.length > 9) return null;
+  const clean = tokens.map(deToken);
+  // Removing «nicht» always yields a grammatical affirmative — word order never changes.
+  const nichtIndex = clean.indexOf('nicht');
+  if (nichtIndex >= 0) {
+    const affirmative = [...tokens.slice(0, nichtIndex), ...tokens.slice(nichtIndex + 1)].join(' ');
+    if (!affirmative.trim()) return null;
+    const correct = `${affirmative}.`;
+    return makeTransformMcq('de', sentence, `صورت مثبتِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `${base}?`, `${tokens[0]} nicht ${tokens.slice(1).join(' ')}.`],
+      `«nicht» تنها نشانهٔ منفی‌سازی است؛ با برداشتن آن، ترتیب واژه‌ها دست‌نخورده می‌ماند و جمله مثبت می‌شود: «${correct}»`,
+      rng, `transform-de-pos-${sentence.id}`);
+  }
+  if (clean.some(token => ['kein', 'keine', 'keinen', 'keinem', 'keiner', 'keines', 'nie', 'nichts', 'niemand'].includes(token))) return null;
+  // «sein»: «nicht» directly after the verb is always grammatical.
+  const verbIndex = clean.findIndex(token => DE_SEIN.includes(token));
+  if (verbIndex >= 1 && verbIndex < tokens.length - 1) {
+    const next = clean[verbIndex + 1]!;
+    // A numeral is negated contrastively, not with a plain «nicht» — leave it out.
+    if (DE_NUMERALS.includes(next) || /^\d+$/.test(next)) return null;
+    // An indefinite noun is negated with «kein», which declines exactly like «ein».
+    if (DE_EIN[next]) {
+      const replaced = [...tokens];
+      replaced[verbIndex + 1] = tokens[verbIndex + 1]!.replace(/ein/i, DE_EIN[next]!);
+      const correct = `${replaced.join(' ')}.`;
+      return makeTransformMcq('de', sentence, `صورت منفیِ همین جمله کدام است؟ «${base}»`, correct,
+        [`${base}.`, `${base}?`, `${[...tokens.slice(0, verbIndex + 1), 'nicht', ...tokens.slice(verbIndex + 1)].join(' ')}.`],
+        `در آلمانی اسمِ نکره با «kein» منفی می‌شود، نه با «nicht ein»؛ «kein» دقیقاً مثل «ein» صرف می‌شود: «${correct}»`,
+        rng, `transform-de-kein-${sentence.id}`);
+    }
+    const correct = `${[...tokens.slice(0, verbIndex + 1), 'nicht', ...tokens.slice(verbIndex + 1)].join(' ')}.`;
+    return makeTransformMcq('de', sentence, `صورت منفیِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `${base}?`, `${tokens[0]} nicht ${tokens.slice(1).join(' ')}.`],
+      `با فعلِ «sein»، «nicht» بلافاصله بعد از فعل قرار می‌گیرد: «${correct}»`,
+      rng, `transform-de-neg-${sentence.id}`);
+  }
+  // «Subjekt + Modalverb + Infinitiv» (exactly three words): «nicht» stands before the infinitive.
+  if (tokens.length === 3 && DE_MODAL.includes(clean[1]!) && /en$/.test(clean[2]!)) {
+    const correct = `${tokens[0]} ${tokens[1]} nicht ${tokens[2]}.`;
+    return makeTransformMcq('de', sentence, `صورت منفیِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `${base}?`, `${tokens[0]} nicht ${tokens[1]} ${tokens[2]}.`],
+      `در جملهٔ «فاعل + فعل کمکی + مصدر»، «nicht» درست پیش از مصدر می‌آید: «${correct}»`,
+      rng, `transform-de-neg-${sentence.id}`);
+  }
+  return null;
+}
+
+/**
+ * French safe patterns: «Est-ce que …?» turns any declarative into a yes/no question with no
+ * word-order change (elided to «Est-ce qu'» before a vowel); «ne … pas» is removed for the affirmative.
+ */
+export function frenchTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+  const raw = sentence.text.trim();
+  if (/[?؟!]/.test(raw)) return null;
+  const base = stripFinalPeriod(raw);
+  const tokens = base.split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return null;
+  if (!isTransformStem(raw, 'fr-FR')) return null;
+  const lower = base.toLocaleLowerCase('fr-FR');
+  const negative = /\b(ne|n')\b|\bn'\S/i.test(base) && /\bpas\b/i.test(base);
+  if (negative && /\bpas\s+(de|d')\b/i.test(base)) return null;
+  if (negative) {
+    const affirmative = base
+      .replace(/\bn'\s*/i, '').replace(/\bne\s+/i, '')
+      .replace(/\s*\bpas\b\s*/i, ' ')
+      .replace(/\s+/g, ' ').trim();
+    if (!affirmative || keyOf(affirmative) === keyOf(base)) return null;
+    const correct = `${affirmative.charAt(0).toLocaleUpperCase('fr-FR')}${affirmative.slice(1)}.`;
+    return makeTransformMcq('fr', sentence, `صورت مثبتِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `${base} ?`, `Est-ce que ${lower} ?`],
+      `در فرانسوی «ne … pas» دو تکهٔ منفی‌سازی‌اند؛ با برداشتن هر دو، جمله مثبت می‌شود: «${correct}»`,
+      rng, `transform-fr-pos-${sentence.id}`);
+  }
+  if (/\b(pas|jamais|rien|personne)\b/i.test(base)) return null;
+  const elide = /^[aeiouâàäéèêëîïôöûüùh]/i.test(base);
+  const stem = elide ? `Est-ce qu'${base.charAt(0).toLocaleLowerCase('fr-FR')}${base.slice(1)}` : `Est-ce que ${base.charAt(0).toLocaleLowerCase('fr-FR')}${base.slice(1)}`;
+  const correct = `${stem} ?`;
+  return makeTransformMcq('fr', sentence, `صورت پرسشیِ همین جمله کدام است؟ «${base}»`, correct,
+    [`${base}.`, `${base} ?`, `${stem}.`],
+    `«Est-ce que» ابتدای جملهٔ اخباری می‌آید و ترتیب واژه‌ها را تغییر نمی‌دهد؛ پیش از واکه به «Est-ce qu'» کوتاه می‌شود: «${correct}»`,
+    rng, `transform-fr-q-${sentence.id}`);
+}
+
+/**
+ * Spanish safe patterns: a yes/no question only needs «¿ … ?» (word order is unchanged),
+ * and a leading «No » is dropped for the affirmative.
+ */
+export function spanishTransformQuestion(sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
+  const raw = sentence.text.trim();
+  if (/[¿?؟!]/.test(raw)) return null;
+  if (!isTransformStem(raw, 'es-ES')) return null;
+  const base = stripFinalPeriod(raw);
+  const tokens = base.split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return null;
+  if (tokens[0]!.toLocaleLowerCase('es-ES') === 'no') {
+    // «No pasa nada» needs «algo» in the affirmative, so a second negative word blocks the rule.
+    if (tokens.slice(1).some(token => ['nada', 'nadie', 'nunca', 'jamás', 'ningún', 'ninguno', 'ninguna', 'tampoco'].includes(token.toLocaleLowerCase('es-ES')))) return null;
+    const rest = tokens.slice(1).join(' ');
+    const correct = `${rest.charAt(0).toLocaleUpperCase('es-ES')}${rest.slice(1)}.`;
+    return makeTransformMcq('es', sentence, `صورت مثبتِ همین جمله کدام است؟ «${base}»`, correct,
+      [`${base}.`, `¿${base}?`, `¿${rest}?`],
+      `در اسپانیایی «no» پیش از فعل، جمله را منفی می‌کند؛ با برداشتن آن جمله مثبت می‌شود: «${correct}»`,
+      rng, `transform-es-pos-${sentence.id}`);
+  }
+  if (sentenceTypeOf(base, 'es') !== 'خبری') return null;
+  const correct = `¿${base}?`;
+  return makeTransformMcq('es', sentence, `صورت پرسشیِ همین جمله کدام است؟ «${base}»`, correct,
+    [`${base}.`, `${base}?`, `¿${base}.`],
+    `در اسپانیایی پرسشِ بله/خیر ترتیب واژه‌ها را عوض نمی‌کند؛ فقط «¿» در آغاز و «?» در پایان می‌آید: «${correct}»`,
+    rng, `transform-es-q-${sentence.id}`);
+}
+
 /** Same-kind transformation for every language — only rules that always produce grammatical output. */
 export function transformQuestionFor(language: RealAssessmentLanguage, sentence: NormalizedSentence, rng: () => number = Math.random): RealAssessmentQuestion | null {
   if (language === 'en') return englishTransformQuestion(sentence, rng);
   if (language === 'ru') return russianTransformQuestion(sentence, rng);
+  if (language === 'tr') return turkishTransformQuestion(sentence, rng);
+  if (language === 'de') return germanTransformQuestion(sentence, rng);
+  if (language === 'fr') return frenchTransformQuestion(sentence, rng);
+  if (language === 'es') return spanishTransformQuestion(sentence, rng);
   return arabicTransformQuestion(sentence, rng);
 }
 

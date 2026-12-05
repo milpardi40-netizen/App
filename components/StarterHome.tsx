@@ -22,6 +22,8 @@ import {
   Sparkles,
   RotateCcw,
   Award,
+  MessagesSquare,
+  ClipboardCheck,
 } from 'lucide-react-native';
 import { StarterBottomNav } from '@/components/StarterBottomNav';
 import { LearningHomeColors as HomeColors, learningHomeStyles as styles } from '@/components/LearningHomeStyles';
@@ -326,10 +328,10 @@ export default function StarterHome({course}: {course: StarterCourse}) {
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور آموخته‌های این زبان" description="کارت‌های زمان‌بندی‌شدهٔ این زبان" onPress={() => open(`${course.home}/review`)} />
-              {course.id === 'de' ? (
-                <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژه‌های آلمانی" description="ببین، یک بار بشنو، بعد از فارسی بگو" onPress={() => open(`${course.home}/vocabulary`)} />
-              ) : null}
+              <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژه‌های شاخص" description="تمرین واژه‌ها با بلدم/نیاز به مرور، و فهرست کامل هر درس" accessibilityLabel="باز کردن واژه‌های شاخص این زبان" onPress={() => open(`${course.home}/vocabulary`)} />
               <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => open(`${course.home}/studio`)} />
+              <HomeQuickAction icon={MessagesSquare} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="گفت‌وگوهای پایان درس" description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود" accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های این زبان" accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند" onPress={() => open(`${course.home}/dialogues`)} />
+              <HomeQuickAction icon={ClipboardCheck} iconColor="#D97706" backgroundColor="#FEF3C7" title="سنجش واقعی" description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش" accessibilityLabel="باز کردن سنجش واقعی درس‌های این زبان" accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود" onPress={() => open(`${course.home}/assessments`)} />
               <HomeQuickAction icon={MessageCircle} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="کتابخانهٔ درس‌های این زبان" description="سطح و درس این زبان را انتخاب کن" onPress={() => open(`${course.home}/library`)} />
               <HomeQuickAction iconNode={<ProfileIcon size={34} />} backgroundColor={HomeColors.accentSoft} title="پروفایل و تنظیمات" description="حساب، پیشرفت و تنظیمات برنامه" accessibilityLabel="پروفایل و تنظیمات" onPress={() => open('/profile')} />
             </View>

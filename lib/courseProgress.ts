@@ -6,7 +6,7 @@ import { notifyLearningChange, positionTimestamp } from './learningChanges';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { EVERYDAY_EXPANSION_LESSON_IDS, FOUNDATION_EXPANSION_LESSON_IDS, ENGLISH_LEARNER_LESSONS, SENTENCE_LESSONS, SURVIVAL_EXPANSION_LESSON_IDS } from './courseContent';
-import { mergeCourseProgress as mergeSharedCourseProgress } from './createCourseProgressStore';
+import { mergeCourseProgress as mergeSharedCourseProgress, validLessonResets } from './createCourseProgressStore';
 import { supabase } from './supabase';
 
 export const COURSE_PROGRESS_STORAGE_KEY = 'sentence_course_progress_v1';
@@ -36,6 +36,16 @@ export interface CourseProgress {
   currentLessonId: string;
   resumeUpdatedAt?: string;
   resumePoints?: Record<string, string>;
+  /**
+   * Explicit restart tombstones: lessonId → when the learner confirmed «از اول».
+   * A sync or backup merge must not resurrect evidence that is older than its tombstone.
+   */
+  lessonResets?: Record<string, string>;
+  /**
+   * When each lesson was last completed. A confirmed restart only erases evidence that
+   * predates it, so studying the lesson again is never lost to an old tombstone.
+   */
+  lessonCompletedAt?: Record<string, string>;
   /** Kept for backward compatibility with early preview installs. */
   reviewSentenceIds: string[];
   reviewCards: SentenceReviewCard[];
@@ -150,6 +160,8 @@ function normalizeProgress(value: Partial<CourseProgress>): CourseProgress {
     ...value,
     completedLessonIds,
     resumePoints: validResumePoints(value.resumePoints, SENTENCE_LESSONS),
+    ...(validLessonResets(value.lessonResets, SENTENCE_LESSONS) ? { lessonResets: validLessonResets(value.lessonResets, SENTENCE_LESSONS) } : {}),
+    ...(validLessonResets(value.lessonCompletedAt, SENTENCE_LESSONS) ? { lessonCompletedAt: validLessonResets(value.lessonCompletedAt, SENTENCE_LESSONS) } : {}),
     currentLessonId: currentLessonAfterCurriculumExpansion(value, completedLessonIds, base),
     reviewSentenceIds: Array.isArray(value.reviewSentenceIds) ? value.reviewSentenceIds : [],
     reviewCards: Array.from(cardMap.values()).map(reviseEnglishA1ReviewCard),
@@ -407,6 +419,7 @@ export async function completeSentenceLesson(lessonId: string, nextLessonId?: st
     const next = addDailyActivity({
       ...current,
       completedLessonIds,
+      lessonCompletedAt: { ...(current.lessonCompletedAt ?? {}), [lessonId]: new Date().toISOString() },
       reviewCards: Array.from(cardMap.values()),
       // Historical coverage is retained, but page completion is not evidence of word mastery.
       learnedEssential504Words: current.learnedEssential504Words,
@@ -496,5 +509,37 @@ export async function addSentenceToReview(sentenceId: string, lessonId?: string)
       reviewCards: [...current.reviewCards, card],
       updatedAt: new Date().toISOString(),
     });
+  });
+}
+
+/**
+ * Forget the selected English lessons completely: completion ticks, review
+ * schedule and resume marks. Used only by the explicit, user-confirmed
+ * «شروع از ابتدای…» actions; other bands, streaks and minutes stay untouched.
+ */
+export async function resetLessonsProgress(ids: readonly string[]): Promise<CourseProgress> {
+  const known = new Set(SENTENCE_LESSONS.map((lesson) => lesson.id));
+  const target = new Set(ids.filter((id) => known.has(id)));
+  if (!target.size) return readLocalProgress();
+  const sentenceIds = new Set(
+    SENTENCE_LESSONS.filter((lesson) => target.has(lesson.id)).flatMap((lesson) => lesson.sentences.map((sentence) => sentence.id)),
+  );
+  return withCourseProgressLock(async () => {
+    const current = await readLocalProgress();
+    const resumePoints = { ...(current.resumePoints ?? {}) };
+    const now = new Date().toISOString();
+    const lessonResets = { ...(current.lessonResets ?? {}) };
+    for (const id of target) { delete resumePoints[id]; lessonResets[id] = now; }
+    const next: CourseProgress = {
+      ...current,
+      completedLessonIds: current.completedLessonIds.filter((id) => !target.has(id)),
+      reviewCards: current.reviewCards.filter((card) => !target.has(card.lessonId)),
+      reviewSentenceIds: current.reviewSentenceIds.filter((id) => !sentenceIds.has(id)),
+      resumePoints,
+      lessonResets,
+      updatedAt: now,
+    };
+    await saveProgress(next);
+    return next;
   });
 }

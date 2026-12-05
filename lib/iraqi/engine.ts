@@ -5,6 +5,7 @@ import {
   type IraqiLesson,
   type IraqiLevelId,
 } from './content';
+import { isIraqiWordTrack } from '../languages/preA1Practical/iraqi';
 import { stripIraqiDiacritics } from './text';
 
 export interface IraqiEngineStep {
@@ -152,6 +153,9 @@ export function getIraqiWordLabWords(): readonly IraqiWordLabItem[] {
   const items: IraqiWordLabItem[] = [];
   const ordered = [...IRAQI_LESSONS].sort((a, b) => a.levelId - b.levelId || a.order - b.order);
   for (const lesson of ordered) {
+    // Pre-A1 is two tracks: only the word lessons feed the standalone word bank.
+    // The sentence lessons keep their in-context vocabulary inside the lesson.
+    if (lesson.levelId === 0 && !isIraqiWordTrack(lesson.id)) continue;
     for (const sentence of lesson.sentences) {
       for (const vocab of sentence.vocabulary) {
         const plain = stripIraqiDiacritics(vocab.word).trim();

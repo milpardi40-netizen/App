@@ -43,9 +43,9 @@ async function main(){
  // Execute the actual autosave object expression: room-only tests cannot catch missing revision stamps.
  const screen=fs.readFileSync('components/StarterLesson.tsx','utf8');const ast=ts.createSourceFile('screen.tsx',screen,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let nextExpression,skillsExpression;
  function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText(ast)==='nextSession')nextExpression=n.initializer.getText(ast);if(ts.isVariableDeclaration(n)&&n.name.getText(ast)==='skills')skillsExpression=n.initializer.getText(ast);ts.forEachChild(n,visit)}visit(ast);assert.ok(nextExpression);
- const nextFromScreen=new Function('lesson','LESSON_STAGE_VERSION','stage','sentenceIndex','revealed','answers','showCheckAnswers',...Object.keys(api),`return (${nextExpression});`);
+ const nextFromScreen=new Function('lesson','LESSON_STAGE_VERSION','stage','sentenceIndex','revealed','answers','showCheckAnswers',...Object.keys(api),'europeanId',`return (${nextExpression});`);
  assert.ok(skillsExpression);
- const skillsFromScreen=new Function('lesson',...Object.keys(api),`return (${skillsExpression});`);
+ const skillsFromScreen=new Function('lesson',...Object.keys(api),'europeanId',`return (${skillsExpression});`);
  const wiredSkillProps=[];function skillProps(n){if(ts.isJsxSelfClosingElement(n)&&n.tagName.getText(ast)==='StarterA1Skill')for(const p of n.attributes.properties)if(ts.isJsxAttribute(p)&&p.name.getText(ast)==='task')wiredSkillProps.push(p.initializer.expression.getText(ast));ts.forEachChild(n,skillProps);}skillProps(ast);assert.deepEqual(wiredSkillProps.sort(),['listeningTask','readingTask']);
  const words=s=>s.toLocaleLowerCase('es').match(/[a-zà-ÿœ]+/gu)??[];
  const taught=new Set(course.lessons.filter(l=>l.levelId===0).flatMap(l=>l.sentences.flatMap(s=>words(s.text))));
@@ -69,7 +69,7 @@ async function main(){
   const checks=api.expandedChoiceChecks(l);assert.equal(checks.length,api.shortAssessmentCount(l.sentences.length));tasks+=checks.length;
   for(const check of checks){assert.equal(new Set(check.choices).size,check.choices.length);assert.ok(check.choices[check.correctIndex]);assert.ok(check.promptFa&&check.explanationFa);}
   for(const t of [...l.sentences.map(s=>s.text),l.teachingFa])for(const word of words(t))taught.add(word);
-  const skills=skillsFromScreen(l,...Object.values(api));assert.deepEqual(skills,api.spanishA1Skills(l.id));assert.deepEqual(skills.map(t=>t.kind),['listening','reading']);
+  const skills=skillsFromScreen(l,...Object.values(api),'es');assert.deepEqual(skills,api.spanishA1Skills(l.id));assert.deepEqual(skills.map(t=>t.kind),['listening','reading']);
   for(const skill of skills)for(const word of words(skill.passage))assert.ok(taught.has(word),l.id+': untaught comprehension form '+word);
   for(const [j,skill]of skills.entries()){const planned=plan[j===0?'listening':'reading'];assert.equal(skill.passage,planned.passage);assert.equal(skill.promptFa,planned.questionFa);assert.equal(skill.choices[skill.correctIndex],planned.answer);}
   assert.notEqual(skills[0].passage,skills[1].passage);assert.ok(skills.every(t=>new Set(t.choices).size===3&&t.choices[t.correctIndex]));
@@ -89,7 +89,7 @@ async function main(){
    assert.equal(current.stage,7);assert.equal(current.sentenceIndex,l.sentences.length-1);assert.equal(current.revealed,false);assert.deepEqual(current.answers,{});assert.equal(current.showCheckAnswers,false);
    assert.equal(current.checksRevision,api.SPANISH_A1_ASSESSMENT_REVISION);assert.equal(current.sampleRevision,api.SPANISH_A1_CONTENT_REVISION);assert.equal(memory.get(sessionKey),raw,'read migration never mutates original bytes');
    await assert.rejects(sessions.saveStarterLessonSession(l.id,oldSession),/محتوای درس/,'old-client autosave must not restamp old answers as new');
-   const uiSave=nextFromScreen(l,2,current.stage,current.sentenceIndex,true,{0:1},true,...Object.values(api));
+   const uiSave=nextFromScreen(l,2,current.stage,current.sentenceIndex,true,{0:1},true,...Object.values(api),'es');
    const archiveKey=sessionKey+':history:'+l.id+':legacy';
    globalThis.__spanishFailKey=archiveKey;
    await assert.rejects(sessions.saveStarterLessonSession(l.id,uiSave),/Injected storage failure/);

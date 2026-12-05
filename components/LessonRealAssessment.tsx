@@ -21,6 +21,7 @@ import {
   saveRealAssessmentResult,
   type RealAssessmentErrorEntry,
   type RealAssessmentFocus,
+  type RealAssessmentLanguage,
   type RealAssessmentQuestion,
   type RealAssessmentResult,
   type RealAssessmentStationId,
@@ -36,9 +37,9 @@ export interface RealAssessmentSpeakCheckProps {
   compact?: boolean;
   onResult?: (result: { score: number }) => void;
 }
-const SPEAK_LOCALE: Record<'en' | 'ru' | 'ar' | 'iq', string> = { en: 'en-US', ru: 'ru-RU', ar: 'ar-AE', iq: 'ar-IQ' };
-const LESSON_PATH: Record<'en' | 'ru' | 'ar' | 'iq', string> = { en: '/course/lesson', ru: '/learn/ru/lesson', ar: '/learn/ar/lesson', iq: '/learn/iq/lesson' };
-const VOCAB_PATH: Record<'en' | 'ru' | 'ar' | 'iq', string> = { en: '/learn/en/vocabulary', ru: '/learn/ru/vocabulary', ar: '/learn/ar/vocabulary', iq: '/learn/iq/vocabulary' };
+const SPEAK_LOCALE: Record<RealAssessmentLanguage, string> = { en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', ar: 'ar-AE', iq: 'ar-IQ' };
+const LESSON_PATH: Record<RealAssessmentLanguage, string> = { en: '/course/lesson', ru: '/learn/ru/lesson', tr: '/learn/tr/lesson', de: '/learn/de/lesson', fr: '/learn/fr/lesson', es: '/learn/es/lesson', ar: '/learn/ar/lesson', iq: '/learn/iq/lesson' };
+const VOCAB_PATH: Record<RealAssessmentLanguage, string> = { en: '/learn/en/vocabulary', ru: '/learn/ru/vocabulary', tr: '/learn/tr/vocabulary', de: '/learn/de/vocabulary', fr: '/learn/fr/vocabulary', es: '/learn/es/vocabulary', ar: '/learn/ar/vocabulary', iq: '/learn/iq/vocabulary' };
 const sameFocus = (a: RealAssessmentFocus, b: RealAssessmentFocus) =>
   a.type === b.type && (a.type === 'sentence' ? a.id === (b as typeof a).id : a.word === (b as typeof a).word && a.meaning === (b as typeof a).meaning);
 
@@ -62,7 +63,7 @@ const STATION_ICONS: Record<RealAssessmentStationId, ComponentType<{ size?: numb
 export type RealAssessmentSpeak = (text: string, slow: boolean, onDone: () => void) => void;
 
 interface Props {
-  language: 'en' | 'ru' | 'ar' | 'iq';
+  language: RealAssessmentLanguage;
   lessonId: string;
   lessonTitle: string;
   situation: string;
@@ -70,7 +71,7 @@ interface Props {
   onSpeak: RealAssessmentSpeak;
   backFallback: string;
   /** Injected for tests; defaults to the real store. */
-  saveResult?: (language: 'en' | 'ru' | 'ar' | 'iq', lessonId: string, correct: number, total: number, extra?: { mastered?: boolean }) => Promise<RealAssessmentResult>;
+  saveResult?: (language: RealAssessmentLanguage, lessonId: string, correct: number, total: number, extra?: { mastered?: boolean }) => Promise<RealAssessmentResult>;
   /** Injected for tests: the «بگو» speaking check; defaults to the lazy native recognizer. */
   speakCheck?: ComponentType<RealAssessmentSpeakCheckProps>;
   /** Queue the missed lesson sentences into the spaced-repetition review deck; returns how many were queued. */

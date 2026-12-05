@@ -1,6 +1,7 @@
 import { russianLessonRoomPairs, russianA1Production, russianA1ProductionLabel, isRussianA1, RUSSIAN_A1_ROOM_REVISION, RUSSIAN_PRE_A1_ROOM_REVISION, russianPreA1RoomRevisionFor } from '@/lib/languages/russianA1Practice';
 import RussianPreA1Transfer, { RussianPreA1Everyday } from '@/components/RussianPreA1Transfer';
 import RussianPreA1Scaffold, { RussianPreA1VerbPacing } from '@/components/RussianPreA1Scaffold';
+import { isRussianWordTrack } from '@/lib/languages/russianPreA1Practical';
 import { speakOperator } from '@/lib/operatorSpeech';
 import { expandedChoiceChecks } from '@/lib/lessonAssessment';
 import { prepareLessonRestart } from '@/lib/lessonRestart';
@@ -54,6 +55,7 @@ import { shuffleChecks } from '@/lib/shuffleChecks';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import BlindListeningList from '@/components/BlindListeningList';
 import LessonCelebration, { type CelebrationStats } from '@/components/LessonCelebration';
+import { lessonPlaceInLevel } from '@/lib/levelReviewPlan';
 import { finishLessonRewards } from '@/lib/lessonRewards';
 import { trackLessonCompleted, trackLessonStarted, trackStageReached } from '@/lib/analyticsSession';
 import { PersianBridgeCard, RuleCard } from '@/components/PersianBridgeCard';
@@ -176,8 +178,10 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
 
   // In-lesson «واژه‌های شاخص» stays minimal: one word at a time, large and quiet.
   const [activeWordIndex, setActiveWordIndex] = useState(0);
+  // Word-track Pre-A1 lessons teach standalone words only: grammar/gender/verb/bridge layers stay off.
+  const wordTrack = lesson.levelId === 0 && isRussianWordTrack(lesson.id);
   const grammarPatterns = lesson.sentences.flatMap(sentence => sentence.pattern ? [{ sentence, pattern: sentence.pattern }] : []);
-  const bridgeRules = bridgeRulesForLesson(lesson.sentences, lesson.levelId === 0);
+  const bridgeRules = wordTrack ? [] : bridgeRulesForLesson(lesson.sentences, lesson.levelId === 0);
 
   // Warm up the device speech engine so the first Russian sentence is not delayed.
   useEffect(() => {
@@ -520,14 +524,14 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
         </View>}
 
         {stage === 1 && <View style={styles.sentenceStage} onLayout={event => { stageOffsetRef.current = event.nativeEvent.layout.y; }}>
-          {lesson.levelId === 0 ? <RussianPreA1VerbPacing lessonId={lesson.id} sentenceIndex={sentenceIndex} /> : null}
+          {lesson.levelId === 0 && !wordTrack ? <RussianPreA1VerbPacing lessonId={lesson.id} sentenceIndex={sentenceIndex} /> : null}
           <Text style={styles.counter}>جملهٔ {fa(sentenceIndex + 1)} از {fa(lesson.sentences.length)}</Text>
           <View style={styles.sentenceCard}>
             <Pressable accessibilityRole="button" accessibilityLabel="شنیدن جملهٔ روسی" style={styles.soundButton} onPress={() => speak(current.text)}><Volume2 size={25} color="#FFFFFF" /></Pressable>
-            <SentenceGenderLabel language="ru" text={current.text} />
+            {!wordTrack ? <SentenceGenderLabel language="ru" text={current.text} /> : null}
               <Text style={styles.russianSentence}>{current.text}</Text>
             <Text style={styles.pronunciation}>{current.pronunciation}</Text>
-            {lesson.levelId === 0 ? (() => {
+            {lesson.levelId === 0 && !wordTrack ? (() => {
               const badges = current.vocabulary
                 .map(v => ({ word: v.word, badge: preA1GenderBadge(v.meaning) }))
                 .filter((item): item is { word: string; badge: GenderBadge } => !!item.badge);
@@ -546,7 +550,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
             {lesson.levelId >= 3 ? <RevealText text={current.fa} style={styles.persian} resetKey={current.id} /> : <Text keepColor style={styles.persian}>{current.fa}</Text>}
             {current.pattern ? <View style={styles.pattern}><Text style={styles.patternLabel}>الگو</Text><Text style={styles.patternText}>{current.pattern}</Text></View> : null}
           </View>
-          <PersianBridgeCard sentence={current} masculineOnly={lesson.levelId === 0} />
+          {!wordTrack ? <PersianBridgeCard sentence={current} masculineOnly={lesson.levelId === 0} /> : null}
           <View style={styles.replayRow}>
             <Pressable accessibilityRole="button" accessibilityLabel="پخش آهستهٔ جمله" style={styles.replayButton} onPress={() => speak(current.text, pace('slow'))}><Volume2 size={18} color={Palette.primary} /><Text style={styles.replayText}>آهسته</Text></Pressable>
 
@@ -612,7 +616,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
         </View>}
 
         {stage === 4 && (() => {
-          const bridgeRule = bridgeFor(current, lesson.levelId === 0).rule;
+          const bridgeRule = wordTrack ? null : bridgeFor(current, lesson.levelId === 0).rule;
           return (
             <View style={styles.centerStage}>
               <View style={styles.bigIcon}><RotateCcw size={33} color={Palette.success} /></View>
@@ -666,9 +670,9 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
         </View>}
 
         {stage === 6 && <View style={styles.grammarStage}>
-          <GrammarStageHeader title="دستور در کاربرد" description={showHint ? 'الگوی هر جمله را ببینید و مثالش را بشنوید.' : undefined} />
-            <LessonGenderCard language="ru" lesson={lesson} speak={speak} />
-          <GrammarLink fromLesson onPress={() => { void stopRussianSpeech(); router.push({ pathname: '/learn/ru/grammar', params: { lessonId: lesson.id } } as never); }} />
+          <GrammarStageHeader title={wordTrack ? 'مرور واژه‌ها' : 'دستور در کاربرد'} description={showHint ? (wordTrack ? 'واژه‌های مستقل همین درس را مرور کنید.' : 'الگوی هر جمله را ببینید و مثالش را بشنوید.') : undefined} />
+            {!wordTrack ? <LessonGenderCard language="ru" lesson={lesson} speak={speak} /> : null}
+          {!wordTrack ? <GrammarLink fromLesson onPress={() => { void stopRussianSpeech(); router.push({ pathname: '/learn/ru/grammar', params: { lessonId: lesson.id } } as never); }} /> : null}
           {grammarPatterns.length ? grammarPatterns.map(({ sentence, pattern }, index) => (
             <GrammarPatternCard key={sentence.id} index={index + 1} pattern={pattern} example={sentence.text} translation={sentence.fa} onSpeak={() => speak(sentence.text)} />
           )) : null}
@@ -769,7 +773,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
           </View>
         </View>
       ) : null}
-      <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/ru/lesson', lesson.id); router.replace(target as never); }} visible={!!celebration} lessonTitle={lesson.title} stats={celebration?.stats ?? { sentences: 0, practiceTotal: 0, practiceFirstTry: 0, practiceSeconds: 0, streak: 0, streakExtendedToday: false }} hasNextLesson={!!nextLessonInOrder(RUSSIAN_LESSONS, lesson.id)} onContinue={() => { const go = celebration?.next; setCelebration(null); go?.(); }} dueReviews={celebration?.dueReviews ?? 0} onReview={() => { const go = celebration?.review; setCelebration(null); go?.(); }} newAchievements={celebration?.newAchievements}
+      <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/ru/lesson', lesson.id); router.replace(target as never); }} position={lessonPlaceInLevel(RUSSIAN_LESSONS, lesson.id, courseLevel.title)} nextLessonTitle={nextLessonInOrder(RUSSIAN_LESSONS, lesson.id)?.title} onBackToLevels={() => { setCelebration(null); router.replace('/learn/ru' as never); }} visible={!!celebration} lessonTitle={lesson.title} stats={celebration?.stats ?? { sentences: 0, practiceTotal: 0, practiceFirstTry: 0, practiceSeconds: 0, streak: 0, streakExtendedToday: false }} hasNextLesson={!!nextLessonInOrder(RUSSIAN_LESSONS, lesson.id)} onContinue={() => { const go = celebration?.next; setCelebration(null); go?.(); }} dueReviews={celebration?.dueReviews ?? 0} onReview={() => { const go = celebration?.review; setCelebration(null); go?.(); }} newAchievements={celebration?.newAchievements}
       levelFinished={celebration?.levelFinished ? { ...celebration.levelFinished, onStart: celebration.levelFinished.onStart ? () => { const go = celebration.levelFinished!.onStart!; setCelebration(null); go(); } : undefined } : undefined} />
     </View>
   );

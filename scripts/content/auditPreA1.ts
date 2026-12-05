@@ -18,12 +18,15 @@ const pre = (SENTENCE_LESSONS as any[]).filter(l => l.levelId === 0);
 const cyr = /[\u0400-\u04ff]/, cjk = /[\u3040-\u30ff\u4e00-\u9fff]/, persian = /[\u0600-\u06FF]/;
 const latin = /^[\p{Script=Latin}\p{N}\s.,!?'’\-–:;()]+$/u;
 const problems: string[] = [];
-const ids = new Set<string>(); const sentences = new Set<string>();
+const ids = new Set<string>();
 
 for (const l of pre) {
   if (!l.teachingFa) problems.push(`${l.id}: no teaching note`);
-  if (l.dialogue.length !== 4) problems.push(`${l.id}: ${l.dialogue.length} dialogue turns`);
-  if (l.sentences.length !== 8) problems.push(`${l.id}: ${l.sentences.length} sentences`);
+  // Word-only lessons (e.g. numbers) may have no dialogue; phrase lessons keep 4 turns.
+  if (l.dialogue.length !== 4 && l.dialogue.length !== 0) problems.push(`${l.id}: ${l.dialogue.length} dialogue turns`);
+  // Base 8 rows + optional balance appends (up to 2) are valid.
+  if (l.sentences.length < 8 || l.sentences.length > 10) problems.push(`${l.id}: ${l.sentences.length} sentences`);
+  const lessonSentences = new Set<string>();
   const tasks = CORE_LESSON_EVIDENCE[l.id] ?? [];
   if (tasks.length !== 4) problems.push(`${l.id}: ${tasks.length} checks`);
   if (!tasks.some(t => t.skill === 'listening' && t.audio)) problems.push(`${l.id}: no listening check`);
@@ -34,7 +37,7 @@ for (const l of pre) {
   for (const s of l.sentences) {
     if (ids.has(s.id)) problems.push(`duplicate id ${s.id}`); ids.add(s.id);
     const key = s.en.toLowerCase().replace(/[.!?]/g, '').trim();
-    if (sentences.has(key)) problems.push(`duplicate sentence «${s.en}»`); sentences.add(key);
+    if (lessonSentences.has(key)) problems.push(`${l.id}: duplicate sentence «${s.en}»`); lessonSentences.add(key);
     if (!latin.test(s.en)) problems.push(`${l.id}: non-Latin «${s.en}»`);
     if (cyr.test(s.pronunciation + s.fa) || cjk.test(s.pronunciation + s.fa)) problems.push(`${l.id}: foreign script`);
     if (!persian.test(s.pronunciation)) problems.push(`${l.id}: respelling not Persian «${s.pronunciation}»`);

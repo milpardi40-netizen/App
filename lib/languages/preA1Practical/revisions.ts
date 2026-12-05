@@ -8,10 +8,22 @@ import {englishA1SentenceRevision} from '../../englishA1Scope';
 import { balancedAssessmentRevision, balancedSampleRevision } from './balanceRevision';
 import { PRACTICAL_PRE_A1_REVISION } from './model';
 
-/** Only assessments whose questions changed; foundations and higher bands keep their saved answers. */
+/** Foundations whose word/chunk rows were neutralized (no pronoun, possessive or gender pair). */
+export const NEUTRALIZED_FOUNDATIONS = new Set([
+  'de-foundation-chunks-2',
+  'es-foundation-words-1',
+  'es-foundation-words-2',
+  'es-foundation-chunks-2',
+]);
+export const FOUNDATION_PRE_A1_REVISION = 'pre-a1-foundations-neutral-v1';
+
+/** Only assessments whose questions changed; untouched foundations and higher bands keep their saved answers. */
 export function practicalAssessmentRevision(language: string, lessonId: string): string | undefined {
   const balanced = balancedAssessmentRevision(language, lessonId);
   if (balanced) return balanced;
+  if (NEUTRALIZED_FOUNDATIONS.has(lessonId)) return FOUNDATION_PRE_A1_REVISION;
+  if (language === 'de' && lessonId === 'de-pre-19') return 'de-pre-19-clock-neutral-v1';
+  if (language === 'de' && lessonId === 'de-pre-2') return 'de-pre-2-tip-neutral-v1';
   if ((['de', 'fr', 'es'].includes(language) && new RegExp(`^${language}-pre-\\d+$`).test(lessonId))
     || (language === 'tr' && lessonId === 'tr-prea1-08-simple-questions')
     || (language === 'en' && lessonId === 'prea1-14-i-like')

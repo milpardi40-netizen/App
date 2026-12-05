@@ -15,6 +15,14 @@ import { getCourseProgress, setCurrentLesson as setEnglishCurrentLesson } from '
 import PlacementTest, { type PlacementConfig } from '@/components/PlacementTest';
 import { playResponsiveSpeech, stopResponsiveSpeech } from '@/lib/responsiveSpeech';
 import { narrationRate } from '@/lib/narration';
+import { ARABIC_LESSONS, ARABIC_LEVELS } from '@/lib/arabic/content';
+import { getArabicProgress } from '@/lib/arabic/progress';
+import { playArabicSpeech, stopArabicSpeech } from '@/lib/arabic/speech';
+import { ArabicBottomNav } from '@/components/arabic/ArabicBottomNav';
+import { IRAQI_LESSONS, IRAQI_LEVELS } from '@/lib/iraqi/content';
+import { getIraqiProgress } from '@/lib/iraqi/progress';
+import { playIraqiSpeech, stopIraqiSpeech } from '@/lib/iraqi/speech';
+import { IraqiBottomNav } from '@/components/iraqi/IraqiBottomNav';
 
 /** Per-course wiring for the shared end-of-level exam + daily supplement screen. */
 const RUSSIAN: LevelStudioConfig = {
@@ -36,6 +44,26 @@ const ENGLISH: LevelStudioConfig = {
   lessonHref: id => `/course/lesson?id=${encodeURIComponent(id)}`,
 };
 
+/** Arabic/Iraqi sentences use `ar`; adapt once so the shared studio reads the same shape as every other course. */
+const ARABIC_STUDIO_LESSONS = [...ARABIC_LESSONS].sort((a, b) => a.levelId - b.levelId || a.order - b.order)
+  .map(lesson => ({ id: lesson.id, title: lesson.title, levelId: lesson.levelId, sentences: lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.ar, fa: sentence.fa, pronunciation: sentence.pronunciation ?? '', vocabulary: sentence.vocabulary })) }));
+const IRAQI_STUDIO_LESSONS = [...IRAQI_LESSONS].sort((a, b) => a.levelId - b.levelId || a.order - b.order)
+  .map(lesson => ({ id: lesson.id, title: lesson.title, levelId: lesson.levelId, sentences: lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.ar, fa: sentence.fa, pronunciation: sentence.pronunciation ?? '', vocabulary: sentence.vocabulary })) }));
+const ARABIC_STUDIO: LevelStudioConfig = {
+  courseId: 'ar', nameFa: 'عربی', levels: ARABIC_LEVELS.map(level => ({ id: level.id, title: level.title, cefr: level.cefr })),
+  lessons: ARABIC_STUDIO_LESSONS, progress: { getCourseProgress: getArabicProgress },
+  speak: text => { playArabicSpeech(text, { rate: narrationRate('ar-AE', 'listen'), onError: () => undefined }); }, stopSpeech: () => { stopArabicSpeech(); },
+  BottomNav: ArabicBottomNav, lessonHref: id => `/learn/ar/lesson?id=${encodeURIComponent(id)}`,
+};
+const IRAQI_STUDIO: LevelStudioConfig = {
+  courseId: 'iq', nameFa: 'عراقی', levels: IRAQI_LEVELS.map(level => ({ id: level.id, title: level.title, cefr: level.cefr })),
+  lessons: IRAQI_STUDIO_LESSONS, progress: { getCourseProgress: getIraqiProgress },
+  speak: text => { playIraqiSpeech(text, { rate: narrationRate('ar-IQ', 'listen'), onError: () => undefined }); }, stopSpeech: () => { stopIraqiSpeech(); },
+  BottomNav: IraqiBottomNav, lessonHref: id => `/learn/iq/lesson?id=${encodeURIComponent(id)}`,
+};
+
+export function ArabicLevelStudio() { return <LanguageLevelStudio config={ARABIC_STUDIO} />; }
+export function IraqiLevelStudio() { return <LanguageLevelStudio config={IRAQI_STUDIO} />; }
 export function EnglishLevelStudio() { return <LanguageLevelStudio config={ENGLISH} />; }
 export function RussianLevelStudio() { return <LanguageLevelStudio config={RUSSIAN} />; }
 export function TurkishLevelStudio() { return <LanguageLevelStudio config={TURKISH} />; }

@@ -5,6 +5,8 @@ export interface CourseResume {
   currentLessonId: string;
   resumeUpdatedAt?: string;
   resumePoints?: Record<string, string>;
+  /** When each lesson was last completed; a cursor older than that completion is stale. */
+  lessonCompletedAt?: Record<string, string>;
 }
 const validTime = (value: unknown): value is string => typeof value === 'string' && Number.isFinite(Date.parse(value));
 export function validResumePoints(value: unknown, lessons: readonly { id: string }[]): Record<string, string> {
@@ -31,6 +33,12 @@ export function courseResumeLesson<T extends { id: string }>(lessons: readonly T
   const pending = lessons.filter(lesson => !completed.has(lesson.id));
   const points = validResumePoints(progress.resumePoints, lessons);
   if (validTime(progress.resumeUpdatedAt) && lessons.some(lesson => lesson.id === progress.currentLessonId)) points[progress.currentLessonId] = progress.resumeUpdatedAt;
+  // A cursor written BEFORE the lesson was completed has been overtaken by that completion.
+  // Replaying still works: opening a completed lesson writes a newer cursor on purpose.
+  for (const [id, at] of Object.entries(points)) {
+    const finishedAt = progress.lessonCompletedAt?.[id];
+    if (validTime(finishedAt) && Date.parse(finishedAt) > Date.parse(at)) delete points[id];
+  }
   const explicit = Object.entries(points).sort((a, b) => Date.parse(b[1]) - Date.parse(a[1]) || a[0].localeCompare(b[0]))[0];
   const saved = lessons.find(lesson => lesson.id === (explicit?.[0] ?? progress.currentLessonId) && (explicit || !completed.has(lesson.id)));
   // A reset creates many fresh stage-zero sessions: none of them is newer actual learning.

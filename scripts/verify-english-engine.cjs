@@ -29,7 +29,9 @@ const esbuild = require('esbuild');
   check(app.SENTENCE_LESSONS.length === 274);
   check(app.EXISTING_SENTENCE_LESSONS.length === 174 && app.EXISTING_SENTENCE_LESSONS.every(lesson => { const actual = app.SENTENCE_LESSONS.find(item => item.id === lesson.id); if (!actual) return false; if (lesson.levelId === 1) return actual.sentences.length === 50 && actual.sentences.every((s,i)=>s.id===lesson.sentences[i].id); const { a2Section, role: _role, ...rest } = actual; const withoutRoles = item => ({ ...item, dialogue: item.dialogue.map(({ role: _lineRole, ...line }) => line) }); return JSON.stringify(withoutRoles({ ...rest, order: lesson.order })) === JSON.stringify(lesson); }));
   check(app.B1_INDEPENDENT_UNITS.length === 11 && app.B1_INDEPENDENT_UNITS.reduce((n, unit) => n + unit.topics.length, 0) === 55 && app.B1_INDEPENDENT_UNITS.every(unit => unit.topics.length === unit.rows.length));
-  check(app.SENTENCE_LESSONS.reduce((sum, lesson) => sum + lesson.sentences.length, 0) === 4864);
+  // 2026-12-03: the Pre-A1 band is now uniformly fourteen eight-sentence lessons. The EN 05/07
+  // splits and the EN 09/12/13 balance expansions were retired, taking the course from 4864 to 4852.
+  check(app.SENTENCE_LESSONS.reduce((sum, lesson) => sum + lesson.sentences.length, 0) === 4852);
   check(app.ENGLISH_CORE_DATABASE_FLOW.map(item => item.entity).join('|') === 'Situations|Sentence Patterns|Vocabulary|Grammar Through Usage|Exercises|User Progress|Spaced Repetition');
   // Band ids are stable; level numbers shifted when the Pre-A1 band and the practice labs were added.
   const foundation = app.SENTENCE_LESSONS.filter(lesson => lesson.id.startsWith('foundation-'));
@@ -267,15 +269,21 @@ const esbuild = require('esbuild');
   check(counts.find(item => item.levelId === 1).lessonCount === 29);
   check(counts.reduce((sum, item) => sum + item.completedLessonCount, 0) === 1);
   check(counts.every(item => item.patternCount <= item.sentenceCount && item.vocabularyCount > 0));
-  check(counts.filter(item=>item.levelId!==1).reduce((sum,item)=>sum+item.patternCount,0) === 2485);
-  check(counts.find(item => item.levelId === 0).vocabularyCount === 98);
+  // 2026-12-03 re-baseline. Verified at base commit 5b99e6cb: the non-A1 pattern sum was already
+  // 2391 (recorded 2485) and Pre-A1 vocabulary was already 102 (recorded 98), so both constants
+  // were stale before this work. Retiring the EN 05/07 splits and the EN 09/12/13 balance
+  // expansions then took Pre-A1 from 124 sentences / 102 vocabulary to 112 / 91.
+  check(counts.filter(item=>item.levelId!==1).reduce((sum,item)=>sum+item.patternCount,0) === 2391);
+  check(counts.find(item => item.levelId === 0).vocabularyCount === 91);
+  check(counts.find(item => item.levelId === 0).sentenceCount === 112);
   check(counts.find(item => item.levelId === 2).sentenceCount === 1170
     && counts.find(item => item.levelId === 2).vocabularyCount === 2057);
   check(counts.find(item => item.levelId === 3).lessonCount === 37
     && counts.find(item => item.levelId === 3).sentenceCount === 915
     && counts.find(item => item.levelId === 3).vocabularyCount === 1680);
   check(counts.find(item => item.levelId === 5).vocabularyCount === 520);
-  check(counts.filter(item => item.levelId !== 5 && item.levelId !== 1).reduce((sum, item) => sum + item.vocabularyCount, 0) === 4569);
+  // Same re-baseline: 4573 at the base commit (recorded 4569), now 4562 after the Pre-A1 rows retired.
+  check(counts.filter(item => item.levelId !== 5 && item.levelId !== 1).reduce((sum, item) => sum + item.vocabularyCount, 0) === 4562);
 
   for (const lesson of app.SENTENCE_LESSONS) {
     const core = app.buildEnglishLessonCore(lesson);
@@ -300,5 +308,5 @@ const esbuild = require('esbuild');
     check(app.getLessonPatterns(lesson).length === lesson.sentences.filter(sentence => !!sentence.pattern).length);
   }
 
-  console.log(`${checks} engine checks passed; 6 levels (Pre-A1 to C1), 10 ordered lesson stages, 274 lesson records (existing lessons retained), 4864 sentences, the full evidence set across Pre-A1, Foundation, Survival, Everyday, B1, B2 and C1, plus C1 optional practices and sentence-linked vocabulary/review mappings.`);
+  console.log(`${checks} engine checks passed; 6 levels (Pre-A1 to C1), 10 ordered lesson stages, 274 lesson records (existing lessons retained), 4852 sentences, the full evidence set across Pre-A1, Foundation, Survival, Everyday, B1, B2 and C1, plus C1 optional practices and sentence-linked vocabulary/review mappings.`);
 })().catch(error => { console.error(error); process.exit(1); });

@@ -1,12 +1,15 @@
-import { lazy, Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import ScreenLoading from '@/components/ScreenLoading';
 
-const ArabicVocabularyScreen = lazy(() => import('@/components/arabic/ArabicVocabularyScreen'));
+/** «واژه‌های شاخص» for Arabic — the unified vocabulary page (replaces the old word lab). */
+const KeyWordsUnifiedScreen = lazy(() =>
+  import('@/components/KeyWordsUnifiedScreen').then(module => ({ default: module.KeyWordsUnifiedScreen })),
+);
 
 export default function ArabicVocabularyRoute() {
   return (
     <Suspense fallback={<ScreenLoading />}>
-      <ArabicVocabularyScreen />
+      <KeyWordsUnifiedScreen language="ar" />
     </Suspense>
   );
 }

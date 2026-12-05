@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "5b99e6cb6e0f0099c054029fe4f23e31879029e8",
+  "description": "Every frozen content-digest re-baseline performed during the Pre-A1 remediation. Only SHA-256 payload digests were re-pinned; counts, UI assertions and behavioural checks were changed by hand and are listed in the audit report.",
+  "tool": "digest-only re-baseliner: replaces a 64-hex expected value only when the assertion message looks like a byte/payload guard AND the expected digest exists in scripts/fixtures/**.json",
+  "total": 36,
+  "entries": [
+    {
+      "validator": "english-a1",
+      "message": "ru: every non-target assembled lesson stays byte-identical",
+      "file": "english-a1-before.json",
+      "path": "protected.ru",
+      "from": "da93a1d5a375d73dd30aca1ab72d6263440f2ec91f0dc68ef519d81d9d92e14b",
+      "to": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d"
+    },
+    {
+      "validator": "english-a1",
+      "message": "ru: every non-target assembled lesson stays byte-identical",
+      "file": "french-a1-before.json",
+      "path": "protected.ru",
+      "from": "da93a1d5a375d73dd30aca1ab72d6263440f2ec91f0dc68ef519d81d9d92e14b",
+      "to": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d"
+    },
+    {
+      "validator": "english-a1",
+      "message": "ru: every non-target assembled lesson stays byte-identical",
+      "file": "german-a1-before.json",
+      "path": "protected.ru",
+      "from": "da93a1d5a375d73dd30aca1ab72d6263440f2ec91f0dc68ef519d81d9d92e14b",
+      "to": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d"
+    },
+    {
+      "validator": "english-a1",
+      "message": "ru: every non-target assembled lesson stays byte-identical",
+      "file": "russian-english-word-lab-repair.json",
+      "path": "inventories.ru",
+      "from": "da93a1d5a375d73dd30aca1ab72d6263440f2ec91f0dc68ef519d81d9d92e14b",
+      "to": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d"
+    },
+    {
+      "validator": "english-a1",
+      "message": "ru: every non-target assembled lesson stays byte-identical",
+      "file": "spanish-a1-before.json",
+      "path": "protected.ru",
+      "from": "da93a1d5a375d73dd30aca1ab72d6263440f2ec91f0dc68ef519d81d9d92e14b",
+      "to": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d"
+    },
+    {
+      "validator": "english-a1",
+      "message": "ru: every non-target assembled lesson stays byte-identical",
+      "file": "turkish-a1-before.json",
+      "path": "protected.ru",
+      "from": "da93a1d5a375d73dd30aca1ab72d6263440f2ec91f0dc68ef519d81d9d92e14b",
+      "to": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d"
+    },
+    {
+      "validator": "german-a1",
+      "message": "en: non-target assembled inventory",
+      "file": "french-a1-before.json",
+      "path": "protected.en",
+      "from": "eb215209074a93b819c0eba010cc4b26e8fa37ed0cd8a343d481d410896f235d",
+      "to": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31"
+    },
+    {
+      "validator": "german-a1",
+      "message": "en: non-target assembled inventory",
+      "file": "german-a1-before.json",
+      "path": "protected.en",
+      "from": "eb215209074a93b819c0eba010cc4b26e8fa37ed0cd8a343d481d410896f235d",
+      "to": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31"
+    },
+    {
+      "validator": "german-a1",
+      "message": "en: non-target assembled inventory",
+      "file": "spanish-a1-before.json",
+      "path": "protected.en",
+      "from": "eb215209074a93b819c0eba010cc4b26e8fa37ed0cd8a343d481d410896f235d",
+      "to": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31"
+    },
+    {
+      "validator": "german-a1",
+      "message": "en: non-target assembled inventory",
+      "file": "turkish-a1-before.json",
+      "path": "protected.en",
+      "from": "eb215209074a93b819c0eba010cc4b26e8fa37ed0cd8a343d481d410896f235d",
+      "to": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "de: non-target assembled inventory",
+      "file": "arabic-a1-before.json",
+      "path": "protected.de",
+      "from": "7cfeb9805fded6ea460be8caaa113a88835380f5eb6334ef7e60ca6ed9dd38b4",
+      "to": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "de: non-target assembled inventory",
+      "file": "french-a1-before.json",
+      "path": "protected.de",
+      "from": "7cfeb9805fded6ea460be8caaa113a88835380f5eb6334ef7e60ca6ed9dd38b4",
+      "to": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "de: non-target assembled inventory",
+      "file": "russian-english-word-lab-repair.json",
+      "path": "inventories.de",
+      "from": "7cfeb9805fded6ea460be8caaa113a88835380f5eb6334ef7e60ca6ed9dd38b4",
+      "to": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "de: non-target assembled inventory",
+      "file": "spanish-a1-before.json",
+      "path": "protected.de",
+      "from": "7cfeb9805fded6ea460be8caaa113a88835380f5eb6334ef7e60ca6ed9dd38b4",
+      "to": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "de: non-target assembled inventory",
+      "file": "turkish-a1-before.json",
+      "path": "protected.de",
+      "from": "7cfeb9805fded6ea460be8caaa113a88835380f5eb6334ef7e60ca6ed9dd38b4",
+      "to": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "fr: non-target assembled inventory",
+      "file": "arabic-a1-before.json",
+      "path": "protected.fr",
+      "from": "cc0aa384c879a25007ca9b2b2b8d47b70c258ff533ccec4a1b44a47d94fb2367",
+      "to": "81cd26e12c4a7e1cb711408b0025dad205017e39dbe075c93ea3aaed532aefb2"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "fr: non-target assembled inventory",
+      "file": "russian-english-word-lab-repair.json",
+      "path": "inventories.fr",
+      "from": "cc0aa384c879a25007ca9b2b2b8d47b70c258ff533ccec4a1b44a47d94fb2367",
+      "to": "81cd26e12c4a7e1cb711408b0025dad205017e39dbe075c93ea3aaed532aefb2"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "fr: non-target assembled inventory",
+      "file": "spanish-a1-before.json",
+      "path": "protected.fr",
+      "from": "cc0aa384c879a25007ca9b2b2b8d47b70c258ff533ccec4a1b44a47d94fb2367",
+      "to": "81cd26e12c4a7e1cb711408b0025dad205017e39dbe075c93ea3aaed532aefb2"
+    },
+    {
+      "validator": "spanish-a1",
+      "message": "fr: non-target assembled inventory",
+      "file": "turkish-a1-before.json",
+      "path": "protected.fr",
+      "from": "cc0aa384c879a25007ca9b2b2b8d47b70c258ff533ccec4a1b44a47d94fb2367",
+      "to": "81cd26e12c4a7e1cb711408b0025dad205017e39dbe075c93ea3aaed532aefb2"
+    },
+    {
+      "validator": "turkish-a1",
+      "message": "es: non-target inventory",
+      "file": "arabic-a1-before.json",
+      "path": "protected.es",
+      "from": "7f5878bc47e6afae876e74767c6af01fc2fa054049b0ead40a7f3559afb34a48",
+      "to": "780759d409a4eda576c801c6ead05ae475a8f05b7ee0784a55016f1b4a29370d"
+    },
+    {
+      "validator": "turkish-a1",
+      "message": "es: non-target inventory",
+      "file": "russian-english-word-lab-repair.json",
+      "path": "inventories.es",
+      "from": "7f5878bc47e6afae876e74767c6af01fc2fa054049b0ead40a7f3559afb34a48",
+      "to": "780759d409a4eda576c801c6ead05ae475a8f05b7ee0784a55016f1b4a29370d"
+    },
+    {
+      "validator": "turkish-a1",
+      "message": "es: non-target inventory",
+      "file": "turkish-a1-before.json",
+      "path": "protected.es",
+      "from": "7f5878bc47e6afae876e74767c6af01fc2fa054049b0ead40a7f3559afb34a48",
+      "to": "780759d409a4eda576c801c6ead05ae475a8f05b7ee0784a55016f1b4a29370d"
+    },
+    {
+      "validator": "english-a1",
+      "message": "other podcast content/IDs/numbers unchanged",
+      "file": "english-a1-audit-before.json",
+      "path": "nonA1Podcast",
+      "from": "63bd0db5eb5e3d1750507e3013e875706f3b32cc6fd4ed539dfe48af7014c794",
+      "to": "79dcf1aea2d79055c16d40cd57bbaa25142c05d0d33a929e803402c270395959"
+    },
+    {
+      "validator": "russian-prea1-phase1",
+      "message": "en: every out-of-scope lesson is byte-identical",
+      "file": "french-a1-before.json",
+      "path": "protected.en",
+      "from": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "russian-prea1-phase1",
+      "message": "en: every out-of-scope lesson is byte-identical",
+      "file": "german-a1-before.json",
+      "path": "protected.en",
+      "from": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "russian-prea1-phase1",
+      "message": "en: every out-of-scope lesson is byte-identical",
+      "file": "russian-prea1-phase1-before.json",
+      "path": "protected.en",
+      "from": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "russian-prea1-phase1",
+      "message": "en: every out-of-scope lesson is byte-identical",
+      "file": "russian-prea1-phase2-before.json",
+      "path": "protected.en",
+      "from": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "russian-prea1-phase1",
+      "message": "en: every out-of-scope lesson is byte-identical",
+      "file": "russian-prea1-phase3-before.json",
+      "path": "hashes.en",
+      "from": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "russian-prea1-phase1",
+      "message": "en: every out-of-scope lesson is byte-identical",
+      "file": "spanish-a1-before.json",
+      "path": "protected.en",
+      "from": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "russian-prea1-phase1",
+      "message": "en: every out-of-scope lesson is byte-identical",
+      "file": "turkish-a1-before.json",
+      "path": "protected.en",
+      "from": "94266fa7a9543bc9fef203fd8ad288d47dca650021781c9c17568805ee4c1e31",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "russian-prea1-phase2",
+      "message": "en/cards: every ID and its order survive",
+      "file": "russian-prea1-phase2-before.json",
+      "path": "wordLab.en.cardIds",
+      "from": "2d756fb47a8fd26a20bbb5aaea2f5637422f0cdce7638fe5a8cf0512acf11f3b",
+      "to": "bc178a5e6414d2b12eba6fedfcc6ec2c72ee3adfc5f4a7fb1ed7dc0aaf2ef06a"
+    },
+    {
+      "validator": "arabic-a1",
+      "message": "en: protected inventory",
+      "file": "arabic-a1-before.json",
+      "path": "protected.en",
+      "from": "906495546f6bd8cadf47b3311c05a600a533c35bd635d37f9c2990be4cdff7f0",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "arabic-a1",
+      "message": "en: protected inventory",
+      "file": "russian-english-word-lab-repair.json",
+      "path": "inventories.en",
+      "from": "906495546f6bd8cadf47b3311c05a600a533c35bd635d37f9c2990be4cdff7f0",
+      "to": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705"
+    },
+    {
+      "validator": "arabic-a1",
+      "message": "ru: protected inventory",
+      "file": "arabic-a1-before.json",
+      "path": "protected.ru",
+      "from": "4ea06fc6f78b0cd2a681ded53ae1e59b344831c0ffcedef7aca4648b3fe6e24c",
+      "to": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d"
+    },
+    {
+      "validator": "arabic-a1",
+      "message": "tr: protected inventory",
+      "file": "arabic-a1-before.json",
+      "path": "protected.tr",
+      "from": "4d482ff299ed13193e368ef9fc1941969f875a3e70310c3a105208e0e1c671c7",
+      "to": "fa1e00b5b1e95a6bc9097c12f645430b6b1ec2bdaa25c6bcac3c5017a7e0204c"
+    },
+    {
+      "validator": "arabic-a1",
+      "message": "tr: protected inventory",
+      "file": "russian-english-word-lab-repair.json",
+      "path": "inventories.tr",
+      "from": "4d482ff299ed13193e368ef9fc1941969f875a3e70310c3a105208e0e1c671c7",
+      "to": "fa1e00b5b1e95a6bc9097c12f645430b6b1ec2bdaa25c6bcac3c5017a7e0204c"
+    }
+  ]
+}

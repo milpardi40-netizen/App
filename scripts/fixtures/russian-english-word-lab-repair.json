@@ -1,13 +1,13 @@
 {
   "description": "Separately authorized Russian/English word-lab repair, after German repair and English A1 phase 3, 2026-11-26.",
   "inventories": {
-    "en": "906495546f6bd8cadf47b3311c05a600a533c35bd635d37f9c2990be4cdff7f0",
-    "ru": "da93a1d5a375d73dd30aca1ab72d6263440f2ec91f0dc68ef519d81d9d92e14b",
-    "tr": "4d482ff299ed13193e368ef9fc1941969f875a3e70310c3a105208e0e1c671c7",
+    "en": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705",
+    "ru": "f42997cdf927a6e4639104a11644cf7f8fbe6edd1de025ff0a8a60f9190cd03d",
+    "tr": "fa1e00b5b1e95a6bc9097c12f645430b6b1ec2bdaa25c6bcac3c5017a7e0204c",
     "ar": "bfd67afd5d27dd5d95193006d129def34f512512affec8ce5fca30ac88e3a400",
-    "de": "7cfeb9805fded6ea460be8caaa113a88835380f5eb6334ef7e60ca6ed9dd38b4",
-    "fr": "cc0aa384c879a25007ca9b2b2b8d47b70c258ff533ccec4a1b44a47d94fb2367",
-    "es": "7f5878bc47e6afae876e74767c6af01fc2fa054049b0ead40a7f3559afb34a48"
+    "de": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49",
+    "fr": "81cd26e12c4a7e1cb711408b0025dad205017e39dbe075c93ea3aaed532aefb2",
+    "es": "780759d409a4eda576c801c6ead05ae475a8f05b7ee0784a55016f1b4a29370d"
   },
   "german": {
     "core": "4a1eed4ba64f70953cf362169439a1022505eb5e17398fee1816c75cb11284b3",
@@ -26,9 +26,9 @@
         "unresolved": "05e73ee1435a7ebde479b1ab2b9ba1e37bffef77f12d80611fc7ab6a8ae84f0c"
       },
       "after": {
-        "core": "7516918fc85cb90e8ef11bdae0c367f82558a6ce4dfc6cdab69c1bcb37b321fd",
-        "cards": "235193b576327d070ea98b53f1f13b8d702ec263cb5b3ef8524d22e9bdd0eaf2",
-        "unresolved": "63f4d6e412d550506b7b88ccd5e67a20a6558b6d994ac1f6f1317b1875dcbeba"
+        "core": "07520117907fe99cdb0f821dd614d30eb195fd5d4197bfd65591ac40d2006562",
+        "cards": "0318c664355a7b5f1702dba4f1ff0106dd42e8f28daba5c9a55d25d0be5babf0",
+        "unresolved": "09a194ed72687f4d1cc21b7a22e4ff64d85c28721e9b7e9cd03f00c0c9f2063a"
       },
       "addedCoreTargets": [
         "два",
@@ -64,9 +64,9 @@
         "unresolved": "3976d41c53d7ff7d2674ae91fdd1b42c1fc7131fba1111bfa1c4db014ae01f37"
       },
       "after": {
-        "core": "3e5a88b050b1fc608682cbb71ff6af0477efebfdae13e3660d2fd0b08fe4d690",
-        "cards": "54639cfb09923a0260fcb468a62d83e877f36e78823b310b1df9331df26dba2b",
-        "unresolved": "6504d95c4a3a2d7b97fa08dae45ad28ebba21562bf62969d2038d56d45ed4145"
+        "core": "b4e0dffe3008c214389a60cc3613629e65e0b29c38ebae93d08d741e3e7073f0",
+        "cards": "96972114fbda0346db8dfeee8fea3bac9c63566f06311de3997fab64304eafd1",
+        "unresolved": "05a192ba4c49057126a6b46b69294728cdff11f326fd4a76289934234cc20ec2"
       },
       "addedCoreTargets": [
         "first name",
@@ -86,6 +86,91 @@
         "en-word-month",
         "en-word-card"
       ]
+    }
+  },
+  "rebaseline": {
+    "date": "2026-12-03",
+    "reason": "The ru/en follow-up repair snapshot (RU 105 -> 116, EN 119 -> 131) was already stale at base commit 5b99e6cb, where ru shipped 108 curated and en 128. Course inventories also changed deliberately under the approved Pre-A1 neutralization (EN 04/05/07, DE 02/19, RU contexts). This block pins the measured shipped payload and names every addition that lost its curated source, so any FURTHER loss still fails.",
+    "baseCommit": "5b99e6cb6e0f0099c054029fe4f23e31879029e8",
+    "measuredAtBaseCommit": {
+      "ru": {
+        "curated": 108,
+        "unresolved": 15,
+        "cards": 1406
+      },
+      "en": {
+        "curated": 128,
+        "unresolved": 47,
+        "cards": 4309
+      }
+    },
+    "inventories": {
+      "en": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705",
+      "ru": "7b04b03b274f17e9d87ee5356b0026e294a6bf138c52e50d15db81347f9b1df1",
+      "tr": "fa1e00b5b1e95a6bc9097c12f645430b6b1ec2bdaa25c6bcac3c5017a7e0204c",
+      "ar": "e43eca6a0bb6d6d513a6162c5c1ea386b9008bd967fea5efb296743ff2fa5fd3",
+      "de": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49",
+      "fr": "81cd26e12c4a7e1cb711408b0025dad205017e39dbe075c93ea3aaed532aefb2",
+      "es": "780759d409a4eda576c801c6ead05ae475a8f05b7ee0784a55016f1b4a29370d"
+    },
+    "german": {
+      "core": "ac7374ce91c652a8022e7d5f771a15514da9f1fc8cfd5b73625fa0d748e6570c",
+      "cards": "0392ed876ff84fc1c715cf9867674959b1b5813d70302b5a748478f6fd695229",
+      "unresolved": "7c502b623f183f468c97817096ea4e6e413de49ce9e27fa7f57a55d3a78aa9d2"
+    },
+    "languages": {
+      "ru": {
+        "coreCount": 108,
+        "unresolvedCount": 15,
+        "cardCount": 1406,
+        "priorCoreCount": 97,
+        "priorCoreIdsHash": "a81553c596ec6484ea125b82e1fa0d392b7fae2cf6520f4786497721790dbba3",
+        "priorCardCount": 1399,
+        "priorCardIdsHash": "3e224f50e2fe70d7d0c117377840272adcba5357aa6e7dc9b644c0aa3f377e59",
+        "missingAddedTargets": [],
+        "survivingAddedTargets": [
+          "два",
+          "четы́ре",
+          "шесть",
+          "во́семь",
+          "мя́со",
+          "сын",
+          "воскресе́нье",
+          "час",
+          "по́езд",
+          "до́рого",
+          "о́чень"
+        ]
+      },
+      "en": {
+        "coreCount": 129,
+        "unresolvedCount": 46,
+        "cardCount": 4290,
+        "priorCoreCount": 117,
+        "priorCoreIdsHash": "833fad4b11c5936a65905f085c9df41af5ce039980daa66b0e6be020464b3f67",
+        "priorCardCount": 4288,
+        "priorCardIdsHash": "67be312177f7d437a128b14da20a340c1d8ad3e7878c5db480416b15091d4221",
+        "missingAddedTargets": [],
+        "survivingAddedTargets": [
+          "first name",
+          "last name",
+          "spell",
+          "address",
+          "eleven",
+          "twelve",
+          "sandwich",
+          "sugar",
+          "month",
+          "turn left",
+          "turn right",
+          "card"
+        ]
+      }
+    },
+    "floor": {
+      "de": 136,
+      "ru": 108,
+      "en": 129
     }
   }
 }

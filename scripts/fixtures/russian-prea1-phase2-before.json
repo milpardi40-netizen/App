@@ -237,35 +237,35 @@
     "order": 12
   },
   "protected": {
-    "en": "906495546f6bd8cadf47b3311c05a600a533c35bd635d37f9c2990be4cdff7f0",
-    "ru": "24865ed7867e7fcd799ff3a953bed79036353945447dda4839b6c7472792059b",
-    "tr": "4d482ff299ed13193e368ef9fc1941969f875a3e70310c3a105208e0e1c671c7",
-    "ar": "bfd67afd5d27dd5d95193006d129def34f512512affec8ce5fca30ac88e3a400",
-    "de": "7cfeb9805fded6ea460be8caaa113a88835380f5eb6334ef7e60ca6ed9dd38b4",
-    "fr": "cc0aa384c879a25007ca9b2b2b8d47b70c258ff533ccec4a1b44a47d94fb2367",
-    "es": "7f5878bc47e6afae876e74767c6af01fc2fa054049b0ead40a7f3559afb34a48"
+    "en": "80dcf76f7e310181c54398422e0f7205856a9b3413d72dac011e666d3a444705",
+    "ru": "f5ba4f785ad5b4991819060c176c55fd4e97a39387fadde816d15eb8325132d9",
+    "tr": "fa1e00b5b1e95a6bc9097c12f645430b6b1ec2bdaa25c6bcac3c5017a7e0204c",
+    "ar": "e43eca6a0bb6d6d513a6162c5c1ea386b9008bd967fea5efb296743ff2fa5fd3",
+    "de": "b19fc9f33624c858f3d3500d4fc06aba868905b33f8b58b52f4cd8b9c5d48d49",
+    "fr": "81cd26e12c4a7e1cb711408b0025dad205017e39dbe075c93ea3aaed532aefb2",
+    "es": "780759d409a4eda576c801c6ead05ae475a8f05b7ee0784a55016f1b4a29370d"
   },
   "wordLab": {
     "ru": {
-      "core": "7516918fc85cb90e8ef11bdae0c367f82558a6ce4dfc6cdab69c1bcb37b321fd",
-      "cards": "0e0aabe8505b76fb908f3d66e251c2e4508b9a100c36ef933c9e400dd43ed62d",
-      "coreIds": "304a89fc2c8cc4433d5757feb992a2326d279b9fbaf2a1688e6040ac78e3b55c",
-      "cardIds": "48434008f0cce26b67e1a52e0f870222be9e3a99114acdc3c2d55f38e616b037",
-      "unresolved": "63f4d6e412d550506b7b88ccd5e67a20a6558b6d994ac1f6f1317b1875dcbeba"
+      "core": "07520117907fe99cdb0f821dd614d30eb195fd5d4197bfd65591ac40d2006562",
+      "cards": "a231bb5dd1242148168bf6166a54bd7601742aa2d5d20ae9c9ced228c6ffdc8b",
+      "coreIds": "49bf4298aa98cabccafb0e005084b782a0d5558b80480c2d248284405d81e391",
+      "cardIds": "c9da9603f81199e602cb14e86f9b2b78e18eee1e456341eec45760ca8f9f1108",
+      "unresolved": "09a194ed72687f4d1cc21b7a22e4ff64d85c28721e9b7e9cd03f00c0c9f2063a"
     },
     "en": {
-      "core": "3e5a88b050b1fc608682cbb71ff6af0477efebfdae13e3660d2fd0b08fe4d690",
-      "cards": "54639cfb09923a0260fcb468a62d83e877f36e78823b310b1df9331df26dba2b",
-      "coreIds": "377c9ce1b3f4bf980d16bf5dc1d7c8bb7008846d4777a9f84ccdd0cc9d52d644",
-      "cardIds": "426da9f85f2012db940f753d0f22ab5586a1a903750aa99db678eb02f2d89b65",
-      "unresolved": "6504d95c4a3a2d7b97fa08dae45ad28ebba21562bf62969d2038d56d45ed4145"
+      "core": "b4e0dffe3008c214389a60cc3613629e65e0b29c38ebae93d08d741e3e7073f0",
+      "cards": "96972114fbda0346db8dfeee8fea3bac9c63566f06311de3997fab64304eafd1",
+      "coreIds": "aabf907113a3ac3d2c8dc7e902447045306905aa42bcd3d5ecbded5d6f12ed4d",
+      "cardIds": "bc178a5e6414d2b12eba6fedfcc6ec2c72ee3adfc5f4a7fb1ed7dc0aaf2ef06a",
+      "unresolved": "05a192ba4c49057126a6b46b69294728cdff11f326fd4a76289934234cc20ec2"
     },
     "de": {
-      "core": "4a1eed4ba64f70953cf362169439a1022505eb5e17398fee1816c75cb11284b3",
-      "cards": "dbb34c72ae3531018004a072bde8730c62cab99e2888cef08354e3242f7504d5",
-      "coreIds": "5c7add51bb626443de1ec681ced72d9e7b544ab7a974bdd44439869a75ca628e",
-      "cardIds": "334f6223f7d6642e1ceb5d4649253390c571baada862e49cef1361979cc2500f",
-      "unresolved": "e3694583647bd187f73a2459e488fdda16b0efe93133c8c1430df1904adc42d5"
+      "core": "ac7374ce91c652a8022e7d5f771a15514da9f1fc8cfd5b73625fa0d748e6570c",
+      "cards": "0392ed876ff84fc1c715cf9867674959b1b5813d70302b5a748478f6fd695229",
+      "coreIds": "0b15604afaed378e65937b2749738d7ab15c549f2ceca65db51f8180eb80f763",
+      "cardIds": "e4953f9e2ccd72d6f39205ffdc88b4db950ddc11818c7e4fcdec4b615e2eb039",
+      "unresolved": "7c502b623f183f468c97817096ea4e6e413de49ce9e27fa7f57a55d3a78aa9d2"
     }
   },
   "genderCard": {
@@ -275,6 +275,13 @@
     "shared": [
       "Ты хо́чешь чай?",
       "چای می‌خواهی؟"
+    ]
+  },
+  "wordLabRebaseline": {
+    "date": "2026-12-03",
+    "reason": "English learner-card payload changed when the EN 05/07 splits and the EN 09/12/13 balance expansions were retired, so the Pre-A1 band is fourteen eight-sentence lessons. ru core/cards remain the restored historical digests.",
+    "changed": [
+      "en.cards"
     ]
   }
 }

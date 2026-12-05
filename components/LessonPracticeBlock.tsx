@@ -38,6 +38,13 @@ interface Props {
   accent?: string;
   /** Which course this round belongs to, so a retry can be recorded without touching the caller. */
   courseId?: string;
+  /**
+   * Consolidation mode («مرور فصل»): no countdown and no combo streak, because the
+   * pass has no pass mark. A calm accuracy readout replaces the timer instead.
+   */
+  calm?: boolean;
+  /** Line above the question naming the lesson this hit belongs to; a function follows the item on screen. */
+  contextLabel?: string | ((item: PracticeItem) => string | undefined);
 }
 
 const KIND_LABEL: Record<PracticeKind, string> = {
@@ -49,7 +56,7 @@ const KIND_LABEL: Record<PracticeKind, string> = {
   write: 'بنویس: این جمله به زبان درس چه می‌شود؟',
 };
 
-export default function LessonPracticeBlock({ title, intro, items, source, retryKinds, onSpeak, onComplete, onItemDone, completed, onSkip, exam, foreignStyle, accent = Palette.primary, summary, courseId }: Props) {
+export default function LessonPracticeBlock({ title, intro, items, source, retryKinds, onSpeak, onComplete, onItemDone, completed, onSkip, exam, foreignStyle, accent = Palette.primary, summary, courseId, calm, contextLabel }: Props) {
   const [queue, setQueue] = useState<PracticeItem[]>(items);
   const [resolved, setResolved] = useState<null | boolean>(null); // null = unanswered, true/false = outcome
   const [done, setDone] = useState(0);
@@ -138,6 +145,7 @@ export default function LessonPracticeBlock({ title, intro, items, source, retry
   if (!current) return null;
 
   const remaining = Math.max(0, budget - elapsed);
+  const contextText = typeof contextLabel === 'function' ? contextLabel(current) : contextLabel;
   const overtime = elapsed > budget;
   const timerWidth = `${Math.max(0, Math.min(100, (remaining / budget) * 100))}%` as const;
 
@@ -151,11 +159,20 @@ export default function LessonPracticeBlock({ title, intro, items, source, retry
         </View>
       </View>
       {done === 0 && resolved === null ? <Text style={styles.intro}>{intro}</Text> : null}
-      <View style={styles.timerRow}>
-        <Text style={[styles.timerText, overtime && { color: '#B45309' }]}>{overtime ? 'بدون عجله؛ ادامه بده' : `${fa(remaining)} ث`}</Text>
-        <View style={styles.timerTrack}><View style={[styles.timerFill, { width: timerWidth, backgroundColor: overtime ? '#F59E0B' : accent }]} /></View>
-      </View>
-      {combo >= 3 ? <Animated.View style={[styles.comboPill, { transform: [{ scale: comboPulse.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) }] }]}><Flame size={14} color="#B45309" /><Text style={styles.comboText}>{fa(combo)} تا پشت‌سرهم!</Text></Animated.View> : null}
+      {calm ? (
+        <View style={styles.calmRow}>
+          <Text style={styles.calmLabel}>دقت تا اینجا</Text>
+          <Text style={[styles.calmValue, { color: accent }]}>{fa(done ? Math.round((firstTry / done) * 100) : 100)}٪</Text>
+          <Text style={styles.calmMeta}>{fa(firstTry)} درست از {fa(done)}</Text>
+        </View>
+      ) : (
+        <View style={styles.timerRow}>
+          <Text style={[styles.timerText, overtime && { color: '#B45309' }]}>{overtime ? 'بدون عجله؛ ادامه بده' : `${fa(remaining)} ث`}</Text>
+          <View style={styles.timerTrack}><View style={[styles.timerFill, { width: timerWidth, backgroundColor: overtime ? '#F59E0B' : accent }]} /></View>
+        </View>
+      )}
+      {!calm && combo >= 3 ? <Animated.View style={[styles.comboPill, { transform: [{ scale: comboPulse.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) }] }]}><Flame size={14} color="#B45309" /><Text style={styles.comboText}>{fa(combo)} تا پشت‌سرهم!</Text></Animated.View> : null}
+      {contextText ? <Text style={styles.contextLabel}>{contextText}</Text> : null}
 
       <Text style={styles.kind}>{KIND_LABEL[current.kind]}{current.retry ? ' · دوباره، به شکل دیگر' : ''}</Text>
 
@@ -250,6 +267,11 @@ const styles = StyleSheet.create({
   counter: { fontFamily: Typography.fontFamily, fontSize: 13, color: Palette.primaryDark },
   intro: { fontFamily: Typography.fontFamily, fontSize: 12, lineHeight: 20, color: Palette.text, textAlign: 'right', writingDirection: 'rtl' },
   timerRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 10 },
+  calmRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 13, backgroundColor: Palette.surfaceMuted, borderWidth: 1, borderColor: Palette.border },
+  calmLabel: { fontFamily: Typography.fontFamily, fontSize: 11, color: Palette.text },
+  calmValue: { fontFamily: Typography.fontFamily, fontSize: 14, fontWeight: '700' },
+  calmMeta: { flex: 1, textAlign: 'left', fontFamily: Typography.fontFamily, fontSize: 10.5, color: Palette.muted },
+  contextLabel: { fontFamily: Typography.fontFamily, fontSize: 11, color: Palette.muted, textAlign: 'right', writingDirection: 'rtl' },
   timerText: { fontFamily: Typography.fontFamily, fontSize: 12, color: Palette.text, minWidth: 44, textAlign: 'right' },
   timerTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: Palette.surfaceMuted, overflow: 'hidden' },
   timerFill: { height: 6, borderRadius: 3 },

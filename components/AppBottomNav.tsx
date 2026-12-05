@@ -10,7 +10,7 @@ import { LanguageBottomNav, type LanguageNavItem } from '@/components/LanguageBo
 const items: readonly LanguageNavItem[] = [
   { path: '/lang', label: 'یادگیری', icon: BookOpen },
   { path: '/learn/en/pronunciation', label: 'تلفظ', icon: Volume2 },
-  { path: '/learn/en/vocabulary', label: 'واژه‌ها', icon: Sparkles },
+  { path: '/learn/en/vocabulary', label: 'واژه‌های شاخص', icon: Sparkles },
   { path: '/conversations', label: 'مکالمه', icon: MessageCircle, params: { language: 'en' } },
   { path: '/lang/library', label: 'درس‌ها', icon: ClipboardList },
   { path: '/review', label: 'مرور', icon: RefreshCw },
