@@ -27,6 +27,14 @@ export function toPersianDigits(input: string | number): string {
   return String(input).replace(/[0-9]/g, (d) => persian[parseInt(d)]);
 }
 
+/** Persian/Arabic-Indic digits back to ASCII, for codes the learner retypes. */
+export function toAsciiDigits(input: string): string {
+  return input.replace(/[\u06f0-\u06f9\u0660-\u0669]/g, digit => {
+    const code = digit.charCodeAt(0);
+    return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
+  });
+}
+
 export function formatPersianDate(isoDate: string): string {
   const date = new Date(isoDate);
   const months = [

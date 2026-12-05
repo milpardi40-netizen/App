@@ -2,16 +2,17 @@ import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/compon
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, Share, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Copy, Link2, QrCode, RefreshCw, Send, ShieldCheck, UserPlus } from 'lucide-react-native';
+import { Copy, Link2, QrCode, RefreshCw, Send, ShieldCheck, UserPlus, Users } from 'lucide-react-native';
 import {
   claimRealContactInvite,
   createRealContactInvite,
+  joinRoomByCode,
   SUPABASE_NOT_CONFIGURED_MESSAGE,
 } from '@/lib/conversations';
 import { isSupabaseConfigured } from '@/lib/supabaseConfig';
 import { SupabaseSetupNotice } from '@/components/SupabaseSetupNotice';
 import { Colors, Radius, Spacing, Typography } from '@/lib/theme';
-import { toPersianDigits } from '@/lib/format';
+import { toAsciiDigits, toPersianDigits } from '@/lib/format';
 import { PageNavigation } from '@/components/PageNavigation';
 import { readResumeSnapshot, type ResumeLanguage } from '@/lib/appResume';
 
@@ -28,7 +29,7 @@ const INVITE_MESSAGES: Record<string, (code: string) => string> = {
 export default function InviteContactScreen() {
   const router = useRouter();
   const { lessonId, lessonTitle, levelId, situation, language: routeLanguage } = useLocalSearchParams<{ lessonId?: string; lessonTitle?: string; levelId?: string; situation?: string; language?: string }>();
-  const [mode, setMode] = useState<'invite' | 'join'>('invite');
+  const [mode, setMode] = useState<'invite' | 'join' | 'room'>('invite');
   const [language, setLanguage] = useState<ResumeLanguage>(null);
   useEffect(() => { let alive = true; void readResumeSnapshot().then(snapshot => { if (alive) setLanguage(snapshot?.language ?? null); }).catch(() => undefined); return () => { alive = false; }; }, []);
   const [inviteCode, setInviteCode] = useState<string | null>(null);
@@ -72,6 +73,24 @@ export default function InviteContactScreen() {
     await Share.share({ message: (INVITE_MESSAGES[effectiveLanguage] ?? INVITE_MESSAGES.en)(inviteCode) });
   };
 
+  const joinRoom = async () => {
+    if (code.length !== 6 || busy) return;
+    if (!isSupabaseConfigured()) {
+      setError(SUPABASE_NOT_CONFIGURED_MESSAGE);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const conversationId = await joinRoomByCode(code);
+      router.replace({ pathname: '/conversations/human/[conversationId]', params: { conversationId, language: effectiveLanguage } } as never);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'پیوستن به اتاق انجام نشد.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const claimInvite = async () => {
     if (code.length !== 6 || busy) return;
     if (!isSupabaseConfigured()) {
@@ -101,6 +120,7 @@ export default function InviteContactScreen() {
         <View style={styles.tabs}>
           <Pressable style={[styles.tab, mode === 'invite' && styles.tabActive]} onPress={() => { setMode('invite'); setError(null); }}><Text style={[styles.tabText, mode === 'invite' && styles.tabTextActive]}>دعوت دوست</Text></Pressable>
           <Pressable style={[styles.tab, mode === 'join' && styles.tabActive]} onPress={() => { setMode('join'); setError(null); }}><Text style={[styles.tabText, mode === 'join' && styles.tabTextActive]}>واردکردن کد</Text></Pressable>
+          <Pressable accessibilityLabel="پیوستن به اتاق چندنفره" style={[styles.tab, mode === 'room' && styles.tabActive]} onPress={() => { setMode('room'); setError(null); }}><Text style={[styles.tabText, mode === 'room' && styles.tabTextActive]}>اتاق چندنفره</Text></Pressable>
         </View>
 
         {mode === 'invite' ? (
@@ -116,14 +136,24 @@ export default function InviteContactScreen() {
             {inviteCode && !busy ? <Pressable style={styles.retry} onPress={() => void createInvite()}><RefreshCw size={15} color={Colors.primary[300]} /><Text style={styles.retryText}>ساخت کد دعوت برای مخاطب دیگر</Text></Pressable> : null}
             {!inviteCode && !busy ? <Pressable style={styles.retry} onPress={() => void createInvite()}><RefreshCw size={15} color={Colors.primary[300]} /><Text style={styles.retryText}>تلاش دوباره</Text></Pressable> : null}
           </View>
-        ) : (
+        ) : mode === 'join' ? (
           <View style={styles.card}>
             <View style={styles.icon}><UserPlus size={34} color={Colors.accent[400]} /></View>
             <Text style={styles.cardTitle}>کد دوستتان را وارد کنید</Text>
             <Text style={styles.cardDesc}>با تأیید کد، گفتگو ساخته می‌شود.</Text>
-            <TextInput style={styles.input} value={code} onChangeText={(text) => setCode(text.replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad" maxLength={6} placeholder="------" placeholderTextColor={Colors.neutral[700]} textAlign="center" />
+            <TextInput style={styles.input} value={code} onChangeText={(text) => setCode(toAsciiDigits(text).replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad" maxLength={6} placeholder="------" placeholderTextColor={Colors.neutral[700]} textAlign="center" />
             <Pressable style={[styles.primary, (code.length !== 6 || busy) && styles.disabled]} disabled={code.length !== 6 || busy} onPress={() => void claimInvite()}>
               {busy ? <ActivityIndicator color={Colors.onColor} /> : <><Link2 size={18} color={Colors.onColor} /><Text style={styles.primaryText}>اتصال و شروع گفتگو</Text></>}
+            </Pressable>
+          </View>
+        ) : (
+          <View style={styles.card}>
+            <View style={styles.icon}><Users size={34} color={Colors.primary[400]} /></View>
+            <Text style={styles.cardTitle}>کد اتاق را وارد کنید</Text>
+            <Text style={styles.cardDesc}>اتاق مکالمه تا ۴ نفر جا دارد. با واردکردن کد، جای خالی اتاق برای شما رزرو می‌شود و سطح اتاق با توافق همه تعیین می‌شود.</Text>
+            <TextInput accessibilityLabel="کد اتاق چندنفره" style={styles.input} value={code} onChangeText={(text) => setCode(toAsciiDigits(text).replace(/\D/g, '').slice(0, 6))} keyboardType="number-pad" maxLength={6} placeholder="------" placeholderTextColor={Colors.neutral[700]} textAlign="center" />
+            <Pressable accessibilityLabel="پیوستن به اتاق" style={[styles.primary, (code.length !== 6 || busy) && styles.disabled]} disabled={code.length !== 6 || busy} onPress={() => void joinRoom()}>
+              {busy ? <ActivityIndicator color={Colors.onColor} /> : <><Users size={18} color={Colors.onColor} /><Text style={styles.primaryText}>پیوستن به اتاق</Text></>}
             </Pressable>
           </View>
         )}

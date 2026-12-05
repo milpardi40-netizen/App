@@ -175,17 +175,23 @@ const ok = (condition, label) => { assert.ok(condition, label); checks += 1; };
 
   // --- 6. Screen wiring (the layout is unchanged, the behaviour is wired) ---
   const screen = fs.readFileSync('features/chat/screens/HumanConversation.tsx', 'utf8');
+  // The conversation screen was split into room components; the same cards and
+  // the same wording must still exist, wherever they now live.
+  const roomCards = ['TurnReportCard', 'LessonStage', 'RoomLessonList', 'SharedLevelCard']
+    .map(name => fs.readFileSync(`features/chat/rooms/${name}.tsx`, 'utf8'))
+    .join('\n');
+  const screenAndCards = `${screen}\n${roomCards}`;
   ok(/const gateReason = missionGateReason\(clean, state\.currentPrompt\)/.test(screen), 'the send path enforces the mission gate');
   ok(/if \(gateReason\) \{[\s\S]{0,400}setScaffoldOpen\(true\)/.test(screen), 'a missed mission opens the lesson scaffold');
   ok(/sendAnswer\(text, 'voice'\)/.test(screen), 'spoken answers are marked as spoken');
   ok(/PARTNER_WAIT_MS/.test(screen) && /openSoloRoom/.test(screen), 'a silent partner offers the solo room');
   ok(/dialogue-room\/\[language\]/.test(screen), 'the solo escape routes to the dialogue room');
   ok(/CONVERSATION_LANGUAGES/.test(screen) && /toConversationLanguage\(language\)/.test(screen), 'unsupported conversation languages are guarded');
-  ok(screen.includes('نکته‌های قابل بهبود'), 'the report heading is honest');
-  ok(!screen.includes('خطاهای مهم'), 'the old error heading is gone');
-  ok(/metric\('شباهت به درس', report\.similarity\)/.test(screen), 'the report shows coverage');
-  ok(/metric\('تلفظ', report\.pronunciation\)/.test(screen), 'the report shows pronunciation');
-  ok(/styles\.missionCard/.test(screen) && /styles\.statusCard/.test(screen) && /styles\.answerCard/.test(screen), 'the existing card structure is intact');
+  ok(screenAndCards.includes('نکته‌های قابل بهبود'), 'the report heading is honest');
+  ok(!screenAndCards.includes('خطاهای مهم'), 'the old error heading is gone');
+  ok(/metric\('شباهت به درس', report\.similarity\)/.test(screenAndCards), 'the report shows coverage');
+  ok(/metric\('تلفظ', report\.pronunciation\)/.test(screenAndCards), 'the report shows pronunciation');
+  ok(/styles\.missionCard/.test(screenAndCards) && /styles\.statusCard/.test(screenAndCards) && /styles\.answerCard/.test(screenAndCards), 'the existing card structure is intact');
 
   console.log(`Conversation behaviour checks passed: ${checks} assertions, ${distinctTurns} role-split turns across 7 languages × 6 levels`);
   console.log(`  copy session ${copyReport.overall}% vs original session ${ownReport.overall}% · Iraqi lessons per level ${iqCounts.join('/')}`);

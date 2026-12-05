@@ -1,18 +1,19 @@
 import { isLanguageEnabled, MANAGEMENT_BUILD, RUSSIAN_ONLY_BUILD } from '@/lib/features';
-import { findLanguageEntry, isLanguageId } from '@/lib/languages/registry';
-import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
+import { findLanguageEntry } from '@/lib/languages/registry';
+import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, AppState, BackHandler, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, BackHandler, Platform, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { BarChart3, ChevronDown, ChevronLeft, ChevronUp, Mic2, Send, Sparkles, UserRound, X } from 'lucide-react-native';
+import { BarChart3, Mic2, UserRound } from 'lucide-react-native';
 import {
+  createRoomInvite,
   currentChatUserId,
   getPartnerEnglishLevel,
   isConversationClosedError,
   listMessages,
-  sendSystemMessage,
   sendTextMessage,
+  sendVoiceMessage,
   subscribeToMessages,
   syncMyEnglishLevel,
   unsubscribeFromMessages,
@@ -52,7 +53,25 @@ import {
   type TurnReport,
   type TurnSlot,
 } from '@/lib/turnConversation';
-import VoiceAnswerInput from '@/components/VoiceAnswerInput';
+import {
+  answersWithSkips, buildRoomReport, conferenceTurnState, guidedAllowed, GUIDED_MAX_LEVEL,
+  nextLessonIndex, nextSpeaker, previousLessonIndex, ROOM_MAX_MEMBERS, roomLevelLabel, suggestedMode,
+  type RoomContentKind, type RoomMode,
+} from '@/lib/conversationRoom';
+import { sendRoomEvent } from '@/lib/conversationRoomService';
+import { scoreFreeTurn, type CorrectionIssue, type FreeTurnScore } from '@/lib/conversationCorrections';
+import { ChatVoiceBubble } from '../ui/ChatAttachments';
+import RoomAgreementCard from '../rooms/RoomAgreementCard';
+import RoomSeatsBar from '../rooms/RoomSeatsBar';
+import RoomLessonBar from '../rooms/RoomLessonBar';
+import RoomComposer from '../rooms/RoomComposer';
+import RoomReportCard from '../rooms/RoomReportCard';
+import TurnReportCard from '../rooms/TurnReportCard';
+import SharedLevelCard from '../rooms/SharedLevelCard';
+import RoomLessonList from '../rooms/RoomLessonList';
+import LessonStage from '../rooms/LessonStage';
+import { CorrectionCard, CorrectedText } from '../rooms/CorrectedAnswer';
+import { useConversationRoom } from '../rooms/useConversationRoom';
 import SupportConversation from './SupportConversation';
 
 const containsRtlScript = (value: string) => /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(value);
@@ -68,6 +87,8 @@ const toConversationLanguage = (value?: string): SharedLanguage | null =>
 
 /** How long the learner waits for the partner before the solo escape appears. */
 const PARTNER_WAIT_MS = 6500;
+/** Free conversations still have a rhythm: this many exchanges make one round. */
+const FREE_ROUND_TURNS = 5;
 
 const LANGUAGE_LABELS_FA: Record<SharedLanguage, string> = {
   en: 'انگلیسی',
@@ -87,6 +108,16 @@ const TEXT_PLACEHOLDER_BY_LANG: Record<SharedLanguage, string> = {
   fr: 'پاسخ فرانسوی این نوبت را بنویس…',
   es: 'پاسخ اسپانیایی این نوبت را بنویس…',
   iq: 'پاسخ عراقی این نوبت را به عربی بنویس…',
+};
+
+const FREE_PLACEHOLDER_BY_LANG: Record<SharedLanguage, string> = {
+  en: 'هر چه می‌خواهی به انگلیسی بنویس؛ یک سؤال هم از هم‌صحبت بپرس…',
+  ru: 'به روسی و به خط سیریلیک بنویس؛ یک سؤال هم بپرس…',
+  tr: 'به ترکی استانبولی بنویس؛ یک سؤال هم بپرس…',
+  de: 'به آلمانی بنویس؛ یک سؤال هم بپرس…',
+  fr: 'به فرانسوی بنویس؛ یک سؤال هم بپرس…',
+  es: 'به اسپانیایی بنویس؛ یک سؤال هم بپرس…',
+  iq: 'به عراقی و به عربی بنویس؛ یک سؤال هم بپرس…',
 };
 
 type RouteParams = {
@@ -111,92 +142,6 @@ export default function HumanConversationScreen() {
   return <TurnConversationScreen {...params} conversationId={String(params.conversationId || '')} />;
 }
 
-function TurnReportCard({
-  report,
-  plan,
-  onClose,
-  onBack,
-}: {
-  report: TurnReport;
-  plan: TurnConversationPlan;
-  onClose: () => void;
-  onBack: () => void;
-}) {
-  const metric = (label: string, value: number | null) => (
-    <View style={styles.metricRow}>
-      <Text style={styles.metricLabel}>{label}</Text>
-      <View style={styles.metricTrack}>
-        <View style={[styles.metricFill, value === null && styles.metricFillMuted, { width: `${value === null ? 0 : Math.max(4, value)}%` }]} />
-      </View>
-      <Text style={[styles.metricValue, value === null && styles.metricValueMuted]}>{value === null ? '—' : `${fa(value)}٪`}</Text>
-    </View>
-  );
-
-  return (
-    <View style={styles.reportOverlay}>
-      <View style={styles.reportSheet}>
-        <ScrollView contentContainerStyle={styles.reportContent} showsVerticalScrollIndicator={false}>
-          <View style={styles.reportHeader}>
-            <View style={styles.reportHeaderCopy}>
-              <Text style={styles.reportKicker}>گزارش پایان مکالمه</Text>
-              <Text style={styles.reportTitle}>{plan.titleFa}</Text>
-            </View>
-            <Pressable accessibilityRole="button" accessibilityLabel="بستن گزارش" onPress={onClose} style={styles.reportClose}><X size={18} color={Colors.neutral[400]} /></Pressable>
-          </View>
-
-          <View style={styles.overallRow}>
-            <View style={styles.overallCircle}>
-              <Text style={styles.overallValue}>{fa(report.overall)}</Text>
-              <Text style={styles.overallUnit}>٪</Text>
-            </View>
-            <View style={styles.overallCopy}>
-              <Text style={styles.overallLabel}>امتیاز کلی</Text>
-              <Text style={styles.overallDetail}>
-                {report.answersAnalyzed
-                  ? `${fa(report.answersAnalyzed)} پاسخ و ${fa(report.wordsSpoken)} واژه تحلیل شد · ${fa(report.turnsCompleted)} از ${fa(plan.turns.length)} نوبت`
-                  : 'هنوز پاسخی برای تحلیل ثبت نشده است.'}
-              </Text>
-            </View>
-          </View>
-
-          <View style={styles.metrics}>
-            {metric('شباهت به درس', report.similarity)}
-            {metric('تلفظ', report.pronunciation)}
-            {metric('تعامل', report.interaction)}
-          </View>
-
-          <View style={styles.reportBlock}>
-            <Text style={styles.reportHeading}>نکته‌های قابل بهبود</Text>
-            <Text style={styles.reportHonesty}>
-              این گزارش «پوشش جملهٔ درس»، «تعامل با مخاطب» و «تلفظ» را جدا اندازه می‌گیرد.
-              {' '}تلفظ فقط از پاسخ گفتاریِ همین نشست و فقط وقتی جملهٔ نمونه گفته شده باشد به دست می‌آید؛ برای پاسخ نوشتاری عددی ساخته نمی‌شود. دستور زبان سنجیده نمی‌شود.
-            </Text>
-            {report.errors.length
-              ? report.errors.map(error => (
-                <View key={error.title} style={styles.reportError}>
-                  <Text style={styles.reportErrorTitle}>{error.title}</Text>
-                  <Text style={styles.reportErrorDetail}>{error.detail}</Text>
-                  {error.correction ? <Text style={styles.reportErrorCorrection}>{error.correction}</Text> : null}
-                </View>
-              ))
-              : <Text style={styles.reportLine}>نکتهٔ قابل بهبودی پیدا نشد.</Text>}
-          </View>
-
-          <View style={styles.nextPractice}>
-            <Sparkles size={16} color={Colors.primary[400]} />
-            <Text style={styles.nextPracticeText}>{report.nextPractice}</Text>
-          </View>
-
-          <View style={styles.reportActions}>
-            <Pressable accessibilityRole="button" style={styles.reportPrimary} onPress={onClose}><Text style={styles.reportPrimaryText}>بازگشت به گفت‌وگو</Text></Pressable>
-            <Pressable accessibilityRole="button" style={styles.reportSecondary} onPress={onBack}><Text style={styles.reportSecondaryText}>مکالمه‌ها</Text></Pressable>
-          </View>
-        </ScrollView>
-      </View>
-    </View>
-  );
-}
-
 function TurnConversationScreen({
   conversationId,
   name,
@@ -217,26 +162,22 @@ function TurnConversationScreen({
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [inputMode, setInputMode] = useState<'text' | 'voice'>('text');
+  const [contentKind, setContentKind] = useState<RoomContentKind>('text');
   const [ended, setEnded] = useState(false);
   const [showReport, setShowReport] = useState(false);
+  const [showRoomReport, setShowRoomReport] = useState(false);
   const [keyboardInset, setKeyboardInset] = useState(0);
   const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [missionExpandedOverride, setMissionExpandedOverride] = useState<boolean | null>(null);
   const [now, setNow] = useState(Date.now());
-  // Behaviour: a missed mission opens the lesson scaffold instead of silently
-  // accepting the message, and a silent partner offers the solo room.
   const [scaffoldOpen, setScaffoldOpen] = useState(false);
   const [partnerWaitNudge, setPartnerWaitNudge] = useState(false);
-  // Spoken answers are tracked per session: only they carry pronunciation
-  // evidence. A transcript restored from the server has none, so it stays null.
+  const [inviting, setInviting] = useState(false);
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
   const spokenIdsRef = useRef<Set<string>>(new Set());
   const [spokenVersion, setSpokenVersion] = useState(0);
-  // Real-contact conversations are scoped to ONE conversation language and the
-  // highest CEFR level both learners have completed. The lesson-room entry
-  // (lessonId param) preserves its dedicated scenario plan.
   const hasLessonContext = Boolean(lessonId);
-  const requestedLanguage = isLanguageId(language) ? toConversationLanguage(language) : null;
+  const requestedLanguage = toConversationLanguage(language);
   const singleLanguage: SharedLanguage = RUSSIAN_ONLY_BUILD
     ? 'ru'
     : requestedLanguage && isLanguageEnabled(requestedLanguage)
@@ -247,10 +188,10 @@ function TurnConversationScreen({
   const [myCompletedByLang, setMyCompletedByLang] = useState<Record<SharedLanguage, CourseLevelId[]> | null>(null);
   const [partnerRawLevel, setPartnerRawLevel] = useState<string | null | undefined>(partnerLevel);
   const [pickingLesson, setPickingLesson] = useState(false);
+  const [negotiating, setNegotiating] = useState(false);
   const [choosingLesson, setChoosingLesson] = useState(false);
 
   useEffect(() => {
-    if (hasLessonContext) return;
     let active = true;
     void myAllCompletedLevels()
       .then((levels) => {
@@ -267,101 +208,23 @@ function TurnConversationScreen({
         .catch(() => { if (active) setPartnerRawLevel(null); });
     }
     return () => { active = false; };
-  }, [conversationId, hasLessonContext, partnerLevel]);
+  }, [conversationId, partnerLevel]);
 
   const levelsReady = myCompletedByLang !== null && partnerRawLevel !== undefined;
   const partnerParsed = useMemo(() => parseStoredCourseLevels(partnerRawLevel), [partnerRawLevel]);
-  const levelMatch = useMemo(() => sharedCompletedLevel(
-    myCompletedByLang?.[singleLanguage] ?? [],
-    partnerParsed[singleLanguage].completed,
-  ), [myCompletedByLang, partnerParsed, singleLanguage]);
+  const myCompleted = myCompletedByLang?.[singleLanguage] ?? [];
+  const partnerCompleted = partnerParsed[singleLanguage].completed;
+  const levelMatch = useMemo(() => sharedCompletedLevel(myCompleted, partnerCompleted), [myCompleted, partnerCompleted]);
   const sharedLevelId = levelMatch.sharedLevelId;
   const sharedProfile = useMemo(() => levelProfileFor(sharedLevelId), [sharedLevelId]);
-  const sharedLessons = useMemo(() => lessonsOfLevel(sharedLevelId, singleLanguage), [sharedLevelId, singleLanguage]);
+  const myHighest = myCompleted.length ? Math.max(...myCompleted) : null;
+  const partnerHighest = partnerCompleted.length ? Math.max(...partnerCompleted) : null;
+  const partnerId = useMemo(() => {
+    const other = messages.find(message => message.senderId && message.senderId !== myId);
+    return other?.senderId ?? null;
+  }, [messages, myId]);
 
-  // The latest lesson selection arrives as a system marker both clients read.
-  // Lesson ids across English and Russian are disjoint, so either client
-  // resolves the exact language and lesson from the marker alone.
-  const lessonSelection = useMemo(() => {
-    let selected: { lessonId: string; at: string } | null = null;
-    for (const message of messages) {
-      if (message.type !== 'system') continue;
-      const body = (message.body || '').trim();
-      if (!body.startsWith('lesson:')) continue;
-      const id = body.slice('lesson:'.length).trim();
-      if (id) selected = { lessonId: id, at: message.createdAt };
-    }
-    return selected;
-  }, [messages]);
-  const chosenLessonId = lessonSelection?.lessonId ?? null;
-  const rawChosenLesson = useMemo(() => findSharedLesson(chosenLessonId), [chosenLessonId]);
-  // Never let a previous English lesson marker hijack a Russian conversation (or vice versa).
-  const chosenLesson = rawChosenLesson && rawChosenLesson.language === singleLanguage ? rawChosenLesson : null;
-
-  const fallbackPlan = useMemo<TurnConversationPlan>(() => buildTurnConversationPlan({
-    conversationId,
-    language: singleLanguage,
-    lessonTitle,
-    situation,
-    levelId: Number(levelId || 1),
-  }), [conversationId, singleLanguage, lessonTitle, situation, levelId]);
-
-  const lessonPlan = useMemo<TurnConversationPlan | null>(() => (
-    chosenLesson && !hasLessonContext && isLanguageEnabled(chosenLesson.language)
-      ? buildLessonTurnPlan(chosenLesson, chosenLesson.language)
-      : null
-  ), [chosenLesson, hasLessonContext]);
-
-  const plan = lessonPlan ?? fallbackPlan;
-  const effectiveLanguage: SharedLanguage = chosenLesson && !hasLessonContext && isLanguageEnabled(chosenLesson.language)
-    ? chosenLesson.language
-    : singleLanguage;
-  const showPicker = !hasLessonContext && (pickingLesson || !lessonPlan);
-  const sessionBoundaryAt = lessonPlan ? lessonSelection?.at ?? null : null;
-  const planLevelId = lessonPlan && chosenLesson ? chosenLesson.levelId : Number(levelId || 1);
-  const planMeta = useMemo(() => levelMeta(planLevelId, effectiveLanguage), [planLevelId, effectiveLanguage]);
-
-  // A new lesson starts a fresh practice: clear the ended/report state.
-  useEffect(() => {
-    setEnded(false);
-    setShowReport(false);
-    setInput('');
-    setError(null);
-    setScaffoldOpen(false);
-    setPartnerWaitNudge(false);
-    spokenIdsRef.current = new Set();
-    setSpokenVersion(version => version + 1);
-  }, [chosenLessonId]);
-
-  const state = useMemo(
-    () => turnStateFromMessages(messages, plan, myId, sessionBoundaryAt),
-    [messages, plan, myId, sessionBoundaryAt],
-  );
-  const spokenMessageIds = useMemo(() => new Set(spokenIdsRef.current), [spokenVersion]);
-  const report = useMemo(
-    () => evaluateTurnConversation(plan, state, myId, { spokenMessageIds }),
-    [plan, state, myId, spokenMessageIds],
-  );
-  const latestMyAnswer = useMemo(
-    () => [...state.sessionAnswers].reverse().find(message => message.senderId === myId && message.type === 'text') ?? null,
-    [state.sessionAnswers, myId],
-  );
-  const latestFeedback = useMemo<TurnAnswerFeedback | null>(() => {
-    if (!latestMyAnswer) return null;
-    const index = answerIndexInSession(latestMyAnswer, state);
-    if (index < 0) return null;
-    const missionIndex = Math.floor(index / 2);
-    const slot: TurnSlot = index % 2 === 0 ? 0 : 1;
-    const prompt = promptFor(plan, missionIndex, slot);
-    if (!prompt) return null;
-    const previous = index > 0 ? state.sessionAnswers[index - 1] : null;
-    const partnerText = previous && previous.senderId !== myId ? previous.body ?? '' : null;
-    return feedbackForTurnAnswer(latestMyAnswer.body || '', prompt, {
-      channel: spokenMessageIds.has(latestMyAnswer.id) ? 'voice' : 'text',
-      partnerText,
-    });
-  }, [latestMyAnswer, state, plan, myId, spokenMessageIds]);
-
+  // ---- transcript merging (defined early: the room folds sent markers) ------
   const mergeMessages = useCallback((rows: DirectMessage[]) => {
     setMessages((current) => {
       if (!rows.length) return current;
@@ -384,6 +247,183 @@ function TurnConversationScreen({
     mergeMessages([message]);
   }, [mergeMessages]);
 
+  // ---- the room ------------------------------------------------------------
+  const [roomLessonContext, setRoomLessonContext] = useState<{
+    lessons: ReturnType<typeof lessonsOfLevel>;
+    lessonIndex: number;
+    lesson: ReturnType<typeof findSharedLesson> | null;
+    finished: boolean;
+    finishedAt: string | null;
+  } | null>(null);
+
+  const room = useConversationRoom({
+    conversationId,
+    messages,
+    myId,
+    partnerId,
+    language: singleLanguage,
+    myLevelId: myHighest,
+    partnerLevelId: partnerHighest,
+    myName: 'شما',
+    lessonContext: roomLessonContext,
+    minWords: sharedProfile.minWordsFloor,
+    enabled: levelsReady,
+    onMessage: addMessage,
+  });
+
+  // A room runs on the shared level straight away (the shipped behaviour);
+  // negotiation is available on request and overrides that level once accepted.
+  const settings = room.room.settings;
+  const freeMode = room.mode === 'free';
+  const guidedMode = room.mode === 'guided';
+  const agreedLevelId = (settings?.mode === 'guided' && settings.levelId !== null
+    ? settings.levelId
+    : Math.min(sharedLevelId, GUIDED_MAX_LEVEL)) as CourseLevelId;
+  const effectiveSettings = settings ?? {
+    language: singleLanguage,
+    mode: room.mode,
+    levelId: guidedMode ? agreedLevelId : null,
+    lessonId: null,
+    lessonIndex: 0,
+    autoAdvance: true,
+    maxMembers: ROOM_MAX_MEMBERS,
+  };
+  const negotiationOpen = negotiating || Boolean(room.incoming || room.outgoing);
+  const roomLessons = useMemo(() => lessonsOfLevel(agreedLevelId, singleLanguage), [agreedLevelId, singleLanguage]);
+  const roomProfile = useMemo(() => levelProfileFor(agreedLevelId), [agreedLevelId]);
+
+  // The lesson marker (new protocol or the shipped `lesson:<id>`) is the single
+  // source of truth: both clients resolve the same lesson from it.
+  const chosenLessonId = settings?.lessonId ?? null;
+  const rawChosenLesson = useMemo(() => findSharedLesson(chosenLessonId), [chosenLessonId]);
+  const chosenLesson = rawChosenLesson && rawChosenLesson.language === singleLanguage ? rawChosenLesson : null;
+  const lessonIndex = chosenLesson
+    ? Math.max(0, roomLessons.findIndex(lesson => lesson.id === chosenLesson.id))
+    : Math.max(0, settings?.lessonIndex ?? 0);
+
+  const fallbackPlan = useMemo<TurnConversationPlan>(() => buildTurnConversationPlan({
+    conversationId,
+    language: singleLanguage,
+    lessonTitle,
+    situation,
+    levelId: Number(levelId || 1),
+  }), [conversationId, singleLanguage, lessonTitle, situation, levelId]);
+
+  const lessonPlan = useMemo<TurnConversationPlan | null>(() => (
+    chosenLesson && guidedMode && isLanguageEnabled(chosenLesson.language)
+      ? buildLessonTurnPlan(chosenLesson, chosenLesson.language)
+      : null
+  ), [chosenLesson, guidedMode]);
+
+  const plan = lessonPlan ?? fallbackPlan;
+  const effectiveLanguage: SharedLanguage = chosenLesson?.language ?? singleLanguage;
+  const sessionBoundaryAt = room.room.lessonStartedAt;
+  const planLevelId = chosenLesson ? chosenLesson.levelId : agreedLevelId;
+  const planMeta = useMemo(() => levelMeta(planLevelId, effectiveLanguage), [planLevelId, effectiveLanguage]);
+
+  // An accepted proposal closes the negotiation sheet on both clients.
+  useEffect(() => {
+    if (room.explicitAgreement) setNegotiating(false);
+  }, [room.explicitAgreement, settings?.levelId, settings?.mode]);
+
+  // A new lesson (or a new agreement) starts a fresh practice.
+  useEffect(() => {
+    setEnded(false);
+    setShowReport(false);
+    setInput('');
+    setError(null);
+    setScaffoldOpen(false);
+    setPartnerWaitNudge(false);
+    spokenIdsRef.current = new Set();
+    setSpokenVersion(version => version + 1);
+  }, [chosenLessonId, settings?.mode, settings?.levelId]);
+
+  const state = useMemo(
+    () => turnStateFromMessages(messages, plan, myId, sessionBoundaryAt),
+    [messages, plan, myId, sessionBoundaryAt],
+  );
+  const spokenMessageIds = useMemo(() => new Set(spokenIdsRef.current), [spokenVersion]);
+  const report = useMemo(
+    () => evaluateTurnConversation(plan, state, myId, { spokenMessageIds }),
+    [plan, state, myId, spokenMessageIds],
+  );
+
+  // ---- seats, rotation and the free-conversation round --------------------
+  const memberIds = useMemo(() => room.members.map(member => member.id), [room.members]);
+  const conference = room.members.length > 2;
+  const roomAnswers = useMemo(
+    () => answersWithSkips(messages, sessionBoundaryAt),
+    [messages, sessionBoundaryAt],
+  );
+  const missionCount = guidedMode ? plan.turns.length : FREE_ROUND_TURNS;
+  const rotation = useMemo(
+    () => (conference ? conferenceTurnState(roomAnswers, memberIds, missionCount, myId) : null),
+    [conference, roomAnswers, memberIds, missionCount, myId],
+  );
+  const guidedFinished = guidedMode
+    ? (conference ? Boolean(rotation?.finished) : state.finished)
+    : false;
+  const lastAnswerAt = roomAnswers.length ? roomAnswers[roomAnswers.length - 1].createdAt : null;
+  const freeRoundDone = freeMode && roomAnswers.length >= FREE_ROUND_TURNS * Math.max(2, memberIds.length);
+
+  useEffect(() => {
+    setRoomLessonContext(guidedMode ? {
+      lessons: roomLessons,
+      lessonIndex,
+      lesson: chosenLesson,
+      finished: guidedFinished,
+      finishedAt: guidedFinished ? lastAnswerAt : null,
+    } : null);
+  }, [guidedMode, roomLessons, lessonIndex, chosenLesson, guidedFinished, lastAnswerAt]);
+
+  const myTurn = ended
+    ? false
+    : conference
+      ? Boolean(rotation?.myTurn)
+      : freeMode
+        ? true
+        : state.myTurn && !state.finished;
+
+  const latestMyAnswer = useMemo(
+    () => [...roomAnswers].reverse().find(message => message.senderId === myId && message.type === 'text' && (message.body || '').trim()) ?? null,
+    [roomAnswers, myId],
+  );
+  const partnerTextBefore = useMemo(() => {
+    if (!latestMyAnswer) return null;
+    const index = roomAnswers.findIndex(message => message.id === latestMyAnswer.id);
+    for (let i = index - 1; i >= 0; i -= 1) {
+      const row = roomAnswers[i];
+      if (row.senderId !== myId && row.type === 'text' && (row.body || '').trim()) return row.body ?? '';
+    }
+    return null;
+  }, [roomAnswers, latestMyAnswer, myId]);
+
+  const latestCorrection = latestMyAnswer ? room.corrections.get(latestMyAnswer.id) ?? null : null;
+  const latestFreeScore = useMemo<FreeTurnScore | null>(() => {
+    if (!freeMode || !latestMyAnswer || !latestCorrection) return null;
+    return scoreFreeTurn(latestMyAnswer.body || '', latestCorrection, {
+      partnerText: partnerTextBefore,
+      minWords: roomProfile.minWordsFloor,
+    });
+  }, [freeMode, latestMyAnswer, latestCorrection, partnerTextBefore, roomProfile.minWordsFloor]);
+
+  const latestFeedback = useMemo<TurnAnswerFeedback | null>(() => {
+    if (!lessonPlan || !latestMyAnswer) return null;
+    const index = answerIndexInSession(latestMyAnswer, state);
+    if (index < 0) return null;
+    const missionIndex = Math.floor(index / 2);
+    const slot: TurnSlot = index % 2 === 0 ? 0 : 1;
+    const prompt = promptFor(plan, missionIndex, slot);
+    if (!prompt) return null;
+    const previous = index > 0 ? state.sessionAnswers[index - 1] : null;
+    const partnerText = previous && previous.senderId !== myId ? previous.body ?? '' : null;
+    return feedbackForTurnAnswer(latestMyAnswer.body || '', prompt, {
+      channel: spokenMessageIds.has(latestMyAnswer.id) ? 'voice' : 'text',
+      partnerText,
+    });
+  }, [lessonPlan, latestMyAnswer, state, plan, myId, spokenMessageIds]);
+
+  // ---- transcript sync (unchanged behaviour) ------------------------------
   useEffect(() => {
     let active = true;
     let channel: ReturnType<typeof subscribeToMessages> | null = null;
@@ -432,9 +472,6 @@ function TurnConversationScreen({
     return () => subscription.remove();
   }, [router, singleLanguage]);
 
-  // The composer is translated over the transcript when the keyboard opens.
-  // Reserve the lifted keyboard height so the newest bubble stays visible, and
-  // auto-collapse the mission banner so the user can see the conversation clearly.
   useEffect(() => {
     if (Platform.OS === 'web') return;
     const showSub = KeyboardEvents.addListener('keyboardDidShow', event => {
@@ -459,41 +496,43 @@ function TurnConversationScreen({
 
   useEffect(() => { setError(null); setScaffoldOpen(false); }, [state.missionIndex, state.slot]);
 
-  // A conversation must never dead-end on a silent partner: after a short,
-  // quiet wait the learner is offered the same lesson in the solo room.
+  // A conversation must never dead-end on a silent partner.
   useEffect(() => {
-    if (state.myTurn || state.finished || ended || loading || showPicker) {
+    if (myTurn || guidedFinished || ended || loading || negotiationOpen) {
       setPartnerWaitNudge(false);
       return;
     }
     setPartnerWaitNudge(false);
     const timer = setTimeout(() => setPartnerWaitNudge(true), PARTNER_WAIT_MS);
     return () => clearTimeout(timer);
-  }, [state.myTurn, state.finished, state.sessionAnswers.length, ended, loading, showPicker]);
+  }, [myTurn, guidedFinished, roomAnswers.length, ended, loading, negotiationOpen]);
 
   const online = Boolean(lastSeen && now - Date.parse(lastSeen) < 5 * 60 * 1000);
   const statusText = online ? 'آنلاین' : lastSeen ? `آخرین بازدید ${timeAgo(lastSeen)}` : 'آمادهٔ مکالمه';
 
+  // ---- sending ------------------------------------------------------------
   const sendAnswer = async (raw: string, channel: AnswerChannel = 'text') => {
     const clean = raw.trim();
-    if (!clean || sending || !state.myTurn || !state.currentPrompt || state.finished || ended) return;
+    if (!clean || sending || !myTurn || ended) return;
     if (!hasTargetLanguageText(clean, effectiveLanguage)) {
       setError(`برای تمرین، پاسخ را به ${LANGUAGE_LABELS_FA[effectiveLanguage]} بنویس.`);
       setInput(clean);
-      setInputMode('text');
+      setContentKind('text');
       return;
     }
-    // The mission gate is enforced here, not only in the feedback wording: an
-    // off-topic message no longer advances the turn. Instead of a bare reject,
-    // the lesson's own model sentence opens inside the mission card.
-    const gateReason = missionGateReason(clean, state.currentPrompt);
-    if (gateReason) {
-      setError(gateReason);
-      setInput(clean);
-      setInputMode('text');
-      setScaffoldOpen(true);
-      setMissionExpandedOverride(true);
-      return;
+    // Guided rooms keep the shipped mission gate: an off-topic message opens the
+    // lesson scaffold instead of silently advancing the turn. Free rooms have no
+    // mission, so nothing is gated there.
+    if (guidedMode && !conference && state.currentPrompt) {
+      const gateReason = missionGateReason(clean, state.currentPrompt);
+      if (gateReason) {
+        setError(gateReason);
+        setInput(clean);
+        setContentKind('text');
+        setScaffoldOpen(true);
+        setMissionExpandedOverride(true);
+        return;
+      }
     }
     setSending(true);
     setError(null);
@@ -514,6 +553,19 @@ function TurnConversationScreen({
     }
   };
 
+  const sendVoiceNote = async (uri: string, seconds: number) => {
+    if (sending || ended) return;
+    setSending(true);
+    setError(null);
+    try {
+      addMessage(await sendVoiceMessage(conversationId, uri, seconds));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'پیام صوتی ارسال نشد.');
+    } finally {
+      setSending(false);
+    }
+  };
+
   const openSoloRoom = () => {
     setPartnerWaitNudge(false);
     router.push({
@@ -522,23 +574,24 @@ function TurnConversationScreen({
     } as never);
   };
 
-  const pickLesson = async (id: string) => {
+  const pickLesson = async (id: string, index: number) => {
     if (choosingLesson) return;
     setChoosingLesson(true);
     setError(null);
-    try {
-      addMessage(await sendSystemMessage(conversationId, `lesson:${id}`));
-      setPickingLesson(false);
-    } catch (cause) {
-      setError(isConversationClosedError(cause) ? 'این گفت‌وگو دیگر فعال نیست.' : cause instanceof Error ? cause.message : 'انتخاب درس ثبت نشد.');
-    } finally {
-      setChoosingLesson(false);
-    }
+    const done = await room.chooseLesson(id, index);
+    if (done) setPickingLesson(false);
+    setChoosingLesson(false);
+  };
+
+  const goLesson = async (index: number) => {
+    const lesson = roomLessons[index];
+    if (!lesson) return;
+    await room.chooseLesson(lesson.id, index);
   };
 
   const confirmEnd = () => {
     if (ended) {
-      setShowReport(true);
+      setShowRoomReport(true);
       return;
     }
     Alert.alert(
@@ -546,10 +599,122 @@ function TurnConversationScreen({
       'گزارش این تمرین ساخته شود؟ بعد از پایان، ارسال پاسخ جدید در این تمرین قفل می‌شود.',
       [
         { text: 'ادامهٔ تمرین', style: 'cancel' },
-        { text: 'پایان و گزارش', style: 'default', onPress: () => { setEnded(true); setShowReport(true); } },
+        { text: 'پایان و گزارش', style: 'default', onPress: () => {
+          setEnded(true);
+          setShowRoomReport(true);
+          void sendRoomEvent(conversationId, { kind: 'end', by: myId ?? '' }).then(addMessage).catch(() => undefined);
+        } },
       ],
     );
   };
+
+  const confirmLeave = () => {
+    Alert.alert(
+      'ترک اتاق',
+      'از این اتاق خارج می‌شوی؛ گفت‌وگوهای ثبت‌شده باقی می‌مانند و هم‌صحبت می‌تواند ادامه دهد یا نفر تازه دعوت کند.',
+      [
+        { text: 'می‌مانم', style: 'cancel' },
+        { text: 'ترک اتاق', style: 'destructive', onPress: () => {
+          void room.leave().then(() => {
+            router.replace({ pathname: '/conversations', params: { language: singleLanguage } } as never);
+          });
+        } },
+      ],
+    );
+  };
+
+  const inviteToRoom = async () => {
+    if (inviting) return;
+    setInviting(true);
+    setError(null);
+    try {
+      const code = await createRoomInvite(conversationId);
+      setInviteCode(code);
+      const text = `کد اتاق مکالمهٔ ${LANGUAGE_LABELS_FA[singleLanguage]}: ${code}\nدر «مکالمه‌ها → پیوستن با کد» واردش کن.`;
+      if (Platform.OS === 'web') {
+        Alert.alert('کد دعوت اتاق', text);
+      } else {
+        await Share.share({ message: text });
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'کد دعوت ساخته نشد.');
+    } finally {
+      setInviting(false);
+    }
+  };
+
+  const skipTurn = () => {
+    if (!myId || !rotation?.myTurn) return;
+    void sendRoomEvent(conversationId, { kind: 'skip', by: myId, seat: myId }).then(addMessage).catch(() => undefined);
+  };
+
+  // ---- room report --------------------------------------------------------
+  const roomReport = useMemo(() => {
+    const perMember = memberIds.map(id => {
+      const mine = roomAnswers.filter(message => message.senderId === id);
+      const texts = mine.filter(message => message.type === 'text' && (message.body || '').trim());
+      const voiceNotes = mine.filter(message => message.type === 'voice').length;
+      let scoreSum = 0;
+      let words = 0;
+      let errors = 0;
+      let warnings = 0;
+      let spoken = 0;
+      for (const message of texts) {
+        const correction = id === myId ? room.corrections.get(message.id) : undefined;
+        const wordCount = (message.body || '').trim().split(/\s+/).filter(Boolean).length;
+        words += wordCount;
+        if (correction) {
+          errors += correction.errorCount;
+          warnings += correction.warnCount;
+          scoreSum += freeMode
+            ? scoreFreeTurn(message.body || '', correction, { minWords: roomProfile.minWordsFloor }).score
+            : correction.quality;
+        } else {
+          // Another member's answers are not re-scored on my device; their words
+          // and volume are counted, and their score stays honest at zero.
+          scoreSum += 0;
+        }
+        if (spokenMessageIds.has(message.id)) spoken += 1;
+      }
+      return {
+        id,
+        answers: texts.length,
+        words,
+        score: texts.length ? Math.round(scoreSum / texts.length) : 0,
+        errors,
+        warnings,
+        spoken,
+        voiceNotes,
+      };
+    });
+    return buildRoomReport(room.room, perMember, lessonIndex + (guidedFinished ? 1 : 0));
+  }, [memberIds, roomAnswers, myId, room.corrections, room.room, freeMode, roomProfile.minWordsFloor, spokenMessageIds, lessonIndex, guidedFinished]);
+
+  const myIssues = useMemo<CorrectionIssue[]>(() => {
+    const seen = new Set<string>();
+    const issues: CorrectionIssue[] = [];
+    for (const message of roomAnswers) {
+      if (message.senderId !== myId) continue;
+      const correction = room.corrections.get(message.id);
+      if (!correction) continue;
+      for (const issue of correction.issues) {
+        const key = `${issue.ruleId}:${issue.word ?? ''}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        issues.push(issue);
+      }
+    }
+    return issues;
+  }, [roomAnswers, myId, room.corrections]);
+
+  // ---- render -------------------------------------------------------------
+  const showAgreement = negotiationOpen;
+  const showLessonList = !showAgreement && guidedMode && (pickingLesson || !chosenLesson);
+  const showChat = !showAgreement && !showLessonList;
+  const displayAnswers = guidedMode && !conference ? state.sessionAnswers : roomAnswers;
+  const levelFinished = guidedMode && guidedFinished && lessonIndex >= roomLessons.length - 1;
+  const speakerId = conference ? rotation?.speakerId ?? null : (myTurn ? myId : partnerId);
+  const nextSpeakerId = conference && rotation ? nextSpeaker(rotation) : null;
 
   return (
     <View style={styles.root}>
@@ -561,354 +726,397 @@ function TurnConversationScreen({
           <View style={styles.statusRow}>
             <View style={[styles.onlineDot, !online && styles.onlineDotOff]} />
             <Text style={styles.statusText}>{statusText}</Text>
+            <Text style={styles.headerLevel}>· {roomLevelLabel(effectiveSettings)} · {guidedMode ? 'درس‌به‌درس' : 'آزاد'}</Text>
           </View>
         </View>
       </View>
 
       {loading ? (
         <View style={styles.center}><ActivityIndicator color={Colors.primary[400]} /><Text style={styles.centerText}>در حال بازکردن گفت‌وگو…</Text></View>
-      ) : showPicker ? (
-        levelsReady ? (
-          <ScrollView style={styles.picker} contentContainerStyle={styles.pickerContent} showsVerticalScrollIndicator={false}>
-            <View style={[styles.sharedCard, { borderTopColor: levelMeta(sharedLevelId, singleLanguage).color, borderTopWidth: 3 }]}>
-              <View style={styles.sharedTopRow}>
-                <Text style={styles.sharedKicker}>سطح مشترک شما</Text>
-                <View style={styles.pickerLangBadge}>
-                  <Text style={styles.pickerLangBadgeText}>{LANGUAGE_LABELS_FA[singleLanguage]}</Text>
-                </View>
-              </View>
-              <View style={styles.sharedLevelRow}>
-                <View style={[styles.levelBadge, { backgroundColor: levelMeta(sharedLevelId, singleLanguage).color }]}>
-                  <Text style={styles.levelBadgeText}>{cefrOfLevel(sharedLevelId)}</Text>
-                </View>
-                <Text style={styles.sharedLevelTitle}>{levelMeta(sharedLevelId, singleLanguage).title}</Text>
-                <View style={styles.difficultyBadge}>
-                  <Text style={styles.difficultyBadgeText}>{sharedProfile.turnLabelFa}</Text>
-                </View>
-              </View>
-              <View style={styles.compareRow}>
-                <View style={styles.comparePill}>
-                  <Text style={styles.compareLabel}>تکمیل‌شدهٔ شما</Text>
-                  <Text style={styles.compareValue}>{levelMatch.myHighest !== null ? cefrOfLevel(levelMatch.myHighest) : 'شروع'}</Text>
-                </View>
-                <View style={styles.comparePill}>
-                  <Text style={styles.compareLabel}>تکمیل‌شدهٔ مخاطب</Text>
-                  <Text style={styles.compareValue}>{levelMatch.partnerHighest !== null ? cefrOfLevel(levelMatch.partnerHighest) : 'شروع'}</Text>
-                </View>
-              </View>
-              <Text style={styles.sharedExplain}>
-                {!levelMatch.bothCompleted
-                  ? `هنوز یک سطح کامل مشترک را هر دو تمام نکرده‌اید؛ برای شروع روان و بدون فشار، مکالمه روی Pre-A1 (${sharedProfile.turnLabelFa}) تنظیم شده است.`
-                  : levelMatch.myHighest !== levelMatch.partnerHighest
-                    ? `شما و مخاطب سطح‌های متفاوتی را کامل کرده‌اید؛ برای اینکه هر دو به همهٔ ساختارها مسلط باشید، بالاترین سطحی که هر دو کامل کرده‌اید یعنی ${cefrOfLevel(sharedLevelId)} (${sharedProfile.turnLabelFa}) انتخاب شده است.`
-                    : `هر دو سطح ${cefrOfLevel(sharedLevelId)} را کامل کرده‌اید؛ مکالمه با ${sharedProfile.turnLabelFa} از درس‌های همین سطح برگزار می‌شود.`}
+      ) : !levelsReady ? (
+        <View style={styles.center}><ActivityIndicator color={Colors.primary[400]} /><Text style={styles.centerText}>در حال آماده‌سازی درس‌های سطح مشترک…</Text></View>
+      ) : (
+        <>
+          {(
+            <RoomSeatsBar
+              members={room.members}
+              myId={myId}
+              hostId={room.room.hostId}
+              speakerId={showChat ? speakerId : null}
+              speakerLabel={showChat && !conference ? (myTurn ? 'شما' : (name || 'هم‌صحبت')) : null}
+              nextSpeakerId={showChat ? nextSpeakerId : null}
+              maxMembers={settings?.maxMembers ?? ROOM_MAX_MEMBERS}
+              inviting={inviting}
+              onInvite={() => void inviteToRoom()}
+              onLeave={confirmLeave}
+              onSkip={skipTurn}
+              onNegotiate={() => setNegotiating(true)}
+              partnerFallback={{ name: name || 'هم‌صحبت', levelId: partnerHighest }}
+              canSkip={Boolean(conference && rotation?.myTurn && !ended)}
+            />
+          )}
+
+          {inviteCode ? (
+            <Pressable accessibilityRole="button" accessibilityLabel="بستن کد دعوت" style={styles.inviteBanner} onPress={() => setInviteCode(null)}>
+              <Text style={styles.inviteText}>کد دعوت این اتاق: {fa(inviteCode)} — برای هم‌صحبت بفرست (برای بستن، ضربه بزن).</Text>
+            </Pressable>
+          ) : null}
+
+          {showAgreement ? (
+            <ScrollView style={styles.picker} contentContainerStyle={styles.pickerContent} showsVerticalScrollIndicator={false}>
+              {negotiating && !room.incoming && !room.outgoing ? (
+                <Pressable accessibilityRole="button" accessibilityLabel="بازگشت به مکالمه بدون تغییر سطح" style={styles.backToChatBtn} onPress={() => setNegotiating(false)}>
+                  <Text style={styles.backToChatText}>بازگشت به مکالمهٔ فعلی</Text>
+                </Pressable>
+              ) : null}
+              <RoomAgreementCard
+                language={singleLanguage}
+                languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
+                members={room.members}
+                myId={myId}
+                partnerName={name || 'هم‌صحبت'}
+                myCompleted={myCompleted}
+                partnerCompleted={partnerCompleted}
+                incoming={room.incoming}
+                outgoing={room.outgoing}
+                suggestedMode={suggestedMode(room.levelHints)}
+                busy={room.busy}
+                onPropose={(mode: RoomMode, level: CourseLevelId | null, note?: string) => void room.propose(mode, level, note)}
+                onRespond={(proposal, accept) => void room.respond(proposal, accept)}
+              />
+              {room.error ? <Text accessibilityRole="alert" style={styles.error}>{room.error}</Text> : null}
+              {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
+              <SharedLevelCard
+                languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
+                language={singleLanguage}
+                sharedLevelId={sharedLevelId}
+                sharedProfile={sharedProfile}
+                levelMatch={levelMatch}
+                showBackToChat={false}
+                onBackToChat={() => setPickingLesson(false)}
+              />
+              <Text style={styles.pickerNote}>
+                {guidedAllowed(room.levelHints)
+                  ? 'پس از توافق، همهٔ درس‌های همان سطح برای هر دو باز می‌شود و درس‌ها خودکار جلو می‌روند.'
+                  : 'در مکالمهٔ آزاد متن درس نمایش داده نمی‌شود؛ فقط جمله‌های خودتان و بررسی محلی خطاها.'}
               </Text>
-              {pickingLesson && lessonPlan ? (
+            </ScrollView>
+          ) : showLessonList ? (
+            <ScrollView style={styles.picker} contentContainerStyle={styles.pickerContent} showsVerticalScrollIndicator={false}>
+              <SharedLevelCard
+                languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
+                language={singleLanguage}
+                sharedLevelId={agreedLevelId}
+                sharedProfile={roomProfile}
+                levelMatch={levelMatch}
+                showBackToChat={pickingLesson && Boolean(chosenLesson)}
+                onBackToChat={() => setPickingLesson(false)}
+              />
+              <RoomLessonBar
+                lessonIndex={lessonIndex}
+                lessonCount={roomLessons.length}
+                lessonTitle={chosenLesson?.title ?? 'درس این سطح را انتخاب کن'}
+                levelLabel={cefrOfLevel(agreedLevelId)}
+                autoAdvance={settings?.autoAdvance ?? true}
+                countdown={null}
+                paused={room.advancePaused}
+                levelFinished={false}
+                busy={choosingLesson || room.busy}
+                onToggleAuto={on => void room.toggleAutoAdvance(on)}
+                onPauseCountdown={room.setAdvancePaused}
+                onPrevious={() => void goLesson(previousLessonIndex(lessonIndex, roomLessons.length))}
+                onNext={() => void goLesson(nextLessonIndex(lessonIndex, roomLessons.length).index)}
+                onOpenList={() => setPickingLesson(true)}
+                onReport={() => setShowRoomReport(true)}
+              />
+              <RoomLessonList
+                languageLabelFa={LANGUAGE_LABELS_FA[singleLanguage]}
+                language={singleLanguage}
+                levelId={agreedLevelId}
+                lessons={roomLessons}
+                profile={roomProfile}
+                chosenLessonId={chosenLessonId}
+                choosing={choosingLesson || room.busy}
+                onPick={(id, index) => void pickLesson(id, index)}
+              />
+              {pickingLesson && chosenLesson ? (
                 <Pressable accessibilityRole="button" onPress={() => setPickingLesson(false)} style={styles.backToChatBtn}>
                   <Text style={styles.backToChatText}>بازگشت به مکالمهٔ فعلی</Text>
                 </Pressable>
               ) : null}
-            </View>
-
-            <View style={styles.lessonListHeader}>
-              <Text style={styles.lessonListTitle}>درس‌های {LANGUAGE_LABELS_FA[singleLanguage]} سطح {cefrOfLevel(sharedLevelId)}</Text>
-              <Text style={styles.lessonListCount}>{fa(sharedLessons.length)} درس</Text>
-            </View>
-            {sharedLessons.map((lesson, index) => {
-              const isCurrent = chosenLessonId === lesson.id;
-              return (
-                <Pressable
-                  key={lesson.id}
-                  accessibilityRole="button"
-                  accessibilityLabel={`شروع مکالمه با درس ${lesson.title}`}
-                  style={[styles.lessonCard, isCurrent && styles.lessonCardActive, choosingLesson && styles.disabled]}
-                  disabled={choosingLesson}
-                  onPress={() => void pickLesson(lesson.id)}
-                >
-                  <View style={styles.lessonCardTop}>
-                    <View style={styles.lessonTitleWrap}>
-                      <View style={[styles.lessonOrderBadge, { backgroundColor: levelMeta(sharedLevelId, singleLanguage).color + '18' }]}>
-                        <Text style={[styles.lessonOrderText, { color: levelMeta(sharedLevelId, singleLanguage).color }]}>{fa(index + 1)}</Text>
-                      </View>
-                      <Text style={styles.lessonTitle}>{lesson.title}</Text>
-                    </View>
-                    <View style={styles.lessonMetaPills}>
-                      {isCurrent ? <View style={styles.currentLessonBadge}><Text style={styles.currentLessonBadgeText}>درس فعلی</Text></View> : null}
-                      <Text style={styles.lessonCount}>{fa(sharedProfile.turnCount)} نوبت · {fa(lesson.sentences.length)} جمله</Text>
-                    </View>
-                  </View>
-                  <Text style={styles.lessonSituation} numberOfLines={2}>{lesson.situation}</Text>
-                  <View style={styles.lessonFooter}>
-                    <Text style={styles.lessonAction}>{isCurrent ? 'شروع مجدد این درس' : 'شروع مکالمه با این درس'}</Text>
-                    <ChevronLeft size={14} color={Colors.primary[600]} />
-                  </View>
-                </Pressable>
-              );
-            })}
-            <Text style={styles.pickerNote}>هر یک از شما می‌تواند درس را انتخاب کند؛ انتخاب برای هر دو یکسان می‌شود و مکالمه بر اساس محتوای همان درس پیش می‌رود.</Text>
-            {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-          </ScrollView>
-        ) : (
-          <View style={styles.center}><ActivityIndicator color={Colors.primary[400]} /><Text style={styles.centerText}>در حال آماده‌سازی درس‌های سطح مشترک…</Text></View>
-        )
-      ) : (
-        <>
-          <View style={styles.topStage}>
-            <View style={[styles.statusCard, { borderTopColor: planMeta.color, borderTopWidth: 2.5 }]}>
-              <View style={styles.statusTop}>
-                <View style={styles.statusMainGroup}>
-                  <View style={[styles.turnPill, state.myTurn && !ended && styles.turnPillMine]}>
-                    <View style={[styles.turnDot, state.myTurn && !ended && styles.turnDotMine]} />
-                    <Text style={[styles.turnPillText, state.myTurn && !ended && styles.turnPillTextMine]}>
-                      {state.finished ? 'کامل شد' : ended ? 'پایان یافت' : state.myTurn ? 'نوبت شماست' : 'نوبت مخاطب'}
-                    </Text>
-                  </View>
-                  <View style={[styles.levelBadge, { backgroundColor: planMeta.color }]}>
-                    <Text style={styles.levelBadgeText}>{plan.levelLabel}</Text>
-                  </View>
-                  <Text style={styles.topicLine} numberOfLines={1}>
-                    {LANGUAGE_LABELS_FA[effectiveLanguage]} · {plan.topicFa}
-                  </Text>
-                </View>
-                <View style={styles.statusRightMeta}>
-                  <Text style={styles.turnCount}>{fa(state.completedTurns)}/{fa(plan.turns.length)}</Text>
-                  {lessonPlan ? (
-                    <Pressable accessibilityRole="button" accessibilityLabel="تغییر درس" onPress={() => setPickingLesson(true)} style={styles.changeLesson}>
-                      <Text style={styles.changeLessonText}>تغییر درس</Text>
-                    </Pressable>
-                  ) : null}
-                </View>
-              </View>
-              <View style={styles.progressRow}>
-                <View style={styles.progressTrack}><View style={[styles.progressFill, { width: `${Math.max(3, state.progress)}%` }]} /></View>
-                <Text style={styles.progressText}>{fa(state.progress)}٪</Text>
-              </View>
-            </View>
-
-            <View style={[styles.missionCard, !missionExpanded && styles.missionCardCompact]}>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={missionExpanded ? 'کوچک‌کردن کادر مأموریت' : 'نمایش کامل مأموریت'}
-                onPress={() => setMissionExpandedOverride(!missionExpanded)}
-                style={styles.missionHeader}
-              >
-                <View style={styles.missionHeaderRight}>
-                  <Text style={styles.missionKicker}>مأموریت این نوبت</Text>
-                  {missionExpanded && state.currentTurn ? (
-                    <View style={styles.missionFocusPill}><Text style={styles.missionFocus}>{state.currentTurn.focusFa}</Text></View>
-                  ) : null}
-                  {missionExpanded && state.currentPrompt?.roleFa ? (
-                    <View style={styles.missionRolePill}><Text style={styles.missionRoleText}>نقش شما: {state.currentPrompt.roleFa}</Text></View>
-                  ) : null}
-                </View>
-                {!missionExpanded && state.currentPrompt ? (
-                  <Text style={styles.missionPreview} numberOfLines={1}>{state.currentPrompt.text}</Text>
-                ) : null}
-                <View style={styles.missionToggle}>
-                  <Text style={styles.missionToggleText}>{missionExpanded ? 'جمع‌کردن' : 'جزئیات'}</Text>
-                  {missionExpanded ? <ChevronUp size={13} color={Colors.warning[700]} /> : <ChevronDown size={13} color={Colors.warning[700]} />}
-                </View>
-              </Pressable>
-              {missionExpanded ? (
-                state.currentPrompt ? (
+              {room.error ? <Text accessibilityRole="alert" style={styles.error}>{room.error}</Text> : null}
+              {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
+            </ScrollView>
+          ) : showChat ? (
+            <>
+              <View style={styles.topStage}>
+                {guidedMode ? (
                   <>
-                    <Text style={styles.missionText}>{state.currentPrompt.text}</Text>
-                    <Text style={styles.missionHint}>{state.currentPrompt.hint}</Text>
-                    {lessonPlan && state.currentPrompt.cues.length > 0 ? (
-                      <View style={styles.cueRow}>
-                        {state.currentPrompt.cues.slice(0, 4).map(cue => (
-                          <View key={cue} style={styles.cuePill}><Text style={styles.cueText}>{cue}</Text></View>
-                        ))}
-                      </View>
+                    <RoomLessonBar
+                      lessonIndex={lessonIndex}
+                      lessonCount={roomLessons.length}
+                      lessonTitle={chosenLesson?.title ?? plan.titleFa}
+                      levelLabel={cefrOfLevel(agreedLevelId)}
+                      autoAdvance={settings?.autoAdvance ?? true}
+                      countdown={room.countdown}
+                      paused={room.advancePaused}
+                      levelFinished={levelFinished}
+                      busy={choosingLesson || room.busy}
+                      onToggleAuto={on => void room.toggleAutoAdvance(on)}
+                      onPauseCountdown={room.setAdvancePaused}
+                      onPrevious={() => void goLesson(previousLessonIndex(lessonIndex, roomLessons.length))}
+                      onNext={() => void goLesson(nextLessonIndex(lessonIndex, roomLessons.length).index)}
+                      onOpenList={() => setPickingLesson(true)}
+                      onReport={() => setShowRoomReport(true)}
+                    />
+                    {lessonPlan && !conference ? (
+                      <LessonStage
+                        plan={plan}
+                        planMeta={planMeta}
+                        state={state}
+                        ended={ended}
+                        languageLabelFa={LANGUAGE_LABELS_FA[effectiveLanguage]}
+                        lessonPlan
+                        missionExpanded={missionExpanded}
+                        scaffoldOpen={scaffoldOpen}
+                        onToggleMission={() => setMissionExpandedOverride(!missionExpanded)}
+                        onChangeLesson={() => setPickingLesson(true)}
+                      />
                     ) : null}
-                    {scaffoldOpen && state.currentPrompt.sample ? (
-                      <View style={styles.scaffold}>
-                        <Text style={styles.scaffoldTitle}>راهنمای این نوبت — نمونهٔ درس</Text>
-                        <Text style={[styles.scaffoldSample, containsRtlScript(state.currentPrompt.sample) ? styles.rtlText : styles.ltrText]}>
-                          {state.currentPrompt.sample}
-                        </Text>
-                        {state.currentPrompt.sampleFa ? <Text style={styles.scaffoldFa}>{state.currentPrompt.sampleFa}</Text> : null}
-                        <Text style={styles.scaffoldNote}>این فقط راهنماست؛ پاسخ را با جملهٔ خودت بگو.</Text>
+                    {conference && lessonPlan ? (
+                      <View style={styles.conferenceMission}>
+                        <Text style={styles.conferenceKicker}>مأموریت {fa((rotation?.missionIndex ?? 0) + 1)} از {fa(plan.turns.length)}</Text>
+                        <Text style={styles.conferenceText}>{promptFor(plan, rotation?.missionIndex ?? 0, 0)?.text ?? plan.missionFa}</Text>
+                        <Text style={styles.conferenceHint}>{promptFor(plan, rotation?.missionIndex ?? 0, 0)?.hint ?? ''}</Text>
                       </View>
                     ) : null}
                   </>
                 ) : (
-                  <Text style={styles.missionText}>همهٔ نوبت‌های این تمرین انجام شد. با «گزارش مکالمه» نتیجه را ببین.</Text>
-                )
-              ) : null}
-            </View>
-          </View>
-
-          <ScrollView
-            ref={scrollRef}
-            style={styles.messages}
-            contentContainerStyle={[styles.messageContent, keyboardInset > 0 && { paddingBottom: keyboardInset + Spacing.sm }]}
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
-            automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
-            onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
-          >
-            {lessonPlan ? (
-              <View style={styles.lessonIntroCard}>
-                <Text style={styles.lessonIntroText}>{plan.missionFa}</Text>
-              </View>
-            ) : null}
-            {state.sessionStart > 0 ? (
-              <View style={styles.historyNote}>
-                <Text style={styles.historyNoteText}>این تمرین از پیام‌های تازه شروع می‌شود؛ {fa(state.sessionStart)} پیام قبلی این گفت‌وگو در این تمرین نمایش داده نمی‌شود.</Text>
-              </View>
-            ) : null}
-            {!state.sessionAnswers.length ? (
-              <View style={styles.empty}>
-                <Text style={styles.emptyTitle}>گفت‌وگو هنوز شروع نشده</Text>
-                <Text style={styles.emptyDesc}>نوبت شماست؛ به مأموریت بالا پاسخ بده تا گفت‌وگو شروع شود.</Text>
-              </View>
-            ) : state.sessionAnswers.map((message, index) => {
-              const missionIndex = Math.floor(index / 2);
-              const turn = plan.turns[missionIndex];
-              const mine = message.senderId === myId;
-              const showDivider = index % 2 === 0 && turn;
-              return (
-                <View key={message.id}>
-                  {showDivider ? (
-                    <View style={styles.turnDivider}>
-                      <Text style={styles.turnDividerText}>نوبت {fa(missionIndex + 1)} · {turn.focusFa}</Text>
-                    </View>
-                  ) : null}
-                  <View style={[styles.bubble, mine ? styles.mine : styles.theirs]}>
-                    <Text style={styles.bubbleName}>{mine ? 'شما' : (name || 'مخاطب')}</Text>
-                    {message.type === 'voice'
-                      ? <View style={styles.voiceRow}><Mic2 size={14} color="#475569" /><Text style={styles.voiceText}>پیام صوتی</Text></View>
-                      : <Text style={[styles.messageText, containsRtlScript(message.body || '') ? styles.rtlText : styles.ltrText]}>{message.body}</Text>}
-                    <Text style={styles.time}>{formatTime(message.createdAt)}</Text>
+                  <View style={styles.freeCard}>
+                    <Text style={styles.freeKicker}>مکالمهٔ آزاد · {roomLevelLabel(settings)}</Text>
+                    <Text style={styles.freeTitle}>هر چه می‌خواهی بگو؛ این اتاق متن درس ندارد.</Text>
+                    <Text style={styles.freeHint}>
+                      واژه‌های خطادار در پاسخ خودت قرمز و واژه‌های بیرون از سطح کهربایی می‌شوند. هر پاسخ امتیاز می‌گیرد.
+                      {' '}{fa(roomAnswers.length)} پاسخ در این نشست ثبت شده است.
+                    </Text>
+                    {partnerTextBefore ? (
+                      <View style={styles.freeEcho}>
+                        <Text style={styles.freeEchoLabel}>آخرین گفتهٔ هم‌صحبت</Text>
+                        <Text style={[styles.freeEchoText, containsRtlScript(partnerTextBefore) ? styles.rtlText : styles.ltrText]} numberOfLines={2}>{partnerTextBefore}</Text>
+                      </View>
+                    ) : null}
                   </View>
-                </View>
-              );
-            })}
-            {latestFeedback && !state.finished && !ended ? (
-              <View style={styles.feedbackCard}>
-                <View style={styles.scoreBadge}><Text style={styles.scoreText}>{fa(latestFeedback.score)}٪</Text></View>
-                <View style={styles.feedbackCopy}>
-                  <Text style={styles.feedbackKicker}>بازخورد آخرین پاسخ شما</Text>
-                  <Text style={styles.feedbackPositive}>✓ {latestFeedback.positive}</Text>
-                  <Text style={styles.feedbackCorrection}>✎ {latestFeedback.correction}</Text>
-                  <View style={styles.feedbackMetrics}>
-                    <View style={styles.feedbackMetric}>
-                      <Text style={styles.feedbackMetricValue}>{fa(latestFeedback.similarity)}٪</Text>
-                      <Text style={styles.feedbackMetricLabel}>شباهت به درس</Text>
-                    </View>
-                    <View style={styles.feedbackMetric}>
-                      <Text style={[styles.feedbackMetricValue, latestFeedback.pronunciation === null && styles.feedbackMetricMuted]}>
-                        {latestFeedback.pronunciation === null ? '—' : `${fa(latestFeedback.pronunciation)}٪`}
-                      </Text>
-                      <Text style={styles.feedbackMetricLabel}>تلفظ</Text>
-                    </View>
-                    <View style={styles.feedbackMetric}>
-                      <Text style={styles.feedbackMetricValue}>{fa(latestFeedback.interaction)}٪</Text>
-                      <Text style={styles.feedbackMetricLabel}>تعامل</Text>
-                    </View>
-                  </View>
-                </View>
+                )}
               </View>
-            ) : null}
-            {state.finished && !ended ? (
-              <View style={styles.finishedCard}>
-                <Text style={styles.finishedTitle}>همهٔ نوبت‌ها انجام شد</Text>
-                <Text style={styles.finishedText}>گزارش کامل مکالمه آماده است.</Text>
-              </View>
-            ) : null}
-          </ScrollView>
 
-          <KeyboardAttachedView>
-            <View style={styles.answerCard}>
-              {state.finished || ended ? (
-                <View style={styles.endedRow}>
-                  <View style={styles.endedCopy}>
-                    <Text style={styles.endedTitle}>{ended ? 'مکالمه پایان یافت' : 'تمرین کامل شد'}</Text>
-                    <Text style={styles.endedText}>{ended ? 'گزارش این تمرین آماده است.' : 'برای دیدن گزارش، دکمهٔ زیر را بزن.'}</Text>
+              <ScrollView
+                ref={scrollRef}
+                style={styles.messages}
+                contentContainerStyle={[styles.messageContent, keyboardInset > 0 && { paddingBottom: keyboardInset + Spacing.sm }]}
+                keyboardShouldPersistTaps="handled"
+                keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+                automaticallyAdjustKeyboardInsets={Platform.OS === 'ios'}
+                onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
+              >
+                {room.room.endedAt && !ended ? (
+                  <View style={styles.partnerEndedNote}>
+                    <Text style={styles.partnerEndedText}>هم‌صحبت این نشست را پایان داد و گزارش گرفت. تو می‌توانی ادامه بدهی یا خودت گزارش بگیری.</Text>
                   </View>
-                  <Pressable accessibilityRole="button" style={styles.reportButton} onPress={() => setShowReport(true)}>
-                    <BarChart3 size={16} color="#FFFFFF" />
-                    <Text style={styles.reportButtonText}>گزارش مکالمه</Text>
-                  </Pressable>
-                </View>
-              ) : (
-                <>
-                  <View style={styles.modeRow}>
-                    <View style={styles.modeGroup}>
-                      <Text style={styles.modeLabel}>پاسخ:</Text>
-                      <Pressable accessibilityRole="button" accessibilityState={{ selected: inputMode === 'text' }} style={[styles.modeButton, inputMode === 'text' && styles.modeButtonActive]} onPress={() => setInputMode('text')}>
-                        <Text style={[styles.modeButtonText, inputMode === 'text' && styles.modeButtonTextActive]}>نوشتاری</Text>
-                      </Pressable>
-                      <Pressable accessibilityRole="button" accessibilityState={{ selected: inputMode === 'voice' }} style={[styles.modeButton, inputMode === 'voice' && styles.modeButtonActive]} onPress={() => setInputMode('voice')}>
-                        <Text style={[styles.modeButtonText, inputMode === 'voice' && styles.modeButtonTextActive]}>گفتاری</Text>
-                      </Pressable>
-                    </View>
-                    <Pressable accessibilityRole="button" accessibilityLabel="پایان مکالمه" style={styles.endButton} onPress={confirmEnd}>
-                      <Text style={styles.endButtonText}>پایان مکالمه</Text>
-                    </Pressable>
+                ) : null}
+                {lessonPlan ? (
+                  <View style={styles.lessonIntroCard}>
+                    <Text style={styles.lessonIntroText}>{plan.missionFa}</Text>
                   </View>
-
-                  {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-
-                  {state.myTurn ? (
-                    inputMode === 'text' ? (
-                      <>
-                        <TextInput
-                          accessibilityLabel="پاسخ این نوبت"
-                          style={[styles.input, containsRtlScript(input || 'پاسخ') ? styles.rtlText : styles.ltrText]}
-                          value={input}
-                          onChangeText={setInput}
-                          placeholder={TEXT_PLACEHOLDER_BY_LANG[effectiveLanguage]}
-                          placeholderTextColor={Colors.neutral[600]}
-                          multiline
-                          maxLength={320}
-                          editable={!sending}
-                        />
-                        <Pressable
-                          accessibilityRole="button"
-                          accessibilityLabel="ثبت پاسخ"
-                          accessibilityState={{ disabled: sending || !input.trim() }}
-                          style={[styles.submitButton, (sending || !input.trim()) && styles.disabled]}
-                          disabled={sending || !input.trim()}
-                          onPress={() => void sendAnswer(input)}
-                        >
-                          {sending ? <ActivityIndicator size="small" color="#FFFFFF" /> : <Send size={16} color="#FFFFFF" />}
-                          <Text style={styles.submitButtonText}>ثبت پاسخ</Text>
-                        </Pressable>
-                      </>
-                    ) : (
-                      <VoiceAnswerInput
-                        locale={findLanguageEntry(effectiveLanguage)?.speechLocale ?? 'en-US'}
-                        contextualStrings={[...(state.currentPrompt?.cues ?? [])]}
-                        disabled={sending}
-                        onTranscript={text => void sendAnswer(text, 'voice')}
-                      />
-                    )
-                  ) : (
-                    <View style={[styles.waitingRow, partnerWaitNudge && styles.waitingRowNudge]}>
-                      <ActivityIndicator size="small" color={Colors.primary[400]} />
-                      <Text style={styles.waitingText}>
-                        {partnerWaitNudge
-                          ? 'مخاطب هنوز پاسخ نداده. می‌توانی منتظر بمانی یا همین درس را تنها تمرین کنی.'
-                          : 'نوبت مخاطب است؛ منتظر پاسخ او بمان.'}
-                      </Text>
-                      {partnerWaitNudge ? (
-                        <Pressable accessibilityRole="button" accessibilityLabel="تمرین تنها در اتاق مکالمه" style={styles.soloButton} onPress={openSoloRoom}>
-                          <Text style={styles.soloButtonText}>تمرین تنها در اتاق مکالمه</Text>
-                        </Pressable>
+                ) : null}
+                {guidedMode && !conference && state.sessionStart > 0 ? (
+                  <View style={styles.historyNote}>
+                    <Text style={styles.historyNoteText}>این تمرین از پیام‌های تازه شروع می‌شود؛ {fa(state.sessionStart)} پیام قبلی این گفت‌وگو در این تمرین نمایش داده نمی‌شود.</Text>
+                  </View>
+                ) : null}
+                {!displayAnswers.length ? (
+                  <View style={styles.empty}>
+                    <Text style={styles.emptyTitle}>گفت‌وگو هنوز شروع نشده</Text>
+                    <Text style={styles.emptyDesc}>
+                      {myTurn ? 'نوبت شماست؛ اولین جمله را بگو تا گفت‌وگو شروع شود.' : 'نوبت هم‌صحبت است؛ منتظر اولین جملهٔ او بمان.'}
+                    </Text>
+                  </View>
+                ) : displayAnswers.map((message, index) => {
+                  const mine = message.senderId === myId;
+                  const sender = room.members.find(member => member.id === message.senderId);
+                  const correction = mine ? room.corrections.get(message.id) : undefined;
+                  const missionIndex = conference
+                    ? Math.floor(index / Math.max(1, memberIds.length))
+                    : Math.floor(index / 2);
+                  const turn = guidedMode ? plan.turns[missionIndex] : null;
+                  const groupSize = conference ? Math.max(1, memberIds.length) : 2;
+                  const showDivider = index % groupSize === 0 && (turn || freeMode);
+                  if (!(message.body || '').trim() && message.type !== 'voice') {
+                    return (
+                      <View key={message.id} style={styles.skipRow}>
+                        <Text style={styles.skipText}>{sender?.name || 'هم‌صحبت'} این نوبت را رد کرد.</Text>
+                      </View>
+                    );
+                  }
+                  return (
+                    <View key={message.id}>
+                      {showDivider ? (
+                        <View style={styles.turnDivider}>
+                          <Text style={styles.turnDividerText}>
+                            {turn ? `نوبت ${fa(missionIndex + 1)} · ${turn.focusFa}` : `دور ${fa(missionIndex + 1)} گفت‌وگو`}
+                          </Text>
+                        </View>
                       ) : null}
+                      <View style={[styles.bubble, mine ? styles.mine : styles.theirs]}>
+                        <Text style={styles.bubbleName}>{mine ? 'شما' : (sender?.name || name || 'مخاطب')}</Text>
+                        {message.type === 'voice' ? (
+                          <ChatVoiceBubble message={message} mine={mine} />
+                        ) : correction ? (
+                          <CorrectedText result={correction} baseStyle={styles.messageText} />
+                        ) : (
+                          <Text style={[styles.messageText, containsRtlScript(message.body || '') ? styles.rtlText : styles.ltrText]}>{message.body}</Text>
+                        )}
+                        {mine && correction ? (
+                          <View style={styles.bubbleScoreRow}>
+                            <Text style={[styles.bubbleScore, correction.errorCount ? styles.bubbleScoreLow : styles.bubbleScoreGood]}>
+                              {fa(correction.quality)}٪ نوشتار
+                            </Text>
+                            {correction.errorCount ? <Text style={styles.bubbleErrors}>{fa(correction.errorCount)} واژهٔ قرمز</Text> : null}
+                            <Text style={styles.bubbleLocal}>بررسی محلی</Text>
+                          </View>
+                        ) : null}
+                        <Text style={styles.time}>{formatTime(message.createdAt)}</Text>
+                      </View>
                     </View>
-                  )}
-                </>
-              )}
-            </View>
-          </KeyboardAttachedView>
+                  );
+                })}
+
+                {latestCorrection && !ended ? (
+                  <CorrectionCard
+                    result={latestCorrection}
+                    freeScore={latestFreeScore}
+                    score={latestFeedback?.score ?? null}
+                  />
+                ) : null}
+
+                {latestFeedback && !guidedFinished && !ended ? (
+                  <View style={styles.feedbackCard}>
+                    <View style={styles.scoreBadge}><Text style={styles.scoreText}>{fa(latestFeedback.score)}٪</Text></View>
+                    <View style={styles.feedbackCopy}>
+                      <Text style={styles.feedbackKicker}>بازخورد آخرین پاسخ شما</Text>
+                      <Text style={styles.feedbackPositive}>✓ {latestFeedback.positive}</Text>
+                      <Text style={styles.feedbackCorrection}>✎ {latestFeedback.correction}</Text>
+                      <View style={styles.feedbackMetrics}>
+                        <View style={styles.feedbackMetric}>
+                          <Text style={styles.feedbackMetricValue}>{fa(latestFeedback.similarity)}٪</Text>
+                          <Text style={styles.feedbackMetricLabel}>شباهت به درس</Text>
+                        </View>
+                        <View style={styles.feedbackMetric}>
+                          <Text style={[styles.feedbackMetricValue, latestFeedback.pronunciation === null && styles.feedbackMetricMuted]}>
+                            {latestFeedback.pronunciation === null ? '—' : `${fa(latestFeedback.pronunciation)}٪`}
+                          </Text>
+                          <Text style={styles.feedbackMetricLabel}>تلفظ</Text>
+                        </View>
+                        <View style={styles.feedbackMetric}>
+                          <Text style={styles.feedbackMetricValue}>{fa(latestFeedback.interaction)}٪</Text>
+                          <Text style={styles.feedbackMetricLabel}>تعامل</Text>
+                        </View>
+                      </View>
+                    </View>
+                  </View>
+                ) : null}
+
+                {(guidedFinished || freeRoundDone) && !ended ? (
+                  <View style={styles.finishedCard}>
+                    <Text style={styles.finishedTitle}>{guidedFinished ? 'این درس تمام شد' : 'یک دور کامل گفت‌وگو انجام شد'}</Text>
+                    <Text style={styles.finishedText}>
+                      {guidedFinished
+                        ? room.countdown !== null ? 'درس بعدی خودکار شروع می‌شود.' : 'می‌توانی درس بعدی را دستی شروع کنی یا گزارش بگیری.'
+                        : 'می‌توانی ادامه بدهی یا گزارش این نشست را ببینی.'}
+                    </Text>
+                    {lessonPlan ? (
+                      <Pressable accessibilityRole="button" accessibilityLabel="گزارش این درس" style={styles.lessonReportButton} onPress={() => setShowReport(true)}>
+                        <BarChart3 size={14} color={Colors.primary[600]} />
+                        <Text style={styles.lessonReportText}>گزارش این درس (شباهت، تلفظ، تعامل)</Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                ) : null}
+              </ScrollView>
+
+              <KeyboardAttachedView>
+                {ended ? (
+                  <View style={styles.answerCard}>
+                    <View style={styles.endedRow}>
+                      <View style={styles.endedCopy}>
+                        <Text style={styles.endedTitle}>مکالمه پایان یافت</Text>
+                        <Text style={styles.endedText}>گزارش این نشست آماده است.</Text>
+                      </View>
+                      <View style={styles.endedActions}>
+                        <Pressable accessibilityRole="button" accessibilityLabel="گزارش اتاق" style={styles.reportButton} onPress={() => setShowRoomReport(true)}>
+                          <BarChart3 size={16} color="#FFFFFF" />
+                          <Text style={styles.reportButtonText}>گزارش اتاق</Text>
+                        </Pressable>
+                        {lessonPlan ? (
+                          <Pressable accessibilityRole="button" accessibilityLabel="گزارش این درس" style={styles.lessonReportButton} onPress={() => setShowReport(true)}>
+                            <Text style={styles.lessonReportText}>گزارش این درس</Text>
+                          </Pressable>
+                        ) : null}
+                      </View>
+                    </View>
+                  </View>
+                ) : (
+                  <RoomComposer
+                    mode={contentKind}
+                    onModeChange={setContentKind}
+                    value={input}
+                    onValueChange={setInput}
+                    placeholder={freeMode ? FREE_PLACEHOLDER_BY_LANG[effectiveLanguage] : TEXT_PLACEHOLDER_BY_LANG[effectiveLanguage]}
+                    rtl={containsRtlScript(input || 'پاسخ')}
+                    speechLocale={findLanguageEntry(effectiveLanguage)?.speechLocale ?? 'en-US'}
+                    speechContext={freeMode ? [] : [...(state.currentPrompt?.cues ?? [])]}
+                    disabled={sending}
+                    sending={sending}
+                    canSend={myTurn && Boolean(input.trim())}
+                    waitingLabel={myTurn ? null : (partnerWaitNudge
+                      ? 'هم‌صحبت هنوز پاسخ نداده. می‌توانی منتظر بمانی یا همین درس را تنها تمرین کنی.'
+                      : conference && speakerId
+                        ? `نوبت ${room.members.find(member => member.id === speakerId)?.name || 'هم‌صحبت'} است؛ پس از او نوبت تو می‌رسد.`
+                        : 'نوبت هم‌صحبت است؛ منتظر پاسخ او بمان.')}
+                    onSendText={text => void sendAnswer(text, 'text')}
+                    onSendSpeech={text => void sendAnswer(text, 'voice')}
+                    onSendVoice={sendVoiceNote}
+                    onEnd={confirmEnd}
+                    error={error ?? room.error}
+                    extraAction={partnerWaitNudge && guidedMode ? (
+                      <Pressable accessibilityRole="button" accessibilityLabel="تمرین تنها در اتاق مکالمه" style={styles.soloButton} onPress={openSoloRoom}>
+                        <Text style={styles.soloButtonText}>تمرین تنها در اتاق مکالمه</Text>
+                      </Pressable>
+                    ) : undefined}
+                  />
+                )}
+              </KeyboardAttachedView>
+            </>
+          ) : null}
         </>
       )}
 
-      {showReport ? (
-        <TurnReportCard report={report} plan={plan} onClose={() => setShowReport(false)} onBack={() => router.replace({ pathname: '/conversations', params: { language: singleLanguage } } as never)} />
+      {showReport && lessonPlan ? (
+        <TurnReportCard
+          report={report}
+          plan={plan}
+          onClose={() => setShowReport(false)}
+          onBack={() => router.replace({ pathname: '/conversations', params: { language: singleLanguage } } as never)}
+        />
+      ) : null}
+
+      {showRoomReport ? (
+        <RoomReportCard
+          report={roomReport}
+          issues={myIssues}
+          onClose={() => setShowRoomReport(false)}
+          onInvite={() => { setShowRoomReport(false); void inviteToRoom(); }}
+          onBack={() => router.replace({ pathname: '/conversations', params: { language: singleLanguage } } as never)}
+        />
       ) : null}
     </View>
   );
@@ -924,46 +1132,23 @@ const styles = StyleSheet.create({
   onlineDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: Colors.success[500] },
   onlineDotOff: { backgroundColor: Colors.neutral[500] },
   statusText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.neutral[600], textAlign: 'right' },
+  headerLevel: { fontFamily: Typography.fontFamily, fontSize: 9.5, color: Colors.primary[600] },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: Spacing.sm },
   centerText: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Colors.neutral[600] },
   topStage: { backgroundColor: '#F7F8FC', paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: '#E6E9F2', gap: 5 },
-  statusCard: { marginHorizontal: Spacing.md, marginTop: 5, paddingHorizontal: 10, paddingVertical: 6, borderRadius: Radius.md, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8EAF2', gap: 4 },
-  statusTop: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
-  statusMainGroup: { flex: 1, flexDirection: 'row-reverse', alignItems: 'center', gap: 6, minWidth: 0 },
-  statusRightMeta: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6, flexShrink: 0 },
-  turnPill: { flexDirection: 'row-reverse', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 2.5, borderRadius: Radius.full, backgroundColor: Colors.success[500] + '12', flexShrink: 0 },
-  turnPillMine: { backgroundColor: Colors.primary[500] + '14' },
-  turnDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: Colors.success[500] },
-  turnDotMine: { backgroundColor: Colors.primary[500] },
-  turnPillText: { fontFamily: Typography.fontFamily, fontSize: 10, fontWeight: Typography.weights.bold, color: Colors.success[700] },
-  turnPillTextMine: { color: Colors.primary[600] },
-  turnCount: { fontFamily: Typography.boldFontFamily, fontSize: 10, color: Colors.neutral[300], includeFontPadding: false },
-  levelBadge: { minWidth: 32, height: 20, borderRadius: 10, paddingHorizontal: 7, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  levelBadgeText: { fontFamily: Typography.latinFontFamily, fontSize: 9, fontWeight: '800', color: '#FFFFFF', textAlign: 'left', writingDirection: 'ltr' },
-  difficultyBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: Radius.full, backgroundColor: '#F1F5F9', borderWidth: 1, borderColor: '#E2E8F0' },
-  difficultyBadgeText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.neutral[200] },
-  topicLine: { flex: 1, fontFamily: Typography.fontFamily, fontSize: 11, fontWeight: Typography.weights.bold, color: Colors.neutral[100], textAlign: 'right' },
-  changeLesson: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: Radius.full, backgroundColor: Colors.primary[500] + '12', borderWidth: 1, borderColor: Colors.primary[500] + '25' },
-  changeLessonText: { fontFamily: Typography.fontFamily, fontSize: 9, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
-  progressRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  progressTrack: { flex: 1, height: 4, borderRadius: 2, backgroundColor: '#EEF0F6', overflow: 'hidden' },
-  progressFill: { height: '100%', borderRadius: 2, backgroundColor: Colors.primary[400] },
-  progressText: { fontFamily: Typography.boldFontFamily, fontSize: 10, lineHeight: 15, color: Colors.primary[600], minWidth: 36, textAlign: 'left', includeFontPadding: false },
-  missionCard: { marginHorizontal: Spacing.md, paddingHorizontal: 10, paddingVertical: 7, borderRadius: Radius.md, backgroundColor: '#FFFCF5', borderWidth: 1, borderColor: Colors.warning[500] + '40', gap: 4 },
-  missionCardCompact: { paddingVertical: 6 },
-  missionHeader: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
-  missionHeaderRight: { flexDirection: 'row-reverse', alignItems: 'center', gap: 5, flexShrink: 0 },
-  missionKicker: { fontFamily: Typography.boldFontFamily, fontSize: 10, color: Colors.warning[700], textAlign: 'right' },
-  missionFocusPill: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: Radius.full, backgroundColor: Colors.warning[500] + '18' },
-  missionFocus: { fontFamily: Typography.fontFamily, fontSize: 9, color: Colors.warning[700] },
-  missionPreview: { flex: 1, fontFamily: Typography.latinFontFamily, fontSize: 11, fontWeight: '700', color: '#1F2937', textAlign: 'left', writingDirection: 'ltr' },
-  missionToggle: { flexDirection: 'row-reverse', alignItems: 'center', gap: 2, paddingHorizontal: 6, paddingVertical: 2, borderRadius: Radius.full, backgroundColor: Colors.warning[500] + '14', flexShrink: 0 },
-  missionToggleText: { fontFamily: Typography.fontFamily, fontSize: 9, color: Colors.warning[700] },
-  missionText: { fontFamily: Typography.latinFontFamily, fontSize: 14, lineHeight: 20, fontWeight: '700', color: '#1F2937', textAlign: 'left', writingDirection: 'ltr' },
-  missionHint: { fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 16, color: Colors.neutral[200], textAlign: 'right' },
-  cueRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 1 },
-  cuePill: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: Radius.full, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6DEC8' },
-  cueText: { fontFamily: Typography.latinFontFamily, fontSize: 10, fontWeight: '600', color: '#334155', writingDirection: 'ltr' },
+  inviteBanner: { marginHorizontal: Spacing.md, marginTop: 6, padding: 8, borderRadius: Radius.md, backgroundColor: '#FFFBEB', borderWidth: 1, borderColor: '#FCD34D' },
+  inviteText: { fontFamily: Typography.fontFamily, fontSize: 10.5, lineHeight: 17, color: Colors.warning[800], textAlign: 'right' },
+  conferenceMission: { marginHorizontal: Spacing.md, padding: 10, borderRadius: Radius.md, backgroundColor: '#FFFCF5', borderWidth: 1, borderColor: Colors.warning[500] + '40', gap: 4 },
+  conferenceKicker: { fontFamily: Typography.boldFontFamily, fontSize: 10, color: Colors.warning[700], textAlign: 'right' },
+  conferenceText: { fontFamily: Typography.latinFontFamily, fontSize: 13.5, lineHeight: 20, fontWeight: '700', color: '#1F2937', textAlign: 'left', writingDirection: 'ltr' },
+  conferenceHint: { fontFamily: Typography.fontFamily, fontSize: 10.5, lineHeight: 17, color: Colors.neutral[200], textAlign: 'right' },
+  freeCard: { marginHorizontal: Spacing.md, marginTop: 5, padding: Spacing.sm, borderRadius: Radius.md, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3E7F3', gap: 4 },
+  freeKicker: { fontFamily: Typography.boldFontFamily, fontSize: 10, color: Colors.primary[600], textAlign: 'right' },
+  freeTitle: { fontFamily: Typography.boldFontFamily, fontSize: 12.5, color: '#211A68', textAlign: 'right' },
+  freeHint: { fontFamily: Typography.fontFamily, fontSize: 10.5, lineHeight: 18, color: '#7C8AA5', textAlign: 'right' },
+  freeEcho: { backgroundColor: '#F8FAFF', borderRadius: Radius.sm, borderWidth: 1, borderColor: '#E8EDF4', padding: 6, gap: 2 },
+  freeEchoLabel: { fontFamily: Typography.fontFamily, fontSize: 9, color: '#A8B2C4', textAlign: 'right' },
+  freeEchoText: { fontSize: 12, lineHeight: 19, color: '#334155' },
   messages: { flex: 1, minHeight: 0 },
   messageContent: { paddingHorizontal: Spacing.md, paddingTop: 16, paddingBottom: 16, gap: 12 },
   lessonIntroCard: { paddingHorizontal: 11, paddingVertical: 8, borderRadius: Radius.md, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8EAF2' },
@@ -972,9 +1157,13 @@ const styles = StyleSheet.create({
   emptyTitle: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.md, fontWeight: Typography.weights.bold, color: Colors.neutral[200] },
   emptyDesc: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Colors.neutral[600], textAlign: 'center' },
   historyNote: { padding: 9, borderRadius: Radius.md, backgroundColor: '#F1F5F9', borderWidth: 1, borderColor: '#E2E8F0' },
+  partnerEndedNote: { padding: 9, borderRadius: Radius.md, backgroundColor: '#FFFBEB', borderWidth: 1, borderColor: '#FCD34D' },
+  partnerEndedText: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 18, color: Colors.warning[800], textAlign: 'right' },
   historyNoteText: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 18, color: Colors.neutral[500], textAlign: 'right' },
   turnDivider: { alignSelf: 'center', paddingHorizontal: 10, paddingVertical: 4, borderRadius: Radius.full, backgroundColor: '#EEF0F6' },
   turnDividerText: { fontFamily: Typography.fontFamily, fontSize: 9, color: Colors.neutral[500] },
+  skipRow: { alignSelf: 'center', paddingHorizontal: 10, paddingVertical: 3, borderRadius: Radius.full, backgroundColor: '#F5F7FB', borderWidth: 1, borderColor: '#E0E6EF' },
+  skipText: { fontFamily: Typography.fontFamily, fontSize: 9, color: '#7C8AA5' },
   bubble: { maxWidth: '84%', borderRadius: 20, paddingHorizontal: 14, paddingVertical: 11, borderWidth: 1, gap: 4 },
   mine: { alignSelf: 'flex-end', backgroundColor: '#EEF0FF', borderColor: '#DCDFFF', borderBottomRightRadius: 6 },
   theirs: { alignSelf: 'flex-start', backgroundColor: '#FFFFFF', borderColor: '#E5E7EF', borderBottomLeftRadius: 6 },
@@ -982,9 +1171,13 @@ const styles = StyleSheet.create({
   messageText: { fontSize: 15, lineHeight: 23, color: '#1F2937' },
   rtlText: { fontFamily: Typography.fontFamily, textAlign: 'right', writingDirection: 'rtl' },
   ltrText: { fontFamily: Typography.latinFontFamily, fontWeight: '700', textAlign: 'left', writingDirection: 'ltr' },
+  bubbleScoreRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 5, flexWrap: 'wrap', marginTop: 2 },
+  bubbleScore: { fontFamily: Typography.boldFontFamily, fontSize: 9, paddingHorizontal: 6, paddingVertical: 2, borderRadius: Radius.full, overflow: 'hidden' },
+  bubbleScoreGood: { color: Colors.accent[700], backgroundColor: '#ECFDF8' },
+  bubbleScoreLow: { color: '#B91C1C', backgroundColor: '#FEF2F2' },
+  bubbleErrors: { fontFamily: Typography.fontFamily, fontSize: 9, color: '#B91C1C' },
+  bubbleLocal: { fontFamily: Typography.fontFamily, fontSize: 8.5, color: '#A8B2C4' },
   time: { fontFamily: Typography.fontFamily, fontSize: 10, color: '#6B7280', marginTop: 5, textAlign: 'left' },
-  voiceRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  voiceText: { fontFamily: Typography.fontFamily, fontSize: 12, color: '#475569' },
   feedbackCard: { flexDirection: 'row-reverse', alignItems: 'center', gap: Spacing.sm, marginTop: 2, padding: 10, borderRadius: Radius.lg, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: Colors.primary[500] + '25' },
   scoreBadge: { minWidth: 48, minHeight: 34, borderRadius: 17, paddingHorizontal: 8, paddingVertical: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.primary[500] + '12' },
   scoreText: { fontFamily: Typography.boldFontFamily, fontSize: 12, lineHeight: 18, color: Colors.primary[600], includeFontPadding: false },
@@ -992,119 +1185,30 @@ const styles = StyleSheet.create({
   feedbackKicker: { fontFamily: Typography.fontFamily, fontSize: 9, color: Colors.neutral[500], textAlign: 'right' },
   feedbackPositive: { fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 17, color: Colors.success[700], textAlign: 'right' },
   feedbackCorrection: { fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 17, color: Colors.warning[700], textAlign: 'right' },
-  finishedCard: { marginTop: Spacing.xs, padding: Spacing.md, borderRadius: Radius.lg, backgroundColor: Colors.success[500] + '0D', borderWidth: 1, borderColor: Colors.success[500] + '25', gap: 3 },
-  finishedTitle: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, fontWeight: Typography.weights.bold, color: Colors.success[700], textAlign: 'right' },
-  finishedText: { fontFamily: Typography.fontFamily, fontSize: 11, color: Colors.neutral[500], textAlign: 'right' },
-  answerCard: { flexShrink: 0, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 6, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#E8EAF2', gap: 6 },
-  modeRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
-  modeGroup: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
-  modeLabel: { fontFamily: Typography.fontFamily, fontSize: 11, color: Colors.neutral[500], marginLeft: 2 },
-  modeButton: { minHeight: 28, borderRadius: Radius.full, paddingHorizontal: 11, justifyContent: 'center', backgroundColor: '#F5F6FB' },
-  modeButtonActive: { backgroundColor: Colors.primary[500] + '18', borderWidth: 1, borderColor: Colors.primary[500] + '35' },
-  modeButtonText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.neutral[500] },
-  modeButtonTextActive: { color: Colors.primary[600], fontFamily: Typography.boldFontFamily },
-  input: { minHeight: 42, maxHeight: 84, borderRadius: Radius.md, backgroundColor: '#F7F8FC', borderWidth: 1, borderColor: '#E3E7F3', paddingHorizontal: Spacing.md, paddingTop: 8, paddingBottom: 7, fontSize: Typography.sizes.sm, lineHeight: 20, color: Colors.neutral[0], textAlignVertical: 'center', includeFontPadding: false },
-  submitButton: { minHeight: 40, borderRadius: Radius.md, backgroundColor: Colors.primary[500], flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 7 },
-  submitButtonText: { fontFamily: Typography.boldFontFamily, fontSize: 12, color: '#FFFFFF' },
-  endButton: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: Radius.full },
-  endButtonText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.error[300] },
-  waitingRow: { minHeight: 52, borderRadius: Radius.md, backgroundColor: '#F7F8FC', borderWidth: 1, borderColor: '#E3E7F3', flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 7 },
-  waitingText: { fontFamily: Typography.fontFamily, fontSize: 11, color: Colors.neutral[500], textAlign: 'right' },
-  endedRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: Spacing.sm },
-  endedCopy: { flex: 1, gap: 2 },
-  endedTitle: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, fontWeight: Typography.weights.bold, color: Colors.neutral[200], textAlign: 'right' },
-  endedText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.neutral[500], textAlign: 'right' },
-  reportButton: { minHeight: 40, paddingHorizontal: 12, borderRadius: Radius.md, backgroundColor: Colors.primary[500], flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 6 },
-  reportButtonText: { fontFamily: Typography.boldFontFamily, fontSize: 11, color: '#FFFFFF' },
-  disabled: { opacity: 0.45 },
-  picker: { flex: 1 },
-  pickerContent: { padding: Spacing.md, gap: Spacing.sm, paddingBottom: Spacing.xl },
-  sharedCard: { padding: Spacing.md, borderRadius: Radius.lg, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E4E7F2', gap: 9, shadowColor: '#1E1B4B', shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
-  sharedTopRow: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  sharedKicker: { fontFamily: Typography.boldFontFamily, fontSize: 11, color: Colors.primary[600], textAlign: 'right' },
-  pickerLangBadge: { paddingHorizontal: 11, paddingVertical: 4, borderRadius: Radius.full, backgroundColor: Colors.primary[100], borderWidth: 1, borderColor: Colors.primary[400] },
-  pickerLangBadgeText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.primary[700], fontWeight: Typography.weights.bold },
-  sharedLevelRow: { flexDirection: 'row-reverse', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  sharedLevelTitle: { flex: 1, fontFamily: Typography.latinFontFamily, fontSize: Typography.sizes.md, fontWeight: '800', color: Colors.neutral[0], textAlign: 'left', writingDirection: 'ltr' },
-  compareRow: { flexDirection: 'row-reverse', gap: 8 },
-  comparePill: { flex: 1, paddingHorizontal: 10, paddingVertical: 7, borderRadius: Radius.md, backgroundColor: '#F7F8FC', borderWidth: 1, borderColor: '#EAEDF5', alignItems: 'flex-end', gap: 2 },
-  compareLabel: { fontFamily: Typography.fontFamily, fontSize: 9, color: Colors.neutral[300] },
-  compareValue: { fontFamily: Typography.fontFamily, fontSize: 12, fontWeight: Typography.weights.bold, color: Colors.neutral[0] },
-  sharedExplain: { fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 20, color: Colors.neutral[200], textAlign: 'right' },
-  backToChatBtn: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.full, backgroundColor: '#F1F5F9' },
-  backToChatText: { fontFamily: Typography.fontFamily, fontSize: 10, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
-  lessonListHeader: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', marginTop: Spacing.xs },
-  lessonListTitle: { fontFamily: Typography.boldFontFamily, fontSize: 12, color: Colors.neutral[0], textAlign: 'right' },
-  lessonListCount: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.neutral[300] },
-  lessonCard: { padding: Spacing.md, borderRadius: Radius.lg, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8EAF2', gap: 6, shadowColor: '#1E1B4B', shadowOpacity: 0.03, shadowRadius: 6, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
-  lessonCardActive: { borderColor: Colors.primary[400], borderWidth: 1.5, backgroundColor: '#FAF9FF' },
-  lessonCardTop: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  lessonTitleWrap: { flex: 1, flexDirection: 'row-reverse', alignItems: 'center', gap: 8 },
-  lessonOrderBadge: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  lessonOrderText: { fontFamily: Typography.fontFamily, fontSize: 11, fontWeight: Typography.weights.bold },
-  lessonTitle: { flex: 1, fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, fontWeight: Typography.weights.bold, color: Colors.neutral[0], textAlign: 'right' },
-  lessonMetaPills: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6 },
-  currentLessonBadge: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: Radius.full, backgroundColor: Colors.primary[500] + '18' },
-  currentLessonBadgeText: { fontFamily: Typography.fontFamily, fontSize: 9, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
-  lessonCount: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.neutral[300] },
-  lessonSituation: { fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 19, color: Colors.neutral[200], textAlign: 'right' },
-  lessonFooter: { flexDirection: 'row-reverse', alignItems: 'center', gap: 4, marginTop: 2 },
-  lessonAction: { fontFamily: Typography.boldFontFamily, fontSize: 11, color: Colors.primary[600], textAlign: 'right' },
-  pickerNote: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 18, color: Colors.neutral[300], textAlign: 'right' },
-  error: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Colors.error[300], textAlign: 'center' },
-  reportOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(15,23,42,0.55)', justifyContent: 'center', padding: Spacing.md, zIndex: 50 },
-  reportSheet: { maxHeight: '88%', borderRadius: Radius.xl, backgroundColor: '#FFFFFF', overflow: 'hidden' },
-  reportContent: { padding: Spacing.lg, paddingBottom: Spacing.xl, gap: Spacing.md },
-  reportHeader: { flexDirection: 'row-reverse', alignItems: 'flex-start', justifyContent: 'space-between' },
-  reportHeaderCopy: { flex: 1, gap: 2 },
-  reportKicker: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.primary[600], textAlign: 'right' },
-  reportTitle: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.lg, fontWeight: Typography.weights.bold, color: Colors.neutral[0], textAlign: 'right' },
-  reportClose: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' },
-  overallRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: Spacing.md, padding: Spacing.md, borderRadius: Radius.lg, backgroundColor: Colors.primary[500] + '0A' },
-  overallCircle: { width: 76, height: 76, borderRadius: 38, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: Colors.primary[500] + '35' },
-  overallValue: { fontFamily: Typography.fontFamily, fontSize: 26, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
-  overallUnit: { fontFamily: Typography.fontFamily, fontSize: 12, color: Colors.primary[600], marginTop: 8 },
-  overallCopy: { flex: 1, gap: 3 },
-  overallLabel: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, fontWeight: Typography.weights.bold, color: Colors.neutral[200], textAlign: 'right' },
-  overallDetail: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 18, color: Colors.neutral[500], textAlign: 'right' },
-  metrics: { gap: 9 },
-  metricRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: 7 },
-  metricLabel: { width: 48, fontFamily: Typography.fontFamily, fontSize: 11, color: Colors.neutral[300], textAlign: 'right' },
-  metricTrack: { flex: 1, height: 7, borderRadius: 4, backgroundColor: '#EEF0F6', overflow: 'hidden' },
-  metricFill: { height: '100%', borderRadius: 4, backgroundColor: Colors.primary[400] },
-  metricValue: { width: 34, fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.primary[600], textAlign: 'left' },
-  reportBlock: { gap: 6 },
-  reportHeading: { fontFamily: Typography.boldFontFamily, fontSize: 12, color: Colors.neutral[0], textAlign: 'right' },
-  reportLine: { fontFamily: Typography.fontFamily, fontSize: 11, lineHeight: 19, color: Colors.neutral[400], textAlign: 'right' },
-  reportError: { padding: 9, borderRadius: Radius.md, backgroundColor: '#FFF7F7', borderWidth: 1, borderColor: '#FDE0E0', gap: 2 },
-  reportErrorTitle: { fontFamily: Typography.boldFontFamily, fontSize: 11, color: Colors.error[400], textAlign: 'right' },
-  reportErrorDetail: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 17, color: Colors.neutral[400], textAlign: 'right' },
-  reportErrorCorrection: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 17, color: Colors.primary[600], textAlign: 'right' },
-  nextPractice: { flexDirection: 'row-reverse', alignItems: 'center', gap: 6, padding: 9, borderRadius: Radius.md, backgroundColor: Colors.primary[500] + '0A' },
-  nextPracticeText: { flex: 1, fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 18, color: Colors.primary[700], textAlign: 'right' },
-  reportActions: { flexDirection: 'row', gap: Spacing.sm, marginTop: Spacing.xs },
-  reportPrimary: { flex: 1, minHeight: 44, borderRadius: Radius.md, backgroundColor: Colors.primary[500], alignItems: 'center', justifyContent: 'center' },
-  reportPrimaryText: { fontFamily: Typography.boldFontFamily, fontSize: 12, color: '#FFFFFF' },
-  reportSecondary: { minHeight: 44, paddingHorizontal: Spacing.md, borderRadius: Radius.md, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' },
-  reportSecondaryText: { fontFamily: Typography.boldFontFamily, fontSize: 11, color: Colors.neutral[300] },
-
-  // --- behaviour additions: same cards, same tokens, no layout change -------
-  missionRolePill: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: Radius.full, backgroundColor: Colors.primary[500] + '14' },
-  missionRoleText: { fontFamily: Typography.fontFamily, fontSize: 9, fontWeight: Typography.weights.bold, color: Colors.primary[700] },
-  scaffold: { marginTop: 3, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#E6DEC8', gap: 5 },
-  scaffoldTitle: { fontFamily: Typography.fontFamily, fontSize: 10, fontWeight: Typography.weights.bold, color: Colors.warning[700], textAlign: 'right' },
-  scaffoldSample: { fontSize: 12.5, lineHeight: 20, fontWeight: Typography.weights.bold, color: '#1F2937', backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E6DEC8', borderRadius: Radius.sm, paddingHorizontal: 9, paddingVertical: 6, overflow: 'hidden' },
-  scaffoldFa: { fontFamily: Typography.fontFamily, fontSize: 10.5, lineHeight: 17, color: Colors.neutral[200], textAlign: 'right' },
-  scaffoldNote: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 16, color: Colors.neutral[500], textAlign: 'right' },
   feedbackMetrics: { flexDirection: 'row-reverse', gap: 5, marginTop: 4 },
   feedbackMetric: { flex: 1, backgroundColor: '#F7F8FC', borderWidth: 1, borderColor: '#E8EAF2', borderRadius: Radius.sm, paddingVertical: 4, paddingHorizontal: 5, alignItems: 'center' },
   feedbackMetricValue: { fontFamily: Typography.fontFamily, fontSize: 11, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
   feedbackMetricLabel: { fontFamily: Typography.fontFamily, fontSize: 8, color: Colors.neutral[500], marginTop: 1 },
   feedbackMetricMuted: { color: Colors.neutral[500] },
-  waitingRowNudge: { flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingVertical: 9, paddingHorizontal: 10, gap: 7 },
+  finishedCard: { marginTop: Spacing.xs, padding: Spacing.md, borderRadius: Radius.lg, backgroundColor: Colors.success[500] + '0D', borderWidth: 1, borderColor: Colors.success[500] + '25', gap: 3 },
+  finishedTitle: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, fontWeight: Typography.weights.bold, color: Colors.success[700], textAlign: 'right' },
+  finishedText: { fontFamily: Typography.fontFamily, fontSize: 11, color: Colors.neutral[500], textAlign: 'right' },
+  answerCard: { flexShrink: 0, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 6, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#E8EAF2', gap: 6 },
+  endedRow: { flexDirection: 'row-reverse', alignItems: 'center', gap: Spacing.sm },
+  endedActions: { gap: 5, alignItems: 'stretch' },
+  lessonReportButton: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 7, borderRadius: Radius.md, backgroundColor: '#F5F4FF', borderWidth: 1, borderColor: Colors.primary[200] },
+  lessonReportText: { fontFamily: Typography.fontFamily, fontSize: 10.5, color: Colors.primary[600] },
+  endedCopy: { flex: 1, gap: 2 },
+  endedTitle: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.sm, fontWeight: Typography.weights.bold, color: Colors.neutral[200], textAlign: 'right' },
+  endedText: { fontFamily: Typography.fontFamily, fontSize: 10, color: Colors.neutral[500], textAlign: 'right' },
+  reportButton: { minHeight: 40, paddingHorizontal: 12, borderRadius: Radius.md, backgroundColor: Colors.primary[500], flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  reportButtonText: { fontFamily: Typography.boldFontFamily, fontSize: 11, color: '#FFFFFF' },
+  picker: { flex: 1 },
+  pickerContent: { padding: Spacing.md, gap: Spacing.sm, paddingBottom: Spacing.xl },
+  pickerNote: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 18, color: Colors.neutral[300], textAlign: 'right' },
+  backToChatBtn: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.full, backgroundColor: '#F1F5F9' },
+  backToChatText: { fontFamily: Typography.fontFamily, fontSize: 10, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
   soloButton: { borderWidth: 1, borderColor: Colors.primary[500] + '40', backgroundColor: Colors.primary[500] + '12', borderRadius: Radius.full, paddingHorizontal: 12, paddingVertical: 7 },
   soloButtonText: { fontFamily: Typography.fontFamily, fontSize: 10.5, fontWeight: Typography.weights.bold, color: Colors.primary[600] },
-  metricFillMuted: { backgroundColor: Colors.neutral[500] },
-  metricValueMuted: { color: Colors.neutral[500] },
-  reportHonesty: { fontFamily: Typography.fontFamily, fontSize: 10, lineHeight: 17, color: Colors.neutral[300], textAlign: 'right', backgroundColor: '#F7F8FC', borderWidth: 1, borderColor: '#E8EAF2', borderRadius: Radius.sm, paddingHorizontal: 9, paddingVertical: 7 },
+  error: { fontFamily: Typography.fontFamily, fontSize: Typography.sizes.xs, color: Colors.error[300], textAlign: 'center' },
 });
