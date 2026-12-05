@@ -48,7 +48,8 @@ function routeExists(href) {
     for (const action of sections.flatMap(item => item.actions)) check(routeExists(action.href), `${language}: working route ${action.href}`);
     const toolActions = sections.find(item => item.id === 'tools').actions;
     equal(toolActions.some(item => item.href.includes('podcast')), language === 'en', 'podcast is English-only');
-    equal(toolActions.some(item => item.href.includes('vocabulary')), ['en', 'de', 'ru', 'ar'].includes(language), 'word tools only where actually shipped');
+    // Russian, Arabic and Iraqi no longer have a vocabulary page, so the guide must not offer one.
+    equal(toolActions.some(item => item.href.includes('vocabulary')), ['en', 'de'].includes(language), 'word tools only where actually shipped');
     if (language !== 'en') check(!toolActions.some(item => item.href.startsWith('/lang')), 'no out-of-language English shortcut');
     equal(api.searchGuide(sections, '   ').length, 10, 'empty search returns all');
     check(api.searchGuide(sections, 'ميكروفون').some(item => item.id === 'speaking'), 'Arabic yeh normalized in Persian search');

@@ -388,15 +388,6 @@ export default function IraqiHomeScreen() {
                               onPress={() => router.push('/learn/iq/review' as never)}
                             />
               <HomeQuickAction
-                            icon={Sparkles}
-                            iconColor={HomeColors.accent}
-                            backgroundColor={HomeColors.accentSoft}
-                            title="واژه‌های شاخص"
-                            description="تمرین واژه‌ها با بلدم/نیاز به مرور، و فهرست کامل هر درس"
-                            accessibilityLabel="باز کردن واژه‌های شاخص عراقی"
-                            onPress={() => router.push('/learn/iq/vocabulary' as never)}
-                          />
-              <HomeQuickAction
                             icon={Volume2}
                             iconColor={HomeColors.accent}
                             backgroundColor={HomeColors.accentSoft}

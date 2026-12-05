@@ -2,12 +2,13 @@ import { Redirect, useLocalSearchParams } from 'expo-router';
 import { isLanguageId } from '@/lib/languages/registry';
 
 /**
- * The old «واژه‌های شاخص» route now redirects to the single unified vocabulary page. Russian and
- * Iraqi used to keep a separate dictionary here and a word lab at `/vocabulary`; both are now one
- * page at `/vocabulary`, so every legacy link lands on the same destination.
+ * Legacy «واژه‌های شاخص» links redirect to the unified vocabulary page — for the five languages
+ * that still have one. Russian, Arabic and Iraqi had their vocabulary page removed, so their old
+ * links land on the course home instead of a page that no longer exists.
  */
+const NO_VOCABULARY_PAGE: readonly string[] = ['ru', 'ar', 'iq'];
 export default function KeyWordsRoute() {
   const { language } = useLocalSearchParams<{ language: string }>();
   if (!isLanguageId(language)) return <Redirect href={'/languages' as never} />;
-  return <Redirect href={`/learn/${language}/vocabulary` as never} />;
+  return <Redirect href={(NO_VOCABULARY_PAGE.includes(language) ? `/learn/${language}` : `/learn/${language}/vocabulary`) as never} />;
 }

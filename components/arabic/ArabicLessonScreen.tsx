@@ -63,6 +63,8 @@ import BlindListeningList from '@/components/BlindListeningList';
 import { FitScrollView, lessonScrollOffset } from '@/components/FitScrollView';
 import { GrammarNoteCard, GrammarPatternCard, GrammarStageHeader } from '@/components/GrammarUsage';
 import { isArabicWordTrack } from '@/lib/languages/preA1Practical/arabic';
+import { LessonWordChoice } from '@/components/LessonWordChoice';
+import { usesWordChoice } from '@/lib/wordChoice';
 import LessonCelebration, { type CelebrationStats } from '@/components/LessonCelebration';
 import { lessonPlaceInLevel } from '@/lib/levelReviewPlan';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
@@ -335,6 +337,10 @@ export default function ArabicLessonScreen() {
       ? Math.min(lesson.sentences.length - 1, chunks.end - 1)
       : Math.max(0, (lesson?.sentences.length ?? 1) - 1);
   const current = lesson?.sentences[Math.min(sentenceIndex, Math.max(0, (lesson?.sentences.length ?? 1) - 1))];
+  // Word-track lessons teach standalone words, so they always use «انتخاب واژه»; phrase lessons use
+  // it only for items too short to scramble. Same rule as the German/French/Spanish courses.
+  const wordTrack = !!lesson && lesson.levelId === 0 && isArabicWordTrack(lesson.id);
+  const wordChoice = !!lesson && !!current && usesWordChoice({ text: current.ar, levelId: lesson.levelId, wordLesson: wordTrack });
 
   const vocabulary = useMemo(() => (lesson ? getArabicLessonVocabulary(lesson) : []), [lesson]);
   const patterns = useMemo(() => (lesson ? getArabicLessonPatterns(lesson) : []), [lesson]);
@@ -633,7 +639,7 @@ export default function ArabicLessonScreen() {
               <View style={styles.headerText}>
                 <Text style={styles.headerTitle}>{lesson.title}</Text>
                 <Text style={styles.headerSub}>
-                  {`${stages[stage].title} · مرحله ${toPersianDigits(stage + 1)} از ${toPersianDigits(stages.length)}`}
+                  {`${stage === 4 && wordChoice ? 'انتخاب واژه' : stages[stage].title} · مرحله ${toPersianDigits(stage + 1)} از ${toPersianDigits(stages.length)}`}
                 </Text>
               </View>
               <View style={styles.percentBadge}>
@@ -870,14 +876,19 @@ export default function ArabicLessonScreen() {
               <View style={styles.bigIcon}>
                 <RotateCcw size={33} color={Colors.success[400]} />
               </View>
-              <Text style={styles.stageTitle}>ساخت جمله</Text>
+              <Text style={styles.stageTitle}>{wordChoice ? 'انتخاب واژه' : 'ساخت جمله'}</Text>
               {showHint && (
                 <Text style={styles.stageDesc}>
-                  {lesson.levelId <= 0
+                  {wordChoice
+                    ? 'معنی ثبت‌شده را بخوانید و واژهٔ مربوط به همان نمونهٔ درس را انتخاب کنید.'
+                    : lesson.levelId <= 0
                     ? 'جمله و الگویش را ببینید و واژه‌ها را به همان ترتیب راست‌به‌چپ بچینید.'
                     : 'الگوی ساختار و واژه‌های کلیدی را ببینید و جمله را بسازید.'}
                 </Text>
               )}
+              {wordChoice ? (
+                <LessonWordChoice language="ar" item={{ id: current.id, text: current.ar, fa: current.fa }} items={lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.ar, fa: sentence.fa }))} unit={wordTrack ? 'واژه' : 'عبارت'} />
+              ) : (
               <ArabicSentenceBuilder
                 sentence={current}
                 guided={lesson.levelId <= 0}
@@ -895,6 +906,7 @@ export default function ArabicLessonScreen() {
                     : undefined
                 }
               />
+              )}
               <View style={styles.dots}>
                 {lesson.sentences.map((sentence, index) => (
                   <Pressable

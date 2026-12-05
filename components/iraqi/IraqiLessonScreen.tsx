@@ -22,6 +22,8 @@ import { Check, ChevronLeft, Headphones, KeyRound, Mic2, RotateCcw, Sparkles, Vo
 import { IRAQI_LESSONS, IRAQI_LEVELS, getIraqiLesson } from '@/lib/iraqi/content';
 import { stripIraqiDiacritics } from '@/lib/iraqi/text';
 import { isIraqiWordTrack } from '@/lib/languages/preA1Practical/iraqi';
+import { LessonWordChoice } from '@/components/LessonWordChoice';
+import { usesWordChoice } from '@/lib/wordChoice';
 import { buildKeyWordsCourse, keyWordsForLesson, type KeyWordsCourse, type KeyWordsLesson } from '@/lib/keyWords';
 import {
   IRAQI_ENGINE_STEPS,
@@ -340,6 +342,10 @@ export default function IraqiLessonScreen() {
       ? Math.min(lesson.sentences.length - 1, chunks.end - 1)
       : Math.max(0, (lesson?.sentences.length ?? 1) - 1);
   const current = lesson?.sentences[Math.min(sentenceIndex, Math.max(0, (lesson?.sentences.length ?? 1) - 1))];
+  // Word-track lessons teach standalone words, so they always use «انتخاب واژه»; phrase lessons use
+  // it only for items too short to scramble. Same rule as the German/French/Spanish courses.
+  const wordTrack = !!lesson && lesson.levelId === 0 && isIraqiWordTrack(lesson.id);
+  const wordChoice = !!lesson && !!current && usesWordChoice({ text: current.ar, levelId: lesson.levelId, wordLesson: wordTrack });
 
   const lessonKeyWords = useMemo<KeyWordsLesson | undefined>(() => (lesson ? keyWordsForLesson(iraqiCourseKeyWords(), lesson.id) : undefined), [lesson]);
   // Unique words of this lesson (first occurrence wins), in the order the lesson introduces them.
@@ -644,7 +650,7 @@ export default function IraqiLessonScreen() {
               <View style={styles.headerText}>
                 <Text style={styles.headerTitle}>{lesson.title}</Text>
                 <Text style={styles.headerSub}>
-                  {`${stages[stage].title} · مرحله ${toPersianDigits(stage + 1)} از ${toPersianDigits(stages.length)}`}
+                  {`${stage === 4 && wordChoice ? 'انتخاب واژه' : stages[stage].title} · مرحله ${toPersianDigits(stage + 1)} از ${toPersianDigits(stages.length)}`}
                 </Text>
               </View>
               <View style={styles.percentBadge}>
@@ -881,14 +887,19 @@ export default function IraqiLessonScreen() {
               <View style={styles.bigIcon}>
                 <RotateCcw size={33} color={Colors.success[400]} />
               </View>
-              <Text style={styles.stageTitle}>ساخت جمله</Text>
+              <Text style={styles.stageTitle}>{wordChoice ? 'انتخاب واژه' : 'ساخت جمله'}</Text>
               {showHint && (
                 <Text style={styles.stageDesc}>
-                  {lesson.levelId <= 0
+                  {wordChoice
+                    ? 'معنی ثبت‌شده را بخوانید و واژهٔ مربوط به همان نمونهٔ درس را انتخاب کنید.'
+                    : lesson.levelId <= 0
                     ? 'جمله و الگویش را ببینید و واژه‌ها را به همان ترتیب راست‌به‌چپ بچینید.'
                     : 'الگوی ساختار و واژه‌های کلیدی را ببینید و جمله را بسازید.'}
                 </Text>
               )}
+              {wordChoice ? (
+                <LessonWordChoice language="iq" item={{ id: current.id, text: current.ar, fa: current.fa }} items={lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.ar, fa: sentence.fa }))} unit={wordTrack ? 'واژه' : 'عبارت'} />
+              ) : (
               <IraqiSentenceBuilder
                 sentence={current}
                 guided={lesson.levelId <= 0}
@@ -906,6 +917,7 @@ export default function IraqiLessonScreen() {
                     : undefined
                 }
               />
+              )}
               <View style={styles.dots}>
                 {lesson.sentences.map((sentence, index) => (
                   <Pressable

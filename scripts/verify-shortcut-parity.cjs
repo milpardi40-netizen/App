@@ -47,10 +47,17 @@ const stub = {
 let checks = 0;
 const ok = (condition, label) => { assert.ok(condition, label); checks += 1; };
 
-/** The six cards, identified by what they open rather than by their Persian wording. */
+/**
+ * The shortcut cards, identified by what they open rather than by their Persian wording.
+ *
+ * «واژه‌های شاخص» is the one card that is not universal any more: the Russian, Arabic and Iraqi
+ * vocabulary pages were removed on request, so those three homes must NOT offer it. Everywhere
+ * else the six-card parity still holds.
+ */
+const NO_VOCABULARY_PAGE = ['ru', 'ar', 'iq'];
 const CARDS = [
   { id: 'review', title: 'مرور', match: route => /\/review$/.test(route) },
-  { id: 'vocabulary', title: 'واژه‌های شاخص', match: route => /\/vocabulary$/.test(route) },
+  { id: 'vocabulary', title: 'واژه‌های شاخص', match: route => /\/vocabulary$/.test(route), skip: NO_VOCABULARY_PAGE },
   { id: 'studio', title: 'آزمون و مسیر تکمیلی', match: route => /\/studio$/.test(route) },
   { id: 'dialogues', title: 'گفت‌وگوهای پایان درس', match: route => /\/dialogues$/.test(route) },
   { id: 'assessments', title: 'سنجش واقعی', match: route => /\/assessments$/.test(route) },
@@ -105,10 +112,14 @@ function routeExists(route) {
     const cards = cardsOf(home.file, home.home);
     for (const card of CARDS) {
       const found = cards.filter(item => card.match(item.route));
+      if (card.skip?.includes(home.id)) {
+        ok(found.length === 0, `${home.id}: no «${card.title}» card — the page was removed (found ${found.length})`);
+        continue;
+      }
       ok(found.length === 1, `${home.id}: exactly one «${card.title}» card (found ${found.length})`);
       ok(routeExists(found[0].route), `${home.id}: «${card.title}» opens a real route (${found[0].route})`);
     }
-    console.log(`${home.id}: all six shortcut cards present and routed`);
+    console.log(`${home.id}: ${CARDS.filter(card => !card.skip?.includes(home.id)).length} shortcut cards present and routed`);
   }
 
   // The shared studio screen covers every language, including the two Arabic courses.
@@ -223,5 +234,5 @@ function routeExists(route) {
     console.log(`${course.id}: ${course.lessons.length} lessons → ${built} real questions, ${stations.size} stations, ${transforms} safe transforms`);
   }
 
-  console.log(`Shortcut parity checks passed: ${checks} assertions — six cards in 8 languages, every route real, every assessment built from its own lessons.`);
+  console.log(`Shortcut parity checks passed: ${checks} assertions — shortcut cards in 8 languages (vocabulary only where the page exists), every route real, every assessment built from its own lessons.`);
 })().catch((error) => { console.error(error); process.exit(1); });

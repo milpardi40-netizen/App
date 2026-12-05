@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardList, MessageCircle, RefreshCw, Sparkles, Volume2 } from 'lucide-react-native';
+import { BookOpen, ClipboardList, MessageCircle, RefreshCw, Volume2 } from 'lucide-react-native';
 import { LanguageBottomNav, type LanguageNavItem } from '@/components/LanguageBottomNav';
 
 /**
@@ -9,7 +9,6 @@ import { LanguageBottomNav, type LanguageNavItem } from '@/components/LanguageBo
 const items: readonly LanguageNavItem[] = [
   { path: '/learn/ar', label: 'یادگیری', icon: BookOpen },
   { path: '/learn/ar/pronunciation', label: 'تلفظ', icon: Volume2 },
-  { path: '/learn/ar/vocabulary', label: 'واژه‌های شاخص', icon: Sparkles },
   { path: '/conversations', label: 'مکالمه', icon: MessageCircle, params: { language: 'ar' } },
   { path: '/learn/ar/library', label: 'درس‌ها', icon: ClipboardList },
   { path: '/learn/ar/review', label: 'مرور', icon: RefreshCw },

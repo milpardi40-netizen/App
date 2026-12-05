@@ -2,6 +2,8 @@ import { russianLessonRoomPairs, russianA1Production, russianA1ProductionLabel, 
 import RussianPreA1Transfer, { RussianPreA1Everyday } from '@/components/RussianPreA1Transfer';
 import RussianPreA1Scaffold, { RussianPreA1VerbPacing } from '@/components/RussianPreA1Scaffold';
 import { isRussianWordTrack } from '@/lib/languages/russianPreA1Practical';
+import { LessonWordChoice } from '@/components/LessonWordChoice';
+import { usesWordChoice } from '@/lib/wordChoice';
 import { speakOperator } from '@/lib/operatorSpeech';
 import { expandedChoiceChecks } from '@/lib/lessonAssessment';
 import { prepareLessonRestart } from '@/lib/lessonRestart';
@@ -169,7 +171,12 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
   const listeningSkill = a1Skills.find(task => task.kind === 'listening');
   const readingSkill = a1Skills.find(task => task.kind === 'reading');
 
-  const stageLabel = stages[stage].labelFa;
+  const wordTrack = lesson.levelId === 0 && isRussianWordTrack(lesson.id);
+  // Word-track lessons practise standalone words, so they always use «انتخاب واژه»; phrase lessons
+  // use it only for items too short to scramble. Same rule as the starter courses.
+  const wordChoice = usesWordChoice({ text: lesson.sentences[sentenceIndex].text, levelId: lesson.levelId, wordLesson: wordTrack });
+  // The stepper names the page the learner is actually on, exactly as the foundation courses do.
+  const stageLabel = stage === 4 && wordChoice ? 'انتخاب واژه' : stages[stage].labelFa;
   const progressPercent = Math.round(((stage + 1) / stages.length) * 100);
   const lessonKeyWords = useMemo<KeyWordsLesson | undefined>(() => keyWordsForLesson(russianCourseKeyWords(), lesson.id), [lesson.id]);
   // Unique words of this lesson (first occurrence wins), in the order the lesson introduces them.
@@ -177,7 +184,6 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
 
   // In-lesson «واژه‌های شاخص» stays minimal: one word at a time, large and quiet.
   // Word-track Pre-A1 lessons teach standalone words only: grammar/gender/verb/bridge layers stay off.
-  const wordTrack = lesson.levelId === 0 && isRussianWordTrack(lesson.id);
   const grammarPatterns = lesson.sentences.flatMap(sentence => sentence.pattern ? [{ sentence, pattern: sentence.pattern }] : []);
   const bridgeRules = wordTrack ? [] : bridgeRulesForLesson(lesson.sentences, lesson.levelId === 0);
 
@@ -597,8 +603,11 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
           return (
             <View style={styles.centerStage}>
               <View style={styles.bigIcon}><RotateCcw size={33} color={Palette.success} /></View>
-              <Text style={styles.stageTitle}>ساخت جمله</Text>
-              {showHint && <Text style={styles.stageDesc}>{lesson.id === RUSSIAN_HELLO_LESSON_ID ? 'ابتدا با نمونه بساز؛ برای «بله، ممنون» و «نه، ممنون»، از معنی فارسی کمک بگیر و بدون نمونهٔ کامل روسی واژه‌ها را بچین.' : lesson.levelId <= 0 ? 'جملهٔ درست و الگویش بالای صفحه دیده می‌شود؛ واژه‌ها را به ترتیب آن بچینید.' : 'الگوی ساختار و واژه‌های کلیدی را ببینید و جمله را بسازید.'}</Text>}
+              <Text style={styles.stageTitle}>{wordChoice ? 'انتخاب واژه' : 'ساخت جمله'}</Text>
+              {showHint && <Text style={styles.stageDesc}>{wordChoice ? 'معنی ثبت‌شده را بخوانید و واژهٔ مربوط به همان نمونهٔ درس را انتخاب کنید.' : lesson.id === RUSSIAN_HELLO_LESSON_ID ? 'ابتدا با نمونه بساز؛ برای «بله، ممنون» و «نه، ممنون»، از معنی فارسی کمک بگیر و بدون نمونهٔ کامل روسی واژه‌ها را بچین.' : lesson.levelId <= 0 ? 'جملهٔ درست و الگویش بالای صفحه دیده می‌شود؛ واژه‌ها را به ترتیب آن بچینید.' : 'الگوی ساختار و واژه‌های کلیدی را ببینید و جمله را بسازید.'}</Text>}
+              {wordChoice ? (
+                <LessonWordChoice language="ru" item={{ id: current.id, text: current.text, fa: current.fa }} items={lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.text, fa: sentence.fa }))} unit={wordTrack ? 'واژه' : 'عبارت'} />
+              ) : (
               <RussianSentenceBuilder
                 key={current.id}
                 sentence={current}
@@ -614,6 +623,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
                 onBuilt={markBuiltSentence}
                 onNextSentence={sentenceIndex < lesson.sentences.length - 1 ? () => setSentenceIndex(sentenceIndex + 1) : undefined}
               />
+              )}
               {lesson.levelId === 0 ? <RussianPreA1Transfer key={lesson.id} lessonId={lesson.id} onSpeak={text => { cancelSpeakingAdvance(); speakForTarget(text, pace('normal'), null); }} /> : null}
               <View style={styles.dots}>{lesson.sentences.map((sentence, index) => <Pressable key={sentence.id} accessibilityRole="button" accessibilityLabel={`جمله ${fa(index + 1)}`} onPress={() => setSentenceIndex(index)} style={[styles.dot, index === sentenceIndex && styles.dotActive]} />)}</View>
             </View>
@@ -621,7 +631,7 @@ export default function RussianLesson({ lesson, fromStart = false }: { lesson: R
         })()}
 
         {stage === 5 && <View style={styles.grammarStage}>
-          <GrammarStageHeader title={wordTrack ? 'مرور واژه‌ها' : 'دستور در کاربرد'} description={showHint ? (wordTrack ? 'واژه‌های مستقل همین درس را مرور کنید.' : 'الگوی هر جمله را ببینید و مثالش را بشنوید.') : undefined} />
+          <GrammarStageHeader title="دستور در کاربرد" description={showHint ? 'الگوی هر جمله را ببینید و مثالش را بشنوید.' : undefined} />
             {!wordTrack ? <LessonGenderCard language="ru" lesson={lesson} speak={speak} /> : null}
           {!wordTrack ? <GrammarLink fromLesson onPress={() => { void stopRussianSpeech(); router.push({ pathname: '/learn/ru/grammar', params: { lessonId: lesson.id } } as never); }} /> : null}
           {grammarPatterns.length ? grammarPatterns.map(({ sentence, pattern }, index) => (

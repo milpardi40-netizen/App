@@ -75,7 +75,7 @@ export function guideSections(language: LanguageId, accountMode: GuideAccountMod
       tip: 'همهٔ زبان‌ها امکانات یکسان ندارند؛ نبودن یک گزینه لزوماً خطا نیست. میان‌برهای زیر فقط برای امکانات همین زبان نمایش داده می‌شوند.',
       actions: [
         { label: 'صفحهٔ ابزارهای دوره', href: home },
-        ...((['en', 'de', 'ru', 'ar'] as readonly string[]).includes(language) ? [{ label: 'تمرین واژه‌ها', href: `/learn/${language}/vocabulary` }] : []),
+        ...((['en', 'de'] as readonly string[]).includes(language) ? [{ label: 'تمرین واژه‌ها', href: `/learn/${language}/vocabulary` }] : []),
         ...(language === 'en' ? [{ label: 'پادکست انگلیسی', href: '/lang/podcast' }] : []),
       ],
     },

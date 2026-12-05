@@ -39,7 +39,9 @@ export interface RealAssessmentSpeakCheckProps {
 }
 const SPEAK_LOCALE: Record<RealAssessmentLanguage, string> = { en: 'en-US', ru: 'ru-RU', tr: 'tr-TR', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', ar: 'ar-AE', iq: 'ar-IQ' };
 const LESSON_PATH: Record<RealAssessmentLanguage, string> = { en: '/course/lesson', ru: '/learn/ru/lesson', tr: '/learn/tr/lesson', de: '/learn/de/lesson', fr: '/learn/fr/lesson', es: '/learn/es/lesson', ar: '/learn/ar/lesson', iq: '/learn/iq/lesson' };
-const VOCAB_PATH: Record<RealAssessmentLanguage, string> = { en: '/learn/en/vocabulary', ru: '/learn/ru/vocabulary', tr: '/learn/tr/vocabulary', de: '/learn/de/vocabulary', fr: '/learn/fr/vocabulary', es: '/learn/es/vocabulary', ar: '/learn/ar/vocabulary', iq: '/learn/iq/vocabulary' };
+// Russian, Arabic and Iraqi have no vocabulary destination any more, so the shortcut is
+// offered only where the page still exists.
+const VOCAB_PATH: Partial<Record<RealAssessmentLanguage, string>> = { en: '/learn/en/vocabulary', tr: '/learn/tr/vocabulary', de: '/learn/de/vocabulary', fr: '/learn/fr/vocabulary', es: '/learn/es/vocabulary', iq: '/learn/iq/vocabulary' };
 const sameFocus = (a: RealAssessmentFocus, b: RealAssessmentFocus) =>
   a.type === b.type && (a.type === 'sentence' ? a.id === (b as typeof a).id : a.word === (b as typeof a).word && a.meaning === (b as typeof a).meaning);
 
@@ -670,10 +672,12 @@ export default function LessonRealAssessment({
               ))
               : <Text style={styles.missedText}>هنوز خطایی در این زبان ثبت نشده است.</Text>}
             <Text style={styles.cardCaption}>بر اساس همهٔ سنجش‌های واقعی این زبان، روی همین دستگاه.</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel="مرور واژگان پرتکرار مشکل‌دار" style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]} onPress={() => router.push(VOCAB_PATH[language] as never)}>
-              <BookOpenCheck size={17} color={Palette.primaryDark} />
-              <Text style={styles.secondaryButtonText}>مرور همین‌ها (واژگان)</Text>
-            </Pressable>
+            {VOCAB_PATH[language] ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="مرور واژگان پرتکرار مشکل‌دار" style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]} onPress={() => router.push(VOCAB_PATH[language] as never)}>
+                <BookOpenCheck size={17} color={Palette.primaryDark} />
+                <Text style={styles.secondaryButtonText}>مرور همین‌ها (واژگان)</Text>
+              </Pressable>
+            ) : null}
             {addMissedToReview && missedFocuses.length > 0
               ? (reviewState === 'adding'
                   ? <Text style={styles.reviewHint}>در حال افزودن جمله‌های اشتباهت به مرورِ فاصله‌دار…</Text>

@@ -1,4 +1,6 @@
 import { englishLessonStyles as styles } from './EnglishLessonStyles';
+import { LessonWordChoice } from '@/components/LessonWordChoice';
+import { choiceWordCount, usesWordChoice } from '@/lib/wordChoice';
 import { CourseLessonHeader, CourseSentenceCard, CourseLessonFooter } from './CourseLessonChrome';
 import EnglishA1ListeningTransfer from './EnglishA1ListeningTransfer';
 import EnglishA1Interaction from './EnglishA1Interaction';
@@ -247,6 +249,9 @@ export default function SentenceLessonScreen() {
   }, [chunks.chunked, chunks.start, lesson.id]);
   const chunkLastIndex = chunks.chunked ? chunks.end - 1 : lesson.sentences.length - 1;
   const current = lesson.sentences[sentenceIndex];
+  // Same rule as the German/French/Spanish lessons: standalone words and very short expressions are
+  // practised by choosing the right option; real sentences keep the builder.
+  const wordChoice = usesWordChoice({ text: current.en, levelId: lesson.levelId });
   const vocabulary = useMemo(() => getLessonVocabulary(lesson), [lesson]);
   // One pattern per slot: the same «I am + feeling» repeated eight times is noise, not teaching.
   // Pre-A1 lessons are built around 1–2 slots, so the grammar stage shows each slot once.
@@ -504,7 +509,7 @@ export default function SentenceLessonScreen() {
       {resetting && <Text accessibilityLiveRegion="polite" style={styles.stageDesc}>در حال ذخیرهٔ شروع مجدد…</Text>}
       <FitScrollView ref={lessonScrollRef} variant={stage === 5 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <View onLayout={event => { const h = event.nativeEvent.layout.height; contentOffsetRef.current = h; setHeaderSpacer(Math.round(h)); }}>
-      <CourseLessonHeader title={lesson.title} stage={stage} progress={progressPercent} steps={stages} colors={ENGLISH_LEVEL_GRADIENTS[courseLevel.id]} backFallback="/lang">
+      <CourseLessonHeader title={lesson.title} stage={stage} progress={progressPercent} steps={stage === 4 && wordChoice ? stages.map((item, index) => index === 4 ? { ...item, labelFa: 'انتخاب واژه', labelEn: 'Word Choice' } : item) : stages} colors={ENGLISH_LEVEL_GRADIENTS[courseLevel.id]} backFallback="/lang">
         {chunks.chunked ? <View style={styles.chunkBar}>
           <Text style={styles.chunkText}>بخش {toPersianDigits(chunks.current)} از {toPersianDigits(chunks.total)} · جملهٔ {toPersianDigits(sentenceIndex + 1)} تا {toPersianDigits(chunks.end)}</Text>
           <View style={styles.chunkTrack}>{Array.from({ length: chunks.total }).map((_, index) => <View key={index} style={[styles.chunkDot, doneChunks.includes(index + 1) && styles.chunkDotDone, index + 1 === chunks.current && styles.chunkDotNow]} />)}</View>
@@ -621,8 +626,11 @@ export default function SentenceLessonScreen() {
         {stage === 4 && (
           <View style={styles.centerStage}>
             <View style={styles.bigIcon}><RotateCcw size={33} color={Colors.success[400]} /></View>
-            <Text style={styles.stageTitle}>ساخت جمله</Text>
-            {showHint && <Text style={styles.stageDesc}>{(lesson.levelId <= 0) ? 'جمله و الگویش را ببینید و واژه‌ها را به همان ترتیب بچینید.' : 'الگوی ساختار و واژه‌های کلیدی را ببینید و جمله را بسازید.'}</Text>}
+            <Text style={styles.stageTitle}>{wordChoice ? 'انتخاب واژه' : 'ساخت جمله'}</Text>
+            {showHint && <Text style={styles.stageDesc}>{wordChoice ? 'معنی ثبت‌شده را بخوانید و گزینهٔ مربوط به همان نمونهٔ درس را انتخاب کنید.' : (lesson.levelId <= 0) ? 'جمله و الگویش را ببینید و واژه‌ها را به همان ترتیب بچینید.' : 'الگوی ساختار و واژه‌های کلیدی را ببینید و جمله را بسازید.'}</Text>}
+            {wordChoice ? (
+              <LessonWordChoice language="en" item={{ id: current.id, text: current.en, fa: current.fa }} items={lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.en, fa: sentence.fa }))} unit={choiceWordCount(current.en) <= 1 ? 'واژه' : 'عبارت'} />
+            ) : (
             <EnglishSentenceBuilder
               sentence={current}
               guided={lesson.levelId <= 0}
@@ -637,6 +645,7 @@ export default function SentenceLessonScreen() {
               onBuilt={markBuiltSentence}
               onNextSentence={sentenceIndex < lesson.sentences.length - 1 ? () => setSentenceIndex(sentenceIndex + 1) : undefined}
             />
+            )}
             <View style={styles.dots}>
               {lesson.sentences.map((sentence, index) => (
                 <Pressable key={sentence.id} accessibilityRole="button" accessibilityLabel={`جمله ${index + 1}`} onPress={() => setSentenceIndex(index)} style={[styles.dot, index === sentenceIndex && styles.dotActive]} />

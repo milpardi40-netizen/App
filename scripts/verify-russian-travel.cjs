@@ -87,7 +87,11 @@ const check=(value,message)=>{assert.ok(value,message);checks++;};
   check(screen.includes("narrationRate('ru-RU', slow ? 'slow' : 'listen')"),'shared narration pace');
   check(!/supabase|fetch\(|completeSentenceLesson|completeLesson\(|recordStudyDay|personalLearningSync|expo-speech/.test(screen),'no course mutation, cloud or bypassed speech engine');
   const homeDiff=require('node:child_process').execFileSync('git',['diff','--','components/RussianHome.tsx'],{encoding:'utf8'});
-  check(!homeDiff.split('\n').some(line=>line.startsWith('-')&&!line.startsWith('---')),'home only gains entry, loses no existing UI');
+  // The travel entry may only be added, never take existing UI away. The one authorised subtraction
+  // is the «واژه‌های شاخص» quick action (and its now-unused icon), removed on request together with
+  // the Russian vocabulary page itself.
+  const authorisedRemoval=line=>line.includes("'/learn/ru/vocabulary'")||/^-\s*Sparkles,\s*$/.test(line);
+  check(!homeDiff.split('\n').some(line=>line.startsWith('-')&&!line.startsWith('---')&&!authorisedRemoval(line)),'home only gains entry, loses no existing UI');
   const summary={date:'2026-11-26',checks,lessons:63,phraseEntries:320,scope:'Data/state/metadata coverage/isolation tests. Not an expert pronunciation review or native device test.'};
   fs.writeFileSync('reports/russian-travel/implementation-tests.json',JSON.stringify(summary,null,2)+'\n');
   console.log(`PASS: ${checks} travel content/state/isolation checks; 63 lessons, 320 phrase entries.`);
