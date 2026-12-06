@@ -139,7 +139,10 @@ type RouteParams = {
 
 export default function HumanConversationScreen() {
   const params = useLocalSearchParams<RouteParams>();
-  const support = params.support === '1' || MANAGEMENT_BUILD || /پشتیبانی|support/i.test(params.name || '');
+  // A thread is support ONLY when its caller said so explicitly (`support=1`) or this is the
+  // manager build. The partner's display name is arbitrary user input — never trust it to
+  // decide which product surface a room belongs to.
+  const support = params.support === '1' || MANAGEMENT_BUILD;
   if (support) {
     return <SupportConversation conversationId={String(params.conversationId || '')} name={params.name} support={params.support} />;
   }

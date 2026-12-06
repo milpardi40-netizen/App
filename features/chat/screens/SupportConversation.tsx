@@ -51,7 +51,7 @@ function copyPayload(message: DirectMessage): string {
  */
 export default function SupportConversation({ conversationId, name, support }: { conversationId: string; name?: string; support?: string }) {
   const router = useRouter();
-  const isSupport = support === '1' || /پشتیبانی|support/i.test(name || '');
+  const isSupport = support === '1' || MANAGEMENT_BUILD;
   const scrollRef = useRef<ScrollView>(null);
   const [messages, setMessages] = useState<DirectMessage[]>([]);
   const [myId, setMyId] = useState<string | null>(null);

@@ -155,5 +155,21 @@ const background = foregroundPolicy('background', false);
 assert.deepEqual(background, { inAppBanner: false, unreadCount: false, sound: true, vibration: true });
 check(true, 'background delivery retains sound and vibration');
 
+
+// --- مکالمه (peer) vs پشتیبانی routing contract ------------------------------
+const human = read('features/chat/screens/HumanConversation.tsx');
+const supportScreen = read('features/chat/screens/SupportConversation.tsx');
+const conversations = read('lib/conversations.ts');
+check(!human.includes('پشتیبانی|support'), 'a peer conversation is never misrouted to the support screen because of the partner display name');
+check(!supportScreen.includes('پشتیبانی|support'), 'support recovery decisions never trust the partner display name');
+check(/params\.support === '1' \|\| MANAGEMENT_BUILD/.test(human), 'support surface requires the explicit support=1 flag or the manager build');
+check(/support === '1' \|\| MANAGEMENT_BUILD/.test(supportScreen), 'support recovery uses the same explicit contract');
+check(/export async function isSupportConversationId/.test(conversations) && /from\('support_requests'\)/.test(conversations), 'the app can look up whether a thread is the support thread');
+check(/support\?: boolean/.test(notifications), 'chat notification events carry the support flag');
+check(/support: isSupportMessage/.test(notifications), 'message events mark the support thread');
+check(/!MANAGEMENT_BUILD[\s\S]*isSupportConversationId/.test(bridge), 'learner banner taps resolve the thread kind before routing');
+check(/pathname: '\/conversations\/human\/\[conversationId\]'/.test(bridge), 'peer banners open the real conversation room');
+check(/router\.push\('\/feedback'/.test(bridge), 'support banners still land on the feedback/support thread');
+
 console.log(`${checks} chat notification, privacy, queue, and presentation checks passed.`);
 console.log('Scenarios: both recipient directions; offline Expo queue and reconnect; stable-event dedupe; dead-token cleanup; foreground silence and background alert.');

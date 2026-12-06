@@ -133,6 +133,27 @@ export async function ensureChatIdentity(displayName = 'زبان‌آموز'): P
   return user;
 }
 
+/**
+ * True when the given conversation id is the thread that backs a support request.
+ * Used to route in-app chat banners without trusting user-controlled names.
+ * Returns false on any failure (offline, RLS, missing table), so callers
+ * default to the regular peer room experience.
+ */
+export async function isSupportConversationId(conversationId: string): Promise<boolean> {
+  if (!conversationId) return false;
+  try {
+    const { data, error } = await chatDb()
+      .from('support_requests')
+      .select('conversation_id')
+      .eq('conversation_id', conversationId)
+      .maybeSingle();
+    if (error) return false;
+    return !!data;
+  } catch {
+    return false;
+  }
+}
+
 /** True when a send/read failed because the learner is no longer a member of the conversation. */
 export function isConversationClosedError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
