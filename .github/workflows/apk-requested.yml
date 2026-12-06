@@ -1,5 +1,6 @@
 name: Build requested APKs
 
+# rev 122: peer conversation behaviour — role-split turns, enforced mission gate with a lesson scaffold, separated coverage/pronunciation/interaction scoring, real Iraqi course at every level, solo-room escape (layout unchanged)
 # rev 119: chat composer media tray, copy/edit menu, keyboard-safe message list
 # rev 120: flavour gate reports the exact failing check (annotation) and survives missing aapt
 # rev 121: eight-face rule kept, dependency-shipped fonts (media3 / image-cropper) reported instead of fatal
@@ -281,10 +282,23 @@ jobs:
           npm run validate:app-guide
           npm run validate:prea1-balance
           npm run validate:lesson-assessment
+          npm run validate:vocabulary-stage-removed
+          npm run validate:word-choice-parity
+          npm run validate:sentence-lab
           npm run validate:operator-speech
           npm run validate:dialogue-room
           npm run validate:conversation-home
+          npm run validate:turn-conversation
+          npm run validate:shared-level
+          npm run validate:level-review
+          npm run validate:conversation-behavior
+          npm run validate:conversation-rooms
+          npm run validate:conversation-rooms-preview
+          npm run validate:restart-reset
+          npm run validate:shortcut-parity
           npm run validate:chat-media
+          npm run validate:chat-notifications
+          npm run validate:chat-recorder-release
           npm run validate:arabic
       - &build
         name: Build the release APK

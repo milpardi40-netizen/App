@@ -42,7 +42,7 @@ async function main(){
  // Execute the actual autosave object expression: room-only tests cannot catch missing revision stamps.
  const screen=fs.readFileSync('components/StarterLesson.tsx','utf8');const ast=ts.createSourceFile('screen.tsx',screen,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let nextExpression;
  function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText(ast)==='nextSession')nextExpression=n.initializer.getText(ast);ts.forEachChild(n,visit)}visit(ast);assert.ok(nextExpression);
- const nextFromScreen=new Function('lesson','LESSON_STAGE_VERSION','stage','sentenceIndex','revealed','answers','showCheckAnswers',...Object.keys(api),`return (${nextExpression});`);
+ const nextFromScreen=new Function('lesson','LESSON_STAGE_VERSION','stage','sentenceIndex','revealed','answers','showCheckAnswers',...Object.keys(api),'europeanId',`return (${nextExpression});`);
  const words=s=>s.toLocaleLowerCase('de').match(/[a-zäöüßé]+/gu)??[];
  const taught=new Set(course.lessons.filter(l=>l.levelId===0).flatMap(l=>l.sentences.flatMap(s=>words(s.text))));
  let rewrites=0,tasks=0;
@@ -79,7 +79,7 @@ async function main(){
    assert.equal(current.stage,7);assert.equal(current.sentenceIndex,l.sentences.length-1);assert.equal(current.revealed,false);assert.deepEqual(current.answers,{});assert.equal(current.showCheckAnswers,false);
    assert.equal(current.checksRevision,api.GERMAN_A1_ASSESSMENT_REVISION);assert.equal(current.sampleRevision,api.GERMAN_A1_CONTENT_REVISION);assert.equal(memory.get(sessionKey),raw,'read migration never mutates original bytes');
    await assert.rejects(sessions.saveStarterLessonSession(l.id,oldSession),/محتوای درس/,'old-client autosave must not restamp old answers as new');
-   const uiSave=nextFromScreen(l,2,current.stage,current.sentenceIndex,true,{0:1},true,...Object.values(api));
+   const uiSave=nextFromScreen(l,2,current.stage,current.sentenceIndex,true,{0:1},true,...Object.values(api),'de');
    await sessions.saveStarterLessonSession(l.id,uiSave);
    assert.deepEqual(JSON.parse(memory.get(sessionKey+':history:'+l.id+':legacy')),oldSession,'prior answers and position are archived before current autosave');
    const reload=await sessions.loadStarterLessonSession(l.id);assert.deepEqual(reload.answers,{0:1});assert.equal(reload.revealed,true);assert.deepEqual(JSON.parse(memory.get(sessionKey)).sessions.unrelated,oldSession);

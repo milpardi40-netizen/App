@@ -324,17 +324,24 @@ for (const os of ['android', 'web']) {
     must.equal(snap.course.completed, 0); must.equal(snap.course.percent, 0);
     must.equal(snap.levelDefinitions.length, 6);
     const a = snap.lessons[0], c1 = snap.lessons.find(l => l.levelId === 5);
-    const intro = { stageVersion: 2, stage: 0, sentenceIndex: 0, revealed: false, answers: {}, showCheckAnswers: false, evidencePassed: false };
+    // Nine stages since the in-lesson vocabulary stage was retired (2026-12-06).
+    const intro = { stageVersion: 3, stage: 0, sentenceIndex: 0, revealed: false, answers: {}, showCheckAnswers: false, evidencePassed: false };
     await save(a.id, intro); must.equal((await app.loadCourseSnapshot(id)).course.percent, 0);
     await save(a.id, { ...intro, stage: 1, sentenceIndex: 1 });
     snap = await app.loadCourseSnapshot(id);
     const t = snap.levels[a.levelId];
     must.equal(t.completed, 0); must.equal(t.partial, 1);
-    must.ok(Math.abs(t.percent - 100 * (1 + 1/a.sentences.length) / (10 * t.total)) < 1e-9);
+    must.ok(Math.abs(t.percent - 100 * (1 + 1/a.sentences.length) / (9 * t.total)) < 1e-9);
     must.notEqual(app.formatPercent(t.percent), '۰٪');
     await save(c1.id, { ...intro, stage: 8 });
     const restored = await launch(outfile).loadCourseSnapshot(id);
     must.equal(restored.sessions[c1.id].stage, 8); must.equal(restored.current.id, c1.id); must.equal(restored.levels[5].partial, 1);
+    // A save written while the vocabulary stage still existed resumes at the stage that followed it.
+    await save(c1.id, { ...intro, stageVersion: 2, stage: 5 });
+    must.equal((await launch(outfile).loadCourseSnapshot(id)).sessions[c1.id].stage, 5);
+    await save(c1.id, { ...intro, stageVersion: 2, stage: 9 });
+    must.equal((await launch(outfile).loadCourseSnapshot(id)).sessions[c1.id].stage, 8);
+    await save(c1.id, { ...intro, stage: 8 });
     await store.completeSentenceLesson(a.id); await store.completeSentenceLesson(a.id); // replay
     snap = await app.loadCourseSnapshot(id); must.equal(snap.course.completed, 1); must.equal(snap.course.partial, 1);
     must.equal(snap.validCards.length, a.sentences.length);

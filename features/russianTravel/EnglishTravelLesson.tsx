@@ -65,7 +65,7 @@ export default function EnglishTravelLesson({ lesson, progress, commit, ready, d
   const next = () => {
     stop();
     if (stage === 1 && index < samples.length - 1) return void patch({ sentenceIndex: index + 1 });
-    if (stage < 9) return void patch({ stage: stage + 1, sentenceIndex: 0 });
+    if (stage < 7) return void patch({ stage: stage + 1, sentenceIndex: 0 });
     if (session.completedAt) { setCelebrating(true); return; }
     void commit(finishEnglishTravel({ ...progress, lessons: { ...progress.lessons, [lesson.id]: { ...old, englishTemplate: session } } }, lesson.id, Date.now())).then(ok => { if (ok) setCelebrating(true); });
   };
@@ -75,7 +75,7 @@ export default function EnglishTravelLesson({ lesson, progress, commit, ready, d
   const mic = <SpeakCheck key={`${stage}:${current.id}`} text={current.en} locale="ru-RU" autoStart={micReady} recordActivity={false} onResult={result => scheduleOnPass(result, () => { if (stage === 1) next(); else if (index < samples.length - 1) move({ sentenceIndex: index + 1 }); })} onSkip={() => stage === 1 ? next() : index < samples.length - 1 && move({ sentenceIndex: index + 1 })} />;
   const onSpeakWithDone = (text: string, done: () => void) => speak(text, false, done);
   return <View style={s.root}>
-    <FitScrollView ref={scroll} variant={stage === 6 ? 'classic' : 'default'} style={s.lessonScroll} contentContainerStyle={s.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+    <FitScrollView ref={scroll} variant={stage === 5 ? 'classic' : 'default'} style={s.lessonScroll} contentContainerStyle={s.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <CourseLessonHeader title={`درس ${fa(lesson.number)} · ${lesson.title}`} stage={stage} progress={Math.round((stage + 1) / ENGLISH_ENGINE_STEPS.length * 100)} steps={ENGLISH_ENGINE_STEPS} colors={ENGLISH_LEVEL_GRADIENTS[0]} backFallback="/learn/ru/travel" onBack={() => { stop(); onBack(); }} />
       <View style={s.content}>
         {!ready && <Text style={s.stageDesc}>{error || 'در حال بازیابی جلسه…'}</Text>}
@@ -94,19 +94,17 @@ export default function EnglishTravelLesson({ lesson, progress, commit, ready, d
           {stage === 3 && <View style={s.centerStage}><View style={s.bigIcon}><Mic2 size={34} color={Palette.success} /></View><Text style={s.stageTitle}>سایه‌خوانی · Shadowing</Text><Text style={s.stageDesc}>بشنوید، مکث کنید و با همان آهنگ تکرار کنید.</Text><View style={s.speechPractice}><Text style={s.speechTitle}>جملهٔ انتخاب‌شده</Text><Text style={s.speechSentence}>{current.en}</Text>{rates}{mic}</View>{dots}</View>}
           {stage === 4 && <View style={s.centerStage}><View style={s.bigIcon}><RotateCcw size={33} color={Palette.success} /></View><Text style={s.stageTitle}>ساخت جمله</Text>
             <EnglishSentenceBuilder sentence={current} guided levelId={0} pattern={current.pattern} explanation={lesson.note} sentenceIndex={index} sentenceCount={samples.length} builtCount={session.built.length} onSpeak={speak} onBuilt={markBuilt} onNextSentence={index < samples.length - 1 ? () => move({ sentenceIndex: index + 1 }) : undefined} />{dots}</View>}
-          {stage === 5 && <View style={s.centerStage}><View style={s.bigIcon}><Sparkles size={34} color={Palette.primary} /></View><Text style={s.stageTitle}>واژگان درس</Text><View style={s.vocabList}>{lesson.words.map(word => <View key={word.ru} style={s.vocabCard}><View style={s.vocabTop}><Text style={s.vocabWord}>{word.ru}</Text><Text style={s.vocabMeaning}>{word.fa}</Text></View>
-            <Pressable accessibilityRole="button" accessibilityLabel={`شنیدن واژه: ${word.ru}`} style={s.bubbleSound} onPress={() => speak(word.ru)}><Volume2 size={16} color={Palette.primary} /></Pressable><SpeakCheck compact text={word.ru} locale="ru-RU" recordActivity={false} /></View>)}</View></View>}
-          {stage === 6 && <View style={s.grammarStage}><GrammarStageHeader title="دستور در کاربرد" description="الگوی همین جمله‌ها را ببینید و مثالش را بشنوید." /><GrammarNoteCard title="نکتهٔ درس" text={lesson.note} />{samples.map((t, i) => <GrammarPatternCard key={t.id} index={i + 1} pattern={t.pattern} example={t.en} translation={t.fa} onSpeak={() => speak(t.en)} />)}</View>}
-          {(stage === 7 || stage === 8) && <View style={s.centerStage}><LessonFinalHub only={stage === 7 ? 'checks' : 'speak'} sections={[
+          {stage === 5 && <View style={s.grammarStage}><GrammarStageHeader title="دستور در کاربرد" description="الگوی همین جمله‌ها را ببینید و مثالش را بشنوید." /><GrammarNoteCard title="نکتهٔ درس" text={lesson.note} />{samples.map((t, i) => <GrammarPatternCard key={t.id} index={i + 1} pattern={t.pattern} example={t.en} translation={t.fa} onSpeak={() => speak(t.en)} />)}</View>}
+          {(stage === 6 || stage === 7) && <View style={s.centerStage}><LessonFinalHub only={stage === 6 ? 'checks' : 'speak'} sections={[
             { id: 'checks', title: 'سنجش کوتاه', subtitle: 'چند سؤال کوتاه برای مرور همین درس.', render: () => <>{checks.map(task => session.checks[task.id] ? <Text key={task.id} style={s.stageDesc}>پاسخ درست ثبت شد ✓</Text> : <EnglishSupplementTask key={task.id} task={task} centered onSave={async (_task, correct) => { if (disabled) throw new Error('Storage unavailable'); const ok = await patch({ checks: { ...session.checks, [task.id]: correct } }); if (!ok) throw new Error('Save failed'); }} />)}</> },
             { id: 'speak', title: 'آزمون گفتاری', subtitle: '۲ جمله؛ هر کدام را بلند بگو و نتیجه را با نمونه مقایسه کن.', render: () => <SpeakDrill key={lesson.id} items={samples.map(t => ({ id: t.id, text: t.en, fa: t.fa }))} locale="ru-RU" recordActivity={false} onSpeak={(text, done) => speak(text, false, done)} onFinish={result => { if (!disabled && session.speakingAverage === undefined) void patch({ speakingAverage: result.average }); }} /> },
           ]} /></View>}
-          {stage === 9 && <LessonDialogueRoom language="ru-travel" lessonId={lesson.id} lessonTitle={lesson.title} levelId={0} situation={lesson.goal} lines={samples.map(t => ({ text: t.en, fa: t.fa }))} locale="ru-RU" recordActivity={false} persistHistory={false} onSpeak={onSpeakWithDone} onSpeakOperator={onSpeakWithDone} onSpeakSlow={(text, done) => speak(text, true, done)} />}
+          {stage === 8 && <LessonDialogueRoom language="ru-travel" lessonId={lesson.id} lessonTitle={lesson.title} levelId={0} situation={lesson.goal} lines={samples.map(t => ({ text: t.en, fa: t.fa }))} locale="ru-RU" recordActivity={false} persistHistory={false} onSpeak={onSpeakWithDone} onSpeakOperator={onSpeakWithDone} onSpeakSlow={(text, done) => speak(text, true, done)} />}
         </>}
       </View>
     </FitScrollView>
-    <CourseLessonFooter disabled={disabled || !ready || !active} previousLabel={stage >= 2 ? 'مرحلهٔ قبل' : stage === 1 ? 'جملهٔ قبلی' : undefined} previousDisabled={stage === 1 && index === 0} onPrevious={previous} onNext={next} nextLabel={stage === 9 ? 'پایان درس' : stage === 1 && index < samples.length - 1 ? 'جمله بعدی' : 'ادامه'} last={stage === 9}>
-      {stage === 9 && <Text style={s.stageDesc}>پایان درس ثبتِ طی‌کردن مسیر است؛ نتیجهٔ سنجش و گفتار جداست، نه گواهی تسلط.</Text>}
+    <CourseLessonFooter disabled={disabled || !ready || !active} previousLabel={stage >= 2 ? 'مرحلهٔ قبل' : stage === 1 ? 'جملهٔ قبلی' : undefined} previousDisabled={stage === 1 && index === 0} onPrevious={previous} onNext={next} nextLabel={stage === 8 ? 'پایان درس' : stage === 1 && index < samples.length - 1 ? 'جمله بعدی' : 'ادامه'} last={stage === 8}>
+      {stage === 8 && <Text style={s.stageDesc}>پایان درس ثبتِ طی‌کردن مسیر است؛ نتیجهٔ سنجش و گفتار جداست، نه گواهی تسلط.</Text>}
     </CourseLessonFooter>
     <LessonCelebration visible={celebrating} lessonTitle={lesson.title} stats={{ sentences: 2, practiceTotal: 0, practiceFirstTry: 0, practiceSeconds: 0, streak: 0, streakExtendedToday: false, assessmentTotal: checks.length, assessmentCorrect: checks.filter(t => session.checks[t.id]).length, speakingAverage: session.speakingAverage }} hasNextLesson={lesson.number === 1} continueLabel={lesson.number === 1 ? 'درس بعدی' : 'فهرست درس‌ها'} onContinue={() => { setCelebrating(false); onNext(); }} onRestart={async () => { stop(); if (!await commit(restartEnglishTravel(progress, lesson.id))) throw new Error('Restart not saved'); setCelebrating(false); }} />
   </View>;

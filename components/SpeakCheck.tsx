@@ -338,11 +338,15 @@ export default function SpeakCheck({ text, locale, accent = '#2563EB', compact =
           : 'سرویس تشخیص گفتار روی دستگاه فعال نیست؛ در تنظیمات گوشی سرویس گفتار گوگل را بررسی کنید.');
         return;
       }
-      const existingPermission = reuseGrantedPermission && typeof ExpoSpeechRecognitionModule.getPermissionsAsync === 'function'
+      // Android 16 (Pixel 10a) never delivers onRequestPermissionsResult when the permission
+      // is already granted or permanently blocked, so requestPermissionsAsync() can hang
+      // forever and «بگو» would stay dead with no error (react-native#53887). Read the OS
+      // state first and only open the system dialog when a request is truly needed.
+      const existingPermission = typeof ExpoSpeechRecognitionModule.getPermissionsAsync === 'function'
         ? await ExpoSpeechRecognitionModule.getPermissionsAsync()
         : undefined;
       if (token !== generation.current) return;
-      const permission = existingPermission?.granted
+      const permission = existingPermission && (existingPermission.granted || existingPermission.canAskAgain === false)
         ? existingPermission
         : await ExpoSpeechRecognitionModule.requestPermissionsAsync();
       if (token !== generation.current) return;

@@ -32,14 +32,13 @@ export { TURKISH_PRE_A1_LESSONS };
 /** الفبای ۲۹حرفی ترکی استانبولی (İstanbul Türkçesi). */
 export const TURKISH_ALPHABET = [...'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'] as const;
 
-/** مراحل ۱۰گانهٔ درس‌ها — هماهنگ با دوره‌های انگلیسی و روسی، با «آزمون گفتاری» در پایان هر درس. */
+/** مراحل ۹گانه درس‌ها — هماهنگ با دوره‌های انگلیسی و روسی، با «آزمون گفتاری» در پایان هر درس. */
 export const TURKISH_LESSON_STAGES = [
   { id: 'situation', labelFa: 'موقعیت', labelEn: 'Situation' },
   { id: 'core-sentences', labelFa: 'جمله‌های اصلی', labelEn: 'Core Sentences' },
   { id: 'listening', labelFa: 'شنیدن', labelEn: 'Listening' },
   { id: 'shadowing', labelFa: 'سایه‌خوانی', labelEn: 'Shadowing' },
   { id: 'sentence-building', labelFa: 'ساخت جمله', labelEn: 'Sentence Building' },
-  { id: 'vocabulary', labelFa: 'واژگان از جمله', labelEn: 'Vocabulary From Sentences' },
   { id: 'grammar-through-usage', labelFa: 'دستور در کاربرد', labelEn: 'Grammar Through Usage' },
   { id: 'short-assessment', labelFa: 'سنجش کوتاه', labelEn: 'Short Assessment' },
   { id: 'speaking-check', labelFa: 'آزمون گفتاری', labelEn: 'Speaking Check' },

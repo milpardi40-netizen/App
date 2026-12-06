@@ -28,6 +28,8 @@ export type ChatNotificationEvent = {
   body: string;
   conversationId?: string;
   route?: string;
+  /** True when the message belongs to the learner's support thread; used to route banner taps. */
+  support?: boolean;
 };
 
 type ChatNotificationOptions = {
@@ -274,6 +276,7 @@ async function messageNotificationEvent(
       ? 'فرستنده: پشتیبانی Milo'
       : `فرستنده: ${senderName}`,
     conversationId: row.conversation_id,
+    support: isSupportMessage,
   };
 }
 
@@ -358,6 +361,7 @@ export async function startChatNotifications(
                 title: 'مخاطب تازه در میلو',
                 body: 'یک گفتگوی خصوصی جدید برای شما فعال شد.',
                 conversationId: row.conversation_id,
+                support: false,
               });
             }, () => undefined);
         },
@@ -382,6 +386,7 @@ export async function startChatNotifications(
             title: 'درخواست چت تازه',
             body: 'یک زبان‌آموز درخواست گفت‌وگو دارد.',
             conversationId: row.conversation_id,
+            support: true,
           });
         },
       )
@@ -402,6 +407,7 @@ export async function startChatNotifications(
             title: 'وضعیت درخواست پشتیبانی تغییر کرد',
             body: row.status === 'resolved' ? 'درخواست پشتیبانی شما پاسخ داده شد.' : 'درخواست شما دوباره باز شد.',
             conversationId: row.conversation_id,
+            support: true,
           });
         },
       )

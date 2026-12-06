@@ -25,6 +25,8 @@ export const getArabicProgress = store.getCourseProgress;
 export const syncArabicProgress = store.syncCourseProgress;
 export const completeArabicLesson = store.completeSentenceLesson;
 export const setArabicCurrentLesson = store.setCurrentLesson;
+/** Explicit, user-confirmed restart of the selected lessons only. */
+export const resetArabicLessonsProgress = store.resetLessonsProgress;
 export const addArabicSentenceToReview = store.addSentenceToReview;
 export const getArabicDueReviewCards = store.getDueReviewCards;
 export const rateArabicReviewCard = store.rateReviewCard;

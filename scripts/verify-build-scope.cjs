@@ -36,6 +36,16 @@ async function verify(scope, admin = false) {
       }[a.path]}));
     }}],
   });
+  // The shipped APK is checked for curriculum markers after the build. Reach
+  // the same verdict here, before a 20-minute build: shared conversation code
+  // must not drag an excluded course corpus into the bundle. Iraqi sentence ids
+  // end in «prea1-01-s1», so a leaked Iraqi catalogue also looks like English.
+  const bundleText=built.outputFiles[0].text;
+  const markers={en:'prea1-01-s1',ru:'ru-a1-introducing-yourself',tr:'tr1-009',de:'de-a1-greetings-s1',fr:'fr-a1-greetings-s1',es:'es-a1-greetings-s1',ar:'ar-p1-01-s1'};
+  for(const [lang,marker] of Object.entries(markers)){
+    const allowed=admin?false:p.languages.includes(lang);
+    if(!allowed)assert.equal(bundleText.includes(marker),false,`${p.signature}: excluded ${lang} curriculum reached the shared graph (${marker})`);
+  }
   const mod={exports:{}};
   new Function('module','exports',built.outputFiles[0].text)(mod,mod.exports);
   const api=mod.exports;

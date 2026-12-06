@@ -3,14 +3,14 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { Typography } from '@/lib/theme';
 import { russianPreA1Reading, type RussianPreA1ReadingCard } from '@/lib/languages/russianPreA1Reading';
-import { RUSSIAN_PRE_A1_LIGHT_VERBS, RUSSIAN_PRE_A1_LIGHT_VERBS_ID, RUSSIAN_PRE_A1_VERB_STEPS, russianPreA1VerbStep } from '@/lib/languages/russianPreA1Phase2';
+import { russianPreA1VerbStep } from '@/lib/languages/russianPreA1Phase2';
 
 /** Read-only, optional support in the existing introduction. No storage or completion gate. */
 export default function RussianPreA1Scaffold({lessonId,onSpeak}:{lessonId:string;onSpeak:(text:string)=>void}) {
   const card=russianPreA1Reading(lessonId);
   if(!card)return null;
+  // Word-track lesson 12 no longer carries a verb-conjugation panel; only the optional reading aid remains.
   return <View style={s.stack}>
-    {lessonId===RUSSIAN_PRE_A1_LIGHT_VERBS_ID ? <VerbSteps key={`verbs:${lessonId}`} onSpeak={onSpeak}/> : null}
     <ReadingPractice key={lessonId} card={card} onSpeak={onSpeak}/>
   </View>;
 }
@@ -36,25 +36,6 @@ function ReadingPractice({card,onSpeak}:{card:RussianPreA1ReadingCard;onSpeak:(t
     {answer!==null ? <Text accessibilityLiveRegion="polite" style={s.body}>{answer===card.word?'این انتخاب درست است؛ یک بار بدون راهنمای فارسی بخوان و بعد با صدا مقایسه کن.':'این انتخاب با معنی خواسته‌شده نمی‌خواند. به شکل حروف نگاه کن؛ می‌توانی راهنما را باز کنی و دوباره انتخاب کنی.'}</Text> : null}
     <Pressable accessibilityRole="button" accessibilityLabel="شنیدن واژهٔ خواندن" onPress={()=>onSpeak(card.word)} style={s.button}><Text style={s.buttonText}>شنیدن واژه برای مقایسه</Text></Pressable>
     <Text style={s.note}>پاسخ این کارت فقط تا زمان بازبودن آن می‌ماند؛ ذخیره نمی‌شود و شرط پایان درس نیست.</Text>
-  </View>;
-}
-function VerbSteps({onSpeak}:{onSpeak:(text:string)=>void}) {
-  const [index,setIndex]=useState(0);
-  const [models,setModels]=useState(true);
-  const step=RUSSIAN_PRE_A1_VERB_STEPS[index];
-  return <View style={s.card}>
-    <Text accessibilityRole="header" style={s.title}>درس ۱۲ · سه گام به‌جای یک فهرست افعال</Text>
-    <Text style={s.note}>آموزش اصلی هشت ردیف کوتاه دارد. این مرورِ گام‌به‌گام اختیاری است؛ نمره و ذخیره ندارد و «ادامه» به پاسخ آن وابسته نیست.</Text>
-    <View style={s.controls}>{RUSSIAN_PRE_A1_VERB_STEPS.map((item,i)=><Pressable key={item.start} accessibilityRole="button" accessibilityLabel={`گام کوتاه افعال ${i+1}`} accessibilityState={{selected:index===i}} style={[s.button,index===i&&s.selected]} onPress={()=>{setIndex(i);setModels(true);}}><Text style={s.buttonText}>{item.title}</Text></Pressable>)}</View>
-    <Text accessibilityRole="header" style={s.title}>{step.title}</Text>
-    <Text style={s.body}>{step.note}</Text>
-    <Pressable accessibilityRole="button" accessibilityLabel="نمایش نمونه‌های گام افعال" accessibilityState={{expanded:models}} style={s.button} onPress={()=>setModels(v=>!v)}><Text style={s.buttonText}>{models?'نمونه‌ها را پنهان کن':'دیدن دوبارهٔ نمونه‌ها'}</Text></Pressable>
-    {models ? RUSSIAN_PRE_A1_LIGHT_VERBS.slice(step.start,step.end).map(row=><View key={row.text} style={s.model}>
-      <Text style={s.foreign}>{row.text}</Text><Text style={s.body}>{row.fa}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={`شنیدن گام افعال: ${row.text}`} style={s.button} onPress={()=>onSpeak(row.text)}><Text style={s.buttonText}>شنیدن نمونه</Text></Pressable>
-    </View>) : null}
-    <Text style={s.body}>{step.recall}</Text>
-    <Text style={s.note}>می‌توانی همین‌جا مکث کنی. گام بعد، یک گروه دیگر است؛ قرار نیست همهٔ جمله‌ها را پشت سر هم در یک پاسخ بگویی.</Text>
   </View>;
 }
 /** The same pacing labels accompany the real eight speaking targets, not just the overview. */

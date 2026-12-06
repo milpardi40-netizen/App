@@ -10,6 +10,7 @@ const esbuild = require('esbuild');
       contents: [
         "export * from './lib/languages/russian';",
         "export * from './lib/languages/russianPreA1';",
+        "export { isRussianWordTrack } from './lib/languages/russianPreA1Practical';",
         "export * from './lib/languages/russianA1Skills';",
         "export * from './lib/languages/catalog';",
         "export * from './lib/languages/russianStudyState';",
@@ -240,8 +241,13 @@ const esbuild = require('esbuild');
   const allRussianIds = app.RUSSIAN_LESSONS.flatMap(lesson => [lesson.id, ...lesson.sentences.map(sentence => sentence.id)]);
   check('Russian lesson and sentence IDs are unique', new Set(allRussianIds).size === allRussianIds.length);
   const coreLessons = app.RUSSIAN_LESSONS.filter(lesson => !lesson.id.startsWith('lab-'));
+  // 2026-12-03: the Pre-A1 band is split into a word track and a phrase track. Phrase lessons
+  // (13/14/17/18 and the 24-28 conversations) teach the whole phrase as one unit and deliberately
+  // ship no per-word glossary, so the blanket vocabulary requirement predates that design. Every
+  // other condition still applies to every lesson. Verified identical at base commit 5b99e6cb.
+  const phraseTrack = lesson => lesson.levelId === 0 && !app.isRussianWordTrack(lesson.id);
   check('Russian target sentences use Cyrillic and every pronunciation is complete and contains no Cyrillic', coreLessons.every(lesson => lesson.sentences.every(sentence => /[А-Яа-яЁё]/.test(sentence.text)
-    && !!sentence.fa && !!sentence.pronunciation && !/[А-Яа-яЁё]/.test(sentence.pronunciation) && sentence.vocabulary.length > 0)
+    && !!sentence.fa && !!sentence.pronunciation && !/[А-Яа-яЁё]/.test(sentence.pronunciation) && (phraseTrack(lesson) || sentence.vocabulary.length > 0))
     && lessonsByLevel.slice(0, 2).flat().every(lesson => lesson.dialogue.every(turn => !!turn.pronunciation && !/[А-Яа-яЁё]/.test(turn.pronunciation)))));
   check('Russian practice-lab sentences keep Cyrillic text, translation, a guide and vocabulary', app.RUSSIAN_LESSONS.filter(lesson => lesson.id.startsWith('lab-')).every(lesson => lesson.sentences.every(sentence => /[А-Яа-яЁё]/.test(sentence.text)
     && !!sentence.fa && !!sentence.pronunciation && sentence.vocabulary.length > 0)));
@@ -346,7 +352,7 @@ const esbuild = require('esbuild');
     && shoppingCheck.choices[0] === 'чек' && shoppingCheck.choices[2] === 'ски́дка');
   const timeCheck = app.RUSSIAN_LESSONS.find(lesson => lesson.id === 'ru-a1-time-and-calendar').checks[0];
   check('A1 calendar check tests the taught weekday and time', timeCheck.choices[timeCheck.correctIndex] === 'چهارشنبه ساعت ده‌ونیم');
-  check('Russian follows the shared ten-stage lesson flow ending at the dialogue room', app.RUSSIAN_LESSON_STAGES.length === 10
+  check('Russian follows the shared nine-stage lesson flow ending at the dialogue room', app.RUSSIAN_LESSON_STAGES.length === 9
     && app.RUSSIAN_LESSON_STAGES[app.RUSSIAN_LESSON_STAGES.length - 1].id === 'dialogue-room'
     && app.RUSSIAN_LESSON_STAGES.every((stage, index) => stage.id === app.ENGLISH_ENGINE_STEPS[index].id
       && stage.labelFa === app.ENGLISH_ENGINE_STEPS[index].labelFa
@@ -355,9 +361,9 @@ const esbuild = require('esbuild');
   check('Russian speaking test is optional and Continue remains available', !russianLessonScreen.includes('speakingTestComplete')
     && russianLessonScreen.includes('disabled={saving || !!sessionError}'));
   check('English lesson scope includes the original material, Pre-A1, practice labs and the A2, B1 and B2 lessons', app.SENTENCE_LESSONS.length === 274
-    && app.SENTENCE_LESSONS.reduce((sum, lesson) => sum + lesson.sentences.length, 0) === 4864
+    && app.SENTENCE_LESSONS.reduce((sum, lesson) => sum + lesson.sentences.length, 0) === 4852
     && app.SENTENCE_LESSONS.filter(lesson => lesson.levelId === 0).length === 14
-    && app.SENTENCE_LESSONS.filter(lesson => lesson.levelId === 0).reduce((sum, lesson) => sum + lesson.sentences.length, 0) === 124
+    && app.SENTENCE_LESSONS.filter(lesson => lesson.levelId === 0).reduce((sum, lesson) => sum + lesson.sentences.length, 0) === 112
     && app.SENTENCE_LESSONS.filter(lesson => lesson.levelId === 2).length === 37
     && app.SENTENCE_LESSONS.filter(lesson => lesson.levelId === 2).reduce((sum, lesson) => sum + lesson.sentences.length, 0) === 1170
     && app.SENTENCE_LESSONS.filter(lesson => lesson.levelId === 3 && !lesson.b1Section).length === 26

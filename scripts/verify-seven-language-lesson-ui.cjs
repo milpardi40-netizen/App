@@ -15,12 +15,20 @@ const digest = value => crypto.createHash('sha256').update(JSON.stringify(value)
 // 2026-12-02 (Arabic): the digest was left behind by 7b60314 (device-TTS policy), which routes both
 // speech modules through `lib/arabic/ttsText.ts`; only the Arabic narration handlers moved, and
 // `validate:arabic-speech` already pins that model. Rolled forward so this gate is green again.
+// 2026-12-05 (Arabic): the level-end celebration finally offers the chapter review, so `next` gained one
+// `onStart` route to /learn/ar/studio?mode=review — the same CTA the other four screens already had.
+// No speech, microphone, skip or navigation control flow moved; the digest rolls forward for that route only.
+// 2026-12-06: the in-lesson vocabulary stage («واژگان از جمله») was removed from every lesson of every
+// level of every language on request. The ladder is nine stages; everything after the retired index 5
+// moved one step earlier. No pinned handler changed — navigation reads `stages.length`, not literals —
+// so the digests above stay as they are. What this gate now pins instead: nine render paths and two
+// microphone components (main sentences + shadowing); the vocabulary microphone is gone with its stage.
 const handlerHashes = {
   'components/RussianLesson.tsx': '9f372da865e89d9ba09741ca041b5964509797cafd32bf9d962a87942ae62976',
   'components/TurkishLesson.tsx': '9579c019fdc5766b44d96906e33d89657153bddbf4d2881e28b6a952740b6c2f',
   'components/StarterLesson.tsx': '6477814c4a6c9e3922a8dabaffd8df3064c3b35c9a72109c4af07c9084e49481',
   'components/EnglishLessonRoute.tsx': '5edfdc0033ab186dd58ea9022d5cf92395770c899c59260e414501efd7f5b60d',
-  'components/arabic/ArabicLessonScreen.tsx': '72413dbcddda0c1cb7820859209b91264a6f06f1f8e4366a8998dfae792fd361',
+  'components/arabic/ArabicLessonScreen.tsx': '12f854d4113d79e77b7d772fcc37197ca3a38719a0dfe70995853d855cfe205b',
 };
 (async () => {
   const result = await esbuild.build({ stdin: { contents: `export {SENTENCE_LESSONS as en} from './lib/courseContent';export {RUSSIAN_LESSONS as ru} from './lib/languages/russian';export {TURKISH_LESSONS as tr} from './lib/languages/turkish';export {ARABIC_LESSONS as ar} from './lib/arabic/content';export {NEW_COURSES} from './lib/languages/newCourses';`, resolveDir: process.cwd() }, bundle: true, platform: 'node', format: 'cjs', write: false, plugins: [{ name: 'content-only', setup(build) {
@@ -54,22 +62,6 @@ const handlerHashes = {
       ts.forEachChild(node, visit);
     }
     visit(ast);
-    // Russian's vocabulary stage lives in its own component so the stage can be sentence-first; its
-    // microphone check is still the same SpeakCheck, so it counts towards the same three controls.
-    if (file === 'components/RussianLesson.tsx') {
-      const vocabularyAst = ts.createSourceFile(
-        'components/RussianKeyWordsStage.tsx',
-        fs.readFileSync('components/RussianKeyWordsStage.tsx', 'utf8'),
-        ts.ScriptTarget.Latest,
-        true,
-        ts.ScriptKind.TSX,
-      );
-      const countChecks = node => {
-        if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(vocabularyAst) === 'SpeakCheck') checks++;
-        ts.forEachChild(node, countChecks);
-      };
-      countChecks(vocabularyAst);
-    }
     // Only the assessment denominator inside `next` changed, not navigation/speech control flow.
     if (file === 'components/EnglishLessonRoute.tsx') handlers.next = handlers.next.replace('englishEvidenceFor(lesson).length', 'CORE_LESSON_EVIDENCE[lesson.id]?.length ?? 2');
     // The Arabic A1/A2 save stamps a content generation; navigation/speech logic is protected by the original hash.
@@ -90,8 +82,8 @@ const handlerHashes = {
     assert.equal(titles, 1, file + ': lesson title retained in header');
     assert.equal(stageTitles, 0, file + ': no duplicate intro title');
     assert.equal(stepperHeadings, 0, file + ': no duplicate stage heading');
-    assert.equal(checks, 3, file + ': main, shadowing and vocabulary microphone components retained');
-    assert.deepEqual([...stages].filter(stage => stage < 10).sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], file + ': all ten stages retained');
+    assert.equal(checks, 2, file + ': main-sentence and shadowing microphones retained; the vocabulary stage is retired');
+    assert.deepEqual([...stages].filter(stage => stage < 9).sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6, 7, 8], file + ': all nine stages retained, no vocabulary stage');
     assert.ok(source.includes('<BlindListeningList') && source.includes('<LessonDialogueRoom') && source.includes('<LessonFinalHub'), file + ': listening, assessments and dialogue retained');
     assert.ok(source.includes('مرحلهٔ قبل') && source.includes('scheduleOnPass(result, () => { void next(); });'));
   }
@@ -122,5 +114,5 @@ const handlerHashes = {
   assert.equal((sources['components/StarterLesson.tsx'].match(/پخش معمولی/g) || []).length, 1, 'German/French/Spanish keep normal in shadowing only');
   for (const file of ['components/RussianLesson.tsx', 'components/StarterLesson.tsx', 'components/TurkishLesson.tsx']) assert.ok(sources[file].includes('{sessionError || completionError}</Text>'), 'session error kept once next to retry');
   const total = Object.values(inventory).reduce((sum, lessons) => sum + lessons.length, 0);
-  console.log(`Seven-language lesson UI checks passed: ${total} structurally preserved lessons, ten-stage render paths, protected control handlers plus the approved completion-only mic fix, duplicate-free headers, replay helper execution, Turkish rate exception and preserved independent practice.`);
+  console.log(`Seven-language lesson UI checks passed: ${total} structurally preserved lessons, nine-stage render paths, protected control handlers plus the approved completion-only mic fix, duplicate-free headers, replay helper execution, Turkish rate exception and preserved independent practice.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

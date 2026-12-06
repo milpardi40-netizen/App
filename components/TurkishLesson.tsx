@@ -46,6 +46,7 @@ import { shuffleChecks } from '@/lib/shuffleChecks';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import BlindListeningList from '@/components/BlindListeningList';
 import LessonCelebration, { type CelebrationStats } from '@/components/LessonCelebration';
+import { lessonPlaceInLevel } from '@/lib/levelReviewPlan';
 import LessonDialogueRoom from '@/components/LessonDialogueRoom';
 import { finishLessonRewards } from '@/lib/lessonRewards';
 import { trackLessonCompleted, trackLessonStarted, trackStageReached } from '@/lib/analyticsSession';
@@ -85,7 +86,7 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
   const [viewportHeight, setViewportHeight] = useState(0);
   const [stageHeight, setStageHeight] = useState(0);
   /** Room below the stage so even a short stage can scroll until its top sits right under the compact bar. */
-  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 6 ? 'classic' : 'default');
+  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 5 ? 'classic' : 'default');
   const bottomSpacer = Math.max(headerSpacer, Math.ceil(viewportHeight / scrollScale) - stageHeight + 8);
   useEffect(() => {
     // After «ادامه» the page jumps past the lesson header so the stage content starts at the top of the screen
@@ -124,8 +125,8 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
   const unitLabel = lesson.learningMode === 'words' ? 'واژه' : lesson.learningMode === 'chunks' ? 'ترکیب' : 'جمله';
   const unitLabelPlural = lesson.learningMode === 'words' ? 'واژه‌ها' : lesson.learningMode === 'chunks' ? 'ترکیب‌های کوتاه' : 'جمله‌ها';
   const coreStageLabel = lesson.learningMode === 'words' ? 'واژه‌های اصلی' : lesson.learningMode === 'chunks' ? 'ترکیب‌های اصلی' : 'جمله‌های اصلی';
-  const stageLabelFa = stage === 1 ? coreStageLabel : stage === 4 && lesson.learningMode === 'words' ? 'یادآوری واژه' : stage === 4 && lesson.learningMode === 'chunks' ? 'ساخت ترکیب کوتاه' : stage === 5 && lesson.learningMode === 'words' ? 'مرور واژگان' : stages[stage].labelFa;
-  const stageLabelEn = stage === 1 && lesson.learningMode === 'words' ? 'Core Words' : stage === 1 && lesson.learningMode === 'chunks' ? 'Core Chunks' : stage === 4 && lesson.learningMode === 'words' ? 'Word Recall' : stage === 4 && lesson.learningMode === 'chunks' ? 'Chunk Building' : stage === 5 && lesson.learningMode === 'words' ? 'Vocabulary Review' : stages[stage].labelEn;
+  const stageLabelFa = stage === 1 ? coreStageLabel : stage === 4 && lesson.learningMode === 'words' ? 'یادآوری واژه' : stage === 4 && lesson.learningMode === 'chunks' ? 'ساخت ترکیب کوتاه' : stages[stage].labelFa;
+  const stageLabelEn = stage === 1 && lesson.learningMode === 'words' ? 'Core Words' : stage === 1 && lesson.learningMode === 'chunks' ? 'Core Chunks' : stage === 4 && lesson.learningMode === 'words' ? 'Word Recall' : stage === 4 && lesson.learningMode === 'chunks' ? 'Chunk Building' : stages[stage].labelEn;
   const a1 = isTurkishA1Core(lesson.id);
   const skills = turkishA1Skills(lesson.id) ?? [];
   const listeningTask = skills.find(t=>t.kind==='listening');
@@ -268,10 +269,6 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
       speakForTarget(current.text, stage === 3 ? .68 : NORMAL_SPEECH_RATE, `${stage}:${current.id}`);
       return;
     }
-    if (stage === 5 && firstVocabWord) {
-      speakForTarget(firstVocabWord, NORMAL_SPEECH_RATE, `5:0:${firstVocabWord}`);
-      return;
-    }
     clearNarratorFallback();
     narratorTokenRef.current += 1;
     setMicReadyKey(null);
@@ -304,8 +301,6 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
 
   const [listenRun, setListenRun] = useState(0);
   const listenListOffsetRef = useRef(0);
-  const vocabListOffsetRef = useRef(0);
-  const vocabCardYsRef = useRef<Record<number, number>>({});
   const scrollToContentY = useCallback((contentY: number) => {
     const targetY = Math.max(0, lessonScrollOffset(contentOffsetRef.current + contentY - 16, Dimensions.get('window').width));
     lessonScrollRef.current?.scrollTo({ y: targetY, animated: true });
@@ -430,7 +425,7 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
 
   return (
     <View style={styles.root} onTouchStart={timer.interact}>
-      <FitScrollView ref={lessonScrollRef} variant={stage === 6 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <FitScrollView ref={lessonScrollRef} variant={stage === 5 ? 'classic' : 'default'} onLayout={event => setViewportHeight(event.nativeEvent.layout.height)} style={styles.lessonScroll} contentContainerStyle={styles.lessonScrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <View onLayout={event => { const h = event.nativeEvent.layout.height; contentOffsetRef.current = h; setHeaderSpacer(Math.round(h)); }}>
       <View style={styles.brandRow}><MiloGlobeHeadphoneMark size={48} /><Pressable accessibilityRole="button" accessibilityLabel="بازگشت" style={styles.back} onPress={() => router.back()}><ArrowRight size={19} color="#4F438D" strokeWidth={2.4} /></Pressable></View>
       <LinearGradient colors={ENGLISH_LEVEL_GRADIENTS[courseLevel.id]} start={{ x: .95, y: 0 }} end={{ x: .05, y: 1 }} style={styles.header}>
@@ -568,43 +563,7 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
           );
         })()}
 
-        {stage === 5 && <View style={styles.centerStage}>
-          <View style={styles.bigIcon}><Sparkles size={34} color={Palette.warning} /></View>
-          <Text style={styles.stageTitle}>{lesson.learningMode === 'words' ? 'مرور واژه‌های مستقل' : lesson.learningMode === 'chunks' ? 'واژگان در ترکیب‌ها' : 'واژگان از دل جمله‌ها'}</Text>
-          {showHint && <Text style={styles.stageDesc}>{lesson.learningMode === 'words' ? 'هر واژه را با معنی و نقش واژگانی‌اش مرور کنید.' : lesson.learningMode === 'chunks' ? 'هر واژه را با معنی و ترکیبش مرور کنید.' : 'هر واژه را با معنی و جمله‌اش مرور کنید.'}</Text>}
-          <View style={styles.vocabList} onLayout={event => { vocabListOffsetRef.current = event.nativeEvent.layout.y; }}>{vocabulary.map(({ word, sentence }, vocabIndex) => <View key={`${word.word}-${sentence.id}`} onLayout={event => { vocabCardYsRef.current[vocabIndex] = event.nativeEvent.layout.y; }} style={styles.vocabCard}>
-            <View style={styles.vocabTop}><Text style={styles.vocabWord}>{word.word}</Text><Text style={styles.vocabMeaning}>{word.meaning}</Text></View>
-            <Text style={styles.vocabExample}>{sentence.text}</Text><Text keepColor style={styles.vocabExampleFa}>{sentence.fa}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={`شنیدن مثال: ${sentence.text}`} style={styles.bubbleSound} onPress={() => speakForTarget(sentence.text, NORMAL_SPEECH_RATE, `5:${vocabIndex}:${word.word}`)}><Volume2 size={16} color={Palette.primary} /></Pressable>
-            <SpeakCheck
-              compact
-              text={word.word}
-              locale="tr-TR"
-              accent={Palette.success}
-              autoStart={micReadyKey === `5:${vocabIndex}:${word.word}`}
-              onSkip={() => {
-                cancelSpeakingAdvance();
-                setMicReadyKey('');
-                if (vocabIndex < vocabulary.length - 1) {
-                  const nextVocab = vocabulary[vocabIndex + 1];
-                  scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
-                  speakForTarget(nextVocab.word.word, NORMAL_SPEECH_RATE, `5:${vocabIndex + 1}:${nextVocab.word.word}`);
-                } else { void next(); }
-              }}
-              onResult={result => {
-                if (vocabIndex < vocabulary.length - 1) {
-                  const nextVocab = vocabulary[vocabIndex + 1];
-                  scheduleOnPass(result, () => {
-                    scrollToContentY(vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0));
-                    speakForTarget(nextVocab.word.word, NORMAL_SPEECH_RATE, `5:${vocabIndex + 1}:${nextVocab.word.word}`);
-                  });
-                }
-              }}
-            />
-          </View>)}</View>
-        </View>}
-
-        {stage === 6 && <View style={styles.grammarStage}>
+        {stage === 5 && <View style={styles.grammarStage}>
           <GrammarStageHeader title="دستور در کاربرد" description={showHint ? 'الگوی هر جمله را ببینید و مثالش را بشنوید.' : undefined} />
           {grammarPatterns.length ? grammarPatterns.map(({ sentence, pattern }, index) => (
             <GrammarPatternCard key={sentence.id} index={index + 1} pattern={pattern} example={sentence.text} translation={sentence.fa} onSpeak={() => speak(sentence.text)} />
@@ -616,7 +575,7 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
           </View> : null}
         </View>}
 
-        {(stage === 7 || stage === 8) && <View style={styles.centerStage}>
+        {(stage === 6 || stage === 7) && <View style={styles.centerStage}>
           {(() => { const finalSections: FinalSection[] = [
             { id: 'speak', title: 'آزمون گفتاری', subtitle: `${fa(lesson.sentences.length)} جمله؛ هر کدام را بلند بگو و امتیاز بگیر.`, render: () => <><SpeakDrill key={`${lesson.id}-drill`} items={lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.text, fa: sentence.fa }))} locale="tr-TR" accent={Palette.success} onSpeak={(text, onDone) => speak(text, undefined, onDone)} onFinish={result => { speakResult.current = result; void saveLessonOutcome('tr', lesson.id, { speaking: { ...result, at: new Date().toISOString() } }); }} /></> },
             { id: 'checks', title: 'سنجش کوتاه', subtitle: 'چند سؤال کوتاه برای مرور همین درس.', render: () => <>
@@ -650,13 +609,13 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
           </View>
           {readingTask && <StarterA1Skill key={`${lesson.id}-reading`} task={readingTask} onSpeak={speak} />}
             </> },
-          ]; return <>{stage === 7 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}{stage === 8 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}</>; })()}
+          ]; return <>{stage === 6 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}{stage === 7 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}</>; })()}
         </View>}
 
-        {stage === 8 && (isTurkishA1Core(lesson.id) || lesson.levelId >= 3) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={turkishA1Production(lesson.id)} contentRevision={turkishA1SentenceRevision(lesson.id)} levelLabel={isTurkishA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences} onSpeak={text => speak(text)} foreignStyle={styles.practiceForeign} accent={Palette.primary} /> : null}
+        {stage === 7 && (isTurkishA1Core(lesson.id) || lesson.levelId >= 3) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={turkishA1Production(lesson.id)} contentRevision={turkishA1SentenceRevision(lesson.id)} levelLabel={isTurkishA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences} onSpeak={text => speak(text)} foreignStyle={styles.practiceForeign} accent={Palette.primary} /> : null}
 
 
-        {stage === 9 && <LessonDialogueRoom
+        {stage === 8 && <LessonDialogueRoom
           key={lesson.id}
           language="tr"
           lessonId={lesson.id}
@@ -691,7 +650,7 @@ export default function TurkishLesson({ lesson, fromStart = false }: { lesson: T
           </Pressable>
         </View>
       </View>
-      <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/tr/lesson', lesson.id); router.replace(target as never); }} visible={!!celebration} lessonTitle={lesson.title} stats={celebration?.stats ?? { sentences: 0, practiceTotal: 0, practiceFirstTry: 0, practiceSeconds: 0, streak: 0, streakExtendedToday: false }} hasNextLesson={!!nextLessonInOrder(TURKISH_LESSONS, lesson.id)} onContinue={() => { const go = celebration?.next; setCelebration(null); go?.(); }} dueReviews={celebration?.dueReviews ?? 0} onReview={() => { const go = celebration?.review; setCelebration(null); go?.(); }} newAchievements={celebration?.newAchievements}
+      <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/tr/lesson', lesson.id); router.replace(target as never); }} position={lessonPlaceInLevel(TURKISH_LESSONS, lesson.id, courseLevel.title)} nextLessonTitle={nextLessonInOrder(TURKISH_LESSONS, lesson.id)?.title} onBackToLevels={() => { setCelebration(null); router.replace('/learn/tr' as never); }} visible={!!celebration} lessonTitle={lesson.title} stats={celebration?.stats ?? { sentences: 0, practiceTotal: 0, practiceFirstTry: 0, practiceSeconds: 0, streak: 0, streakExtendedToday: false }} hasNextLesson={!!nextLessonInOrder(TURKISH_LESSONS, lesson.id)} onContinue={() => { const go = celebration?.next; setCelebration(null); go?.(); }} dueReviews={celebration?.dueReviews ?? 0} onReview={() => { const go = celebration?.review; setCelebration(null); go?.(); }} newAchievements={celebration?.newAchievements}
       levelFinished={celebration?.levelFinished ? { ...celebration.levelFinished, onStart: celebration.levelFinished.onStart ? () => { const go = celebration.levelFinished!.onStart!; setCelebration(null); go(); } : undefined } : undefined} />
     </View>
   );

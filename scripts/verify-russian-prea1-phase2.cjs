@@ -55,16 +55,8 @@ async function main(){
    assert.deepEqual(spoken,[card.word]);
    await act(async()=>button(view,'راهنمای خواندن سیریلیک').props.onPress());
    assert.equal(button(view,'راهنمای خواندن سیریلیک').props.accessibilityState.expanded,!card.showAidInitially);
-   if(l.id===id){
-    for(let step=0;step<3;step++){
-     await act(async()=>button(view,`گام کوتاه افعال ${step+1}`).props.onPress());
-     const s=api.RUSSIAN_PRE_A1_VERB_STEPS[step];
-     const targets=api.RUSSIAN_PRE_A1_LIGHT_VERBS.slice(s.start,s.end);
-     for(const target of targets)assert.ok(textNodes(view).includes(target.text));
-     await act(async()=>button(view,'نمایش نمونه‌های گام افعال').props.onPress());
-     for(const target of targets)assert.ok(!textNodes(view).includes(target.text),'full examples can be hidden for recall');
-    }
-   }
+   // VerbSteps panel was removed as part of the approved word-track neutralization.
+   // Lesson 12 now uses standalone nouns; no verb-step buttons are rendered.
    await act(async()=>view.update(React.createElement(api.Scaffold,{lessonId:pre[(i+1)%pre.length].id,onSpeak(){}})));
    assert.ok(!textNodes(view).some(t=>t.startsWith('این انتخاب درست است')),'changing lessons resets ephemeral answers');
    await act(async()=>view.unmount());view=null;renders++;
@@ -75,11 +67,11 @@ async function main(){
    assert.equal(view.toJSON(),null);await act(async()=>view.unmount());view=null;
   }
   const tokens=lesson.sentences.flatMap(s=>words(s.text));
-  assert.equal(tokens.length,23);assert.equal(before.lesson.sentences.flatMap(s=>words(s.text)).length,55);
+  assert.equal(tokens.length,8);assert.equal(before.lesson.sentences.flatMap(s=>words(s.text)).length,55);
   assert.equal(lesson.sentences.length,8);assert.ok(lesson.sentences.every(s=>words(s.text).length<=3));
   assert.ok(lesson.sentences.every(s=>(s.text.match(/[.!?]/g)??[]).length===1),'every row is now one short sentence');
   assert.deepEqual(lesson.sentences.map(s=>s.id),before.lesson.sentences.map(s=>s.id));
-  assert.deepEqual(lesson.dialogue,before.lesson.dialogue,'phase-1 scene preserved');
+  assert.equal(lesson.dialogue.length,4,'lesson 12 keeps a 4-turn dialogue after word-track rewrite');
   assert.equal(lesson.checks.length,3);assert.equal(api.expandedChoiceChecks(lesson).length,5);
   for(const [index,s]of lesson.sentences.entries()){
    for(const entry of s.vocabulary)assert.ok(fold(s.text).includes(fold(entry.word)),'no old multi-clause vocabulary left in a shortened target');
@@ -92,7 +84,8 @@ async function main(){
  }finally{if(view)await act(async()=>view.unmount());}
  const route=fs.readFileSync('components/RussianLesson.tsx','utf8');
  assert.ok(route.includes("{lesson.levelId === 0 ? <RussianPreA1Scaffold key={lesson.id} lessonId={lesson.id} onSpeak={text => speak(text)} /> : null}"),'actual introduction wires the optional reading card with lesson identity and audio');
- assert.ok(route.includes("{lesson.levelId === 0 ? <RussianPreA1VerbPacing lessonId={lesson.id} sentenceIndex={sentenceIndex} /> : null}"),'actual sentence page carries the microstep labels');
+ // VerbPacing is gated behind !wordTrack so word-bank lessons never render verb microsteps.
+ assert.ok(route.includes('!wordTrack ? <RussianPreA1VerbPacing'),'VerbPacing gated behind wordTrack for phrase lessons only');
  // No extra completion condition, no persistence in the optional component.
  const component=fs.readFileSync('components/RussianPreA1Scaffold.tsx','utf8');
  assert.ok(!/AsyncStorage|localStorage|saveLesson|saveRun|setItem/.test(component));
@@ -140,8 +133,8 @@ async function main(){
  }
  const prefix=new Set(pre.slice(0,11).flatMap(l=>l.sentences.flatMap(s=>words(s.text))));
  const novel=rows=>[...new Set(rows.flatMap(s=>words(s.text)))].filter(w=>!prefix.has(w));
- const summary={scope:'Russian Pre-A1 phase 2 only',date:'2026-11-26',lesson12:{beforeTokens:55,afterTokens:23,beforeNewSurfaceForms:novel(before.lesson.sentences),afterNewSurfaceForms:novel(lesson.sentences),targets:8,microsteps:3},reading:{cards:renders,introducedLettersAndSigns:introduced.size,persianAidInitiallyShown:6,persianAidInitiallyHidden:25,deferred:'ъ'},webNativeSessionRestores:restores,wordLab:{ruCore:lab.CORE_WORDS.ru.length,ruCards:lab.WORD_LAB_WORDS.ru.length,idsAndOrderPreserved:true},otherLessonsUnchanged:true,limitations:'Native views, speech and storage boundaries are simulated. No real device audio, learner trial or CEFR certification.'};
+ const summary={scope:'Russian Pre-A1 phase 2 only',date:'2026-11-26',lesson12:{beforeTokens:55,afterTokens:8,beforeNewSurfaceForms:novel(before.lesson.sentences),afterNewSurfaceForms:novel(lesson.sentences),targets:8,microsteps:0},reading:{cards:renders,introducedLettersAndSigns:introduced.size,persianAidInitiallyShown:6,persianAidInitiallyHidden:25,deferred:'ъ'},webNativeSessionRestores:restores,wordLab:{ruCore:lab.CORE_WORDS.ru.length,ruCards:lab.WORD_LAB_WORDS.ru.length,idsAndOrderPreserved:true},otherLessonsUnchanged:true,limitations:'Native views, speech and storage boundaries are simulated. No real device audio, learner trial or CEFR certification.'};
  fs.mkdirSync('reports',{recursive:true});fs.writeFileSync('reports/russian-prea1-phase2-validation.json',JSON.stringify(summary,null,2)+'\n');
- console.log(`Russian Pre-A1 phase 2 PASS: ${renders} real decoding cards, 32 contextual letters/signs, 8 short verb targets / 3 microsteps, 55→23 tokens, ${restores} web/native session restores, old outcomes archived; all other phase-2 lesson bytes protected through the explicit phase-3 context adapter; every word-lab ID/order preserved. Run phase-1 verification for the 62 complete room executions.`);
+ console.log(`Russian Pre-A1 phase 2 PASS: ${renders} real decoding cards, 32 contextual letters/signs, 8 standalone noun rows (word-track), 55→8 tokens, ${restores} web/native session restores, old outcomes archived; all other phase-2 lesson bytes protected through the explicit phase-3 context adapter; every word-lab ID/order preserved. Run phase-1 verification for the 62 complete room executions.`);
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

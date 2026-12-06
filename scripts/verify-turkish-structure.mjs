@@ -269,7 +269,7 @@ const EXPECTED_B1_SURVIVAL_TITLES = [
 
 // 1. Preserve English and Russian untouched baselines
 check(english.SENTENCE_LESSONS.length === 274, 'English baseline lesson count (274 at release 14) holds');
-check(english.SENTENCE_LESSONS.reduce((n, l) => n + l.sentences.length, 0) === 4864, 'English baseline sentence count (4864 at release 14) holds');
+check(english.SENTENCE_LESSONS.reduce((n, l) => n + l.sentences.length, 0) === 4852, 'English baseline sentence count (4852 at release 14) holds');
 // Russian Pre-A1 (28 zero-to-dialogue lessons, 8 sentences each) + 29 A1 lessons (16 sentences each).
 check(russian.RUSSIAN_LESSONS.length === 197, 'Russian baseline lesson count (197 after 31-lesson Pre-A1 completion) holds');
 check(russian.RUSSIAN_LESSONS.reduce((n, l) => n + l.sentences.length, 0) === 1852, 'Russian baseline sentence count (1852 after 31-lesson Pre-A1 completion) holds');
@@ -278,11 +278,12 @@ check(russian.RUSSIAN_LESSONS.reduce((n, l) => n + l.sentences.length, 0) === 18
 check(turkish.TURKISH_ALPHABET.join('') === 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ', 'Turkish 29-letter alphabet is exact');
 check(turkish.TURKISH_LEVELS.map(level => level.cefr).join('|') === 'Pre-A1|A1|A2|B1|B2|C1', 'Turkish publishes six distinct CEFR bands');
 check(turkish.TURKISH_LEVELS.map(level => level.id).join('|') === russian.RUSSIAN_LEVELS.map(level => level.id).join('|'), 'Level ids agree across both maps');
-// Both ladders are ten stages long and share the exact same ten-stage progression
-// ending with the dialogue room (اتاق گفت‌وگو) at stage 9.
-check(turkish.TURKISH_LESSON_STAGES.length === 10 && russian.RUSSIAN_LESSON_STAGES.length === 10
+// Both ladders are nine stages long and share the exact same progression ending
+// with the dialogue room (اتاق گفت‌وگو) at stage 8. The in-lesson vocabulary stage
+// was retired on 2026-12-06, so everything after index 4 moved one step earlier.
+check(turkish.TURKISH_LESSON_STAGES.length === 9 && russian.RUSSIAN_LESSON_STAGES.length === 9
   && JSON.stringify(turkish.TURKISH_LESSON_STAGES) === JSON.stringify(russian.RUSSIAN_LESSON_STAGES)
-  && turkish.TURKISH_LESSON_STAGES[turkish.TURKISH_LESSON_STAGES.length - 1].id === 'dialogue-room', 'Turkish and Russian share the exact ten-stage core ending with the dialogue room');
+  && turkish.TURKISH_LESSON_STAGES[turkish.TURKISH_LESSON_STAGES.length - 1].id === 'dialogue-room', 'Turkish and Russian share the exact nine-stage core ending with the dialogue room');
 
 const availableLevels = turkish.TURKISH_LEVELS.filter(level => level.status === 'available');
 const plannedLevels = turkish.TURKISH_LEVELS.filter(level => level.status === 'planned');

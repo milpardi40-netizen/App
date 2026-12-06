@@ -5,6 +5,7 @@ import {
   type ArabicLesson,
   type ArabicLevelId,
 } from './content';
+import { isArabicWordTrack } from '../languages/preA1Practical/arabic';
 import { stripArabicDiacritics } from './text';
 
 export interface ArabicEngineStep {
@@ -24,7 +25,7 @@ export interface ArabicEngineStep {
 }
 
 /**
- * Canonical 10-stage English-pattern learning flow for Arabic:
+ * Canonical 9-stage English-pattern learning flow for Arabic:
  * Situation -> Core Sentences -> Listening -> Shadowing -> Sentence Building (RTL)
  * -> Vocabulary from Sentences -> Grammar through Usage -> Short Assessment -> Speaking Exam -> Dialogue Room.
  */
@@ -34,7 +35,6 @@ export const ARABIC_ENGINE_STEPS: readonly ArabicEngineStep[] = [
   { key: 'listening', title: 'شنیدن', subtitle: 'تمرین گوش و تشخیص جمله در عربی اماراتی' },
   { key: 'shadowing', title: 'سایه‌خوانی', subtitle: 'تکرار هم‌زمان و بررسی تلفظ عربی' },
   { key: 'sentence-building', title: 'ساخت جمله', subtitle: 'چینش راست‌به‌چپ واژه‌ها و درک ساختار جمله' },
-  { key: 'vocabulary', title: 'واژگان از جمله', subtitle: 'یادگیری واژه و ریشه در متن واقعی' },
   { key: 'grammar-through-usage', title: 'دستور در کاربرد', subtitle: 'قالب اسمی/فعلی و مطابقت از دل مثال‌ها' },
   { key: 'short-assessment', title: 'سنجش کوتاه', subtitle: 'شنیداری، خواندن، نوشتن و کاربرد' },
   { key: 'speaking-check', title: 'آزمون گفتاری', subtitle: 'سنجش بدون تکرار و ثبت خطاهای واقعی' },
@@ -152,6 +152,9 @@ export function getArabicWordLabWords(): readonly ArabicWordLabItem[] {
   const items: ArabicWordLabItem[] = [];
   const ordered = [...ARABIC_LESSONS].sort((a, b) => a.levelId - b.levelId || a.order - b.order);
   for (const lesson of ordered) {
+    // Pre-A1 is two tracks: only the word lessons feed the standalone word bank.
+    // The sentence lessons keep their in-context vocabulary inside the lesson.
+    if (lesson.levelId === 0 && !isArabicWordTrack(lesson.id)) continue;
     for (const sentence of lesson.sentences) {
       for (const vocab of sentence.vocabulary) {
         const plain = stripArabicDiacritics(vocab.word).trim();

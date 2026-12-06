@@ -12,10 +12,10 @@ function lessonFraction(lesson: ProgressLesson, session: SavedPosition | undefin
   const stage = session?.stage ?? 0;
   let units = stage;
   if (stage === 1 && n) units += Math.min(n - 1, Math.max(0, session!.sentenceIndex)) / n;
-  if (stage === 8 && lesson.checks?.length && session?.answers) {
+  if (stage === 7 && lesson.checks?.length && session?.answers) {
     units += Math.min(1, Object.keys(session.answers).length / lesson.checks.length);
   }
-  if (checkFraction > 0 && (!session || stage === 8)) units += Math.min(1, checkFraction);
+  if (checkFraction > 0 && (!session || stage === 7)) units += Math.min(1, checkFraction);
   if (n > CHUNK_THRESHOLD && chunks.length) {
     const covered = [...new Set(chunks)].filter(c => Number.isInteger(c) && c >= 1 && c <= Math.ceil(n / CHUNK_SIZE))
       .reduce((sum, c) => sum + Math.min(CHUNK_SIZE, n - (c - 1) * CHUNK_SIZE), 0);

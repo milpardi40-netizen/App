@@ -79,7 +79,7 @@ export function UsersScreen() {
             <Field label="شناسهٔ کاربر" value={selected.user_id} />
           </View>
           <View style={a.actions}>
-            {selected.support_conversation_id && <Button variant="soft" tone="accent" icon={MessageSquare} label="باز کردن گفتگوی پشتیبانی" onPress={() => router.push({ pathname: '/conversations/human/[conversationId]', params: { conversationId: selected.support_conversation_id, name: selected.full_name } } as never)} />}
+            {selected.support_conversation_id && <Button variant="soft" tone="accent" icon={MessageSquare} label="باز کردن گفتگوی پشتیبانی" onPress={() => router.push({ pathname: '/conversations/human/[conversationId]', params: { conversationId: selected.support_conversation_id, name: selected.full_name, support: '1' } } as never)} />}
             <Button variant="soft" tone={selected.chat_blocked ? 'success' : 'warning'} icon={selected.chat_blocked ? ShieldCheck : Ban} label={selected.chat_blocked ? 'رفع مسدودیت چت' : 'مسدودکردن چت'} disabled={busy} onPress={() => void toggleBlock(selected)} />
             <Button variant="solid" tone="danger" icon={Trash2} label="حذف دائمی حساب" disabled={busy} onPress={() => void deleteUser(selected)} />
           </View>

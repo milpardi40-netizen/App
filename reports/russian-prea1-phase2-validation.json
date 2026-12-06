@@ -3,20 +3,24 @@
   "date": "2026-11-26",
   "lesson12": {
     "beforeTokens": 55,
-    "afterTokens": 23,
+    "afterTokens": 8,
     "beforeNewSurfaceForms": [
+      "я",
       "знаю",
       "знаешь",
       "хочу",
       "хочешь",
+      "вы",
       "хотите",
       "люблю",
       "любишь",
       "читаю",
+      "мы",
       "читаем",
       "пишу",
       "пишем",
       "живу",
+      "он",
       "живёт",
       "говорю",
       "понимаю",
@@ -24,18 +28,16 @@
       "иду",
       "идёшь",
       "есть",
-      "стоит"
+      "стоит",
+      "двадцать"
     ],
     "afterNewSurfaceForms": [
-      "хочу",
-      "хочешь",
-      "читаю",
-      "пишу",
-      "знаешь",
-      "понимаю"
+      "книга",
+      "ручка",
+      "тетрадь"
     ],
     "targets": 8,
-    "microsteps": 3
+    "microsteps": 0
   },
   "reading": {
     "cards": 31,
@@ -46,8 +48,8 @@
   },
   "webNativeSessionRestores": 186,
   "wordLab": {
-    "ruCore": 116,
-    "ruCards": 1460,
+    "ruCore": 108,
+    "ruCards": 1406,
     "idsAndOrderPreserved": true
   },
   "otherLessonsUnchanged": true,

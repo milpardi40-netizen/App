@@ -133,6 +133,27 @@ export async function ensureChatIdentity(displayName = 'زبان‌آموز'): P
   return user;
 }
 
+/**
+ * True when the given conversation id is the thread that backs a support request.
+ * Used to route in-app chat banners without trusting user-controlled names.
+ * Returns false on any failure (offline, RLS, missing table), so callers
+ * default to the regular peer room experience.
+ */
+export async function isSupportConversationId(conversationId: string): Promise<boolean> {
+  if (!conversationId) return false;
+  try {
+    const { data, error } = await chatDb()
+      .from('support_requests')
+      .select('conversation_id')
+      .eq('conversation_id', conversationId)
+      .maybeSingle();
+    if (error) return false;
+    return !!data;
+  } catch {
+    return false;
+  }
+}
+
 /** True when a send/read failed because the learner is no longer a member of the conversation. */
 export function isConversationClosedError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '');
@@ -629,4 +650,88 @@ export function subscribeToMessages(
 
 export async function unsubscribeFromMessages(channel: RealtimeChannel | null): Promise<void> {
   if (channel) await chatDb().removeChannel(channel);
+}
+
+// ---------------------------------------------------------------------------
+// Conference rooms (four seats)
+//
+// The room's decisions travel as system markers in the message log; only seat
+// membership needs the server, because RLS cannot let a stranger add themselves
+// to a conversation. When the room migration has not been applied yet, these
+// helpers report it plainly instead of failing with a raw PostgREST error.
+// ---------------------------------------------------------------------------
+
+export interface ConversationMemberRow {
+  id: string;
+  displayName: string;
+  avatarEmoji: string;
+  englishLevel: string;
+  lastSeen: string | null;
+}
+
+/** Postgres/PostgREST answers that mean «the room migration is not applied yet». */
+export function isMissingRoomSchema(error: unknown): boolean {
+  const value = error as { code?: string; message?: string } | null;
+  if (!value) return false;
+  if (value.code === '42P01' || value.code === 'PGRST205' || value.code === 'PGRST202' || value.code === '42883') return true;
+  return /conversation_rooms|conversation_room_seats|room_invites|join_room_by_code|create_room_invite|leave_conversation_room/i
+    .test(value.message || '') && /not found|does not exist|schema cache|unknown function/i.test(value.message || '');
+}
+
+export const ROOM_SETUP_MESSAGE = 'اتاق چندنفره هنوز روی سرور آماده نشده است؛ فایل SETUP-CONVERSATION-ROOMS-ONCE.sql باید یک بار اجرا شود.';
+
+/** Everyone seated in a conversation, with the profile each client shows. */
+export async function listConversationMembers(conversationId: string): Promise<ConversationMemberRow[]> {
+  if (!conversationId) return [];
+  await ensureChatIdentity();
+  const { data: members, error } = await chatDb()
+    .from('conversation_members')
+    .select('user_id,joined_at')
+    .eq('conversation_id', conversationId)
+    .order('joined_at', { ascending: true });
+  if (error) throw new Error(readableSupabaseError(error));
+  const ids = (members || []).map(row => row.user_id);
+  if (!ids.length) return [];
+  const { data: profiles, error: profileError } = await chatDb()
+    .from('profiles')
+    .select('id,display_name,avatar_emoji,english_level,last_seen')
+    .in('id', ids);
+  if (profileError) throw new Error(readableSupabaseError(profileError));
+  const byId = new Map((profiles || []).map(profile => [profile.id, profile]));
+  return ids.flatMap(id => {
+    const profile = byId.get(id);
+    if (!profile) return [];
+    return [{
+      id,
+      displayName: profile.display_name,
+      avatarEmoji: profile.avatar_emoji || '🙂',
+      englishLevel: profile.english_level || 'Foundation',
+      lastSeen: profile.last_seen ?? null,
+    } satisfies ConversationMemberRow];
+  });
+}
+
+/** A six-digit code that seats one more learner in this room. */
+export async function createRoomInvite(conversationId: string): Promise<string> {
+  await ensureChatIdentity();
+  const { data, error } = await chatDb().rpc('create_room_invite', { p_conversation_id: conversationId });
+  if (error) throw new Error(isMissingRoomSchema(error) ? ROOM_SETUP_MESSAGE : readableSupabaseError(error));
+  return String(data);
+}
+
+/** Join a room by code; returns the conversation to open. */
+export async function joinRoomByCode(code: string, displayName = 'زبان‌آموز'): Promise<string> {
+  await ensureChatIdentity();
+  const { data, error } = await chatDb().rpc('join_room_by_code', { p_code: code.trim(), p_display_name: displayName });
+  if (error) throw new Error(isMissingRoomSchema(error) ? ROOM_SETUP_MESSAGE : readableSupabaseError(error));
+  return String(data);
+}
+
+/** Free my seat. History stays readable; the server hands the host over. */
+export async function leaveConversationRoom(conversationId: string): Promise<{ hostId: string | null; seated: number }> {
+  await ensureChatIdentity();
+  const { data, error } = await chatDb().rpc('leave_conversation_room', { p_conversation_id: conversationId });
+  if (error) throw new Error(isMissingRoomSchema(error) ? ROOM_SETUP_MESSAGE : readableSupabaseError(error));
+  const value = (data ?? {}) as { host_id?: string | null; seated?: number };
+  return { hostId: value.host_id ?? null, seated: Number(value.seated ?? 0) };
 }

@@ -1,11 +1,19 @@
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, useAudioRecorderState } from 'expo-audio';
+import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from 'expo-audio';
 import { Check, FilePlus2, ImagePlus, Mic2, Pencil, Plus, Send, Smile, Sticker, Trash2, X } from 'lucide-react-native';
 import { Colors, Radius, Spacing, Typography } from '@/lib/theme';
 import { CHAT_EMOJI_GROUPS, CHAT_STICKERS, appendEmoji } from './chatStickers';
 import type { PickTarget } from './chatPickers';
+import {
+  recorderDurationMillis,
+  recorderFileUri,
+  releaseRecordingMode,
+  stopRecorder,
+  useRecorderDurationMillis,
+  type VoiceRecorder,
+} from './chatRecorder';
 
 const containsArabicScript = (value: string) => /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(value);
 
@@ -47,25 +55,39 @@ export function ChatComposer({
   const [emojiGroup, setEmojiGroup] = useState(CHAT_EMOJI_GROUPS[0].id);
   const [recording, setRecording] = useState(false);
   const [sendingVoice, setSendingVoice] = useState(false);
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
-  const recorderState = useAudioRecorderState(recorder, 250);
+  const recorder: VoiceRecorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const cancelRecording = useRef(false);
+  // The native recorder is released by its own hook before this component's cleanup runs,
+  // so the microphone state is tracked here instead of read back from a dead shared object.
+  const recordingRef = useRef(false);
+  const aliveRef = useRef(true);
+  const durationMillis = useRecorderDurationMillis(recorder, recording, 250);
 
   const editing = Boolean(editingLabel);
   const trimmed = value.trim();
   const canSend = Boolean(trimmed) && !busy && !recording;
-  const seconds = Math.max(0, Math.round((recorderState?.durationMillis || 0) / 1000));
+  const seconds = Math.max(0, Math.round(durationMillis / 1000));
 
-  useEffect(() => () => {
-    // Leaving the screen mid-recording must not leave the microphone open.
-    if (recorder.isRecording) void recorder.stop().catch(() => undefined);
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+      // Leaving the screen mid-recording must not leave the microphone open, and must not
+      // touch the recorder once expo-audio has released it (that threw and froze the screen).
+      if (!recordingRef.current) return;
+      recordingRef.current = false;
+      void stopRecorder(recorder);
+      void releaseRecordingMode();
+    };
   }, [recorder]);
 
   const togglePanel = (next: Panel) => setPanel(current => (current === next ? 'none' : next));
 
   const startRecording = async () => {
+    if (recordingRef.current) return;
     try {
       const permission = await requestRecordingPermissionsAsync();
+      if (!aliveRef.current) return;
       if (!permission?.granted) {
         onError('برای ارسال پیام صوتی اجازهٔ میکروفون لازم است.');
         return;
@@ -73,35 +95,46 @@ export function ChatComposer({
       cancelRecording.current = false;
       setPanel('none');
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
+      if (!aliveRef.current) {
+        await releaseRecordingMode();
+        return;
+      }
       await recorder.prepareToRecordAsync();
+      if (!aliveRef.current) return;
       recorder.record();
+      recordingRef.current = true;
       setRecording(true);
     } catch {
+      recordingRef.current = false;
+      if (!aliveRef.current) return;
       setRecording(false);
       onError('ضبط صدا شروع نشد. میکروفون دستگاه را بررسی کنید.');
     }
   };
 
   const finishRecording = async (send: boolean) => {
-    if (!recorder.isRecording) {
-      setRecording(false);
+    if (!recordingRef.current) {
+      if (aliveRef.current) setRecording(false);
       return;
     }
+    // The length must be read before stop(): the recorder state resets to 0.
+    const length = Math.max(1, Math.round((recorderDurationMillis(recorder) || durationMillis) / 1000));
+    recordingRef.current = false;
     try {
-      // The length must be read before stop(): the recorder state resets to 0.
-      const length = Math.max(1, Math.round((recorderState?.durationMillis || 0) / 1000));
-      await recorder.stop();
-      await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-      const uri = recorder.uri;
-      setRecording(false);
-      if (!send || cancelRecording.current || !uri) return;
+      await stopRecorder(recorder);
+      await releaseRecordingMode();
+      const uri = recorderFileUri(recorder);
+      if (aliveRef.current) setRecording(false);
+      if (!send || cancelRecording.current || !uri || !aliveRef.current) return;
       setSendingVoice(true);
       await onSendVoice(uri, length);
     } catch {
-      onError('پیام صوتی ارسال نشد.');
-      setRecording(false);
+      if (aliveRef.current) {
+        onError('پیام صوتی ارسال نشد.');
+        setRecording(false);
+      }
     } finally {
-      setSendingVoice(false);
+      if (aliveRef.current) setSendingVoice(false);
     }
   };
 

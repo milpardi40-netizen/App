@@ -5,6 +5,7 @@ import {
   type IraqiLesson,
   type IraqiLevelId,
 } from './content';
+import { isIraqiWordTrack } from '../languages/preA1Practical/iraqi';
 import { stripIraqiDiacritics } from './text';
 
 export interface IraqiEngineStep {
@@ -24,7 +25,7 @@ export interface IraqiEngineStep {
 }
 
 /**
- * Canonical 10-stage English-pattern learning flow for Iraqi Arabic (Baghdadi):
+ * Canonical 9-stage English-pattern learning flow for Iraqi Arabic (Baghdadi):
  * Situation -> Core Sentences -> Listening -> Shadowing -> Sentence Building (RTL)
  * -> Vocabulary from Sentences -> Grammar through Usage -> Short Assessment -> Speaking Exam -> Dialogue Room.
  */
@@ -34,7 +35,6 @@ export const IRAQI_ENGINE_STEPS: readonly IraqiEngineStep[] = [
   { key: 'listening', title: 'شنیدن', subtitle: 'تمرین گوش و تشخیص جمله در عراقی محاوره‌ای' },
   { key: 'shadowing', title: 'سایه‌خوانی', subtitle: 'تکرار هم‌زمان و بررسی تلفظ عراقی' },
   { key: 'sentence-building', title: 'ساخت جمله', subtitle: 'چینش راست‌به‌چپ واژه‌ها و درک ساختار جمله' },
-  { key: 'vocabulary', title: 'واژگان از جمله', subtitle: 'یادگیری واژه و ریشه در متن واقعی' },
   { key: 'grammar-through-usage', title: 'دستور در کاربرد', subtitle: 'قالب اسمی/فعلی و مطابقت از دل مثال‌ها' },
   { key: 'short-assessment', title: 'سنجش کوتاه', subtitle: 'شنیداری، خواندن، نوشتن و کاربرد' },
   { key: 'speaking-check', title: 'آزمون گفتاری', subtitle: 'سنجش بدون تکرار و ثبت خطاهای واقعی' },
@@ -152,6 +152,9 @@ export function getIraqiWordLabWords(): readonly IraqiWordLabItem[] {
   const items: IraqiWordLabItem[] = [];
   const ordered = [...IRAQI_LESSONS].sort((a, b) => a.levelId - b.levelId || a.order - b.order);
   for (const lesson of ordered) {
+    // Pre-A1 is two tracks: only the word lessons feed the standalone word bank.
+    // The sentence lessons keep their in-context vocabulary inside the lesson.
+    if (lesson.levelId === 0 && !isIraqiWordTrack(lesson.id)) continue;
     for (const sentence of lesson.sentences) {
       for (const vocab of sentence.vocabulary) {
         const plain = stripIraqiDiacritics(vocab.word).trim();

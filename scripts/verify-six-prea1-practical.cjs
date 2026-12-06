@@ -54,7 +54,7 @@ const { modules } = require('./helpers/practical-storage.cjs');
     for (const lang of ['de', 'fr', 'es']) {
       const sessions = app.starter.createStarterSessions(lang, inventory[lang]);
       const id = `${lang}-pre-1`, foundation = inventory[lang].find(l => l.learningMode).id;
-      const original = { stage: 7, stageVersion: 2, sentenceIndex: 3, revealed: true, answers: { 0: 1 }, showCheckAnswers: true };
+      const original = { stage: 7, stageVersion: 3, sentenceIndex: 3, revealed: true, answers: { 0: 1 }, showCheckAnswers: true };
       globalThis.__practicalMemory.set(`${lang}_starter_lesson_sessions_v1`, JSON.stringify({ schema: 1, sessions: { [id]: original, [foundation]: original } }));
       const restored = await sessions.loadStarterLessonSession(id);
       assert.deepEqual(restored.answers, {}); assert.equal(restored.stage, 7); assert.equal(restored.sentenceIndex, 3); assert.equal(restored.showCheckAnswers, false);
@@ -63,7 +63,7 @@ const { modules } = require('./helpers/practical-storage.cjs');
       assert.deepEqual((await sessions.loadStarterLessonSession(id)).answers, { 0: 2 }, 'new answers survive reload');
     }
     const trId = 'tr-prea1-08-simple-questions';
-    const original = { stage: 7, stageVersion: 2, sentenceIndex: 2, revealed: false, answers: { 0: 1 }, showCheckAnswers: true };
+    const original = { stage: 7, stageVersion: 3, sentenceIndex: 2, revealed: false, answers: { 0: 1 }, showCheckAnswers: true };
     globalThis.__practicalMemory.set(app.tr.TURKISH_STUDY_STORAGE_KEY, JSON.stringify({ schema: 1, sessions: { [trId]: original, 'tr-prea1-01-greetings': original } }));
     const restored = await app.tr.loadTurkishLessonSession(trId); assert.deepEqual(restored.answers, {}); assert.equal(restored.stage, 7);
     assert.deepEqual((await app.tr.loadTurkishLessonSession('tr-prea1-01-greetings')).answers, { 0: 1 });
@@ -73,7 +73,7 @@ const { modules } = require('./helpers/practical-storage.cjs');
       ['en', 'prea1-14-i-like', app.en.parseStudy, app.en.saveLessonSession, app.en.loadStudy],
       ['ar', inventory.ar[0].id, app.ar.parseArabicStudy, app.ar.saveArabicLessonSession, app.ar.loadArabicStudy],
     ]) {
-      const old = { stage: 7, stageVersion: 2, sentenceIndex: 2, revealed: true, evidencePassed: true, attempt: { id: 'old', generation: 2 }, attemptEvidence: { oldTask: true } };
+      const old = { stage: 7, stageVersion: 3, sentenceIndex: 2, revealed: true, evidencePassed: true, attempt: { id: 'old', generation: 2 }, attemptEvidence: { oldTask: true } };
       const raw = { version: 1, days: { '2026-11-01': 12 }, sessions: { [id]: old, untouched: old }, lessonEvidence: { [id]: { oldTask: { skill: 'reading', correct: true, heard: false, attempts: 3 } } } };
       const parsed = parse(JSON.stringify(raw)); assert.equal(parsed.sessions[id].evidencePassed, false); assert.deepEqual(parsed.sessions[id].attemptEvidence, old.attemptEvidence, "unchanged task IDs retain their attempt results"); assert.equal(parsed.sessions[id].stage, 7); assert.equal(parsed.sessions.untouched.evidencePassed, false, "legacy passed flag cannot bypass expanded questions"); assert.deepEqual(parsed.days, raw.days); assert.deepEqual(parsed.lessonEvidence, raw.lessonEvidence);
       const key = lang === 'en' ? app.en.STUDY_KEY : app.ar.ARABIC_STUDY_KEY;

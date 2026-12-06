@@ -151,11 +151,17 @@ const firstTwo = vocabulary.vocabularyCoverage(course, course.lessons.slice(0, 2
 assert.equal(firstTwo.suggestedLessonId, course.lessons[2].id);
 assert.equal(firstTwo.completedNewWords, course.lessons[0].newCount + course.lessons[1].newCount);
 
-// The screen must ship the study controls and the honest copy it promises.
-const screen = await import('node:fs').then(fs => fs.readFileSync(path.join(root, 'components/SentenceVocabularyScreen.tsx'), 'utf8'));
-for (const phrase of ['بلدم', 'نیاز به مرور', 'نشان‌شده', 'جمله', 'مرور جمله‌ها', 'الفبا', 'جست‌وجو']) {
+// Russian no longer has a vocabulary page: it was removed on request, together with the Arabic and
+// Iraqi ones. The engine below is still what the five remaining courses (en/de/fr/es/tr) build their
+// «واژه‌های شاخص» page from, so the dedupe/order/count guarantees stay under guard — asserted against
+// Russian content because that is the fixture this gate has always used.
+const screen = await import('node:fs').then(fs => fs.readFileSync(path.join(root, 'components/KeyWordsUnifiedScreen.tsx'), 'utf8'));
+for (const phrase of ['بلدم', 'نیاز به مرور', 'جست‌وجو']) {
   assert.ok(screen.includes(phrase), `screen is missing «${phrase}»`);
 }
 assert.ok(!/completeLesson|markLessonComplete|setProgress/.test(screen), 'vocabulary marks must not write course completion');
+for (const language of ['ru', 'ar', 'iq']) {
+  assert.ok(!await import('node:fs').then(fs => fs.existsSync(path.join(root, `app/learn/${language}/vocabulary.tsx`))), `app/learn/${language}/vocabulary.tsx must stay deleted`);
+}
 
-console.log(`PASS: Russian «واژه‌های شاخص» — ${course.lessons.length} lessons, ${course.totalUnique} unique words, ${course.totalNew} new, every lesson deduplicated with all of its sentences and truthful counts.`);
+console.log(`PASS: vocabulary engine (Russian fixture; the ru/ar/iq pages are removed) — ${course.lessons.length} lessons, ${course.totalUnique} unique words, ${course.totalNew} new, every lesson deduplicated with all of its sentences and truthful counts.`);

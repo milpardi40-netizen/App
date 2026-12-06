@@ -22,11 +22,10 @@ import {
   MessageCircle,
   ClipboardCheck,
   MessagesSquare,
-  BookMarked,
   RefreshCw,
-  Sparkles,
   RotateCcw,
   Award,
+  Blocks,
 } from 'lucide-react-native';
 import { RussianBottomNav } from '@/components/RussianBottomNav';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -282,12 +281,20 @@ export default function RussianHome() {
           <View style={styles.quickSection}>
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
+              <HomeQuickAction
+                icon={Blocks}
+                iconColor={HomeColors.accent}
+                backgroundColor={HomeColors.accentSoft}
+                title="جمله‌سازی"
+                description="یک معنا در چند صورت: خبری، پرسشی، امری، تعجبی و نردبان ادب"
+                accessibilityLabel="باز کردن جمله‌سازی روسی"
+                accessibilityHint="تمرین چرخش نوع جمله، قالب‌سازی و پنج پلهٔ ادب؛ جدا از مرحله‌های درس"
+                onPress={() => router.push('/learn/ru/sentences' as never)}
+              />
               <HomeQuickAction icon={RefreshCw} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="مرور جمله‌های روسی" description="کارت‌های زمان‌بندی‌شدهٔ روسی" onPress={() => router.push('/learn/ru/review' as never)} />
-              <HomeQuickAction icon={Sparkles} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="واژهخانهٔ روسی" description="ببین، یک بار بشنو، بعد از فارسی بگو" onPress={() => router.push('/learn/ru/vocabulary' as never)} />
               <HomeQuickAction icon={Award} iconColor="#D97706" backgroundColor="#FEF3C7" title="آزمون و مسیر تکمیلی" description="آزمون پایان سطح و تمرین روزانهٔ هر سطح" onPress={() => router.push('/learn/ru/studio' as never)} />
               <HomeQuickAction icon={MessagesSquare} iconColor={HomeColors.sage} backgroundColor={HomeColors.sageSoft} title="گفت‌وگوهای پایان درس" description="هر درس یک گفت‌وگو؛ با تکمیل درس باز می‌شود" accessibilityLabel="باز کردن گفت‌وگوهای پایان درس‌های روسی" accessibilityHint="گفت‌وگوی هر درس؛ فقط درس‌های تکمیل‌شده باز می‌شوند" onPress={() => router.push('/learn/ru/dialogues' as never)} />
               <HomeQuickAction icon={ClipboardCheck} iconColor="#D97706" backgroundColor="#FEF3C7" title="سنجش واقعی" description="ارزیابی کامل هر درس؛ بهترین نتیجه و تعداد تلاش" accessibilityLabel="باز کردن سنجش واقعی درس‌های روسی" accessibilityHint="سنجش کامل هر درس تکمیل‌شده؛ بهترین نتیجه و تعداد تلاش ذخیره می‌شود" onPress={() => router.push('/learn/ru/assessments' as never)} />
-              <HomeQuickAction icon={BookMarked} iconColor="#B45309" backgroundColor="#FEF3C7" title="واژه‌های شاخص (Pre-A1)" description="همهٔ واژه‌های هر درس، با جمله، تلفظ، جست‌وجو و مرور شخصی" accessibilityLabel="باز کردن واژه‌های شاخص سطح Pre-A1 روسی" accessibilityHint="واژگان‌نامهٔ هر درس Pre-A1 روسی: همهٔ واژه‌های یکتا، همهٔ جمله‌ها، تلفظ و مرور" onPress={() => router.push('/learn/ru/key-words' as never)} />
               <HomeQuickAction icon={MessageCircle} iconColor={HomeColors.accent} backgroundColor={HomeColors.accentSoft} title="کتابخانهٔ درس‌های روسی" description="سطح و درس روسی را انتخاب کن" onPress={() => router.push('/learn/ru/library' as never)} />
             </View>
           </View>

@@ -59,7 +59,7 @@ const esbuild = require('esbuild');
     { id: 'tr', key: app.TURKISH_STUDY_STORAGE_KEY, lessons: app.TURKISH_LESSONS, save: app.saveTurkishLessonSession, reset: app.resetTurkishLessonSession, load: app.loadTurkishLessonSessionWithPresence },
     { id: 'ru', key: app.RUSSIAN_STUDY_STORAGE_KEY, lessons: app.RUSSIAN_LESSONS, save: app.saveRussianLessonSession, reset: app.resetRussianLessonSession, load: app.loadRussianLessonSessionWithPresence },
   ];
-  const fresh = { stageVersion: 2, stage: 0, sentenceIndex: 0, revealed: false, answers: {}, showCheckAnswers: false };
+  const fresh = { stageVersion: 3, stage: 0, sentenceIndex: 0, revealed: false, answers: {}, showCheckAnswers: false };
   function savedPosition(value) {
     const { updatedAt, checksRevision, sampleRevision, ...position } = value;
     if(checksRevision!==undefined) assert.ok(typeof checksRevision==='string'&&checksRevision.length>0,'stored assessment revision is explicit');
@@ -78,7 +78,8 @@ const esbuild = require('esbuild');
       assert.ok(target && other, `${suite.id} test lessons exist`);
       const absent = suite.lessons.find(item => item.id !== target.id && item.id !== other.id);
       assert.ok(absent, `${suite.id} has a separate absent lesson`);
-      const old = { stage: 8, sentenceIndex: 1, revealed: true, answers: { '0': 0 }, showCheckAnswers: true };
+      // An explicit current stage version: this test is about restart/reset, not ladder migration.
+      const old = { stage: 8, stageVersion: 3, sentenceIndex: 1, revealed: true, answers: { '0': 0 }, showCheckAnswers: true };
       const otherSession = { stage: 3, sentenceIndex: 1, revealed: true, answers: {}, showCheckAnswers: false };
       data.set('progress-history-reviews-streaks', '{"completion":[1],"reviews":[2],"streak":7}');
       data.set('unrelated-draft', 'draft must survive');
@@ -108,18 +109,18 @@ const esbuild = require('esbuild');
         const saved = await resume; assert.ok(saved.hasSavedSession); assert.deepEqual(savedPosition(saved.session), fresh);
         checks += 2;
       }
-      assert.deepEqual(savedPosition((await suite.load(other.id)).session), { ...otherSession, stageVersion: 2 }); checks++;
+      assert.deepEqual(savedPosition((await suite.load(other.id)).session), { ...otherSession, stageVersion: 3 }); checks++;
       check(data.get('unrelated-draft') === 'draft must survive' && data.get('progress-history-reviews-streaks') === '{"completion":[1],"reviews":[2],"streak":7}', `${platform}/${suite.id}: unrelated history and drafts survive`);
       await suite.save(target.id, old);
       const beforeFailure = data.get(suite.key);
       globalThis.__restartFailKey = suite.key;
       await assert.rejects(suite.reset(target.id), /write failed/); checks++;
       check(data.get(suite.key) === beforeFailure, `${platform}/${suite.id}: failed write does not claim or persist reset`);
-      assert.deepEqual(savedPosition((await suite.load(target.id)).session), { ...old, stageVersion: 2 }); checks++;
+      assert.deepEqual(savedPosition((await suite.load(target.id)).session), { ...old, stageVersion: 3 }); checks++;
       await suite.reset(target.id);
       assert.deepEqual(savedPosition((await suite.load(target.id)).session), fresh); checks++;
       await suite.save(target.id, old);
-      assert.deepEqual(savedPosition((await suite.load(target.id)).session), { ...old, stageVersion: 2 }); checks++;
+      assert.deepEqual(savedPosition((await suite.load(target.id)).session), { ...old, stageVersion: 3 }); checks++;
       await assert.rejects(suite.reset('not-a-lesson')); checks++;
       data.set(suite.key, '{bad json');
       await assert.rejects(suite.reset(target.id)); checks++;

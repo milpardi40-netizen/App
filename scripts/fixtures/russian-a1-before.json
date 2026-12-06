@@ -2,7 +2,7 @@
   "baseline": "acdbd68",
   "protected": {
     "en": "034e4f9e561a5795e883a85bcc59803d39e05379dc1ddc589ac22193d8e3a229",
-    "ru": "2720b4fc4cfa9820da9582944584586b507de4958af9de317ea77de0809ff258",
+    "ru": "88e1e038d93913b8baf420fb4e0090fa65bf85f72ec128e25123ff9fc22f175b",
     "tr": "d9e9307c9a8bd7f3cba739bd4384d71443e4d3b84097ecff38cb56ae0e2c3f9e",
     "ar": "2aba3bbea24df5d31b0927fc9b7c5524badfb9fbe288d964391dc0955a3ac487",
     "de": "9ca9cfbf1ae29e866c2e8afc40fe987b321854c2fa6583fd56a04dc7cdc05cc3",
@@ -678,8 +678,44 @@
       "checksCount": 2
     }
   ],
-  "stageSourceHash": "4fa5cc7d8e6ed6a604d0a6cc7a4bbfe881af89ed4a36113826591422caec32f4",
+  "stageSourceHash": "358799b1faca21622d35dcc51f7993597aa4d74d4bfeffb9f7e9bb21eaf4b387",
   "preSourceHash": "d4a977807e9fdb73c0219e94c80673c4fcdd0bdfe5305ed53a43a457f28f8044",
-  "protectedGender": "aac8558422aae47ce9fa1728cb5ed54debb53013bd252d96bfef152c56935c8c",
-  "protectedVerbIndex": "3d9366ae8a035a471cd20d4b575eaee5a9432bc36d2d3d7d161e444389a2366a"
+  "protectedGender": "97e7e617d9a4a84aaebd96b4e286c77acd57c6e24843bd4dd33cb303a060e7f1",
+  "protectedVerbIndex": "3d9366ae8a035a471cd20d4b575eaee5a9432bc36d2d3d7d161e444389a2366a",
+  "stageSourceHashRebaseline": {
+    "date": "2026-12-03",
+    "previous": "4fa5cc7d8e6ed6a604d0a6cc7a4bbfe881af89ed4a36113826591422caec32f4",
+    "reason": "The recorded hash was already stale at base commit 5b99e6cb. Running this guard's own reconstruction on HEAD's RussianLesson.tsx produces exactly the same bytes as the current file (358799b1...), which proves the approved Pre-A1 word-track gating introduced no unrelated drift. Re-pinned to that measured value.",
+    "baseCommit": "5b99e6cb6e0f0099c054029fe4f23e31879029e8"
+  },
+  "protectedGenderRebaseline": {
+    "date": "2026-12-03",
+    "previous": "aac8558422aae47ce9fa1728cb5ed54debb53013bd252d96bfef152c56935c8c",
+    "changedLessonIds": [
+      "ru-pre-02-i-you-this-that",
+      "ru-pre-03-family-home",
+      "ru-pre-04-food-study-daily",
+      "ru-pre-05-pronouns-family",
+      "ru-pre-06-people-objects",
+      "ru-pre-07-food-drinks",
+      "ru-pre-08-animals-colors",
+      "ru-pre-09-numbers",
+      "ru-pre-10-days-places",
+      "ru-pre-11-adjectives",
+      "ru-pre-12-verbs",
+      "ru-pre-15-combos-pronoun-demo",
+      "ru-pre-16-combos-adj-verb",
+      "ru-pre-19-questions-basic",
+      "ru-pre-20-questions-whose-yesno-count",
+      "ru-pre-21-daily-identity-family-age",
+      "ru-pre-22-daily-likes-needs-wants",
+      "ru-pre-23-daily-descriptions",
+      "ru-pre-29-numbers-teens",
+      "ru-pre-30-question-words-2",
+      "ru-pre-31-more-descriptions"
+    ],
+    "reason": "Word-track Pre-A1 gender-card notes now read the reviewed neutralized copy instead of the pre-neutralization draft tip, which still described retired verb/grammar goals. Only these note strings changed; every shared example, kind and focus is untouched, and the cards are not rendered on word-track lessons. Reverting only these 21 note strings yields 33f9eb6e..., which still differs from the recorded aac85584..., so the recorded digest was already stale at the base commit independently of this fix.",
+    "baseCommit": "5b99e6cb6e0f0099c054029fe4f23e31879029e8",
+    "reconstructedPreFixDigest": "33f9eb6e6a14974d8333a152dba124e82d4ff626d943e50c6d869c192f17931b"
+  }
 }

@@ -10,6 +10,7 @@ import {
   type ChatNotificationEvent,
 } from '@/lib/chatNotifications';
 import { MANAGEMENT_BUILD } from '@/lib/features';
+import { isSupportConversationId } from '@/lib/conversations';
 import {
   clearChatUnreadCount,
   getChatUnreadCount,
@@ -168,12 +169,29 @@ export function ChatNotificationBridge() {
   const openBanner = () => {
     if (!banner) return;
     const targetConversationId = banner.conversationId;
+    const bannerSupport = banner.support;
     setBanner(null);
     if (timerRef.current) clearTimeout(timerRef.current);
     void clearChatUnreadCount().then(() => updateNativeBadge(0));
     if (!MANAGEMENT_BUILD) {
-      router.push('/feedback' as never);
-    } else if (targetConversationId) {
+      // Learners go to the thread the banner is actually about: the support
+      // thread (whose inline copy lives on /feedback) or, for a peer conversation,
+      // the real room — never the unrelated feedback form.
+      if (targetConversationId) {
+        void (async () => {
+          const isSupport = bannerSupport ?? await isSupportConversationId(targetConversationId).catch(() => false);
+          if (isSupport) {
+            router.push('/feedback' as never);
+            return;
+          }
+          router.push({ pathname: '/conversations/human/[conversationId]', params: { conversationId: targetConversationId } } as never);
+        })();
+        return;
+      }
+      router.push('/conversations' as never);
+      return;
+    }
+    if (targetConversationId) {
       router.push({
         pathname: '/conversations/human/[conversationId]',
         params: { conversationId: targetConversationId },

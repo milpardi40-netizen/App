@@ -13,7 +13,7 @@ export const ENGLISH_ENGINE_BLUEPRINT = [
     levelId: 0,
     title: 'Absolute Beginner',
     band: 'Pre-A1',
-    modules: ['سلام کردن', 'خداحافظی', 'بله و نه', 'من هستم (I am)', 'اعداد یک تا ده', 'حال شما چطور است؟', 'من دارم (I have)', 'لطفاً و ممنون', 'این ... است (This is)', 'مرور و اولین گفتگو', 'در خانه', 'آدم‌ها', 'هر روز', 'چیزهایی که دوست دارم'],
+    modules: ['سلام کردن', 'خداحافظی', 'بله و نه', 'واژه‌های معرفی و حال', 'اعداد یک تا ده', 'حال شما چطور است؟', 'وسایل روزمره', 'لطفاً و ممنون', 'واژه‌های اشاره', 'در خانه', 'آدم‌ها', 'هر روز', 'چیزهایی که دوست دارم', 'مرور و اولین گفتگو'],
   },
   {
     levelId: 1,
@@ -57,7 +57,6 @@ export const ENGLISH_ENGINE_STEPS = [
   { id: 'listening', labelFa: 'شنیدن', labelEn: 'Listening' },
   { id: 'shadowing', labelFa: 'سایه‌خوانی', labelEn: 'Shadowing' },
   { id: 'sentence-building', labelFa: 'ساخت جمله', labelEn: 'Sentence Building' },
-  { id: 'vocabulary', labelFa: 'واژگان از جمله', labelEn: 'Vocabulary From Sentences' },
   { id: 'grammar-through-usage', labelFa: 'دستور در کاربرد', labelEn: 'Grammar Through Usage' },
   { id: 'short-assessment', labelFa: 'سنجش کوتاه', labelEn: 'Short Assessment' },
   { id: 'speaking-check', labelFa: 'آزمون گفتاری', labelEn: 'Speaking Check' },

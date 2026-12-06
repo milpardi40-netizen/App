@@ -36,6 +36,16 @@ export interface CourseProgress extends TurkishA1CompletionHistory, ArabicA1Comp
   currentLessonId: string;
   resumeUpdatedAt?: string;
   resumePoints?: Record<string, string>;
+  /**
+   * Explicit restart tombstones: lessonId → when the learner confirmed «از اول».
+   * A sync or backup merge must not resurrect evidence that is older than its tombstone.
+   */
+  lessonResets?: Record<string, string>;
+  /**
+   * When each lesson was last completed. A confirmed restart only erases evidence that
+   * predates it, so studying the lesson again is never lost to an old tombstone.
+   */
+  lessonCompletedAt?: Record<string, string>;
   /** Kept for backward compatibility with early preview installs. */
   reviewSentenceIds: string[];
   reviewCards: SentenceReviewCard[];
@@ -135,6 +145,8 @@ function normalizeProgress(value: Partial<CourseProgress>): CourseProgress {
     dailyGoalMinutes: Number.isFinite(value.dailyGoalMinutes)&&value.dailyGoalMinutes!>0?Math.min(1440,value.dailyGoalMinutes!):base.dailyGoalMinutes,
     ...(typeof value.resumeUpdatedAt === 'string' && Number.isFinite(Date.parse(value.resumeUpdatedAt)) ? { resumeUpdatedAt: value.resumeUpdatedAt } : {}),
     resumePoints: validResumePoints(value.resumePoints, SENTENCE_LESSONS),
+    ...(validLessonResets(value.lessonResets, SENTENCE_LESSONS) ? { lessonResets: validLessonResets(value.lessonResets, SENTENCE_LESSONS) } : {}),
+    ...(validLessonResets(value.lessonCompletedAt, SENTENCE_LESSONS) ? { lessonCompletedAt: validLessonResets(value.lessonCompletedAt, SENTENCE_LESSONS) } : {}),
     currentLessonId: SENTENCE_LESSONS.some(l=>l.id===value.currentLessonId)?value.currentLessonId!:base.currentLessonId,
     updatedAt: typeof value.updatedAt==='string'&&Number.isFinite(Date.parse(value.updatedAt))?value.updatedAt:base.updatedAt,
     ...(SENTENCE_LESSONS.some(l=>isTurkishA1Core(l.id)) ? reviseTurkishA1Completions({completedLessonIds, ...(value.turkishA1CompletionRevisions ? {turkishA1CompletionRevisions:value.turkishA1CompletionRevisions} : {}), ...(value.previousTurkishA1CompletedLessonIds ? {previousTurkishA1CompletedLessonIds:value.previousTurkishA1CompletedLessonIds} : {})}) : {completedLessonIds}),
@@ -276,6 +288,7 @@ async function completeSentenceLesson(lessonId: string, nextLessonId?: string): 
   const next = addDailyActivity({
     ...current,
     completedLessonIds: Array.from(new Set([...current.completedLessonIds, lessonId])),
+    lessonCompletedAt: { ...(current.lessonCompletedAt ?? {}), [lessonId]: new Date().toISOString() },
     ...(isArabicA1Core(lessonId) ? {arabicA1CompletionRevisions:{...current.arabicA1CompletionRevisions,[lessonId]:ARABIC_A1_CONTENT_REVISION}} : {}),
     ...(isTurkishA1Core(lessonId) ? {turkishA1CompletionRevisions:{...current.turkishA1CompletionRevisions,[lessonId]:TURKISH_A1_CONTENT_REVISION}} : {}),
     reviewCards: Array.from(cardMap.values()).map(reviseSequencedStarterReviewCard),
@@ -442,7 +455,51 @@ async function mergeRemoteProgress(value: unknown): Promise<CourseProgress> {
   });
 }
 
+/**
+ * Forget the selected lessons completely: their completion ticks, their review
+ * schedule and their resume marks. Used only by the explicit, user-confirmed
+ * «شروع از ابتدای…» actions. Other lessons, other bands, streaks and study
+ * minutes are never touched.
+ *
+ * The A1 completion-revision markers are cleared too, otherwise the next
+ * normalize would treat the removed tick as a still-valid revision.
+ */
+async function resetLessonsProgress(ids: readonly string[]): Promise<CourseProgress> {
+  const known = new Set(SENTENCE_LESSONS.map(lesson => lesson.id));
+  const target = new Set(ids.filter(id => known.has(id)));
+  if (!target.size) return getCourseProgress();
+  const sentenceIds = new Set(
+    SENTENCE_LESSONS.filter(lesson => target.has(lesson.id)).flatMap(lesson => lesson.sentences.map(sentence => sentence.id)),
+  );
+  return serial(async () => {
+    const current = await getCourseProgress();
+    const resumePoints = { ...(current.resumePoints ?? {}) };
+    const turkishA1CompletionRevisions = { ...(current.turkishA1CompletionRevisions ?? {}) };
+    const arabicA1CompletionRevisions = { ...(current.arabicA1CompletionRevisions ?? {}) };
+    for (const id of target) {
+      delete resumePoints[id];
+      delete turkishA1CompletionRevisions[id];
+      delete arabicA1CompletionRevisions[id];
+    }
+    const now = new Date().toISOString();
+    const lessonResets = { ...(current.lessonResets ?? {}) };
+    for (const id of target) lessonResets[id] = now;
+    return saveProgress({
+      ...current,
+      completedLessonIds: current.completedLessonIds.filter(id => !target.has(id)),
+      reviewCards: current.reviewCards.filter(card => !target.has(card.lessonId)),
+      reviewSentenceIds: current.reviewSentenceIds.filter(id => !sentenceIds.has(id)),
+      resumePoints,
+      turkishA1CompletionRevisions,
+      arabicA1CompletionRevisions,
+      lessonResets,
+      updatedAt: now,
+    });
+  });
+}
+
 return { getCourseProgress, syncCourseProgress, mergeRemoteProgress,
+ resetLessonsProgress:(ids:readonly string[])=>resetLessonsProgress(ids),
  setCurrentLesson:async(id:string)=>{ if(!SENTENCE_LESSONS.some(l=>l.id===id)) throw new Error('Unknown lesson for this language'); return serial(async()=>{const current=await getCourseProgress();return saveProgress({...current,...resumeAt(current,id,positionTimestamp()),updatedAt:new Date().toISOString()});}); },
  completeSentenceLesson:(id:string,next?:string)=>serial(()=>completeSentenceLesson(id,next)),
  getDueReviewCards, rateReviewCard:(id:string,rating:ReviewRating,now?:Date)=>serial(()=>rateReviewCard(id,rating,now)),
@@ -453,9 +510,79 @@ return { getCourseProgress, syncCourseProgress, mergeRemoteProgress,
 };
 }
 
+/**
+ * Restart tombstones survive reads and merges. Only ids of this course with a parseable
+ * timestamp are kept, so a corrupt or foreign payload can never wipe unrelated evidence.
+ */
+export function validLessonResets(value: unknown, lessons: ReadonlyArray<{ id: string }>): Record<string, string> | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const known = new Set(lessons.map(lesson => lesson.id));
+  const out: Record<string, string> = {};
+  for (const [id, at] of Object.entries(value as Record<string, unknown>)) {
+    if (known.has(id) && typeof at === 'string' && Number.isFinite(Date.parse(at))) out[id] = at;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** The later confirmation wins; a tombstone is never dropped by a merge. */
+export function mergedLessonResets(a?: Record<string, string>, b?: Record<string, string>): Record<string, string> | undefined {
+  const out: Record<string, string> = { ...(a ?? {}) };
+  for (const [id, at] of Object.entries(b ?? {})) {
+    const prev = out[id];
+    if (!prev || Date.parse(at) > Date.parse(prev)) out[id] = at;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/**
+ * Drop one side's evidence for a lesson whose confirmed restart is newer than that side's
+ * own last write. Studying the lesson again writes a newer `updatedAt`, so real new progress
+ * always survives; only the pre-restart history is discarded.
+ */
+function withoutResetEvidence<T extends CourseProgress>(progress: T, resets: Record<string, string> | undefined, completedAt: Record<string, string> | undefined): T {
+  if (!resets) return progress;
+  const stale = new Set(Object.entries(resets)
+    .filter(([id, at]) => Date.parse(at) > (Date.parse(completedAt?.[id] ?? '') || 0))
+    .map(([id]) => id));
+  if (!stale.size) return { ...progress, lessonResets: resets, ...(completedAt ? { lessonCompletedAt: completedAt } : {}) };
+  const removedCards = progress.reviewCards.filter(card => stale.has(card.lessonId));
+  const removedSentences = new Set(removedCards.map(card => card.sentenceId));
+  const resumePoints = { ...(progress.resumePoints ?? {}) };
+  const turkishA1CompletionRevisions = { ...(progress.turkishA1CompletionRevisions ?? {}) };
+  const arabicA1CompletionRevisions = { ...(progress.arabicA1CompletionRevisions ?? {}) };
+  for (const id of stale) {
+    // A cursor placed AFTER the restart is the restart's own starting point — keep it.
+    if ((Date.parse(resumePoints[id] ?? '') || 0) <= Date.parse(resets[id]!)) delete resumePoints[id];
+    delete turkishA1CompletionRevisions[id];
+    delete arabicA1CompletionRevisions[id];
+  }
+  // The scalar cursor must not re-introduce a pre-restart position either; the merge then
+  // takes the other side's cursor, which is the restart's own starting point.
+  const cursorStale = stale.has(progress.currentLessonId)
+    && (Date.parse(progress.resumeUpdatedAt ?? '') || 0) <= Date.parse(resets[progress.currentLessonId]!);
+  return {
+    ...progress,
+    ...(cursorStale ? { currentLessonId: '', resumeUpdatedAt: undefined } : {}),
+    lessonResets: resets,
+    ...(completedAt ? { lessonCompletedAt: completedAt } : {}),
+    completedLessonIds: progress.completedLessonIds.filter(id => !stale.has(id)),
+    reviewCards: progress.reviewCards.filter(card => !stale.has(card.lessonId)),
+    reviewSentenceIds: progress.reviewSentenceIds.filter(id => !removedSentences.has(id)),
+    resumePoints,
+    turkishA1CompletionRevisions,
+    arabicA1CompletionRevisions,
+    previousTurkishA1CompletedLessonIds: (progress.previousTurkishA1CompletedLessonIds ?? []).filter(id => !stale.has(id)),
+    previousArabicA1CompletedLessonIds: (progress.previousArabicA1CompletedLessonIds ?? []).filter(id => !stale.has(id)),
+  };
+}
+
 /** Union of non-destructive learning evidence; scheduling conflicts use the latest card review. */
 export function mergeCourseProgress(a:CourseProgress,b:CourseProgress, mergeCard?: (a: SentenceReviewCard, b: SentenceReviewCard) => SentenceReviewCard):CourseProgress {
  a=reviseArabicA1Completions(reviseTurkishA1Completions(a));b=reviseArabicA1Completions(reviseTurkishA1Completions(b));
+ // A confirmed restart must survive sync and backup restore: drop each side's pre-restart evidence first.
+ const lessonResets=mergedLessonResets(a.lessonResets,b.lessonResets);
+ const lessonCompletedAt=mergedLessonResets(a.lessonCompletedAt,b.lessonCompletedAt);
+ a=withoutResetEvidence(a,lessonResets,lessonCompletedAt);b=withoutResetEvidence(b,lessonResets,lessonCompletedAt);
  const difference=Date.parse(a.updatedAt)-Date.parse(b.updatedAt);
  const newer=difference>0?a:difference<0?b:JSON.stringify(a)>=JSON.stringify(b)?a:b;
  const cards=new Map<string,SentenceReviewCard>();

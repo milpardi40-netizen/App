@@ -21,8 +21,10 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Check, ChevronLeft, Headphones, KeyRound, Mic2, RotateCcw, Sparkles, Volume2 } from 'lucide-react-native';
 import { IRAQI_LESSONS, IRAQI_LEVELS, getIraqiLesson } from '@/lib/iraqi/content';
 import { stripIraqiDiacritics } from '@/lib/iraqi/text';
+import { isIraqiWordTrack } from '@/lib/languages/preA1Practical/iraqi';
+import { LessonWordChoice } from '@/components/LessonWordChoice';
+import { usesWordChoice } from '@/lib/wordChoice';
 import { buildKeyWordsCourse, keyWordsForLesson, type KeyWordsCourse, type KeyWordsLesson } from '@/lib/keyWords';
-import { KeyWordCard } from '@/components/KeyWordCard';
 import {
   IRAQI_ENGINE_STEPS,
   getIraqiLessonPatterns,
@@ -65,6 +67,7 @@ import BlindListeningList from '@/components/BlindListeningList';
 import { FitScrollView, lessonScrollOffset } from '@/components/FitScrollView';
 import { GrammarNoteCard, GrammarPatternCard, GrammarStageHeader } from '@/components/GrammarUsage';
 import LessonCelebration, { type CelebrationStats } from '@/components/LessonCelebration';
+import { lessonPlaceInLevel } from '@/lib/levelReviewPlan';
 import LessonFinalHub, { type FinalSection } from '@/components/LessonFinalHub';
 import { MiloGlobeHeadphoneMark } from '@/components/MiloBrandMark';
 import { PageNavigation } from '@/components/PageNavigation';
@@ -152,7 +155,7 @@ export default function IraqiLessonScreen() {
   const [headerSpacer, setHeaderSpacer] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
   const [stageHeight, setStageHeight] = useState(0);
-  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 6 ? 'classic' : 'default');
+  const scrollScale = lessonScrollOffset(1, Dimensions.get('window').width, stage === 5 ? 'classic' : 'default');
   const bottomSpacer = Math.max(headerSpacer, Math.ceil(viewportHeight / scrollScale) - stageHeight + 8);
   const scrollKey = stage === 1 ? sentenceIndex : -1;
 
@@ -339,6 +342,10 @@ export default function IraqiLessonScreen() {
       ? Math.min(lesson.sentences.length - 1, chunks.end - 1)
       : Math.max(0, (lesson?.sentences.length ?? 1) - 1);
   const current = lesson?.sentences[Math.min(sentenceIndex, Math.max(0, (lesson?.sentences.length ?? 1) - 1))];
+  // Word-track lessons teach standalone words, so they always use «انتخاب واژه»; phrase lessons use
+  // it only for items too short to scramble. Same rule as the German/French/Spanish courses.
+  const wordTrack = !!lesson && lesson.levelId === 0 && isIraqiWordTrack(lesson.id);
+  const wordChoice = !!lesson && !!current && usesWordChoice({ text: current.ar, levelId: lesson.levelId, wordLesson: wordTrack });
 
   const lessonKeyWords = useMemo<KeyWordsLesson | undefined>(() => (lesson ? keyWordsForLesson(iraqiCourseKeyWords(), lesson.id) : undefined), [lesson]);
   // Unique words of this lesson (first occurrence wins), in the order the lesson introduces them.
@@ -381,14 +388,10 @@ export default function IraqiLessonScreen() {
       speakForTarget(current.ar, IRAQI_NORMAL_SPEECH_RATE, `${stage}:${current.id}`);
       return;
     }
-    if (stage === 5 && firstVocabWord) {
-      speakForTarget(firstVocabWord, IRAQI_NORMAL_SPEECH_RATE, `5:0:${firstVocabWord}`);
-      return;
-    }
     clearNarratorFallback();
     narratorTokenRef.current += 1;
     setMicReadyKey(null);
-    if (stage !== 9) void stopIraqiSpeech();
+    if (stage !== 8) void stopIraqiSpeech();
   }, [
     lesson?.id,
     sessionReady,
@@ -423,8 +426,6 @@ export default function IraqiLessonScreen() {
 
 
   const listenListOffsetRef = useRef(0);
-  const vocabListOffsetRef = useRef(0);
-  const vocabCardYsRef = useRef<Record<number, number>>({});
   const scrollToContentY = useCallback((contentY: number) => {
     const targetY = Math.max(
       0,
@@ -555,6 +556,7 @@ export default function IraqiLessonScreen() {
             ? {
                 title: IRAQI_LEVELS.find(item => item.id === lesson.levelId)?.title ?? '',
                 lessons: IRAQI_LESSONS.filter(item => item.levelId === lesson.levelId).length,
+                onStart: () => router.replace({ pathname: '/learn/iq/studio', params: { level: String(lesson.levelId), mode: 'review' } } as never),
               }
             : undefined,
       });
@@ -619,7 +621,7 @@ export default function IraqiLessonScreen() {
       )}
       <FitScrollView
         ref={lessonScrollRef}
-        variant={stage === 6 ? 'classic' : 'default'}
+        variant={stage === 5 ? 'classic' : 'default'}
         onLayout={event => setViewportHeight(event.nativeEvent.layout.height)}
         pointerEvents={resetting ? 'none' : 'auto'}
         style={styles.lessonScroll}
@@ -648,7 +650,7 @@ export default function IraqiLessonScreen() {
               <View style={styles.headerText}>
                 <Text style={styles.headerTitle}>{lesson.title}</Text>
                 <Text style={styles.headerSub}>
-                  {`${stages[stage].title} · مرحله ${toPersianDigits(stage + 1)} از ${toPersianDigits(stages.length)}`}
+                  {`${stage === 4 && wordChoice ? 'انتخاب واژه' : stages[stage].title} · مرحله ${toPersianDigits(stage + 1)} از ${toPersianDigits(stages.length)}`}
                 </Text>
               </View>
               <View style={styles.percentBadge}>
@@ -885,14 +887,19 @@ export default function IraqiLessonScreen() {
               <View style={styles.bigIcon}>
                 <RotateCcw size={33} color={Colors.success[400]} />
               </View>
-              <Text style={styles.stageTitle}>ساخت جمله</Text>
+              <Text style={styles.stageTitle}>{wordChoice ? 'انتخاب واژه' : 'ساخت جمله'}</Text>
               {showHint && (
                 <Text style={styles.stageDesc}>
-                  {lesson.levelId <= 0
+                  {wordChoice
+                    ? 'معنی ثبت‌شده را بخوانید و واژهٔ مربوط به همان نمونهٔ درس را انتخاب کنید.'
+                    : lesson.levelId <= 0
                     ? 'جمله و الگویش را ببینید و واژه‌ها را به همان ترتیب راست‌به‌چپ بچینید.'
                     : 'الگوی ساختار و واژه‌های کلیدی را ببینید و جمله را بسازید.'}
                 </Text>
               )}
+              {wordChoice ? (
+                <LessonWordChoice language="iq" item={{ id: current.id, text: current.ar, fa: current.fa }} items={lesson.sentences.map(sentence => ({ id: sentence.id, text: sentence.ar, fa: sentence.fa }))} unit={wordTrack ? 'واژه' : 'عبارت'} />
+              ) : (
               <IraqiSentenceBuilder
                 sentence={current}
                 guided={lesson.levelId <= 0}
@@ -910,6 +917,7 @@ export default function IraqiLessonScreen() {
                     : undefined
                 }
               />
+              )}
               <View style={styles.dots}>
                 {lesson.sentences.map((sentence, index) => (
                   <Pressable
@@ -925,104 +933,6 @@ export default function IraqiLessonScreen() {
           )}
 
           {stage === 5 && (
-            <View style={styles.centerStage}>
-              <View style={styles.bigIcon}>
-                <KeyRound size={34} color={Colors.warning[400]} />
-              </View>
-              <Text style={styles.stageTitle}>واژه‌های شاخص</Text>
-              {showHint && (
-                <Text style={styles.stageDesc}>فقط واژه‌های یکتای این درس — هر واژه یک بار؛ معنی، ریشه، جملهٔ مثال و شمارهٔ «کلمهٔ جدیدِ دوره».</Text>
-              )}
-              {lessonKeyWords ? (
-                <View style={styles.vocabSummary}>
-                  <View style={styles.vocabSummaryCell}>
-                    <Text style={styles.vocabSummaryValue}>{toPersianDigits(lessonKeyWords.uniqueCount)}</Text>
-                    <Text style={styles.vocabSummaryLabel}>واژهٔ یکتا</Text>
-                  </View>
-                  <View style={styles.vocabSummaryRule} />
-                  <View style={styles.vocabSummaryCell}>
-                    <Text style={[styles.vocabSummaryValue, { color: Colors.success[600] }]}>{toPersianDigits(lessonKeyWords.newCount)}</Text>
-                    <Text style={styles.vocabSummaryLabel}>کلمهٔ جدید</Text>
-                  </View>
-                  {lessonKeyWords.repeatCount > 0 ? (
-                    <>
-                      <View style={styles.vocabSummaryRule} />
-                      <View style={styles.vocabSummaryCell}>
-                        <Text style={[styles.vocabSummaryValue, styles.vocabSummaryValueMuted]}>{toPersianDigits(lessonKeyWords.repeatCount)}</Text>
-                        <Text style={styles.vocabSummaryLabel}>از درس قبلی</Text>
-                      </View>
-                    </>
-                  ) : null}
-                </View>
-              ) : null}
-              <View
-                style={styles.vocabList}
-                onLayout={event => {
-                  vocabListOffsetRef.current = event.nativeEvent.layout.y;
-                }}
-              >
-                {vocabulary.map((word, vocabIndex) => (
-                  <View
-                    key={`${word.word}-${vocabIndex}`}
-                    onLayout={event => {
-                      vocabCardYsRef.current[vocabIndex] = event.nativeEvent.layout.y;
-                    }}
-                  >
-                    <KeyWordCard
-                      index={vocabIndex + 1}
-                      word={word}
-                      accent={iraqiAccent.accent}
-                      accentSoft={iraqiAccent.accentSoft}
-                      onSpeakWord={text => speakForTarget(text, IRAQI_NORMAL_SPEECH_RATE, `5:${vocabIndex}:${word.word}`)}
-                      onSpeakExample={text => speakForTarget(text, IRAQI_NORMAL_SPEECH_RATE, null)}
-                      accessibilityPrefix={`واژهٔ ${vocabIndex + 1}: `}
-                      micSlot={
-                        <SpeakCheck
-                          compact
-                          text={word.word}
-                          locale="ar-IQ"
-                          accent={Colors.success[400]}
-                          autoStart={micReadyKey === `5:${vocabIndex}:${word.word}`}
-                          onSkip={() => {
-                            cancelSpeakingAdvance();
-                            setMicReadyKey('');
-                            if (vocabIndex < vocabulary.length - 1) {
-                              const nextWord = vocabulary[vocabIndex + 1];
-                              scrollToContentY(
-                              vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0),
-                              );
-                              speakForTarget(
-                              nextWord.word,
-                              IRAQI_NORMAL_SPEECH_RATE,
-                              `5:${vocabIndex + 1}:${nextWord.word}`,
-                              );
-                            } else { void next(); }
-                          }}
-                          onResult={result => {
-                            if (vocabIndex < vocabulary.length - 1) {
-                              const nextWord = vocabulary[vocabIndex + 1];
-                              scheduleOnPass(result, () => {
-                                scrollToContentY(
-                                  vocabListOffsetRef.current + (vocabCardYsRef.current[vocabIndex + 1] ?? 0),
-                                );
-                                speakForTarget(
-                                  nextWord.word,
-                                  IRAQI_NORMAL_SPEECH_RATE,
-                                  `5:${vocabIndex + 1}:${nextWord.word}`,
-                                );
-                              });
-                            }
-                          }}
-                        />
-                      }
-                    />
-                  </View>
-                ))}
-              </View>
-            </View>
-          )}
-
-          {stage === 6 && (
             <View style={styles.grammarStage}>
               <GrammarStageHeader
                 title="دستور در کاربرد"
@@ -1045,7 +955,7 @@ export default function IraqiLessonScreen() {
             </View>
           )}
 
-          {(stage === 7 || stage === 8) && (
+          {(stage === 6 || stage === 7) && (
             <View style={styles.centerStage}>
               {(() => {
                 const finalSections: FinalSection[] = [
@@ -1095,8 +1005,8 @@ export default function IraqiLessonScreen() {
                 ];
                 return (
                   <>
-                    {stage === 7 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}
-                    {stage === 8 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}
+                    {stage === 6 ? <LessonFinalHub only="checks" sections={finalSections} /> : null}
+                    {stage === 7 ? <LessonFinalHub only="speak" sections={finalSections} /> : null}
                   </>
                 );
               })()}
@@ -1104,9 +1014,9 @@ export default function IraqiLessonScreen() {
           )}
 
 
-          {stage === 8 && (isIraqiC1Core(lesson.id) || isIraqiB2Core(lesson.id) || isIraqiB1Core(lesson.id) || isIraqiA2Core(lesson.id) || isIraqiA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 5 ? iraqiC1Production(lesson.id) : lesson.levelId === 4 ? iraqiB2Production(lesson.id) : lesson.levelId === 3 ? iraqiB1Production(lesson.id) : lesson.levelId === 2 ? iraqiA2Production(lesson.id) : iraqiA1Production(lesson.id)} contentRevision={lesson.levelId === 5 ? iraqiC1SentenceRevision(lesson.id) : lesson.levelId === 4 ? iraqiB2SentenceRevision(lesson.id) : lesson.levelId === 3 ? iraqiB1SentenceRevision(lesson.id) : lesson.levelId === 2 ? iraqiA2SentenceRevision(lesson.id) : iraqiA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 5 ? 'C1' : lesson.levelId === 4 ? 'B2' : lesson.levelId === 3 ? 'B1' : lesson.levelId === 2 ? 'A2' : isIraqiA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenIraqi} /> : null}
+          {stage === 7 && (isIraqiC1Core(lesson.id) || isIraqiB2Core(lesson.id) || isIraqiB1Core(lesson.id) || isIraqiA2Core(lesson.id) || isIraqiA1Core(lesson.id)) ? <ProductionTask key={`${lesson.id}-production`} source={lesson} explicit={lesson.levelId === 5 ? iraqiC1Production(lesson.id) : lesson.levelId === 4 ? iraqiB2Production(lesson.id) : lesson.levelId === 3 ? iraqiB1Production(lesson.id) : lesson.levelId === 2 ? iraqiA2Production(lesson.id) : iraqiA1Production(lesson.id)} contentRevision={lesson.levelId === 5 ? iraqiC1SentenceRevision(lesson.id) : lesson.levelId === 4 ? iraqiB2SentenceRevision(lesson.id) : lesson.levelId === 3 ? iraqiB1SentenceRevision(lesson.id) : lesson.levelId === 2 ? iraqiA2SentenceRevision(lesson.id) : iraqiA1SentenceRevision(lesson.id)} levelLabel={lesson.levelId === 5 ? 'C1' : lesson.levelId === 4 ? 'B2' : lesson.levelId === 3 ? 'B1' : lesson.levelId === 2 ? 'A2' : isIraqiA1Core(lesson.id) ? 'A1' : undefined} examples={lesson.sentences.map(s=>({text:s.ar,fa:s.fa}))} onSpeak={text=>speak(text)} foreignStyle={styles.listenIraqi} /> : null}
 
-          {stage === 9 && (
+          {stage === 8 && (
             <LessonDialogueRoom
               key={lesson.id}
               language="iq"
@@ -1209,6 +1119,9 @@ export default function IraqiLessonScreen() {
       ) : null}
 
       <LessonCelebration onRestart={async () => { const target = await prepareLessonRestart('/learn/iq/lesson', lesson.id); router.replace(target as never); }}
+        position={lessonPlaceInLevel(IRAQI_LESSONS, lesson.id, levelInfo.title)}
+        nextLessonTitle={nextLessonInOrder(IRAQI_LESSONS, lesson.id)?.title}
+        onBackToLevels={() => { setCelebration(null); router.replace('/learn/iq' as never); }}
         visible={!!celebration}
         lessonTitle={lesson.title}
         stats={

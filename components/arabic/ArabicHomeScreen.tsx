@@ -23,6 +23,8 @@ import {
   Volume2,
   MessagesSquare,
   ClipboardCheck,
+  Award,
+  Blocks,
 } from 'lucide-react-native';
 import { ArabicBottomNav } from './ArabicBottomNav';
 import { HomeHeader, HomeHero, HomeQuickAction, HomeSectionTitle, HomeNoteCard } from '@/components/home/HomeChrome';
@@ -374,6 +376,16 @@ export default function ArabicHomeScreen() {
             <HomeSectionTitle title="میان‌برهای تو" />
             <View style={styles.quickGrid}>
               <HomeQuickAction
+                icon={Blocks}
+                iconColor={HomeColors.accent}
+                backgroundColor={HomeColors.accentSoft}
+                title="جمله‌سازی"
+                description="یک معنا در چند صورت: خبری، پرسشی، امری، تعجبی و نردبان ادب"
+                accessibilityLabel="باز کردن جمله‌سازی عربی"
+                accessibilityHint="تمرین چرخش نوع جمله، قالب‌سازی و پنج پلهٔ ادب؛ جدا از مرحله‌های درس"
+                onPress={() => router.push('/learn/ar/sentences' as never)}
+              />
+              <HomeQuickAction
                               icon={BookOpen}
                               iconColor="#D97706"
                               backgroundColor="#FEF3C7"
@@ -390,15 +402,6 @@ export default function ArabicHomeScreen() {
                               onPress={() => router.push('/learn/ar/review' as never)}
                             />
               <HomeQuickAction
-                            icon={Sparkles}
-                            iconColor={HomeColors.accent}
-                            backgroundColor={HomeColors.accentSoft}
-                            title="واژه‌خانهٔ عربی"
-                            description="ببین، یک بار بشنو، بعد از فارسی بگو"
-                            accessibilityLabel="باز کردن واژه‌خانهٔ عربی"
-                            onPress={() => router.push('/learn/ar/vocabulary' as never)}
-                          />
-              <HomeQuickAction
                             icon={Volume2}
                             iconColor={HomeColors.accent}
                             backgroundColor={HomeColors.accentSoft}
@@ -407,6 +410,15 @@ export default function ArabicHomeScreen() {
                             accessibilityLabel="باز کردن کارگاه تلفظ عربی"
                             accessibilityHint="تمرین مخارج حروف، حرکات و آهنگ جمله؛ بدون ضبط میکروفن"
                             onPress={() => router.push('/learn/ar/pronunciation' as never)}
+                          />
+              <HomeQuickAction
+                            icon={Award}
+                            iconColor="#D97706"
+                            backgroundColor="#FEF3C7"
+                            title="آزمون و مسیر تکمیلی"
+                            description="آزمون پایان سطح و تمرین روزانهٔ هر سطح"
+                            accessibilityLabel="باز کردن آزمون و مسیر تکمیلی عربی"
+                            onPress={() => router.push('/learn/ar/studio' as never)}
                           />
               <HomeQuickAction
                             icon={MessagesSquare}

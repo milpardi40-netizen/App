@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>اتاق مکالمه — پیش‌نمایش بازسازی</title>
+<style>
+@font-face{font-family:Vazir;src:url('fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Vazir;src:url('fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Vazir;src:url('fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Vazir;src:url('fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{
+  --canvas:#F8FAFF; --ink:#211A68; --text:#475569; --muted:#7C8AA5; --border:#E3E7F3;
+  --primary:#5146E5; --primary-dark:#3730A3; --primary-soft:#E9E7FF;
+  --ok:#07886A; --ok-soft:#ECFDF8; --ok-border:#AEF3DF;
+  --gold:#D97706; --gold-soft:#FFFBEB; --gold-border:#FCD34D;
+  --red:#B91C1C; --red-soft:#FEF2F2; --red-border:#FECACA;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#EEF1F8;font-family:Vazir,system-ui,sans-serif;color:var(--text)}
+.wrap{display:flex;gap:20px;padding:20px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.rail{width:250px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px;position:sticky;top:20px}
+.rail h1{font-size:15px;color:var(--ink);margin:0 0 4px}
+.rail p{font-size:11px;color:var(--muted);margin:0 0 12px;line-height:1.8}
+.rail button{display:block;width:100%;text-align:right;font-family:inherit;font-size:12px;padding:9px 11px;margin-bottom:6px;border-radius:11px;border:1px solid var(--border);background:#F8FAFF;color:var(--text);cursor:pointer}
+.rail button.on{background:var(--primary);border-color:var(--primary-dark);color:#fff;font-weight:600}
+.phone{width:390px;background:var(--canvas);border:1px solid #D7DCEA;border-radius:26px;overflow:hidden;box-shadow:0 18px 40px rgba(33,26,104,.13)}
+.notes{width:300px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px;font-size:12px;line-height:2}
+.notes h2{font-size:13px;color:var(--ink);margin:0 0 8px}
+.notes code{background:#F1F5F9;border-radius:5px;padding:1px 5px;font-size:11px}
+.notes li{margin-bottom:6px}
+.hdr{display:flex;align-items:center;gap:9px;background:#fff;border-bottom:1px solid #E8EAF2;padding:11px 13px}
+.av{width:38px;height:38px;border-radius:19px;background:#EDEBFF;display:grid;place-items:center;font-size:17px}
+.hdr .nm{font-weight:700;color:var(--ink);font-size:14px}
+.hdr .st{font-size:10px;color:var(--muted);display:flex;gap:5px;align-items:center;margin-top:2px}
+.dot{width:7px;height:7px;border-radius:4px;background:#22C55E}
+.card{background:#fff;border:1px solid var(--border);border-radius:13px;margin:7px 13px;padding:9px}
+.row{display:flex;align-items:center;gap:6px}
+.between{justify-content:space-between}
+.wraprow{flex-wrap:wrap}
+.seat{flex:1;text-align:center;border:1px solid #E8EDF4;background:#F8FAFF;border-radius:9px;padding:6px 2px}
+.seat.me{background:#F5F4FF;border-color:#D8D5FF}
+.seat.now{background:var(--ok-soft);border-color:#5ED8BC}
+.seat.free{border-style:dashed;border-color:#D8D5FF;background:#fff;cursor:pointer}
+.seat .em{font-size:15px}
+.seat .n{font-size:9.5px;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat .l{font-size:8.5px;color:var(--muted);font-weight:700}
+.pill{border-radius:999px;padding:3px 8px;font-size:9.5px;background:#F5F4FF;border:1px solid #D8D5FF;color:var(--primary);cursor:pointer;font-family:inherit}
+.pill.red{background:var(--red-soft);border-color:var(--red-border);color:var(--red)}
+.pill.ok{background:var(--ok-soft);border-color:var(--ok-border);color:var(--ok)}
+.tiny{font-size:9px;color:#A8B2C4}
+.kick{font-size:10.5px;font-weight:700;color:var(--primary)}
+.title{font-size:13px;font-weight:700;color:var(--ink);margin:3px 0}
+.body{font-size:11.5px;line-height:1.95}
+.track{height:4px;border-radius:2px;background:#EEF0F6;overflow:hidden;margin:5px 0}
+.fill{height:100%;background:#0EAA83;border-radius:2px}
+.lvl{background:var(--primary);color:#fff;border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:700}
+.chips{display:flex;gap:6px;margin:6px 0}
+.chip{flex:1;text-align:center;border:1.5px solid var(--border);background:#F8FAFF;border-radius:11px;padding:7px 0;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--primary);border-color:var(--primary-dark);color:#fff}
+.chip b{display:block;font-size:13px}
+.chip s{display:block;font-size:8.5px;text-decoration:none;color:var(--ok)}
+.chip.on s{color:#E9E7FF}
+.btn{display:block;width:100%;text-align:center;font-family:inherit;font-size:12.5px;font-weight:600;padding:10px;border-radius:11px;border:0;background:var(--primary);color:#fff;cursor:pointer;margin-top:7px}
+.btn.ok{background:var(--ok)}
+.btn.ghost{background:#F5F4FF;color:var(--primary);border:1px solid #D8D5FF}
+.btn.red{background:var(--red-soft);color:var(--red);border:1px solid var(--red-border)}
+.mission{background:#FFFCF5;border-color:#F3E2B8}
+.mission .en{font-size:13.5px;font-weight:700;color:#1F2937;direction:ltr;text-align:left;line-height:1.6}
+.msgs{padding:12px 13px;display:flex;flex-direction:column;gap:10px;max-height:330px;overflow:auto}
+.divider{align-self:center;background:#EEF0F6;border-radius:999px;padding:3px 10px;font-size:9px;color:var(--muted)}
+.bub{max-width:86%;border-radius:18px;padding:9px 12px;border:1px solid #E5E7EF;background:#fff;align-self:flex-start}
+.bub.me{align-self:flex-end;background:#EEF0FF;border-color:#DCDFFF}
+.bub .who{font-size:9px;color:var(--muted)}
+.bub .tx{font-size:13.5px;line-height:1.85;color:#1F2937;direction:ltr;text-align:left}
+.bub .tx.rtl{direction:rtl;text-align:right}
+.bub .tm{font-size:9px;color:#6B7280;margin-top:4px}
+.err{color:var(--red);font-weight:700;text-decoration:underline;text-decoration-color:#FCA5A5;cursor:pointer}
+.warn{color:#B45309;font-weight:600;text-decoration:underline dotted;text-decoration-color:#FCD34D;cursor:pointer}
+.scoreline{display:flex;gap:5px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.score{font-size:9px;font-weight:700;border-radius:999px;padding:2px 6px;background:var(--ok-soft);color:var(--ok)}
+.score.low{background:var(--red-soft);color:var(--red)}
+.check{background:#fff;border:1px solid var(--border);border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.big{min-width:46px;text-align:center;border-radius:9px;padding:5px 8px;font-weight:700;color:var(--ink);background:var(--ok-soft)}
+.big.mid{background:var(--gold-soft)}
+.big.low{background:var(--red-soft)}
+.issue{border-radius:9px;padding:6px;font-size:10px;line-height:1.8;background:var(--red-soft);border:1px solid var(--red-border)}
+.issue.w{background:var(--gold-soft);border:1px solid var(--gold-border)}
+.issue b{color:var(--red)}
+.issue.w b{color:#B45309}
+.fix{direction:ltr;text-align:left;font-weight:700;color:var(--ok);font-size:11.5px}
+.metrics{display:flex;gap:5px}
+.metric{flex:1;text-align:center;background:#F8FAFF;border:1px solid #E8EDF4;border-radius:9px;padding:4px 0}
+.metric b{display:block;font-size:11px;color:var(--ink)}
+.metric span{font-size:8.5px;color:var(--muted)}
+.composer{background:#fff;border-top:1px solid var(--border);padding:9px 13px}
+.modes{display:flex;gap:4}
+.mode{font-family:inherit;font-size:9.5px;border-radius:999px;padding:5px 8px;border:1px solid #E0E6EF;background:#F5F7FB;color:var(--muted);cursor:pointer}
+.mode.on{background:var(--primary-soft);border-color:#8D86FF;color:var(--primary-dark);font-weight:600}
+.ta{width:100%;min-height:50px;border-radius:11px;border:1px solid var(--border);background:#F8FAFF;padding:8px;font-family:inherit;font-size:12.5px;direction:ltr;text-align:left;margin-top:6px;resize:none}
+.hint{font-size:9.5px;color:#A8B2C4;line-height:1.8;margin-top:5px}
+.wait{display:flex;gap:6px;align-items:center;background:#F8FAFF;border:1px solid var(--border);border-radius:11px;padding:9px;font-size:10.5px;margin-top:6px}
+.count{display:flex;gap:5px;align-items:center;background:var(--ok-soft);border:1px solid var(--ok-border);border-radius:9px;padding:6px;font-size:10.5px;color:#0B5A4B;margin-top:5px}
+.sheet{background:#F8FAFF;border-top:1px solid var(--border);padding:13px}
+.member{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:11px;padding:7px;margin-bottom:6px}
+.member .n{flex:1;font-size:12px;font-weight:600;color:var(--ink)}
+.member .m{font-size:9px;color:var(--muted)}
+.note{background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:11px;padding:8px;font-size:10.5px;line-height:1.9;color:#92400E;margin:7px 13px}
+.voice{display:flex;align-items:center;gap:7px;direction:ltr}
+.play{width:28px;height:28px;border-radius:14px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:12px}
+.wave{flex:1;height:16px;background:repeating-linear-gradient(90deg,#C7CFDB 0 2px,transparent 2px 5px);border-radius:3px}
+.roomrail{background:#fff;border-bottom:1px solid var(--border)}
+.roomrail .main{display:flex;align-items:center;gap:8px;padding:8px 13px;min-height:56px;cursor:pointer}
+.ring{position:relative;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;font-size:13px;flex:none}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--rc,#5146E5) calc(var(--rp,0)*1%),#E3E7F3 0)}
+.ring::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#fff}
+.ring span{position:relative;z-index:1}
+.ring.now{--rc:#0EAA83}
+.ring.free{border:1px dashed #D8D5FF;background:#fff}
+.railcopy{flex:1;min-width:0}
+.railline{display:flex;align-items:center;gap:5px}
+.railturn{font-size:10px;color:#08705B;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:9px;color:var(--red);background:var(--red-soft);border-radius:999px;padding:1px 6px}
+.hairline{height:2px;background:#EEF0F6}
+.hairline i{display:block;height:100%;background:#0EAA83}
+.ribbon{display:flex;align-items:center;gap:6px;background:#FFFCF5;border-bottom:1px solid #F1E4C4;padding:7px 13px;cursor:pointer}
+.ribbon .n{font-size:9.5px;font-weight:700;color:#B45309;background:#FDE9C8;border-radius:999px;padding:1px 6px}
+.ribbon .p{flex:1;font-size:11.5px;font-weight:700;color:#1F2937;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.freeribbon{background:#fff;border-bottom:1px solid var(--border);padding:6px 13px}
+.overlay{position:relative;background:rgba(17,24,39,.45);padding-top:26px}
+.bsheet{background:var(--canvas);border-radius:20px 20px 0 0;max-height:430px;overflow:auto;padding-bottom:10px}
+.handle{width:42px;height:4px;border-radius:2px;background:#D7DCEA;margin:8px auto 0}
+.bsheet .head{display:flex;align-items:center;justify-content:space-between;padding:8px 13px}
+.tabs{display:flex;gap:5px;padding:0 13px 8px}
+.tab{flex:1;font-family:inherit;font-size:10.5px;padding:7px 0;border-radius:11px;border:1px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;text-align:center}
+.tab.on{background:var(--primary-soft);border-color:#8D86FF;color:var(--primary-dark);font-weight:700}
+.tab.solid.on{background:var(--primary);border-color:var(--primary-dark);color:#fff}
+.livebar{display:flex;align-items:center;gap:5px;background:#F8FAFF;border:1px solid var(--border);border-radius:999px;padding:3px 8px;margin-top:6px;font-size:9.5px}
+.livedot{width:6px;height:6px;border-radius:3px;background:#0EAA83;flex:none}
+.livedot.warn{background:var(--gold)}
+.livedot.err{background:#DC2626}
+.pending{opacity:.75;border-style:dashed}
+.older{align-self:center;font-family:inherit;font-size:10px;color:var(--primary);background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer}
+.ledger .entry{background:var(--red-soft);border:1px solid var(--red-border);border-radius:11px;padding:8px;margin-bottom:6px}
+.ledger .entry.w{background:var(--gold-soft);border-color:var(--gold-border)}
+.ledger .cnt{font-size:10px;font-weight:700;background:#fff;border:1px solid var(--red-border);border-radius:999px;padding:1px 7px;color:#334155}
+.queuerow{display:flex;align-items:center;gap:5px;font-size:10.5px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rail" id="rail"></div>
+  <div class="phone"><div id="screen"></div></div>
+  <div class="notes" id="notes"></div>
+</div>
+<script>
+const SCENES = [
+  { id:'shared', label:'۱) ورود با سطح مشترک (رفتار قبلی)', note:'اتاق بدون مذاکره روی سطح مشترک باز می‌شود؛ همان کارت و همان فهرست درس‌ها.' },
+  { id:'ask', label:'۲) درخواست سطح A2', note:'درخواست‌کننده سطح را انتخاب می‌کند و منتظر پاسخ می‌ماند.' },
+  { id:'incoming', label:'۳) گیرنده: پذیرش / رد / پیشنهاد دیگر', note:'سه پاسخ ممکن است؛ تا پاسخ نیاید درسی شروع نمی‌شود.' },
+  { id:'guided', label:'۴) هدایت‌شده + واژهٔ قرمز و امتیاز', note:'جمله‌های همان سطح، بررسی محلی، واژهٔ خطادار قرمز و واژهٔ نامطمئن کهربایی.' },
+  { id:'advance', label:'۵) پایان درس + شمارش معکوس ۵ ثانیه', note:'هر دو کلاینت با یک نشانگر مشترک به درس بعد می‌روند؛ توقف هم ممکن است.' },
+  { id:'free', label:'۶) مکالمهٔ آزاد (مبتدی + B1)', note:'هیچ متن درسی نمایش داده نمی‌شود؛ فقط جملهٔ خودتان، امتیاز و تعامل.' },
+  { id:'conference', label:'۷) اتاق ۴ نفره + چرخش نوبت', note:'نوبت: سارا → بعد: امیر؛ رد کردن نوبت، دعوت با کد، ترک اتاق.' },
+  { id:'report', label:'۸) گزارش اتاق، امتیاز هر نفر', note:'امتیاز هر عضو جدا؛ برچسب صادقانهٔ «بررسی محلی روی دستگاه».' },
+  { id:'sheet', label:'۹) برگهٔ اتاق: اتاق / سطح / درس‌ها / گزارش', note:'هرچه مکالمه نیست در یک برگه با چهار تب است؛ صحنهٔ گفت‌وگو دست‌نخورده می‌ماند.' },
+  { id:'drawer', label:'۱۰) کشوی بازخورد + اصلاح و ارسال دوباره', note:'کارت بررسی از میان پیام‌ها بیرون رفت؛ حالا از پایین باز می‌شود و فقط خطای قطعی را اصلاح می‌کند.' },
+  { id:'ledger', label:'۱۱) دفتر خطا بر پایهٔ قاعده', note:'خطاهای این نشست بر اساس قاعده گروه می‌شوند: «۲ بار agree با am» + یک تمرین مشخص.' },
+  { id:'queue', label:'۱۲) پیش‌نویس و صف ارسال آفلاین', note:'پاسخ نیمه‌کاره می‌ماند؛ ارسال ناموفق در صف می‌ماند و با یک ضربه دوباره تلاش می‌شود.' },
+  { id:'long', label:'۱۳) گفت‌وگوی بلند: پنجرهٔ ۴۰ پیام', note:'اتاق ۵۰۰ پیامی هم روان می‌ماند؛ فقط ۴۰ پیام آخر رندر می‌شود.' },
+];
+
+const LESSONS = ['معرفی خود و آشنایی','نام و هجی‌کردن','درخواست کمک و روشن‌کردن معنی','اشخاص و جمله‌های کوتاه با be','عدد، سن و شمارهٔ تماس'];
+
+let scene = 'shared';
+let agreed = null;          // null | {mode, level}
+let proposed = null;        // pending proposal
+let lessonIndex = 0;
+let countdown = null;
+let paused = false;
+let mode = 'text';
+let draft = 'I am agree with you.';
+let showFix = null;
+let inviteCode = null;
+let seats = [
+  { id:'me', name:'شما', em:'🙂', level:'A1', me:true },
+  { id:'sara', name:'سارا', em:'🌸', level:'A1' },
+];
+let turn = 0;
+let sheetTab = 'room';      // اتاق | سطح | درس‌ها | گزارش
+let sheetOpen = false;
+let reportTab = 'room';
+let drawerOpen = false;
+let ribbon = false;
+let pages = 1;
+let queue = [];
+
+const fa = value => String(value).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc = value => String(value).replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+
+function reset(next) {
+  scene = next; agreed = null; proposed = null; lessonIndex = 0; countdown = null;
+  paused = false; mode = 'text'; showFix = null; inviteCode = null; turn = 0;
+  sheetTab = 'room'; sheetOpen = false; reportTab = 'room'; drawerOpen = false; ribbon = false; pages = 1; queue = [];
+  draft = 'I am agree with you.';
+  seats = [
+    { id:'me', name:'شما', em:'🙂', level:'A1', me:true },
+    { id:'sara', name:'سارا', em:'🌸', level:'A1' },
+  ];
+  if (next === 'ask') proposed = { by:'me', level:2 };
+  if (next === 'incoming') proposed = { by:'sara', level:2 };
+  if (next === 'guided') { agreed = { mode:'guided', level:1 }; }
+  if (next === 'advance') { agreed = { mode:'guided', level:1 }; countdown = 5; }
+  if (next === 'free') {
+    agreed = { mode:'free', level:null };
+    seats[1].level = 'B1';
+    draft = 'I usually drink tea in the morning. What do you drink?';
+  }
+  if (next === 'conference') {
+    agreed = { mode:'guided', level:1 };
+    seats = [
+      { id:'me', name:'شما', em:'🙂', level:'A1', me:true },
+      { id:'sara', name:'سارا', em:'🌸', level:'A1' },
+      { id:'negar', name:'نگار', em:'🌿', level:'A2' },
+      { id:'kaveh', name:'کاوه', em:'🌊', level:'A1' },
+    ];
+    turn = 1;
+  }
+  if (next === 'report') { agreed = { mode:'guided', level:1 }; lessonIndex = 2; }
+  if (next === 'shared') { sheetOpen = true; sheetTab = 'lessons'; }
+  if (next === 'ask' || next === 'incoming') { sheetOpen = true; sheetTab = 'level'; }
+  if (next === 'sheet') { agreed = { mode:'guided', level:1 }; sheetOpen = true; sheetTab = 'room'; }
+  if (next === 'drawer') { agreed = { mode:'guided', level:1 }; drawerOpen = true; }
+  if (next === 'ledger') { agreed = { mode:'guided', level:1 }; sheetOpen = true; sheetTab = 'report'; reportTab = 'ledger'; }
+  if (next === 'queue') {
+    agreed = { mode:'guided', level:1 };
+    draft = 'I am from Iran and I';
+    queue = [{ body:'I am agree with you.', status:'ارسال نشد — برای تلاش دوباره ضربه بزن' }];
+  }
+  if (next === 'long') { agreed = { mode:'free', level:null }; seats[1].level = 'B1'; }
+  if (next === 'report') { sheetOpen = true; sheetTab = 'report'; reportTab = 'room'; }
+  paint();
+}
+
+function seatsBar() {
+  const capacity = 4;
+  const speaker = scene === 'conference' ? seats[turn % seats.length] : null;
+  const nextSeat = scene === 'conference' ? seats[(turn + 1) % seats.length] : null;
+  const empties = Math.max(0, capacity - seats.length);
+  return `<div class="card">
+    <div class="row" style="gap:5px">
+      ${seats.map(s => `<div class="seat ${s.me ? 'me' : ''} ${speaker && speaker.id === s.id ? 'now' : ''}">
+        <div class="em">${s.em}</div><div class="n">${esc(s.name)}</div><div class="l">${s.level}</div></div>`).join('')}
+      ${Array.from({length:empties}, () => `<div class="seat free" data-act="invite"><div class="em">＋</div><div class="n">جای خالی</div></div>`).join('')}
+    </div>
+    <div class="row between wraprow" style="margin-top:6px">
+      <div class="row" style="gap:4px">
+        ${speaker ? `<span style="font-size:10.5px;font-weight:700;color:#08705B">نوبت: ${esc(speaker.name)}</span>
+          <span class="tiny">→ بعد: ${esc(nextSeat.name)}</span>` : `<span class="tiny">نوبت‌ها آزاد است</span>`}
+      </div>
+      <div class="row" style="gap:5px">
+        ${scene === 'conference' ? `<button class="pill" data-act="skip">رد کردن نوبت</button>` : ''}
+        <button class="pill" data-act="negotiate">توافق سطح</button>
+        <button class="pill" data-act="invite">دعوت</button>
+        <button class="pill red" data-act="leave">ترک اتاق</button>
+      </div>
+    </div>
+    <div class="tiny" style="margin-top:4px">این اتاق ${fa(capacity)} نفر جا دارد · ${fa(seats.length)} نفر حاضر</div>
+    ${inviteCode ? `<div class="note" style="margin:6px 0 0">کد دعوت این اتاق: <b>${fa(inviteCode)}</b> — برای هم‌صحبت بفرست.</div>` : ''}
+  </div>`;
+}
+
+function agreementCard() {
+  if (proposed && proposed.by !== 'me') {
+    return `<div class="card">
+      <div class="kick">درخواست سطح مکالمه</div>
+      <div class="title">سارا پیشنهاد داده است</div>
+      <div class="row wraprow" style="gap:6px">
+        <span class="pill">انگلیسی</span><span class="lvl">A${proposed.level}</span><span class="pill">هدایت‌شده</span>
+      </div>
+      <div class="body" style="margin-top:6px">اگر بپذیری، جمله‌های سطح A${proposed.level} درس‌به‌درس برای هر دو نمایش داده می‌شود و پس از پایان هر درس، درس بعدی خودکار شروع می‌شود.</div>
+      <div class="row wraprow" style="gap:6px;margin-top:8px">
+        <button class="btn ok" style="width:auto;flex:1;margin:0" data-act="accept">پذیرش</button>
+        <button class="btn red" style="width:auto;margin:0" data-act="decline">رد</button>
+        <button class="btn ghost" style="width:auto;margin:0" data-act="counter">پیشنهاد سطح دیگر</button>
+      </div>
+    </div>`;
+  }
+  if (proposed && proposed.by === 'me') {
+    return `<div class="card">
+      <div class="kick">درخواست شما ارسال شد</div>
+      <div class="title">منتظر پاسخ سارا</div>
+      <div class="row" style="gap:6px"><span class="lvl">A${proposed.level}</span><span class="pill">هدایت‌شده</span></div>
+      <div class="body" style="margin-top:6px">به‌محض پذیرش، مکالمه با همین سطح برای هر دو باز می‌شود. تا آن لحظه هیچ درسی شروع نمی‌شود.</div>
+      <button class="btn ghost" data-act="counter">تغییر درخواست</button>
+    </div>`;
+  }
+  return `<div class="card">
+    <div class="kick">توافق سطح، پیش از شروع</div>
+    <div class="title">با چه سطحی گفت‌وگو کنیم؟</div>
+    <div class="body">سطح را انتخاب کن و درخواست بفرست؛ هم‌صحبت می‌تواند بپذیرد، رد کند یا سطح دیگری پیشنهاد دهد.</div>
+    <div class="chips">
+      ${[0,1,2].map(l => `<button class="chip ${l === 2 ? 'on' : ''}" data-act="pick" data-level="${l}">
+        <b>${l === 0 ? 'Pre-A1' : 'A' + l}</b><s>${l < 2 ? 'تکمیل‌شده' : ' '}</s></button>`).join('')}
+    </div>
+    <div class="tiny">بالاترین سطحی که در اتاق نمایش داده می‌شود A2 است؛ سطح‌های B1 تا C1 فقط مکالمهٔ آزاد دارند.</div>
+    <button class="btn" data-act="propose">ارسال درخواست به سارا</button>
+  </div>`;
+}
+
+function lessonBar() {
+  const total = 29;
+  const progress = Math.round(((lessonIndex + 1) / total) * 100);
+  return `<div class="card">
+    <div class="row between">
+      <div class="row" style="gap:6px"><span class="lvl">A1</span><b style="font-size:11px;color:#211A68">درس ${fa(lessonIndex + 1)} از ${fa(total)}</b></div>
+      <button class="pill" data-act="list">درس‌ها</button>
+    </div>
+    <div style="font-size:11px;margin-top:3px">${LESSONS[lessonIndex % LESSONS.length]}</div>
+    <div class="track"><div class="fill" style="width:${Math.max(3, progress)}%"></div></div>
+    ${countdown !== null ? `<div class="count">⏱ ${countdown > 0 ? `درس تمام شد؛ درس بعدی تا ${fa(countdown)} ثانیهٔ دیگر برای هر دو شروع می‌شود.` : 'در حال رفتن به درس بعدی…'}
+      <button class="pill" data-act="pause" style="margin-inline-start:auto">${paused ? 'ادامه' : 'توقف'}</button></div>` : ''}
+    <div class="row between" style="margin-top:5px">
+      <button class="pill" data-act="prev">درس قبلی</button>
+      <button class="pill ok" data-act="auto">رفتن خودکار روشن (${fa(5)} ثانیه)</button>
+      <button class="pill" data-act="next">درس بعدی</button>
+    </div>
+  </div>`;
+}
+
+function corrected(text) {
+  const marks = {
+    'am': { cls:'err', why:'«I am agree» درست نیست؛ فعل agree خودش فعل اصلی است.', fix:'I agree' },
+    'agree': { cls:'err', why:'با am نمی‌آید.', fix:'agree' },
+    'scool': { cls:'err', why:'غلط املایی؛ یک حرف جابه‌جا شده.', fix:'school' },
+    'quantum': { cls:'warn', why:'واژهٔ خارج از سطح؛ ممکن است درست باشد.', fix:null },
+    'drink': { cls:'warn', why:'واژهٔ خارج از این سطح؛ ممکن است درست باشد.', fix:null },
+  };
+  return text.split(/(\s+)/).map(word => {
+    const key = word.replace(/[^A-Za-z]/g, '').toLowerCase();
+    const mark = marks[key];
+    if (!mark) return esc(word);
+    return `<span class="${mark.cls}" data-act="word" data-word="${key}">${esc(word)}</span>`;
+  }).join('');
+}
+
+function bubble(who, text, mine, extra) {
+  return `<div class="bub ${mine ? 'me' : ''}">
+    <div class="who">${esc(who)}</div>
+    <div class="tx">${mine ? corrected(text) : esc(text)}</div>
+    ${extra || ''}
+    <div class="tm">${fa(10)}:${fa(24)}</div>
+  </div>`;
+}
+
+function checkCard(free) {
+  const score = free ? 86 : 64;
+  return `<div class="check">
+    <div class="row" style="gap:7px">
+      <div class="big ${score >= 80 ? '' : score >= 55 ? 'mid' : 'low'}">${fa(score)}٪</div>
+      <div style="flex:1">
+        <div class="kick">${free ? 'امتیاز این پاسخ آزاد' : 'بررسی پاسخ شما'}</div>
+        <div class="tiny">${free ? '۰ واژه خطادار · ۲ نکته · ۱۰ واژه' : '۱ واژهٔ خطادار · ۱ نکته · ۵ واژه'}</div>
+      </div>
+      <span class="pill ok">محلی</span>
+    </div>
+    ${free ? `<div class="metrics">
+      <div class="metric"><b>${fa(100)}٪</b><span>کامل بودن</span></div>
+      <div class="metric"><b>${fa(100)}٪</b><span>تعامل</span></div>
+      <div class="metric"><b>${fa(92)}٪</b><span>درستی نوشتار</span></div>
+      <div class="metric"><b>${fa(90)}٪</b><span>تنوع واژه</span></div>
+    </div><div style="font-size:11px;color:#08705B">✓ پاسخ، گفت‌وگو را واقعاً جلو برد.</div>` : ''}
+    ${free ? `<div class="issue w"><b>نقطه‌گذاری</b><div>واژهٔ «drink» در درس‌های این سطح نیست؛ ممکن است درست باشد.</div></div>`
+      : `<div class="issue"><b>فعل agree با am نمی‌آید</b><div>به‌جای «I am agree» بگو «I agree».</div><div class="fix">am → I agree</div></div>`}
+    ${showFix ? `<div class="issue w"><b>${esc(showFix.why)}</b>${showFix.fix ? `<div class="fix">✓ ${esc(showFix.fix)}</div>` : ''}</div>` : ''}
+    <div class="tiny">بررسی محلی روی دستگاه انجام می‌شود؛ چیزی به سرویس هوش مصنوعی فرستاده نمی‌شود. واژهٔ قرمز خطای قطعی است و واژهٔ کهربایی «بیرون از این سطح یا نامطمئن».</div>
+    ${free ? `<div style="font-size:10.5px;color:#3730A3">➜ همین روند را ادامه بده.</div>` : ''}
+  </div>`;
+}
+
+function composer(waiting) {
+  const hints = {
+    text:'پاسخ را بنویس؛ واژه‌های خطادار قرمز می‌شوند و امتیاز می‌گیری.',
+    speech:'جمله را بگو؛ به متن تبدیل می‌شود و تلفظ هم سنجیده می‌شود.',
+    voice:'صدایت را ضبط کن و بفرست؛ برای هم‌صحبت پخش می‌شود (بدون امتیاز تلفظ).',
+  };
+  return `<div class="composer">
+    <div class="row between">
+      <div class="modes">
+        <button class="mode ${mode === 'text' ? 'on' : ''}" data-act="mode" data-mode="text">نوشتاری</button>
+        <button class="mode ${mode === 'speech' ? 'on' : ''}" data-act="mode" data-mode="speech">گفتاری → متن</button>
+        <button class="mode ${mode === 'voice' ? 'on' : ''}" data-act="mode" data-mode="voice">پیام صوتی</button>
+      </div>
+      <button class="pill red" data-act="end">پایان مکالمه</button>
+    </div>
+    <div class="hint">${hints[mode]}</div>
+    ${liveBar()}
+    ${waiting ? `<div class="wait">⏳ ${esc(waiting)}</div>`
+      : mode === 'text' ? `<textarea class="ta">${esc(draft)}</textarea><button class="btn" data-act="send">ثبت پاسخ</button>`
+      : mode === 'speech' ? `<button class="btn ok" data-act="speak">🎙 شروع گفتن جمله (تبدیل به متن)</button>`
+      : `<button class="btn ok" data-act="record">🎙 شروع ضبط پیام صوتی</button>`}
+  </div>`;
+}
+
+function reportSheet() {
+  const members = [
+    { name:'سارا', em:'🌸', answers:5, words:31, errors:1, score:88 },
+    { name:'شما', em:'🙂', answers:5, words:27, errors:2, score:76 },
+  ];
+  return `<div class="sheet">
+    <div class="row between"><div><div class="kick">گزارش اتاق مکالمه</div><div class="title">A1 · هدایت‌شده</div></div>
+      <button class="pill" data-act="close">بستن</button></div>
+    <div class="card" style="margin:8px 0">
+      <div class="row" style="gap:12px">
+        <div style="width:64px;height:64px;border-radius:32px;background:#E9E7FF;display:grid;place-items:center;font-size:21px;font-weight:700;color:#3730A3">${fa(82)}</div>
+        <div><div style="font-weight:700;color:#211A68;font-size:13px">میانگین امتیاز اتاق</div>
+          <div class="tiny">${fa(10)} پاسخ بررسی شد · ${fa(2)} نفر · ${fa(3)} درس کامل شد</div></div>
+      </div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:6px">امتیاز هر نفر</div>
+    ${members.map(m => `<div class="member"><span style="font-size:17px">${m.em}</span>
+      <div style="flex:1"><div class="n">${esc(m.name)}</div><div class="m">${fa(m.answers)} پاسخ · ${fa(m.words)} واژه · ${fa(m.errors)} خطا</div></div>
+      <span class="pill">${fa(m.score)}٪</span></div>`).join('')}
+    <div class="issue" style="margin-top:6px"><b>فعل agree با am نمی‌آید</b><div>در دو پاسخ «I am agree» نوشتی؛ شکل درست «I agree» است.</div><div class="fix">✓ I agree</div></div>
+    <div class="count" style="margin-top:8px">🖥 این گزارش با بررسی محلی روی دستگاه ساخته شده است: درستی نوشتار، کامل بودن پاسخ و تعامل با هم‌صحبت. تلفظ فقط برای پاسخ‌های «گفتاری → متن» سنجیده می‌شود.</div>
+    <button class="btn" data-act="close">بازگشت به گفت‌وگو</button>
+    <button class="btn ghost" data-act="invite">دعوت هم‌صحبت تازه</button>
+  </div>`;
+}
+
+function header(sub) {
+  return `<div class="hdr"><div class="av">🌸</div><div style="flex:1">
+    <div class="nm">سارا</div><div class="st"><span class="dot"></span>آنلاین · ${sub}</div></div>
+    <button class="pill" data-act="back">بازگشت</button></div>`;
+}
+
+// ---------------------------------------------------------------------------
+// لایهٔ ۱ — نوار اتاق (Rail): صندلی‌ها + سطح + درس + شمارش معکوس در ۵۶ پیکسل
+// ---------------------------------------------------------------------------
+function ring(seat, active, progress) {
+  const pct = active ? Math.max(8, progress) : 0;
+  return `<div class="ring ${active ? 'now' : ''}" style="--rp:${pct}"><span>${seat.em}</span></div>`;
+}
+
+function roomRail() {
+  const total = 29;
+  const guided = !agreed || agreed.mode !== 'free';
+  const speaker = scene === 'conference' || scene === 'long' ? seats[turn % seats.length] : (seats[0].me ? seats[0] : seats[1]);
+  const empties = Math.max(0, 4 - seats.length);
+  const progress = Math.round(((lessonIndex + 1) / total) * 100);
+  const errors = scene === 'free' || scene === 'advance' ? 0 : 2;
+  return `<div class="roomrail">
+    <div class="main" data-act="openSheet">
+      <div class="row" style="gap:3px">
+        ${seats.map(s => ring(s, s.id === speaker.id, progress)).join('')}
+        ${Array.from({length:empties}, () => `<div class="ring free" data-act="invite"><span>＋</span></div>`).join('')}
+      </div>
+      <div class="railcopy">
+        <div class="railline">
+          <span class="lvl">${agreed && agreed.mode === 'free' ? 'آزاد' : 'A' + ((agreed && agreed.level) || 1)}</span>
+          <span class="tiny" style="color:#3730A3;font-weight:700">${guided ? 'درس‌به‌درس' : 'آزاد'}</span>
+          ${guided ? `<span class="tiny">درس ${fa(lessonIndex + 1)}/${fa(total)}</span>` : ''}
+          ${errors ? `<span class="badge">${fa(errors)} خطا</span>` : ''}
+        </div>
+        <div class="railturn">${queue.length ? `${fa(queue.length)} پیام در صف ارسال` : `نوبت: ${esc(speaker.name)}`}</div>
+      </div>
+      <button class="pill" data-act="invite">دعوت</button>
+      <button class="pill red" data-act="leave">ترک</button>
+      <span class="tiny">▾</span>
+    </div>
+    ${guided ? `<div class="hairline"><i style="width:${Math.max(2, progress)}%"></i></div>` : ''}
+    ${countdown !== null ? `<div class="count" style="margin:0;border-radius:0;border-left:0;border-right:0">⏱ ${countdown > 0 ? `درس بعدی تا ${fa(countdown)} ثانیهٔ دیگر` : 'در حال رفتن به درس بعدی…'}
+      <button class="pill" data-act="pause">${paused ? 'ادامه' : 'توقف'}</button></div>` : ''}
+  </div>`;
+}
+
+// لایهٔ ۲ — نوار مأموریت (Ribbon): یک خط، بازشو بدون جابه‌جایی گفت‌وگو
+function missionRibbon() {
+  const prompt = 'My first name is Sara. What is your name?';
+  return `<div class="ribbon" data-act="ribbon">
+      <span>🎯</span><span class="n">${fa(1)}/${fa(4)}</span>
+      <span class="p">${esc(ribbon ? 'مأموریت این نوبت' : prompt)}</span><span class="tiny">${ribbon ? '▴' : '▾'}</span>
+    </div>
+    ${ribbon ? `<div class="card mission">
+      <div class="row between"><span class="kick" style="color:#B45309">مأموریت این نوبت</span><span class="pill">نقش شما: شروع‌کننده</span></div>
+      <div class="en">${prompt}</div>
+      <div class="body">این جمله را دربارهٔ خودت بگو و از مخاطب هم بخواه همین را بگوید.</div>
+    </div>` : ''}`;
+}
+
+function freeRibbon() {
+  return `<div class="freeribbon">
+    <div class="kick">مکالمهٔ آزاد · بدون متن درس</div>
+    <div class="tx" style="direction:ltr;text-align:left;font-size:11.5px">I drink coffee in the morning.</div>
+  </div>`;
+}
+
+// برگهٔ اتاق — چهار تب، همان کارت‌های قبلی بدون حذف هیچ قابلیت
+function sharedCard() {
+  return `<div class="card">
+    <div class="row between"><span class="kick">سطح مشترک شما</span><span class="pill">انگلیسی</span></div>
+    <div class="row" style="gap:8px;margin:6px 0"><span class="lvl">A1</span><b style="font-size:14px;color:#211A68">Foundation</b><span class="pill">پایه · ۴ نوبت</span></div>
+    <div class="body">هر دو سطح A1 را کامل کرده‌اید؛ مکالمه با ۴ نوبت از درس‌های همین سطح برگزار می‌شود.</div>
+  </div>`;
+}
+
+function lessonList() {
+  return LESSONS.map((title, index) => `<div class="card">
+    <div class="row between"><b style="font-size:12px;color:#211A68">${fa(index + 1)}. ${title}</b><span class="tiny">${fa(4)} نوبت · ${fa(8)} جمله</span></div>
+    <div class="tiny" style="margin-top:4px">شروع مکالمه با این درس ←</div></div>`).join('');
+}
+
+function queuePanel() {
+  if (!queue.length) return '';
+  return `<div class="card"><div class="kick">${fa(queue.length)} پیام در صف ارسال</div>
+    ${queue.map(item => `<div class="queuerow"><span style="flex:1">${esc(item.body)}</span>
+      <span class="tiny" style="color:#B45309">${esc(item.status)}</span>
+      <button class="pill" data-act="retry">تلاش دوباره</button></div>`).join('')}
+    <div class="tiny" style="margin-top:5px">با بازگشت اینترنت، خودکار ارسال می‌شود؛ چیزی پاک نمی‌شود.</div>
+  </div>`;
+}
+
+function ledgerPanel() {
+  const entries = [
+    { title:'فعل اضافه', detail:'«agree» خودش فعل است؛ «am» لازم ندارد.', count:2, words:'i am agree', fix:'I agree', warn:false,
+      practice:'در درس «معرفی خود» جمله‌های I agree / I think را بلند بگو.' },
+    { title:'واژهٔ خارج از سطح', detail:'«drink» در درس‌های این سطح نیست؛ ممکن است درست باشد.', count:1, words:'drink', fix:null, warn:true,
+      practice:'واژه‌های کهربایی را با واژه‌های سادهٔ همان درس عوض کن.' },
+  ];
+  return `<div class="card ledger">
+    <div class="row between"><span class="kick">دفتر خطای این نشست</span><span class="pill ok">محلی</span></div>
+    <div class="metrics" style="margin:6px 0">
+      <div class="metric"><b>${fa(5)}</b><span>پاسخ بررسی‌شده</span></div>
+      <div class="metric"><b>${fa(2)}</b><span>خطای قطعی</span></div>
+      <div class="metric"><b>${fa(1)}</b><span>نکته</span></div>
+      <div class="metric"><b>${fa(2)}</b><span>قاعدهٔ تکرارشده</span></div>
+    </div>
+    ${entries.map(e => `<div class="entry ${e.warn ? 'w' : ''}">
+      <div class="row between"><b style="font-size:11px;color:${e.warn ? '#B45309' : '#B91C1C'}">${e.title}</b><span class="cnt">${fa(e.count)}×</span></div>
+      <div style="font-size:10px;line-height:1.8">${e.detail}</div>
+      <div class="fix" style="color:${e.warn ? '#B45309' : '#B91C1C'}">${e.words}</div>
+      ${e.fix ? `<div class="fix">✓ ${e.fix}</div>` : ''}
+      <div class="tiny" style="color:#3730A3;margin-top:3px">${e.practice}</div>
+    </div>`).join('')}
+    <div class="count">🎯 تمرین پیشنهادی: در درس «معرفی خود» جمله‌های I agree / I think را بلند بگو.</div>
+    <div class="tiny" style="margin-top:6px">این دفتر از همان بررسی محلی روی دستگاه ساخته می‌شود؛ هیچ متنی به سرویس هوش مصنوعی فرستاده نمی‌شود.</div>
+  </div>`;
+}
+
+function reportTabs() {
+  const tabs = [['room','کل اتاق'],['lesson','این درس'],['ledger','دفتر خطا']];
+  return `<div class="tabs" style="padding:0 13px 8px">${tabs.map(([id,label]) =>
+    `<button class="tab solid ${reportTab === id ? 'on' : ''}" data-act="reportTab" data-tab="${id}">${label}</button>`).join('')}</div>
+    ${reportTab === 'room' ? reportSheet() : reportTab === 'ledger' ? ledgerPanel() : `<div class="card">
+      <div class="kick">گزارش پایان مکالمه</div><div class="title">درس «معرفی خود و آشنایی»</div>
+      <div class="metrics" style="margin-top:6px">
+        <div class="metric"><b>${fa(78)}٪</b><span>شباهت به درس</span></div>
+        <div class="metric"><b>${fa(72)}٪</b><span>تلفظ</span></div>
+        <div class="metric"><b>${fa(90)}٪</b><span>تعامل</span></div>
+      </div>
+      <div class="tiny" style="margin-top:6px">تلفظ فقط برای پاسخ‌های «گفتاری → متن» سنجیده می‌شود.</div>
+    </div>`}`;
+}
+
+function roomSheet() {
+  const tabs = [['room','اتاق'],['level','سطح'],['lessons','درس‌ها'],['report','گزارش']];
+  const body = sheetTab === 'room' ? seatsBar() + lessonBar() + queuePanel()
+    : sheetTab === 'level' ? agreementCard() + sharedCard()
+    : sheetTab === 'lessons' ? sharedCard() + lessonList()
+    : reportTabs();
+  return `<div class="overlay"><div class="bsheet">
+    <div class="handle"></div>
+    <div class="head"><b style="color:#211A68;font-size:14px">اتاق مکالمه</b><button class="pill" data-act="closeSheet">بستن</button></div>
+    <div class="tabs">${tabs.map(([id,label]) => `<button class="tab ${sheetTab === id ? 'on' : ''}" data-act="tab" data-tab="${id}">${label}</button>`).join('')}</div>
+    ${body}
+  </div></div>`;
+}
+
+// لایهٔ ۳ — کشوی بازخورد: بررسی از میان پیام‌ها بیرون آمد
+function feedbackDrawer() {
+  const free = agreed && agreed.mode === 'free';
+  return `<div class="overlay"><div class="bsheet">
+    <div class="handle"></div>
+    <div class="head"><b style="color:#211A68;font-size:14px">بازخورد پاسخ شما</b><button class="pill" data-act="closeFeedback">بستن</button></div>
+    <div class="card"><div class="tiny">پاسخ شما</div><div class="tx" style="direction:ltr;text-align:left;font-size:13px">${corrected(draft)}</div></div>
+    <div style="padding:0 13px">${checkCard(Boolean(free))}</div>
+    <div class="card" style="background:#F5F4FF;border-color:#D8D5FF">
+      <div class="kick">اصلاح و ارسال دوباره</div>
+      <div class="tiny" style="line-height:1.8">فقط خطاهای قطعی اصلاح شده‌اند؛ واژه‌های کهربایی دست‌نخورده مانده‌اند.</div>
+      <textarea class="ta">${esc(free ? draft : 'I agree with you.')}</textarea>
+      <button class="btn" data-act="resend">ارسال پاسخ اصلاح‌شده</button>
+    </div>
+  </div></div>`;
+}
+
+function liveBar() {
+  if (mode !== 'text') return '';
+  const words = draft.trim().split(/\s+/).filter(Boolean).length;
+  const errors = /\bam agree\b/i.test(draft) ? 1 : 0;
+  const min = 4;
+  return `<div class="livebar">
+    <span class="livedot ${errors ? 'err' : words < min ? 'warn' : ''}"></span>
+    <span style="flex:1">${errors ? `${fa(errors)} واژهٔ مشکوک` : 'بدون خطای قطعی'} · ${fa(words)}/${fa(min)} واژه</span>
+    <button class="pill" data-act="feedback">بازخورد</button>
+  </div>`;
+}
+
+function olderButton(hidden) {
+  return hidden > 0 ? `<button class="older" data-act="older">نمایش ${fa(hidden)} پیام قدیمی‌تر</button>` : '';
+}
+
+function longMessages() {
+  const total = 500;
+  const visible = Math.min(total, pages * 40);
+  const start = total - visible;
+  const rows = [];
+  for (let index = start; index < total; index += 1) {
+    const mine = index % 2 === 0;
+    rows.push(bubble(mine ? 'شما' : 'سارا', `I drink tea number ${index}.`, mine,
+      mine ? `<div class="scoreline"><span class="score">${fa(92)}٪ نوشتار</span><span class="tiny">بررسی محلی</span></div>` : ''));
+  }
+  return olderButton(start) + rows.join('');
+}
+
+function paint() {
+  const rail = document.getElementById('rail');
+  rail.innerHTML = `<h1>اتاق مکالمه</h1><p>پیش‌نمایشِ همان چیزی که در اپ ساخته شد. روی سناریوها بزن.</p>` +
+    SCENES.map(s => `<button class="${s.id === scene ? 'on' : ''}" data-scene="${s.id}">${s.label}</button>`).join('');
+
+  const free = Boolean(agreed && agreed.mode === 'free');
+  const guided = Boolean(agreed) && !free;
+  const waiting = scene === 'conference' && !seats[turn % seats.length].me
+    ? `نوبت ${seats[turn % seats.length].name} است؛ پس از او نوبت تو می‌رسد.` : null;
+
+  // The stage: only the conversation. Everything else is a layer above/below it.
+  let stage = '';
+  if (scene === 'long') {
+    stage = longMessages();
+  } else if (scene === 'conference') {
+    const speaker = seats[turn % seats.length];
+    stage = bubble('شما', 'My name is Amir.', true, `<div class="scoreline"><span class="score">${fa(96)}٪ نوشتار</span><span class="tiny">بررسی محلی</span></div>`)
+      + `<div class="divider">${esc(speaker.name)} این نوبت را در جریان است</div>`
+      + bubble('نگار', 'I am Negar. Nice to meet you all.', false);
+  } else if (scene === 'advance') {
+    stage = bubble('شما', 'My name is Amir. And you?', true, `<div class="scoreline"><span class="score">${fa(94)}٪ نوشتار</span><span class="tiny">بررسی محلی</span></div>`)
+      + bubble('سارا', 'I am Sara. Nice to meet you.', false)
+      + `<div class="check" style="background:#F0FDF4;border-color:#BBF7D0">
+          <b style="color:#15803D;font-size:12px">این درس تمام شد</b>
+          <div class="tiny">درس بعدی خودکار شروع می‌شود.</div>
+        </div>`;
+  } else if (free) {
+    stage = `<div class="divider">دور ${fa(1)} گفت‌وگو</div>`
+      + bubble('سارا', 'I drink coffee in the morning.', false)
+      + bubble('شما', draft, true, `<div class="scoreline"><span class="score">${fa(86)}٪ نوشتار</span><span class="tiny">بررسی محلی</span><button class="pill" data-act="feedback">بازخورد</button></div>`);
+  } else if (scene === 'queue') {
+    stage = bubble('سارا', 'Nice to meet you! What is your name?', false)
+      + queue.map(item => `<div class="bub me pending"><div class="who">شما</div><div class="tx">${esc(item.body)}</div>
+          <div class="scoreline"><button class="pill" data-act="retry">تلاش دوباره</button><span class="tiny">${esc(item.status)}</span></div></div>`).join('');
+  } else if (!agreed) {
+    stage = `<div class="check" style="text-align:center">
+      <b style="color:#211A68;font-size:12.5px">گفت‌وگو هنوز شروع نشده</b>
+      <div class="tiny">از نوار بالا یک درس انتخاب کن تا مکالمه شروع شود.</div>
+    </div>`;
+  } else {
+    stage = `<div class="divider">نوبت ${fa(1)} · شروع گفت‌وگو</div>`
+      + bubble('شما', draft, true, `<div class="scoreline"><span class="score low">${fa(76)}٪ نوشتار</span><span class="tiny" style="color:#B91C1C">${fa(1)} واژهٔ قرمز</span><span class="tiny">بررسی محلی</span><button class="pill" data-act="feedback">بازخورد</button></div>`)
+      + bubble('سارا', 'Nice to meet you! What is your name?', false);
+  }
+
+  const chrome = roomRail()
+    + (guided ? missionRibbon() : free ? freeRibbon() : `<div class="ribbon" data-act="openSheet"><span>📚</span><span class="p" style="direction:rtl;text-align:right;font-family:Vazir">برای شروع، یکی از درس‌های سطح A1 را انتخاب کن.</span><span class="tiny">▴</span></div>`);
+
+  const html = header(free ? 'آزاد' : guided ? `A${agreed.level} · درس‌به‌درس` : 'در انتظار توافق')
+    + chrome
+    + `<div class="msgs" style="max-height:${sheetOpen || drawerOpen ? 150 : 330}px">${stage}</div>`
+    + composer(waiting)
+    + (drawerOpen ? feedbackDrawer() : sheetOpen ? roomSheet() : '');
+  document.getElementById('screen').innerHTML = html;
+
+  const current = SCENES.find(s => s.id === scene);
+  document.getElementById('notes').innerHTML = `<h2>${current.label}</h2>
+    <p>${current.note}</p>
+    <ul>
+      <li>ساختار: <code>نوار اتاق</code> ۵۶px + <code>نوار مأموریت</code> یک‌خطی + <code>صحنه</code> ~۷۰٪ + <code>داک</code>.</li>
+      <li>سه‌گونه محتوا: <code>نوشتاری</code>، <code>گفتاری → متن</code>، <code>پیام صوتی</code> — و بس.</li>
+      <li>سقف نمایش درس‌ها: <code>A2</code>. سطح بالاتر ⇒ مکالمهٔ آزاد.</li>
+      <li>موتور خطا: <code>محلی روی دستگاه</code>؛ قرمز = خطای قطعی، کهربایی = نامطمئن.</li>
+      <li>ظرفیت اتاق: <code>۴</code> نفر (پارامتر دیتابیس).</li>
+      <li>رفتن خودکار درس: <code>۵</code> ثانیه، با توقف دستی.</li>
+      <li>بررسی زنده: <code>۲۵۰ms</code> تأخیر، هرگز مانع ارسال نیست.</li>
+      <li>پنجرهٔ گفت‌وگو: <code>۴۰</code> پیام در هر صفحه.</li>
+    </ul>
+    <p style="color:#7C8AA5">این صفحه فقط پیش‌نمایش است؛ منطق واقعی در <code>lib/conversationRoom.ts</code> و <code>features/chat/rooms/</code> با ۳۰۵ بررسی خودکار قفل شده است.</p>`;
+}
+
+function act(action, data) {
+  if (action === 'openSheet') { sheetOpen = true; drawerOpen = false; paint(); return; }
+  if (action === 'closeSheet') { sheetOpen = false; paint(); return; }
+  if (action === 'tab') { sheetTab = data || 'room'; sheetOpen = true; paint(); return; }
+  if (action === 'reportTab') { reportTab = data || 'room'; sheetTab = 'report'; sheetOpen = true; paint(); return; }
+  if (action === 'ribbon') { ribbon = !ribbon; paint(); return; }
+  if (action === 'feedback') { drawerOpen = true; sheetOpen = false; paint(); return; }
+  if (action === 'closeFeedback') { drawerOpen = false; paint(); return; }
+  if (action === 'resend') { draft = 'I agree with you.'; drawerOpen = false; paint(); return; }
+  if (action === 'older') { pages += 1; paint(); return; }
+  if (action === 'retry') { queue = []; paint(); return; }
+  if (action === 'negotiate') { sheetOpen = true; sheetTab = 'level'; proposed = null; paint(); return; }
+  if (action === 'propose' || action === 'counter') { proposed = { by:'me', level:2 }; sheetOpen = true; sheetTab = 'level'; paint(); return; }
+  if (action === 'accept') { agreed = { mode:'guided', level:2 }; proposed = null; sheetOpen = false; paint(); return; }
+  if (action === 'decline') { proposed = null; agreed = null; sheetOpen = true; sheetTab = 'lessons'; paint(); return; }
+  if (action === 'invite') { inviteCode = '482917'; paint(); return; }
+  if (action === 'leave') { seats = seats.filter(s => !s.me); seats.unshift({ id:'sara2', name:'سارا', em:'🌸', level:'A1' }); agreed = null; sheetOpen = true; sheetTab = 'lessons'; paint(); return; }
+  if (action === 'skip') { turn = (turn + 1) % seats.length; paint(); return; }
+  if (action === 'pause') { paused = !paused; paint(); return; }
+  if (action === 'next') { lessonIndex += 1; countdown = null; paint(); return; }
+  if (action === 'prev') { lessonIndex = Math.max(0, lessonIndex - 1); countdown = null; paint(); return; }
+  if (action === 'list') { sheetTab = 'lessons'; sheetOpen = true; paint(); return; }
+  if (action === 'mode') { mode = data; paint(); return; }
+  if (action === 'word') {
+    const why = { am:{why:'«I am agree» درست نیست؛ فعل agree خودش فعل اصلی است.', fix:'I agree'},
+      agree:{why:'با am نمی‌آید.', fix:'I agree'},
+      drink:{why:'واژهٔ خارج از این سطح؛ ممکن است درست باشد.', fix:null},
+      quantum:{why:'واژهٔ خارج از سطح؛ ممکن است درست باشد.', fix:null},
+      scool:{why:'غلط املایی؛ یک حرف جابه‌جا شده.', fix:'school'} };
+    showFix = why[data] || null; paint(); return;
+  }
+  if (action === 'end') { sheetOpen = true; sheetTab = 'report'; reportTab = 'room'; paint(); return; }
+  if (action === 'close') { sheetOpen = false; paint(); return; }
+  if (action === 'send' || action === 'speak' || action === 'record') { paint(); return; }
+  paint();
+}
+
+document.addEventListener('click', event => {
+  const target = event.target.closest('[data-scene],[data-act]');
+  if (!target) return;
+  if (target.dataset.scene) { reset(target.dataset.scene); return; }
+  act(target.dataset.act, target.dataset.mode || target.dataset.word || target.dataset.level);
+});
+
+reset('shared');
+</script>
+</body>
+</html>
